@@ -73,9 +73,9 @@ test("the start page leads to every app, and the frame stands still", async ({ p
   }
 });
 
-test("the sidebar has the same apps on every page, and the open one shows its pages", async ({ page }) => {
+test("the sidebar has the same rows on every page", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  const apps = () => page.locator(".hm-nav > li > a").allInnerTexts();
+  const apps = () => page.locator(".hm-nav a").allInnerTexts();
   await page.goto("/app/");
   const before = await apps();
   await page.locator(".hm-nav a", { hasText: "Budget" }).click();

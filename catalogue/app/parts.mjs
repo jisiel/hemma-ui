@@ -3,7 +3,7 @@
  * macros do in a template language. The texts are written by us and not escaped.
  */
 export const icon = (name, extra = "") => `{{icon ${name}${extra && ` ${extra}`}}}`;
-export const mark = (state) => `<span class="hm-status-mark${{ done: " hm-status-mark--done", started: " hm-status-mark--started", overdue: " hm-status-mark--late" }[state] ?? ""}">${{ done: icon("check"), overdue: icon("exclamation") }[state] ?? ""}</span>`;
+export const mark = (state) => `<span class="hm-status-mark${{ done: " hm-status-mark--done", started: " hm-status-mark--started", overdue: " hm-status-mark--late" }[state] ?? ""}">${{ done: icon("check"), started: icon("clock"), overdue: icon("exclamation") }[state] ?? ""}</span>`;
 export const dot = (hue, waits = true) => `<span class="hm-dot${waits ? "" : " hm-dot--hollow"} hm-hue-${hue}"></span>`;
 
 export function button(label, { icon: name, iconAfter, variant = "primary", href, className = "", attributes = 'type="submit"' } = {}) {

@@ -509,14 +509,14 @@ ${section("Appearance", `<div class="hm-card hm-form">
 const brand = (library) => `<a class="hm-brand" href="/app/"><img src="${library}/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>`;
 const separator = '<li class="hm-nav__separator" aria-hidden="true"></li>';
 
-/* The menu has the same apps on every page. The open one shows its other pages too, below it in the sidebar and
-   in the tab bar on a small screen. */
+/* The menu has the same apps on every page. Each one has its other pages below it in the sidebar. On a small screen the
+   tab bar has the pages of the open app. */
 function layout({ name, app: key, content, dialogs = "", under = name }, library) {
   const app = APPS.find((one) => one.key === key);
   const link = (kind) => ([to, label, symbol]) => `<li><a class="${kind}" href="${address(to)}"${to === under ? ' aria-current="page"' : ""}>${icon(symbol)}${kind === "hm-nav__link" ? label : `<span>${label}</span>`}</a></li>`;
   const row = link("hm-nav__link");
   const apps = APPS.map((one) => [one.key, one.name, one.icon]);
-  const appRow = (one) => (one[0] === key ? row(one).replace("</li>", `\n<ul class="hm-nav__sub">\n${app.pages.slice(1).map(row).join("\n")}\n</ul></li>`) : row(one));
+  const appRow = (one, index) => row(one).replace("</li>", `\n<ul class="hm-nav__sub">\n${APPS[index].pages.slice(1).map(row).join("\n")}\n</ul></li>`);
   const tabs = app ? app.pages : apps;
   return `<a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">

@@ -10,7 +10,7 @@
 {%- endmacro %}
 
 {# Items are (key, label, icon, address), or (key, label, icon, address, pages) for an app with more pages, which are
-   items too and show while the app is open. None draws a separator. #}
+   items too and stand below it. None draws a separator. #}
 {% macro nav(items, current) %}
 <nav aria-label="Main">
   <ul class="hm-nav">
@@ -18,7 +18,7 @@
     {% if item %}
     {% set pages = item[4]|default([]) %}
     <li>{{ nav_link(item, current) }}
-      {% if pages and current in [item[0]] + pages|map(attribute=0)|list %}
+      {% if pages %}
       <ul class="hm-nav__sub">
         {% for page in pages %}
         <li>{{ nav_link(page, current) }}</li>

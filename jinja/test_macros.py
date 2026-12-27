@@ -135,7 +135,8 @@ class MacroTest(unittest.TestCase):
         self.assertIn("Budget", sidebar)
         self.assertIn("Shopping", tabs)
         self.assertNotIn("Budget", tabs)
-        self.assertNotIn("Shopping", outside)
+        self.assertIn("Shopping", outside.split("</aside>")[0])
+        self.assertNotIn("Shopping", outside.split('class="hm-tab-bar"')[1])
 
     def test_a_page_outside_the_navigation_marks_no_page(self):
         html = self.client.get("/").text

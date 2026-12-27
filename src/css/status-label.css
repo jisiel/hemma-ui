@@ -144,9 +144,16 @@
   background: var(--hm-color-positive);
 }
 
+/* The clock has a ring of its own. */
 .hm-status-mark--started {
-  border-color: var(--hm-color-positive);
-  background: linear-gradient(transparent 50%, var(--hm-color-positive) 50%);
+  border: 0;
+}
+
+.hm-status-mark.hm-status-mark--started .hm-icon {
+  width: 100%;
+  height: 100%;
+  color: var(--hm-color-positive);
+  stroke-width: 2;
 }
 
 .hm-status-mark--late {
