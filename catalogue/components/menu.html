@@ -1,0 +1,25 @@
+<!--
+title: Menu
+group: Actions
+summary: Further actions for a row or a page, behind one button.
+order: 22
+-->
+<!-- example: Row menu -->
+<details class="hm-menu">
+  <summary class="hm-menu__trigger hm-menu__trigger--outlined">{{icon more}}<span class="hm-visually-hidden">Actions for Grocery store</span></summary>
+  <ul class="hm-menu__panel hm-menu__panel--start">
+    <li><a class="hm-menu__item" href="#">{{icon eye}} Show details</a></li>
+    <li><a class="hm-menu__item" href="#">{{icon edit}} Edit</a></li>
+    <li><button class="hm-menu__item" type="button">{{icon copy}} Duplicate</button></li>
+    <li class="hm-menu__separator" aria-hidden="true"></li>
+    <li><a class="hm-menu__item hm-menu__item--danger" href="#">{{icon trash}} Delete</a></li>
+  </ul>
+</details>
+<!-- /example -->
+<p>The panel lines up with the right edge of the button. Add <code>hm-menu__panel--start</code> to line it up with the left edge. Name the row in the hidden text, so that each menu button is unique.</p>
+<h2>Keyboard</h2>
+<ul>
+<li>Enter or Space opens and closes the menu. Arrow down opens it and moves to the first item.</li>
+<li>Arrow up and down, Home and End move between items. Tab also works.</li>
+<li>Escape closes the menu and returns to the button.</li>
+</ul>

@@ -1,0 +1,49 @@
+<!--
+title: Chips and segmented control
+group: Actions
+summary: Short choices that change what a page shows.
+order: 21
+-->
+<!-- example: Choice chips -->
+<fieldset class="hm-chips">
+  <legend class="hm-visually-hidden">Type</legend>
+  <label class="hm-chip"><input type="radio" name="chip-type" value="all" checked>All</label>
+  <label class="hm-chip"><input type="radio" name="chip-type" value="income">Income</label>
+  <label class="hm-chip"><input type="radio" name="chip-type" value="expense">Expense</label>
+  <label class="hm-chip"><input type="radio" name="chip-type" value="transfer" disabled>Transfer</label>
+</fieldset>
+<!-- /example -->
+<p>Use checkboxes instead of radio buttons when several can be chosen.</p>
+<!-- example: Chips as links -->
+<nav aria-label="Quick filters">
+  <ul class="hm-chips">
+    <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
+    <li><a class="hm-chip" href="#">Uncategorised <span class="hm-count">2</span></a></li>
+    <li><a class="hm-chip" href="#">Income</a></li>
+  </ul>
+</nav>
+<!-- /example -->
+<!-- example: Active filters -->
+<ul class="hm-chips" aria-label="Active filters">
+  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Category: Food {{icon close hm-icon--small}}</a></li>
+  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Type: Expense {{icon close hm-icon--small}}</a></li>
+  <li><a class="hm-button hm-button--tertiary" href="#">Clear filters</a></li>
+</ul>
+<!-- /example -->
+<p>Each chip links to the same page without that filter.</p>
+<!-- example: Segmented control in a form -->
+<fieldset class="hm-segmented">
+  <legend class="hm-visually-hidden">Transaction type</legend>
+  <label class="hm-segmented__item"><input type="radio" name="segment-type" value="expense" checked>Expense</label>
+  <label class="hm-segmented__item"><input type="radio" name="segment-type" value="income">Income</label>
+  <label class="hm-segmented__item"><input type="radio" name="segment-type" value="transfer">Transfer</label>
+</fieldset>
+<!-- /example -->
+<!-- example: Segmented control as navigation -->
+<nav class="hm-segmented" aria-label="Period length">
+  <a class="hm-segmented__item" href="#" aria-current="page">Month</a>
+  <a class="hm-segmented__item" href="#">Quarter</a>
+  <a class="hm-segmented__item" href="#">Year</a>
+</nav>
+<!-- /example -->
+<p>Arrow keys move between radio buttons. Links are reached with Tab.</p>
