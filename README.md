@@ -77,6 +77,10 @@ See [docs/releasing.md](docs/releasing.md) for versions and releases, and [docs/
 
 Current versions of Chrome, Edge, Firefox and Safari. The CSS features in use need at least Chrome and Edge 123, Firefox 128 or Safari 17.5.
 
+## How it was made
+
+Claude, an AI model from Anthropic, wrote the code and the documentation under my direction.
+
 ## Third-party files
 
 - [Inter](https://rsms.me/inter/), SIL Open Font License 1.1
