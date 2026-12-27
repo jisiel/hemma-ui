@@ -1,5 +1,5 @@
 {% from "hemma/core.html" import banner %}
-{% from "hemma/navigation.html" import brand, nav, tab_bar %}
+{% from "hemma/navigation.html" import brand, nav, sidebar_toggle, tab_bar %}
 {# Start here: the name and logo of the app, and its pages as (key, label, icon, address).
    A page says where it belongs by setting "section" to a key. #}
 {% set app_name = "Hemma" %}
@@ -30,7 +30,10 @@
   <a class="hm-skip-link" href="#main">Skip to content</a>
   <div class="hm-shell">
     <aside class="hm-sidebar">
-      {{ brand(home, app_name, logo) }}
+      <div class="hm-sidebar__header">
+        {{ brand(home, app_name, logo) }}
+        {{ sidebar_toggle() }}
+      </div>
       {{ nav(nav_items, section) }}
     </aside>
     <div>

@@ -132,6 +132,7 @@
   --hm-progress-height: 1.875rem;
   --hm-tab-bar-height: 3.5rem;
   --hm-sidebar-width: 14rem;
+  --hm-sidebar-width-collapsed: 4.75rem;
   --hm-content-width: 90rem;
   --hm-focus-width: 3px;
   --hm-focus-offset: 3px;

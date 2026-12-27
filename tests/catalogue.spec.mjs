@@ -145,3 +145,63 @@ for (const width of [320, 1280]) {
     await expect(link).toHaveAttribute("href", "https://github.com/sirenelwing/hemma-ui");
   });
 }
+
+test("the sidebar collapses, stays so on the next page and opens again", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const [address, next] of [["/app/", "/app/budget.html"], ["/", "/table.html"]]) {
+    await page.goto(address);
+    const sidebar = page.locator(".hm-sidebar");
+    const width = async () => (await sidebar.boundingBox()).width;
+    const toggle = sidebar.getByRole("button", { name: "Sidebar" });
+    const wide = await width();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toBeFocused();
+    expect(await width()).toBeLessThan(wide / 2);
+    if (address === "/app/") {
+      await expect(sidebar.getByRole("link", { name: "Budget" })).toHaveAttribute("title", "Budget");
+      await expect(sidebar.locator(".hm-nav__link .hm-icon").first()).toBeInViewport({ ratio: 1 });
+      const cut = await sidebar.locator(".hm-nav__link").first().evaluate((link) => {
+        const name = document.createRange();
+        name.selectNodeContents(link.lastChild);
+        return name.getBoundingClientRect().left >= link.getBoundingClientRect().right;
+      });
+      expect(cut, "nothing of the name is left beside the icon").toBe(true);
+    }
+    await page.goto(next);
+    expect(await width()).toBeLessThan(wide / 2);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await toggle.click();
+    expect(await width()).toBe(wide);
+  }
+});
+
+test("a collapsed sidebar changes nothing on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/app/");
+  await page.evaluate(() => localStorage.setItem("hemma-ui-sidebar", "collapsed"));
+  await page.reload();
+  await expect(page.locator(".hm-sidebar")).toBeHidden();
+  await expect(page.locator(".hm-tab-bar")).toBeVisible();
+  expect((await page.locator(".hm-main").boundingBox()).width).toBe(390);
+});
+
+test("a preview is as high as the page in it", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/theming.html");
+    for (const frame of await page.locator(".cat-frame").all()) {
+      await frame.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => frame.evaluate((element) => {
+          const main = element.contentDocument?.querySelector(".hm-main");
+          return main ? element.clientHeight - Math.ceil(main.getBoundingClientRect().bottom) : 999;
+        }))
+        .toBeLessThanOrEqual(1);
+      expect(await frame.evaluate((element) => element.contentDocument.documentElement.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
+    }
+  }
+});

@@ -13,7 +13,6 @@
   min-width: 0;
   margin-inline: auto;
   padding: var(--hm-main-padding);
-  padding-bottom: calc(var(--hm-tab-bar-height) + 2.5rem + env(safe-area-inset-bottom));
 }
 
 /* The header and the sections of a page. */
@@ -171,8 +170,12 @@
   font-weight: 700;
 }
 
-/* Scrolling to a focused control stops above the fixed navigation. */
+/* Room for the fixed navigation, and scrolling to a focused control stops above it. */
 @media (width < 1024px) {
+  html:has(.hm-tab-bar) .hm-main {
+    padding-bottom: calc(var(--hm-tab-bar-height) + 3rem + env(safe-area-inset-bottom));
+  }
+
   html:has(.hm-tab-bar) {
     scroll-padding-bottom: calc(var(--hm-tab-bar-height) + 2.5rem + env(safe-area-inset-bottom));
   }
@@ -181,7 +184,6 @@
 @media (width >= 600px) {
   .hm-main {
     --hm-main-padding: var(--hm-space-6);
-    padding-bottom: calc(var(--hm-tab-bar-height) + 3rem + env(safe-area-inset-bottom));
   }
 
   .hm-top-app-bar {
@@ -196,7 +198,6 @@
 
   .hm-main {
     --hm-main-padding: 2.25rem;
-    padding-bottom: var(--hm-space-12);
   }
 
   .hm-sidebar {
@@ -212,8 +213,79 @@
     background: var(--hm-color-sidebar);
   }
 
-  .hm-sidebar > .hm-brand {
+  .hm-sidebar > .hm-brand,
+  .hm-sidebar__header > .hm-brand {
     padding-inline: var(--hm-space-3);
+  }
+
+  .hm-sidebar__header > .hm-brand {
+    padding-right: 0;
+  }
+
+  .hm-sidebar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hm-sidebar__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hm-radius-control);
+    background: none;
+    color: var(--hm-color-text-muted);
+    cursor: pointer;
+  }
+
+  .hm-sidebar__toggle:hover {
+    background: var(--hm-color-surface-raised);
+    color: var(--hm-color-text);
+  }
+
+  .hm-sidebar__toggle:focus-visible {
+    outline: var(--hm-focus-width) solid var(--hm-color-focus);
+    outline-offset: -2px;
+  }
+
+  /* Collapsed to a narrow strip with the icons. The names are cut off, so screen readers still have them. */
+  :root[data-hm-sidebar="collapsed"] .hm-shell:has(.hm-sidebar__toggle) {
+    grid-template-columns: var(--hm-sidebar-width-collapsed) minmax(0, 1fr);
+
+    & .hm-sidebar {
+      overflow-x: hidden;
+    }
+
+    & .hm-sidebar__header {
+      flex-direction: column;
+      gap: var(--hm-space-3);
+    }
+
+    & .hm-brand {
+      justify-content: start;
+      width: 2rem;
+      padding: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    & .hm-nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .hm-nav__link {
+      gap: var(--hm-space-6);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    & .hm-sidebar__footer {
+      display: none;
+    }
   }
 
   .hm-sidebar__footer {

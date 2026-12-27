@@ -48,3 +48,24 @@ menu?.addEventListener("toggle", () => {
   const [place, frame] = [current.getBoundingClientRect(), menu.getBoundingClientRect()];
   if (place.top < frame.top + 56 || place.bottom > frame.bottom) current.scrollIntoView({ block: "center" });
 });
+
+/* A preview of a page is as high as the page in it. The narrow and wide ones keep a fixed height, like a screen. */
+for (const frame of document.querySelectorAll(".cat-frame:not(.cat-frame--narrow, .cat-frame--wide)")) {
+  let width = 0;
+  const fit = () => {
+    const page = frame.contentDocument?.documentElement;
+    if (!page || frame.contentDocument.URL === "about:blank") return;
+    frame.style.height = "0";
+    frame.style.height = `${page.scrollHeight}px`;
+  };
+  frame.addEventListener("load", () => {
+    fit();
+    frame.contentDocument.fonts.ready.then(fit);
+  });
+  if (frame.contentDocument?.readyState === "complete") fit();
+  new ResizeObserver(() => {
+    if (frame.clientWidth === width) return;
+    width = frame.clientWidth;
+    requestAnimationFrame(fit); // Not at once, since a height set while measuring is an error in Safari.
+  }).observe(frame);
+}

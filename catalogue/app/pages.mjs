@@ -481,7 +481,10 @@ ${brand(library)}
 <a class="hm-button hm-button--secondary hm-button--icon" href="/app/settings.html">${icon("settings")}<span class="hm-visually-hidden">Settings</span></a>
 </header>
 <header class="hm-sidebar">
+<div class="hm-sidebar__header">
 ${brand(library)}
+<button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">${icon("sidebar")}<span class="hm-visually-hidden">Sidebar</span></button>
+</div>
 <nav aria-label="Main">
 <ul class="hm-nav">
 ${NAV.map((item) => `${item === SETTINGS ? '<li class="hm-nav__separator" aria-hidden="true"></li>\n' : ""}<li><a class="hm-nav__link" href="${address(item)}"${mark(item.key)}>${icon(item.icon)}${item.name}</a></li>`).join("\n")}

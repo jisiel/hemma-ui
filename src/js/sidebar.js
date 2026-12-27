@@ -1,4 +1,5 @@
-import { findAll, once } from "./dom.js";
+import { delegate, findAll, once } from "./dom.js";
+import { SIDEBAR_KEY, readCollapsed, applyCollapsed } from "./sidebar-store.js";
 
 const KEY = "hemma-sidebar";
 
@@ -44,6 +45,8 @@ function restore(start, current) {
 
 /* Without this a long sidebar starts from the top on every new page. */
 export function initSidebar(root) {
+  applyCollapsed(readCollapsed());
+  syncToggles(root);
   for (const sidebar of findAll(root, ".hm-sidebar")) {
     if (!once(sidebar, "sidebar")) continue;
     const nav = sidebar.querySelector("nav") ?? sidebar;
@@ -57,3 +60,32 @@ export function initSidebar(root) {
     addEventListener("pagehide", () => savePosition(scrollerOf(start)?.scrollTop ?? 0));
   }
 }
+
+/* Collapsed, the links show only their icons, so the name comes as a tooltip. */
+function syncToggles(root, collapsed = readCollapsed()) {
+  for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) {
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    for (const link of toggle.closest(".hm-sidebar")?.querySelectorAll(".hm-nav__link") ?? []) {
+      if (collapsed) link.title = link.textContent.trim();
+      else link.removeAttribute("title");
+    }
+  }
+}
+
+delegate("click", "[data-hm-sidebar-toggle]", () => {
+  const collapsed = document.documentElement.dataset.hmSidebar !== "collapsed";
+  try {
+    if (collapsed) localStorage.setItem(SIDEBAR_KEY, "collapsed");
+    else localStorage.removeItem(SIDEBAR_KEY);
+  } catch {
+    // Storage can be turned off. The choice then lasts until the next page.
+  }
+  applyCollapsed(collapsed);
+  syncToggles(document, collapsed);
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== SIDEBAR_KEY) return;
+  applyCollapsed(readCollapsed());
+  syncToggles(document);
+});

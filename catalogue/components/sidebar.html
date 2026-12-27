@@ -9,7 +9,10 @@ order: 71
 <!-- example: Sidebar | wide -->
 <div class="hm-shell">
   <aside class="hm-sidebar">
-    <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+    <div class="hm-sidebar__header">
+      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{icon sidebar}}<span class="hm-visually-hidden">Sidebar</span></button>
+    </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
         <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Overview</a></li>
@@ -25,3 +28,9 @@ order: 71
 </div>
 <!-- /example -->
 <p>Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.</p>
+<p>The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.</p>
+<h2>Attributes</h2>
+<ul>
+<li><code>data-hm-sidebar-toggle</code> on the button. The script keeps <code>aria-expanded</code> up to date.</li>
+<li><code>hemma-ui-theme.min.js</code> in the head applies the choice before the page is drawn, so the sidebar does not jump.</li>
+</ul>

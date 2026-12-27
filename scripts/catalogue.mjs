@@ -196,13 +196,13 @@ function renderPage(page, pages, version, versionLabel, frames) {
 <a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
 <aside class="hm-sidebar cat-sidebar">
-<div class="cat-brand"><a class="hm-brand" href="/"><img src="${LIBRARY}/images/logo-mark.svg" alt="" width="32" height="32">Hemma UI</a>${githubLink}</div>
+<div class="hm-sidebar__header"><a class="hm-brand" href="/"><img src="${LIBRARY}/images/logo-mark.svg" alt="" width="32" height="32">Hemma UI</a><button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">${expandIcons("{{icon sidebar}}")}<span class="hm-visually-hidden">Sidebar</span></button></div>
 ${expandIcons(search("search"))}
 <nav class="cat-nav" aria-label="Components">
 ${nav}
 </nav>
 <div class="hm-sidebar__footer hm-stack hm-stack--small">${themeSetting(pages, "theme")}
-<p class="hm-text hm-text--small hm-text--muted">${escape(versionLabel)}</p></div>
+<div class="hm-inline hm-inline--between"><p class="hm-text hm-text--small hm-text--muted">${escape(versionLabel)}</p>${githubLink}</div></div>
 </aside>
 <div>
 <div class="cat-bar">

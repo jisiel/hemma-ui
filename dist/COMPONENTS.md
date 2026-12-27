@@ -68,12 +68,13 @@ The classes set the look only. Choose the heading element from the structure of 
 ```html
 <div class="hm-stack hm-stack--small">
   <span class="hm-number hm-number--large">1 040 kWh</span>
-  <span class="hm-number hm-number--positive">+12 %</span>
-  <span class="hm-number hm-number--negative">−4.5 °C</span>
+  <span class="hm-number">−4.5 °C</span>
+  <span class="hm-number hm-number--positive">All 12 done</span>
+  <span class="hm-number hm-number--negative">15 kWh over</span>
 </div>
 ```
 
-Write the sign in the text. Colour alone does not tell a rise from a fall. Use a real minus sign and non-breaking spaces.
+Write the sign in the text. A number below zero is not red for that reason: `hm-number--negative` is for what is wrong or over a limit, and `hm-number--positive` for what is as it should be. Use a real minus sign and non-breaking spaces.
 
 ## Button
 
@@ -1023,11 +1024,11 @@ Apple: Table. Google: Data table.
         </tr>
       </thead>
       <tbody>
-        <tr>
+        <tr class="hm-table__row--done">
           <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="1" aria-label="Select Change the filter, 25 December" data-hm-select-row></td>
           <td class="hm-table__date">2026-12-25</td>
           <th scope="row">Change the filter</th>
-          <td><span class="hm-status-label hm-tone-positive">Done</span></td>
+          <td><span class="hm-status-label"><span class="hm-status-mark hm-status-mark--done"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span>Done</span></td>
           <td><span class="hm-status-label hm-tone-accent">Kitchen</span></td>
           <td class="hm-table__number"><span class="hm-number">15 min</span></td>
           <td class="hm-table__actions">
@@ -1044,7 +1045,7 @@ Apple: Table. Google: Data table.
           <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="2" aria-label="Select Water the plants, 21 December" data-hm-select-row checked></td>
           <td class="hm-table__date">2026-12-21</td>
           <th scope="row">Water the plants</th>
-          <td><span class="hm-status-label hm-tone-info">To do</span></td>
+          <td><span class="hm-status-label"><span class="hm-status-mark"></span>To do</span></td>
           <td><span class="hm-status-label hm-tone-violet">Garden</span></td>
           <td class="hm-table__number"><span class="hm-number">20 min</span></td>
           <td class="hm-table__actions">
@@ -1491,7 +1492,10 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
 <a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
   <aside class="hm-sidebar">
-    <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+    <div class="hm-sidebar__header">
+      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sidebar"/></svg><span class="hm-visually-hidden">Sidebar</span></button>
+    </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
         <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Overview</a></li>
@@ -1598,7 +1602,10 @@ Apple: Sidebar. Google: Navigation drawer.
 ```html
 <div class="hm-shell">
   <aside class="hm-sidebar">
-    <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+    <div class="hm-sidebar__header">
+      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sidebar"/></svg><span class="hm-visually-hidden">Sidebar</span></button>
+    </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
         <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Overview</a></li>
@@ -1615,6 +1622,13 @@ Apple: Sidebar. Google: Navigation drawer.
 ```
 
 Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.
+
+The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
+
+### Attributes
+
+- `data-hm-sidebar-toggle` on the button. The script keeps `aria-expanded` up to date.
+- `hemma-ui-theme.min.js` in the head applies the choice before the page is drawn, so the sidebar does not jump.
 
 ## Tab bar
 
@@ -1661,4 +1675,4 @@ Apple: Title in a toolbar. Google: Top app bar. A header inside the page. The ba
 
 ## Icons
 
-`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `exclamation`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `monitor`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sprout`, `star`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wrench`
+`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `exclamation`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `monitor`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sidebar`, `sprout`, `star`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wrench`

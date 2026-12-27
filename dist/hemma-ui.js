@@ -627,6 +627,20 @@ var Hemma = (() => {
     }
   }
 
+  // src/js/sidebar-store.js
+  var SIDEBAR_KEY = "hemma-ui-sidebar";
+  function readCollapsed() {
+    try {
+      return localStorage.getItem(SIDEBAR_KEY) === "collapsed";
+    } catch {
+      return false;
+    }
+  }
+  function applyCollapsed(collapsed) {
+    if (collapsed) document.documentElement.dataset.hmSidebar = "collapsed";
+    else delete document.documentElement.dataset.hmSidebar;
+  }
+
   // src/js/sidebar.js
   var KEY = "hemma-sidebar";
   function readPosition() {
@@ -663,6 +677,8 @@ var Hemma = (() => {
     return scroller;
   }
   function initSidebar(root) {
+    applyCollapsed(readCollapsed());
+    syncToggles(root);
     for (const sidebar of findAll(root, ".hm-sidebar")) {
       if (!once(sidebar, "sidebar")) continue;
       const nav = sidebar.querySelector("nav") ?? sidebar;
@@ -675,6 +691,30 @@ var Hemma = (() => {
       addEventListener("pagehide", () => savePosition(scrollerOf(start)?.scrollTop ?? 0));
     }
   }
+  function syncToggles(root, collapsed = readCollapsed()) {
+    for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) {
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+      for (const link of toggle.closest(".hm-sidebar")?.querySelectorAll(".hm-nav__link") ?? []) {
+        if (collapsed) link.title = link.textContent.trim();
+        else link.removeAttribute("title");
+      }
+    }
+  }
+  delegate("click", "[data-hm-sidebar-toggle]", () => {
+    const collapsed = document.documentElement.dataset.hmSidebar !== "collapsed";
+    try {
+      if (collapsed) localStorage.setItem(SIDEBAR_KEY, "collapsed");
+      else localStorage.removeItem(SIDEBAR_KEY);
+    } catch {
+    }
+    applyCollapsed(collapsed);
+    syncToggles(document, collapsed);
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== SIDEBAR_KEY) return;
+    applyCollapsed(readCollapsed());
+    syncToggles(document);
+  });
 
   // src/js/theme-store.js
   var STORAGE_KEY = "hemma-ui-theme";

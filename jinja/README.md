@@ -71,7 +71,7 @@ An app that already has its own form protection or headers can leave those parts
 | `hemma/core.html` | `icon`, `button`, `status_label`, `status_mark`, `dot`, `banner` |
 | `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `segmented_control`, `theme_setting`, `file_upload`, `error_summary`, `confirm_dialog` |
 | `hemma/figures.html` | `page_answer`, `calculation`, `key_figures`, `progress`, `progress_row`, `overview_area` |
-| `hemma/navigation.html` | `brand`, `nav`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
+| `hemma/navigation.html` | `brand`, `nav`, `sidebar_toggle`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
 - `attrs` takes further attributes as a dictionary, for example `attrs={"required": ""}`.
 - `nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`. When the key is not in the items, `tab_bar` marks the last one, so let that be More if the app has pages outside the tab bar.

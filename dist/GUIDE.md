@@ -50,7 +50,7 @@ These rules are what makes apps with Hemma UI look and feel the same.
 
 | Need | Use |
 | --- | --- |
-| Frame and navigation of a page | App layout, with a sidebar and a tab bar |
+| Frame and navigation of a page | App layout, with a sidebar that can be collapsed and a tab bar |
 | The start page of an app with several tools | Overview, with one area and one fact for each tool |
 | The answer that a page opens with | Key figure with `hm-key-figure--hero` in the page header, as the `h1`. A page that has no answer, such as settings, has an `hm-title` |
 | How an amount was worked out | `hm-disclosure` with `hm-description-list--calculation`, see "Key figure" |
@@ -237,7 +237,7 @@ For an app that is used with both a mouse and fingers, put the larger sizes in `
 
 With a red main colour a button that deletes looks much like any other. Let the icon and the word say what it does.
 
-Text on a changed colour has a variable of its own, such as `--hm-color-on-primary`. `--hm-color-negative` and `--hm-color-danger` mean errors and deletion, so keep them red. All variables and their defaults are at the top of `hemma-ui.css`.
+Text on a changed colour has a variable of its own, such as `--hm-color-on-primary`. `--hm-color-negative` and `--hm-color-danger` mean errors, deletion and over a limit, so keep them red. A minus sign alone is not a reason for red. All variables and their defaults are at the top of `hemma-ui.css`.
 
 ## HTML added after load
 

@@ -4,6 +4,11 @@
 <a class="hm-brand" href="{{ href }}"><img src="{{ logo or hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">{{ name }}</a>
 {%- endmacro %}
 
+{# Collapses the sidebar to its icons. Place it beside the brand in hm-sidebar__header. #}
+{% macro sidebar_toggle(label="Sidebar") -%}
+<button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{ icon("sidebar") }}<span class="hm-visually-hidden">{{ label }}</span></button>
+{%- endmacro %}
+
 {# Items are (key, label, icon, address). None draws a separator. #}
 {% macro nav(items, current) %}
 <nav aria-label="Main">
