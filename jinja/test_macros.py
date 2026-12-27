@@ -27,7 +27,7 @@ IMPORTS = "".join(
 )
 
 PAGE = '{% extends "base.html" %}' + IMPORTS + """
-{% set section = "overview" %}
+{% set section = "other" %}
 {% block title %}Everything{% endblock %}
 {% block content %}
 <h1>{{ name }}</h1>
@@ -47,7 +47,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
   {{ input("title", "Title", name, hint="Short", error="Enter a title.", suffix="min") }}
   {{ textarea("note", "Note", optional=True) }}
   {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", [("c", "C")])]) }}
-  {{ checkbox("insured", "Insured", True) }}
+  {{ checkbox("insured", "Insured", True, hint="Against theft") }}
   {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}
 </form>
 {% endblock %}
@@ -108,8 +108,13 @@ class MacroTest(unittest.TestCase):
             for name in ("for", "aria-describedby", "aria-labelledby"):
                 for target in (attrs.get(name) or "").split():
                     self.assertIn(target, ids)
+        self.assertTrue(html.lstrip().lower().startswith("<!doctype html>"), html[:80])
         self.assertNotIn("<b>", html)
         self.assertNotRegex(html, r"https?:|[\"'(]//")
+
+    def test_a_page_outside_the_navigation_marks_no_page_in_the_sidebar(self):
+        sidebar = self.client.get("/").text.split("</aside>")[0]
+        self.assertNotIn("aria-current", sidebar)
 
     def test_library_files_are_found(self):
         for tag, attrs in Elements(self.client.get("/").text).found:

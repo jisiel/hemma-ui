@@ -61,9 +61,9 @@
 {% endmacro %}
 
 {# One checkbox with its label, for a yes or no. It is only sent when it is ticked. #}
-{% macro checkbox(name, label, checked=False, value="1", error=None, attrs={}) %}
+{% macro checkbox(name, label, checked=False, value="1", hint=None, error=None, attrs={}) %}
 <div class="hm-field">
-  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ "checked" if checked }} {{ described(name, None, error) }} {{ attrs|xmlattr }}>{{ label }}</label>
+  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ "checked" if checked }} {{ described(name, None, error) }} {{ attrs|xmlattr }}><span>{{ label }}{% if hint %}<span class="hm-choice__hint">{{ hint }}</span>{% endif %}</span></label>
   {{ messages(name, None, error) }}
 </div>
 {% endmacro %}
