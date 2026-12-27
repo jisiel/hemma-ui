@@ -1,9 +1,13 @@
 /* A table that script draws as a chart. Without script the table is shown. */
 .hm-chart {
   display: grid;
+  align-content: start;
   gap: var(--hm-space-4);
   min-width: 0;
   margin: 0;
+
+  /* A part without a hue of its own is grey, also on a page with a hue. */
+  --hm-hue-chart: initial;
 }
 
 .hm-chart__graphic {
@@ -21,7 +25,7 @@
 .hm-chart text {
   fill: var(--hm-color-text-muted);
   font-family: var(--hm-font-family);
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -43,6 +47,21 @@
 
 .hm-chart__mark {
   fill: var(--hm-hue-chart, var(--hm-chart-neutral));
+}
+
+/* The only series has the hue of the page. */
+.hm-chart__mark--page {
+  --hm-hue-chart: var(--hm-hue, var(--hm-color-text));
+}
+
+/* Beside the one that is chosen. */
+.hm-chart__mark--other {
+  opacity: 0.6;
+}
+
+.hm-chart .hm-chart__selected {
+  fill: var(--hm-color-text);
+  font-weight: 700;
 }
 
 .hm-chart__line {
@@ -93,6 +112,7 @@
   flex: none;
   width: 0.875rem;
   height: 0.875rem;
+  border-radius: 50%;
   background: var(--hm-hue-chart, var(--hm-chart-neutral));
 }
 
@@ -104,7 +124,7 @@
 }
 
 .hm-chart--donut .hm-chart__legend li {
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -119,14 +139,19 @@
 }
 
 .hm-chart__legend .hm-number {
-  min-width: 5.5rem;
+  font-weight: var(--hm-font-weight-regular);
+  text-align: right;
+}
+
+.hm-chart__percent {
+  min-width: 2.75rem;
+  color: var(--hm-color-text-muted);
   text-align: right;
 }
 
 .hm-chart__data > summary {
   width: fit-content;
-  min-height: 1.5rem;
-  border-radius: 0.25rem;
+  padding-block: var(--hm-space-3);
   color: var(--hm-color-link);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-medium);

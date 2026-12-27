@@ -9,7 +9,7 @@ google: Scaffold
 naming: Neither name is common on the web.
 order: 70
 -->
-<!-- example: Overview page | frame -->
+<!-- example: Start page | frame -->
 <a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
   <aside class="hm-sidebar">
@@ -19,7 +19,7 @@ order: 70
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Overview</a></li>
+        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Home</a></li>
         <li><a class="hm-nav__link" href="#">{{icon tasks}} Tasks</a></li>
         <li><a class="hm-nav__link" href="#">{{icon cart}} Shopping</a></li>
         <li><a class="hm-nav__link" href="#">{{icon calendar}} Calendar</a></li>
@@ -34,20 +34,19 @@ order: 70
       <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <a class="hm-button hm-button--secondary hm-button--icon" href="#">{{icon user}}<span class="hm-visually-hidden">Account</span></a>
     </header>
-    <main class="hm-main hm-stack hm-stack--large" id="main" tabindex="-1">
-      <header class="hm-page-header">
-        <div class="hm-page-header__text">
-          <h1 class="hm-title">Overview</h1>
-          <p>Monday 21 December</p>
-        </div>
-        <div class="hm-page-header__actions">
-          <a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a>
+    <main class="hm-main hm-main--dark hm-stack" id="main" tabindex="-1">
+      <header class="hm-page-header hm-page-header--overview">
+        <div class="hm-page-header__text"><h1 class="hm-title"><span class="hm-title__label">Monday, week 52</span> Good morning</h1></div>
+        <p class="hm-disc"><span class="hm-disc__fact">21</span> <span class="hm-disc__label">December</span></p>
+        <div class="hm-page-header__lead">
+          <h2 class="hm-section-title">2 tasks are overdue</h2>
+          <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">Show the tasks</a></div>
         </div>
       </header>
-      <ul class="hm-overview">
-        <li class="hm-overview__area hm-hue-blue"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot"></span><a href="#">Tasks<span class="hm-visually-hidden">, something waits</span></a></h2><span class="hm-overview__fact">4 left</span><span class="hm-overview__detail">2 are overdue</span></div></li>
-        <li class="hm-overview__area hm-hue-teal"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Shopping<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">All bought</span><span class="hm-overview__detail">Yesterday</span></div></li>
-        <li class="hm-overview__area hm-hue-clay"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Calendar<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">Dentist 14:30</span><span class="hm-overview__detail">Maja</span></div></li>
+      <ul class="hm-tool-list" aria-label="Tools">
+        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-blue"></span>Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
+        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-teal"></span>Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
+        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-violet"></span>Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
       </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
@@ -63,14 +62,15 @@ order: 70
 </div>
 <nav class="hm-tab-bar" aria-label="Main, small screens">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Home</span></a></li>
     <li><a class="hm-tab-bar__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
     <li><a class="hm-tab-bar__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#">{{icon more}}<span>More</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon calendar}}<span>Calendar</span></a></li>
   </ul>
 </nav>
 <!-- /example -->
 <p>Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.</p>
+<p>Every page starts with a <a class="hm-link" href="/page-header.html">page header</a>. Put the hue of the tool on the <code>body</code>, as in <code>class="hm-body hm-hue-clay"</code>. The header, the disc in the menu, checkboxes, switches and charts then get it.</p>
 <h2>Layout classes</h2>
 <ul>
 <li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>
@@ -82,7 +82,7 @@ order: 70
 </ul>
 <!-- example: Board | wide -->
 <main class="hm-main hm-stack">
-  <h1 class="hm-title">Tasks</h1>
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
   <div class="hm-grid hm-grid--board">
     <section class="hm-stack hm-stack--small" aria-labelledby="board-waiting">
       <h2 class="hm-card-title" id="board-waiting">To do</h2>

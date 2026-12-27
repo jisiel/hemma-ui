@@ -14,33 +14,21 @@ document.addEventListener("submit", (event) => {
 function showMessage() {
   document.querySelector("[data-app-content] > [role=status]")?.remove();
   const message = document.querySelector("[data-app-message]").content.firstElementChild.cloneNode(true);
-  document.querySelector("[data-app-content]").prepend(message);
+  document.querySelector("[data-app-content] > .hm-page-header").after(message);
   message.focus();
 }
 
 /* Ticking something changes the numbers and draws the steps again. The guide has the calculation. */
-function countTicked(group) {
-  const boxes = [...group.querySelectorAll("[type=checkbox]")];
+function countTicked() {
+  const boxes = [...document.querySelectorAll("main .hm-choice--task input")];
+  if (!boxes.length) return;
   const done = boxes.filter((box) => box.checked).length;
-  const left = boxes.length - done;
-  for (const text of group.querySelectorAll("[data-app-done]")) text.textContent = done;
-  for (const text of group.querySelectorAll("[data-app-left]")) text.textContent = left;
-  group.querySelectorAll(".hm-progress__step").forEach((step, index) => {
+  for (const text of document.querySelectorAll("[data-app-done]")) text.textContent = done;
+  for (const text of document.querySelectorAll("[data-app-left]")) text.textContent = boxes.length - done;
+  document.querySelectorAll("[data-app-steps] .hm-progress__step").forEach((step, index) => {
     if (index < done) step.dataset.level = done === 1 ? 10 : 1 + Math.round((9 * index) / (done - 1));
     else delete step.dataset.level;
   });
-  const waits = group.querySelector("[data-app-waits]");
-  if (waits) {
-    waits.textContent = `, ${left ? "something" : "nothing"} waits`;
-    group.querySelector(".hm-dot").classList.toggle("hm-dot--hollow", !left);
-  }
-}
-
-/* The heading of a page with several lists counts them all. */
-function countPage() {
-  const total = document.querySelector("h1 [data-app-left]");
-  const boxes = document.querySelectorAll("main [type=checkbox]:not(:checked)");
-  if (total) total.textContent = boxes.length;
 }
 
 function filterRows(value) {
@@ -49,18 +37,13 @@ function filterRows(value) {
 }
 
 document.addEventListener("change", (event) => {
-  const group = event.target.closest("[data-app-progress]");
-  if (group) {
-    countTicked(group);
-    countPage();
-  }
+  countTicked();
   if (event.target.closest("[data-app-filter]")) filterRows(event.target.value);
 });
 
 /* The browser may bring back choices when someone returns to the page. */
 addEventListener("pageshow", () => {
-  document.querySelectorAll("[data-app-progress]").forEach(countTicked);
-  countPage();
+  countTicked();
   const chosen = document.querySelector("[data-app-filter] :checked");
   if (chosen) filterRows(chosen.value);
 });

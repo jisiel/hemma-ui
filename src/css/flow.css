@@ -80,14 +80,17 @@
   gap: var(--hm-space-2);
   padding: var(--hm-space-6) var(--hm-space-4);
   border: 1.5px dashed var(--hm-color-control-border);
-  border-radius: var(--hm-radius-control);
   text-align: center;
 }
 
 .hm-file-upload > .hm-icon {
-  width: 2.25rem;
-  height: 2.25rem;
-  color: var(--hm-color-control);
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.25rem 0.9375rem 1.625rem;
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: 50%;
+  background: linear-gradient(var(--hm-color-disc) 50%, var(--hm-hue-lower, var(--hm-hue-rose-lower)) 50%);
+  color: var(--hm-color-on-disc);
 }
 
 .hm-file-upload__label {
@@ -107,11 +110,11 @@
 }
 
 .hm-file-upload__input::file-selector-button {
-  min-height: 2.75rem;
+  min-height: var(--hm-control-height);
   margin-right: var(--hm-space-3);
   padding: 0 var(--hm-space-4);
-  border: 1px solid var(--hm-color-control-border);
-  border-radius: var(--hm-radius-control);
+  border: 1.5px solid var(--hm-color-text);
+  border-radius: var(--hm-radius-button);
   background: transparent;
   color: var(--hm-color-text);
   font: inherit;
@@ -124,6 +127,6 @@
 }
 
 .hm-file-upload[data-hm-dragging] {
-  border-color: var(--hm-color-control);
-  background: var(--hm-color-control-tint);
+  border-color: var(--hm-color-text);
+  background: var(--hm-color-surface);
 }

@@ -8,14 +8,9 @@ google: none
 naming: Neither has this component.
 order: 41
 -->
-<!-- example: The answer of a page -->
+<!-- example: How a figure is calculated -->
 <div class="hm-stack">
-  <header class="hm-page-header">
-    <div class="hm-page-header__text">
-      <h2 class="hm-key-figure hm-key-figure--hero"><span class="hm-key-figure__label">Energy, December 2026</span> <span class="hm-key-figure__value">260 kWh left</span></h2>
-    </div>
-    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Add reading</a></div>
-  </header>
+  <dl class="hm-key-figure"><dt class="hm-key-figure__label">Energy left in December</dt><dd class="hm-key-figure__value">260 kWh</dd></dl>
   <details class="hm-disclosure">
     <summary>How it is calculated {{icon chevron-down hm-icon--small}}</summary>
     <dl class="hm-description-list hm-description-list--calculation">
@@ -26,7 +21,7 @@ order: 41
   </details>
 </div>
 <!-- /example -->
-<p>A page opens with its answer in a few words. <code>hm-key-figure--hero</code> makes it the largest text of the page, once on each page. It is the heading of the page, so its label says what the page is about. A total shows how it was calculated.</p>
+<p>The answer of the whole page is in the <a class="hm-link" href="/page-header.html">page header</a> instead.</p>
 <!-- example: Figures side by side -->
 <dl class="hm-key-figures">
   <div class="hm-key-figure"><dt class="hm-key-figure__label">Done</dt><dd class="hm-key-figure__value">12</dd></div>

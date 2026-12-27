@@ -29,6 +29,14 @@ order: 44
 </div>
 <!-- /example -->
 <p>Use <code>role="status"</code> for the result of an action and <code>role="alert"</code> for errors. A banner that is part of the page has neither.</p>
+<!-- example: Undo -->
+<div class="hm-banner hm-tone-positive" role="status">
+  {{icon success}}
+  <div class="hm-banner__body"><p>42 readings were saved.</p></div>
+  <form method="post" action="/readings/undo"><button class="hm-button hm-button--secondary" type="submit">Undo</button></form>
+</div>
+<!-- /example -->
+<p>After something that can be undone, say what happened and offer to undo it, instead of asking first. It stays until the person leaves the page. A <a class="hm-link" href="/dialog.html">dialog</a> is for what cannot be undone.</p>
 <!-- example: Next step -->
 <section class="hm-banner hm-banner--prominent hm-tone-accent" aria-labelledby="next-step">
   {{icon users}}

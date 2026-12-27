@@ -15,7 +15,7 @@ order: 71
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Overview</a></li>
+        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Home</a></li>
         <li><a class="hm-nav__link" href="#">{{icon tasks}} Tasks</a></li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
         <li><a class="hm-nav__link" href="#">{{icon settings}} Settings</a></li>
@@ -23,12 +23,12 @@ order: 71
     </nav>
   </aside>
   <main class="hm-main hm-stack">
-    <h1 class="hm-title">Overview</h1>
+    <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Home</h1></div></header>
   </main>
 </div>
 <!-- /example -->
 <p>Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.</p>
-<p>The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.</p>
+<p>The line beside the content has a disc at the current page, in the hue of the page. The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.</p>
 <h2>Attributes</h2>
 <ul>
 <li><code>data-hm-sidebar-toggle</code> on the button. The script keeps <code>aria-expanded</code> up to date.</li>

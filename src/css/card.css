@@ -5,7 +5,6 @@
   padding: var(--hm-card-padding);
   border: 1px solid var(--hm-color-border);
   border-radius: var(--hm-radius-card);
-  box-shadow: var(--hm-shadow-card);
 }
 
 .hm-card--flush {
@@ -32,7 +31,7 @@
   color: var(--hm-color-heading);
   font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-stat);
-  font-weight: var(--hm-font-weight-medium);
+  font-weight: var(--hm-font-weight-regular);
   line-height: 1.1;
   letter-spacing: -0.015em;
   margin: 0;
@@ -42,13 +41,6 @@
 .hm-key-figure__detail {
   color: var(--hm-color-text-muted);
   font-size: var(--hm-font-size-small);
-}
-
-/* The answer of the page, instead of its title. */
-.hm-key-figure--hero .hm-key-figure__value {
-  font-size: var(--hm-font-size-figure);
-  line-height: 1;
-  letter-spacing: -0.03em;
 }
 
 /* The outer lines fall outside and are cut off, so there are only lines between. */
@@ -107,7 +99,6 @@
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--hm-radius-control);
 }
 
 /* Fills its width in one shape, whatever the shape of the photo. */

@@ -23,7 +23,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   color: var(--hm-color-heading);
   font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-card-title);
-  font-weight: var(--hm-font-weight-semibold);
+  font-weight: var(--hm-font-weight-medium);
   text-align: left;
 }
 
@@ -111,7 +111,6 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0.25rem;
   background: none;
   color: inherit;
   font: inherit;
@@ -158,10 +157,8 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   bottom: var(--hm-space-2);
   z-index: 5;
   padding: var(--hm-space-2) var(--hm-space-3);
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-card);
+  border: 1px solid var(--hm-color-text);
   background: var(--hm-color-surface);
-  box-shadow: var(--hm-shadow-popup);
 }
 
 .hm-js:has([data-hm-selection-actions]:not([hidden])) {
@@ -202,8 +199,8 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 
 .hm-pagination__buttons {
   display: inline-flex;
-  border: 1px solid var(--hm-color-control-border);
-  border-radius: var(--hm-radius-control);
+  border: 1.5px solid var(--hm-color-text);
+  border-radius: var(--hm-radius-button);
 }
 
 .hm-pagination__buttons > * {
@@ -211,7 +208,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   place-items: center;
   width: var(--hm-control-height);
   height: calc(var(--hm-control-height) - 2px);
-  border-radius: calc(var(--hm-radius-control) - 1px);
+  border-radius: var(--hm-radius-button);
   color: var(--hm-color-text);
 }
 

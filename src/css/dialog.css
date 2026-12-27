@@ -5,11 +5,10 @@
   margin: auto;
   padding: var(--hm-space-6);
   overflow-y: auto;
-  border: 1px solid var(--hm-color-border);
+  border: 1px solid var(--hm-color-text);
   border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
   color: var(--hm-color-text);
-  box-shadow: var(--hm-shadow-popup);
 }
 
 .hm-dialog::backdrop {
@@ -19,6 +18,11 @@
 .hm-dialog__content {
   display: grid;
   gap: var(--hm-space-4);
+}
+
+.hm-dialog__content .hm-card-title {
+  font-size: 1.625rem;
+  font-weight: var(--hm-font-weight-regular);
 }
 
 .hm-dialog__content p {
@@ -41,7 +45,7 @@
   margin: calc(var(--hm-space-2) * -1);
   padding: 0;
   border: 0;
-  border-radius: var(--hm-radius-control);
+  border-radius: var(--hm-radius-button);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -60,10 +64,5 @@
     padding: var(--hm-space-4);
     padding-bottom: calc(var(--hm-space-4) + env(safe-area-inset-bottom));
     border-width: 1px 0 0;
-    border-radius: var(--hm-radius-card) var(--hm-radius-card) 0 0;
   }
-}
-
-.hm-dialog__content .hm-button-group > * {
-  flex: 1 1 8rem;
 }

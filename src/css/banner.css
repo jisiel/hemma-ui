@@ -3,12 +3,20 @@
   align-items: center;
   gap: var(--hm-space-3);
   padding-block: var(--hm-space-4);
-  border-block: 1px solid var(--hm-color-border);
+  border-block: 1px solid var(--hm-color-text);
   color: var(--hm-color-text);
 }
 
 .hm-banner > .hm-icon {
   color: var(--hm-tone, var(--hm-color-info));
+}
+
+.hm-banner.hm-tone-negative {
+  border-color: var(--hm-color-negative);
+}
+
+.hm-banner.hm-tone-negative .hm-banner__title {
+  color: var(--hm-color-negative);
 }
 
 .hm-banner__body {
@@ -34,7 +42,7 @@
   margin-left: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--hm-radius-control);
+  border-radius: var(--hm-radius-button);
   background: transparent;
   color: inherit;
   cursor: pointer;

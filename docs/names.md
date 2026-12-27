@@ -11,6 +11,7 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Text field | Text field | Text field |  |
 | Checkbox | Checkbox, a style of toggle | Checkbox |  |
 | Radio button | Radio button, a style of toggle | Radio button |  |
+| Switch | Switch, a style of toggle | Switch |  |
 | Search field | Search field | Search bar |  |
 | Select | Pop-up button | Exposed dropdown menu | Named after the HTML element. Material calls its web component Select too. |
 | Date picker | Date picker | Date picker |  |
@@ -20,8 +21,9 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Error summary | – | – | Neither has this component. The name comes from the GOV.UK Design System. |
 | File upload | – | – | Neither has this component. It is the file input of HTML. |
 | Theme setting | – | – | Both describe dark mode, but not as a component. It is a segmented control. |
-| Overview | – | – | Neither has this component. The nearest is a widget on a home screen. |
+| Disc | – | – | Neither has this component. It is what makes a page of Hemma easy to recognise. |
 | Card | Box | Card | Card is the common name on the web. |
+| Tool list | – | – | Neither has this component. The nearest is a widget on a home screen. |
 | Key figure | – | – | Neither has this component. |
 | Status label | Label | – | Not called a badge. For both, a badge is a count or a dot on something else. The word status keeps it apart from the label of a field. |
 | Badge | Badge | Badge |  |
@@ -33,7 +35,7 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Progress indicator | Progress indicator, or gauge for a limit | Progress indicator |  |
 | Chart | Chart | – |  |
 | Dialog | Alert, or sheet for a task | Dialog, or bottom sheet | Named after the HTML element and the component from Google. |
+| Page header | Title in a toolbar | Top app bar | A header inside the page. The bar at the top of a small screen is the top app bar. |
 | App layout | Split view | Scaffold | Neither name is common on the web. |
 | Sidebar | Sidebar | Navigation drawer |  |
 | Tab bar | Tab bar | Navigation bar | The name from Apple, like the sidebar. For Apple a navigation bar is at the top. |
-| Page header | Title in a toolbar | Top app bar | A header inside the page. The bar at the top of a small screen is the top app bar. |

@@ -7,6 +7,7 @@ import "./banner.js";
 import "./file.js";
 import "./filter-list.js";
 import "./print.js";
+import "./tasks.js";
 import { initTables } from "./table.js";
 import { initMonthPickers } from "./month-picker.js";
 import { initCharts } from "./chart.js";

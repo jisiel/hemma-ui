@@ -9,9 +9,9 @@ order: 10
 <p>Override variables in a stylesheet of the app. The order of the stylesheets does not matter. Colours use <code>light-dark()</code>, where the first value is for the light theme and the second for the dark one.</p>
 <pre tabindex="0" aria-label="CSS for overriding variables"><code>:root {
   --hm-color-primary: light-dark(#9ec5e8, #7fb0da);
-  --hm-radius-control: 0.5rem;
+  --hm-control-height: 4rem;
 }</code></pre>
-<p>Tools that share Hemma UI can look alike or quite different. The page below uses the same HTML and only changes variables.</p>
+<p>A theme changes colours and sizes, never shape or structure, so that every app is recognised as part of the same home. The page below uses the same HTML and only changes variables.</p>
 <!-- example: Theme with large controls | frame -->
 <link rel="stylesheet" href="/theme-example.css">
 <main class="hm-main hm-stack">
@@ -36,7 +36,7 @@ order: 10
 <!-- /example -->
 <details class="cat-code"><summary>CSS of the theme</summary>
 <pre tabindex="0" aria-label="CSS of the theme"><code>{{theme-example}}</code></pre></details>
-<p>This one is dark red, square and compact. It sets everything that a new main colour needs, so it is a good start for a theme of your own. It is in <code>GUIDE.md</code> too.</p>
+<p>This one is dark red and compact. It sets everything that a new main colour needs, so it is a good start for a theme of your own. It is in <code>GUIDE.md</code> too.</p>
 <!-- example: Compact theme | frame -->
 <link rel="stylesheet" href="/theme-compact.css">
 <main class="hm-main hm-stack">

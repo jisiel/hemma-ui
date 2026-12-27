@@ -11,7 +11,7 @@
   padding: 0;
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
-  font-weight: var(--hm-font-weight-medium);
+  font-weight: var(--hm-font-weight-semibold);
 }
 
 /* The grid gap has no effect after a legend. */
@@ -73,6 +73,10 @@ legend.hm-field__label {
   resize: vertical;
 }
 
+:is(.hm-input, .hm-select, .hm-textarea):hover:not(:disabled, [aria-invalid="true"]) {
+  border-color: var(--hm-color-text);
+}
+
 .hm-input:focus-visible,
 .hm-select:focus-visible,
 .hm-textarea:focus-visible {
@@ -99,7 +103,7 @@ legend.hm-field__label {
 
 .hm-input:read-only:not(:disabled),
 .hm-textarea:read-only:not(:disabled) {
-  background-color: var(--hm-color-surface-raised);
+  background-color: transparent;
 }
 
 .hm-input--number {
@@ -190,19 +194,18 @@ legend.hm-field__label {
   }
 
   .hm-select::picker(select) {
-    margin-block: var(--hm-space-1);
-    padding: var(--hm-space-1);
-    border: 1px solid var(--hm-color-border);
+    margin-block: -1px;
+    padding: 0.375rem 0;
+    border: 1px solid var(--hm-color-text);
     border-radius: var(--hm-radius-control);
     background: var(--hm-color-surface);
     color: var(--hm-color-text);
-    box-shadow: var(--hm-shadow-popup);
   }
 
   .hm-select option {
+    gap: var(--hm-space-3);
     min-height: var(--hm-control-height-small);
-    padding: var(--hm-space-2) var(--hm-space-3);
-    border-radius: var(--hm-radius-tag);
+    padding: var(--hm-space-2) var(--hm-control-padding);
   }
 
   .hm-select option:hover,
@@ -211,8 +214,6 @@ legend.hm-field__label {
   }
 
   .hm-select option:checked {
-    background: var(--hm-color-brand);
-    color: var(--hm-color-on-brand);
     font-weight: var(--hm-font-weight-semibold);
   }
 

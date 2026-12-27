@@ -8,12 +8,12 @@
   gap: var(--hm-space-2);
   min-height: var(--hm-control-height);
   margin: 0;
-  padding: var(--hm-space-2) var(--hm-control-padding);
-  border: 1px solid var(--hm-button-border);
-  border-radius: var(--hm-radius-control);
+  padding: var(--hm-space-2) var(--hm-space-6);
+  border: 1.5px solid var(--hm-button-border);
+  border-radius: var(--hm-radius-button);
   background: var(--hm-button-bg);
   color: var(--hm-button-text);
-  font: var(--hm-font-weight-semibold) var(--hm-font-size-small) / 1.43 var(--hm-font-family);
+  font: var(--hm-font-weight-semibold) var(--hm-font-size-body) / 1.2 var(--hm-font-family);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -36,29 +36,31 @@
 }
 
 .hm-button--secondary {
-  --hm-button-border: var(--hm-color-control-border);
+  --hm-button-border: var(--hm-color-text);
 }
 
 .hm-button--secondary:hover {
-  --hm-button-bg: var(--hm-color-surface-raised);
+  --hm-button-bg: var(--hm-color-text);
+  --hm-button-text: var(--hm-color-bg);
 }
 
 .hm-button--secondary:active {
-  --hm-button-bg: var(--hm-color-track);
+  --hm-button-bg: color-mix(in oklab, var(--hm-color-text) 80%, var(--hm-color-bg));
+  --hm-button-text: var(--hm-color-bg);
 }
 
 .hm-button--tertiary {
-  --hm-button-text: var(--hm-color-text);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  padding-inline: var(--hm-space-2);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.3em;
 }
 
 .hm-button--tertiary:hover {
-  --hm-button-bg: var(--hm-color-surface-raised);
+  text-decoration-thickness: 3px;
 }
 
 .hm-button--tertiary:active {
-  --hm-button-bg: var(--hm-color-track);
+  --hm-button-text: var(--hm-color-text-muted);
 }
 
 /* Starts a deletion. The solid variant confirms it. */
@@ -67,37 +69,42 @@
   --hm-button-text: var(--hm-color-negative);
 }
 
-.hm-button--danger:hover {
-  --hm-button-bg: var(--hm-color-surface-raised);
-}
-
-.hm-button--danger:active,
+.hm-button--danger:hover,
 .hm-button--danger-solid {
   --hm-button-border: var(--hm-color-danger);
   --hm-button-bg: var(--hm-color-danger);
   --hm-button-text: var(--hm-color-on-danger);
 }
 
-.hm-button--danger-solid:hover {
+.hm-button--danger:active,
+.hm-button--danger-solid:is(:hover, :active) {
+  --hm-button-border: var(--hm-color-danger-hover);
   --hm-button-bg: var(--hm-color-danger-hover);
+  --hm-button-text: var(--hm-color-on-danger);
+}
+
+.hm-button--danger-solid:active {
+  --hm-button-bg: color-mix(in oklab, var(--hm-color-danger-hover) 88%, var(--hm-color-text));
 }
 
 .hm-button--icon {
+  flex: none;
   width: var(--hm-control-height);
   padding: 0;
 }
 
 .hm-button:disabled,
 .hm-button[aria-disabled="true"] {
-  --hm-button-bg: var(--hm-color-disabled);
-  --hm-button-text: var(--hm-color-text-disabled);
-  --hm-button-border: transparent;
+  --hm-button-bg: transparent;
+  --hm-button-text: var(--hm-color-text-muted);
+  --hm-button-border: var(--hm-color-border);
   cursor: not-allowed;
 }
 
 .hm-button--tertiary:disabled,
 .hm-button--tertiary[aria-disabled="true"] {
-  --hm-button-bg: transparent;
+  --hm-button-border: transparent;
+  text-decoration: none;
 }
 
 .hm-button[aria-busy="true"] {
@@ -134,5 +141,9 @@
 @media (forced-colors: active) {
   .hm-button {
     border-color: ButtonBorder;
+  }
+
+  .hm-button--secondary:is(:hover, :active) {
+    --hm-button-text: Highlight;
   }
 }

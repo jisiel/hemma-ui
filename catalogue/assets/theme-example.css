@@ -1,14 +1,15 @@
-/* A tool with larger controls, rounder shapes and colours of its own. */
+/* A tool with larger controls and colours of its own. */
 :root {
   --hm-color-bg: light-dark(#edf5fa, #13202a);
   --hm-color-heading: light-dark(#1b3a57, #eaf3fa);
   --hm-color-primary: light-dark(#8ed6c6, #6cc3b1);
   --hm-color-primary-hover: light-dark(#76c8b6, #83d0c0);
-  --hm-color-primary-active: light-dark(#1f6b5c, #4a9c8c);
+  --hm-color-primary-active: light-dark(#5fb8a5, #55ad9b);
   --hm-color-accent: light-dark(#1f5c50, #9adfd0);
-  --hm-color-accent-tint: light-dark(#d3f0ea, #1f4a42);
   --hm-color-brand: light-dark(#1b3a57, #eaf3fa);
   --hm-color-on-brand: light-dark(#ffffff, #13202a);
+  --hm-hue-rose-field: light-dark(#cfe5f0, #1d3344);
+  --hm-hue-rose-lower: #1b3a57;
   --hm-color-sidebar: light-dark(#edf5fa, #13202a);
 
   --hm-font-size-body: 1.25rem;
@@ -25,8 +26,4 @@
   --hm-row-height: 4.5rem;
   --hm-progress-height: 2.5rem;
   --hm-tab-bar-height: 4.5rem;
-
-  --hm-radius-control: 1.5rem;
-  --hm-radius-card: 2rem;
-  --hm-radius-tag: 1rem;
 }

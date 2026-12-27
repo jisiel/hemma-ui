@@ -1,37 +1,44 @@
-/* Tones say what something means. They set two variables that status labels and banners share. */
+/* Tones say what something means. They set the colour that status labels and banners share. */
 .hm-tone-positive {
   --hm-tone: var(--hm-color-positive);
-  --hm-tone-tint: var(--hm-color-positive-tint);
 }
 
 .hm-tone-negative {
   --hm-tone: var(--hm-color-negative);
-  --hm-tone-tint: var(--hm-color-negative-tint);
 }
 
 .hm-tone-info {
   --hm-tone: var(--hm-color-info);
-  --hm-tone-tint: var(--hm-color-info-tint);
 }
 
 .hm-tone-accent {
   --hm-tone: var(--hm-color-accent);
-  --hm-tone-tint: var(--hm-color-accent-tint);
 }
 
 .hm-tone-violet {
   --hm-tone: var(--hm-color-violet);
-  --hm-tone-tint: var(--hm-color-violet-tint);
 }
 
 .hm-tone-neutral {
   --hm-tone: var(--hm-color-neutral);
-  --hm-tone-tint: var(--hm-color-neutral-tint);
 }
 
 /* Hues say which area something belongs to, never whether it is good or bad. */
+.hm-hue-rose {
+  --hm-hue: var(--hm-hue-rose);
+  --hm-hue-field: var(--hm-hue-rose-field);
+  --hm-hue-on-field: var(--hm-hue-rose-on-field);
+  --hm-hue-lower: var(--hm-hue-rose-lower);
+  --hm-hue-start: var(--hm-hue-rose-start);
+  --hm-hue-end: var(--hm-hue-rose-end);
+  --hm-hue-chart: var(--hm-chart-neutral);
+}
+
 .hm-hue-clay {
   --hm-hue: var(--hm-hue-clay);
+  --hm-hue-field: var(--hm-hue-clay-field);
+  --hm-hue-on-field: var(--hm-hue-clay-on-field);
+  --hm-hue-lower: var(--hm-hue-clay-lower);
   --hm-hue-start: var(--hm-hue-clay-start);
   --hm-hue-end: var(--hm-hue-clay-end);
   --hm-hue-chart: var(--hm-chart-clay);
@@ -39,6 +46,9 @@
 
 .hm-hue-violet {
   --hm-hue: var(--hm-hue-violet);
+  --hm-hue-field: var(--hm-hue-violet-field);
+  --hm-hue-on-field: var(--hm-hue-violet-on-field);
+  --hm-hue-lower: var(--hm-hue-violet-lower);
   --hm-hue-start: var(--hm-hue-violet-start);
   --hm-hue-end: var(--hm-hue-violet-end);
   --hm-hue-chart: var(--hm-chart-violet);
@@ -46,6 +56,9 @@
 
 .hm-hue-blue {
   --hm-hue: var(--hm-hue-blue);
+  --hm-hue-field: var(--hm-hue-blue-field);
+  --hm-hue-on-field: var(--hm-hue-blue-on-field);
+  --hm-hue-lower: var(--hm-hue-blue-lower);
   --hm-hue-start: var(--hm-hue-blue-start);
   --hm-hue-end: var(--hm-hue-blue-end);
   --hm-hue-chart: var(--hm-chart-blue);
@@ -53,6 +66,9 @@
 
 .hm-hue-teal {
   --hm-hue: var(--hm-hue-teal);
+  --hm-hue-field: var(--hm-hue-teal-field);
+  --hm-hue-on-field: var(--hm-hue-teal-on-field);
+  --hm-hue-lower: var(--hm-hue-teal-lower);
   --hm-hue-start: var(--hm-hue-teal-start);
   --hm-hue-end: var(--hm-hue-teal-end);
   --hm-hue-chart: var(--hm-chart-teal);
@@ -60,6 +76,9 @@
 
 .hm-hue-green {
   --hm-hue: var(--hm-hue-green);
+  --hm-hue-field: var(--hm-hue-green-field);
+  --hm-hue-on-field: var(--hm-hue-green-on-field);
+  --hm-hue-lower: var(--hm-hue-green-lower);
   --hm-hue-start: var(--hm-hue-green-start);
   --hm-hue-end: var(--hm-hue-green-end);
   --hm-hue-chart: var(--hm-chart-green);
@@ -68,8 +87,8 @@
 .hm-dot {
   display: inline-block;
   flex: none;
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 0.875rem;
+  height: 0.875rem;
   border: 2px solid var(--hm-hue, var(--hm-color-text));
   border-radius: 50%;
   background: var(--hm-hue, var(--hm-color-text));
@@ -102,7 +121,7 @@
   color: var(--hm-tone, var(--hm-color-neutral));
 }
 
-/* Done, waiting or late, told apart by shape and fill as well as colour. The word stands beside it. */
+/* Done, started, waiting or late, told apart by shape and fill as well as colour. The word stands beside it. */
 .hm-status-mark {
   display: inline-grid;
   flex: none;
@@ -125,9 +144,13 @@
   background: var(--hm-color-positive);
 }
 
+.hm-status-mark--started {
+  border-color: var(--hm-color-positive);
+  background: linear-gradient(transparent 50%, var(--hm-color-positive) 50%);
+}
+
 .hm-status-mark--late {
   border-color: var(--hm-color-negative);
-  border-radius: var(--hm-radius-tag);
   background: var(--hm-color-negative);
 }
 

@@ -4,6 +4,7 @@ group: Forms
 summary: Choose any number of options, or turn one on.
 apple: Checkbox, a style of toggle
 google: Checkbox
+parts: task list, to do
 order: 31
 -->
 <!-- example: Checkboxes -->
@@ -15,9 +16,22 @@ order: 31
 </div>
 <!-- /example -->
 <!-- example: Things to do -->
-<div>
-  <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" checked>Water the plants</label>
-  <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Clean the oven</label>
+<div class="hm-stack" data-hm-tasks>
+  <ul class="hm-list" id="tasks-left" aria-label="To do">
+    <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"><span>Clean the oven<span class="hm-choice__hint">Kitchen, 45 min</span></span><span class="hm-choice__done">Done</span></label></li>
+    <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"><span>Vacuum all floors<span class="hm-choice__hint">Whole home, 40 min</span></span><span class="hm-choice__done">Done</span></label></li>
+  </ul>
+  <section class="hm-dark-area" data-hm-tasks-done aria-labelledby="tasks-done">
+    <h2 class="hm-list__heading" id="tasks-done">Done</h2>
+    <ul class="hm-list">
+      <li data-hm-list="tasks-left"><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" checked><span>Water the plants<span class="hm-choice__hint">Living room, 10 min</span></span><span class="hm-choice__done">Done</span></label></li>
+    </ul>
+  </section>
 </div>
 <!-- /example -->
-<p>With <code>hm-choice--task</code> a ticked thing is crossed out. Leave it out for a setting.</p>
+<p>With <code>hm-choice--task</code> a thing to do gets the word "Done" when it is ticked, and script moves it to the dark area. Focus stays on the row. Without script it stays where it is and is crossed out until the page is sent. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.</p>
+<h2>Attributes</h2>
+<ul>
+<li><code>data-hm-tasks</code> goes around the lists and the dark area, and <code>data-hm-tasks-done</code> on the dark area. Give it <code>hidden</code> while nothing is done.</li>
+<li><code>data-hm-list</code> on a row that is done when the page opens is the <code>id</code> of the list it goes back to.</li>
+</ul>

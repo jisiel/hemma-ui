@@ -1,0 +1,107 @@
+/* Every tool with one fact: rows on a phone, columns with lines between on wider screens. */
+.hm-tool-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hm-color-border);
+  list-style: none;
+}
+
+.hm-tool-list > li {
+  min-width: 0;
+  border-bottom: 1px solid var(--hm-color-border);
+}
+
+.hm-tool-list a {
+  display: grid;
+  align-content: start;
+  height: 100%;
+  padding-block: 0.875rem;
+  color: var(--hm-color-text);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.hm-tool-list a:focus-visible {
+  outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  outline-offset: -3px;
+}
+
+.hm-tool-list__name {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+}
+
+.hm-tool-list__fact {
+  margin: var(--hm-space-1) 0 0 1.4375rem;
+  font-family: var(--hm-font-family-heading);
+  font-size: 1.6rem;
+  font-weight: var(--hm-font-weight-regular);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.hm-tool-list a:hover .hm-tool-list__fact {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
+.hm-tool-list__detail {
+  margin: var(--hm-space-1) 0 0 1.4375rem;
+}
+
+@media (width >= 600px) {
+  .hm-tool-list {
+    --hm-tool-columns: 2;
+    grid-template-columns: repeat(var(--hm-tool-columns), minmax(0, 1fr));
+  }
+
+  .hm-tool-list a {
+    padding: 1.125rem 0.875rem 1.5rem 1rem;
+  }
+
+  .hm-tool-list :is(.hm-tool-list__fact, .hm-tool-list__detail) {
+    margin-inline-start: 0;
+  }
+
+  .hm-tool-list__fact {
+    margin-top: var(--hm-space-3);
+  }
+
+  .hm-tool-list > li {
+    border-inline-start: 1px solid var(--hm-color-border);
+  }
+}
+
+/* The first column lines up with the page. */
+@media (600px <= width < 1024px) {
+  .hm-tool-list > li:nth-child(2n + 1) {
+    border-inline-start: 0;
+
+    & > a {
+      padding-inline-start: 0;
+    }
+  }
+}
+
+@media (width >= 1024px) {
+  .hm-tool-list {
+    --hm-tool-columns: 3;
+  }
+
+  .hm-tool-list:has(> :nth-child(4):last-child) {
+    --hm-tool-columns: 4;
+  }
+
+  .hm-tool-list:not(:has(> :nth-child(4):last-child)) > li:nth-child(3n + 1),
+  .hm-tool-list > li:first-child {
+    border-inline-start: 0;
+
+    & > a {
+      padding-inline-start: 0;
+    }
+  }
+}

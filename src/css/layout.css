@@ -83,38 +83,6 @@ ol:is(.hm-grid, .hm-stack) {
   gap: var(--hm-space-3);
 }
 
-.hm-page-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--hm-space-4) var(--hm-space-6);
-}
-
-/* The action stays beside the title as long as the title fits on one line. */
-.hm-page-header__text {
-  display: grid;
-  flex: 1 1 auto;
-  gap: var(--hm-space-2);
-  max-width: 100%;
-  min-width: 0;
-}
-
-/* Without a width of its own a long text wraps, and does not push the action down. */
-.hm-page-header__text p {
-  width: 0;
-  min-width: 100%;
-  margin: 0;
-  color: var(--hm-color-text-muted);
-}
-
-.hm-page-header__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--hm-space-3);
-}
-
 .hm-section-header {
   display: flex;
   flex-wrap: wrap;

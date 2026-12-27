@@ -21,7 +21,7 @@
   line-height: var(--hm-line-height-tight);
 }
 
-/* Something that is done steps back, and its mark says so. */
+/* Something that is done steps back, and its mark says so. In the dark area the place says it too. */
 .hm-list-item--done .hm-list-item__title,
 .hm-table__row--done th {
   color: var(--hm-color-text-muted);
@@ -29,10 +29,14 @@
   text-decoration: line-through;
 }
 
+.hm-dark-area :is(.hm-list-item--done .hm-list-item__title, .hm-table__row--done th) {
+  color: var(--hm-color-text);
+  text-decoration: none;
+}
+
 /* A group inside a section. */
 h3.hm-list__heading {
   font-size: var(--hm-font-size-card-title);
-  font-weight: var(--hm-font-weight-semibold);
 }
 
 .hm-list__heading + .hm-list > li:first-child {
@@ -188,11 +192,7 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 }
 
 .hm-description-list--calculation > div {
-  min-height: 0;
-}
-
-.hm-description-list--calculation > div + div {
-  border-top: 0;
+  min-height: 1.625rem;
 }
 
 .hm-description-list--calculation dd {

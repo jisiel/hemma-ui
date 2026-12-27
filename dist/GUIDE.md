@@ -152,7 +152,7 @@ Set the variables on `:root` in the app's stylesheet. Colours take a value for e
 A new main colour also needs the backgrounds, text and lines, since the default ones are warm. This theme has it all, with the contrast checked in both themes. Start from it and change the hue:
 
 ```css
-/* Dark red, square and compact. Every variable that a new hue needs is here. */
+/* Dark red and compact. Every variable that a new hue needs is here. */
 :root {
   /* Main colour */
   --hm-color-primary: light-dark(#7c1d2c, #a83244);
@@ -163,7 +163,6 @@ A new main colour also needs the backgrounds, text and lines, since the default 
   --hm-color-brand: light-dark(#7c1d2c, #f2a7b0);
   --hm-color-on-brand: light-dark(#ffffff, #1a1718);
   --hm-color-control-tint: light-dark(#f7dfe2, #49252b);
-  --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
 
   /* Backgrounds, text and lines, which are warm and green by default */
   --hm-color-bg: light-dark(#f7f4f4, #1a1718);
@@ -180,15 +179,10 @@ A new main colour also needs the backgrounds, text and lines, since the default 
   --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
   --hm-color-disabled: light-dark(#e8e0e0, #352e30);
   --hm-color-text-disabled: light-dark(#7e7476, #948a8c);
+  --hm-hue-rose-field: light-dark(#f0dcdf, #3f2a2e);
+  --hm-color-earth: light-dark(#3a2529, #120f10);
+  --hm-color-earth-border: #6b5358;
   --hm-color-track: light-dark(#ddd5d6, #493f42);
-  --hm-color-neutral: light-dark(#5f5557, #c4babb);
-  --hm-color-neutral-tint: light-dark(#ebe4e4, #3a3234);
-
-  /* Shape */
-  --hm-radius-control: 0.25rem;
-  --hm-radius-card: 0.375rem;
-  --hm-radius-tag: 0.125rem;
-  --hm-radius-pill: 0.25rem;
 
   /* Compact */
   --hm-control-height: 2.5rem;
@@ -201,10 +195,10 @@ A new main colour also needs the backgrounds, text and lines, since the default 
   --hm-page-gap: 1.25rem;
   --hm-progress-height: 1.25rem;
   --hm-font-size-page-title: 1.5rem;
+  --hm-font-size-overview-title: 2rem;
   --hm-font-size-section-title: 1.25rem;
   --hm-font-size-card-title: 1.0625rem;
   --hm-font-size-stat: 1.5rem;
-  --hm-font-size-figure: 2rem;
 }
 ```
 
@@ -226,10 +220,6 @@ Large controls, for a tablet on the wall or for children, look like this:
   --hm-row-height: 4.5rem;
   --hm-progress-height: 2.5rem;
   --hm-tab-bar-height: 4.5rem;
-
-  --hm-radius-control: 1.5rem;
-  --hm-radius-card: 2rem;
-  --hm-radius-tag: 1rem;
 }
 ```
 

@@ -10,6 +10,7 @@ The HTML of every component. Addresses assume that Hemma UI is in `/static/vendo
 - [Text field](#text-field)
 - [Checkbox](#checkbox)
 - [Radio button](#radio-button)
+- [Switch](#switch)
 - [Search field](#search-field)
 - [Select](#select)
 - [Date picker](#date-picker)
@@ -19,8 +20,9 @@ The HTML of every component. Addresses assume that Hemma UI is in `/static/vendo
 - [Error summary](#error-summary)
 - [File upload](#file-upload)
 - [Theme setting](#theme-setting)
-- [Overview](#overview)
+- [Disc](#disc)
 - [Card](#card)
+- [Tool list](#tool-list)
 - [Key figure](#key-figure)
 - [Status label](#status-label)
 - [Badge](#badge)
@@ -32,10 +34,10 @@ The HTML of every component. Addresses assume that Hemma UI is in `/static/vendo
 - [Progress indicator](#progress-indicator)
 - [Chart](#chart)
 - [Dialog](#dialog)
+- [Page header](#page-header)
 - [App layout](#app-layout)
 - [Sidebar](#sidebar)
 - [Tab bar](#tab-bar)
-- [Page header](#page-header)
 
 ## Typography
 
@@ -45,7 +47,7 @@ Headings, text, links and numbers, set in Familjen Grotesk and Inter.
 
 ```html
 <div class="hm-stack">
-  <p class="hm-title">Page title, 28 to 52 px</p>
+  <p class="hm-title">Page title</p>
   <p class="hm-section-title">Section title, 22 px</p>
   <p class="hm-card-title">Card title, 19 px</p>
 </div>
@@ -207,7 +209,7 @@ Each chip links to the same page without that filter.
 
 ## Segmented control
 
-Two to five choices side by side, where one is always selected.
+Two to five choices on a line, with a disc under the one that is selected.
 
 Apple: Segmented control. Google: Segmented button.
 
@@ -374,13 +376,26 @@ Apple: Checkbox, a style of toggle. Google: Checkbox.
 ### Things to do
 
 ```html
-<div>
-  <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" checked>Water the plants</label>
-  <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Clean the oven</label>
+<div class="hm-stack" data-hm-tasks>
+  <ul class="hm-list" id="tasks-left" aria-label="To do">
+    <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"><span>Clean the oven<span class="hm-choice__hint">Kitchen, 45 min</span></span><span class="hm-choice__done">Done</span></label></li>
+    <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"><span>Vacuum all floors<span class="hm-choice__hint">Whole home, 40 min</span></span><span class="hm-choice__done">Done</span></label></li>
+  </ul>
+  <section class="hm-dark-area" data-hm-tasks-done aria-labelledby="tasks-done">
+    <h2 class="hm-list__heading" id="tasks-done">Done</h2>
+    <ul class="hm-list">
+      <li data-hm-list="tasks-left"><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" checked><span>Water the plants<span class="hm-choice__hint">Living room, 10 min</span></span><span class="hm-choice__done">Done</span></label></li>
+    </ul>
+  </section>
 </div>
 ```
 
-With `hm-choice--task` a ticked thing is crossed out. Leave it out for a setting.
+With `hm-choice--task` a thing to do gets the word "Done" when it is ticked, and script moves it to the dark area. Focus stays on the row. Without script it stays where it is and is crossed out until the page is sent. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.
+
+### Attributes
+
+- `data-hm-tasks` goes around the lists and the dark area, and `data-hm-tasks-done` on the dark area. Give it `hidden` while nothing is done.
+- `data-hm-list` on a row that is done when the page opens is the `id` of the list it goes back to.
 
 ## Radio button
 
@@ -443,6 +458,24 @@ An option that cannot be chosen is `disabled` and says why. For a radio button o
 ```
 
 The search field has `data-hm-filter-list` with the id of the list. The text shown when nothing matches has `data-hm-filter-empty` with the same id.
+
+## Switch
+
+Turn something on or off, at once.
+
+Apple: Switch, a style of toggle. Google: Switch.
+
+### Switches
+
+```html
+<div>
+  <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" checked>Remind me about homework</label>
+  <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch">Remind me about bills</label>
+  <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" disabled>Not available</label>
+</div>
+```
+
+Only for a setting that applies at once, without a button that saves it. The app sends the change with a script of its own. In a form with a save button, and wherever the page has to work without script, use a <a class="hm-link" href="/checkbox.html">checkbox</a>.
 
 ## Search field
 
@@ -611,7 +644,7 @@ The server writes the number in "Filter (0)". It is how many of the fields in th
 
 ```html
 <main class="hm-main hm-stack">
-  <h1 class="hm-title">Tasks</h1>
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
   <form class="hm-filter-bar" method="get" data-hm-filter-bar>
     <div class="hm-input-group"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#search"/></svg><input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
     <div class="hm-filter-bar__fields">
@@ -747,57 +780,56 @@ Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`.
 
 To let the setting work without script, or follow a person to other devices, use an ordinary form without `data-hm-theme`. Save the choice on the server and write `data-theme="light"` or `data-theme="dark"` on the html element, or nothing for the theme of the device. Leave out `hemma-ui-theme.min.js` then, since a choice kept in the browser would win over the one from the server.
 
-## Overview
+## Disc
 
-One equal area for each tool, in its hue, with one fact that answers how it is going.
+The most important fact of an overview, in a disc on the line where the field ends.
 
-Apple: none. Google: none. Neither has this component. The nearest is a widget on a home screen.
+Apple: none. Google: none. Neither has this component. It is what makes a page of Hemma easy to recognise.
 
-### Overview
+### Disc
 
 ```html
-<main class="hm-main hm-stack">
-  <header class="hm-page-header">
-    <div class="hm-page-header__text"><h1 class="hm-title">Overview</h1><p>Monday 21 December</p></div>
-    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add</a></div>
+<div class="hm-inline hm-hue-teal">
+  <p class="hm-disc"><span class="hm-disc__fact">45</span> <span class="hm-disc__label">minutes left</span></p>
+</div>
+```
+
+### Disc with a donut
+
+```html
+<main class="hm-main hm-stack hm-hue-clay">
+  <header class="hm-page-header hm-page-header--overview">
+    <div class="hm-page-header__text"><h1 class="hm-title"><span class="hm-title__label">Energy, December 2026</span> 40 kWh over</h1></div>
+    <p class="hm-disc hm-disc--chart" id="energy-disc"><span class="hm-disc__fact">1 040</span> <span class="hm-disc__label">kWh used</span></p>
+    <div class="hm-page-header__lead">
+      <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">Add reading</a></div>
+    </div>
   </header>
-  <ul class="hm-overview">
-    <li class="hm-overview__area hm-hue-blue">
-      <details>
-        <summary class="hm-overview__summary">
-          <span class="hm-overview__name"><span class="hm-dot"></span>Cleaning<span class="hm-visually-hidden">, something waits</span></span>
-          <span class="hm-overview__fact">2 left</span>
-          <span class="hm-overview__detail">1 is overdue <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></span>
-        </summary>
-        <div class="hm-overview__more">
-          <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Clean the oven</label>
-          <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Vacuum all floors</label>
-          <a class="hm-link hm-link--action" href="#">Show cleaning <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#arrow-right"/></svg></a>
-        </div>
-      </details>
-    </li>
-    <li class="hm-overview__area hm-hue-clay">
-      <div class="hm-overview__summary">
-        <h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Meals<span class="hm-visually-hidden">, nothing waits</span></a></h2>
-        <span class="hm-overview__fact">Tomato pasta</span>
-        <span class="hm-overview__detail">Robin cooks at 18:00</span>
+  <figure class="hm-chart hm-chart--donut" data-hm-chart="donut" data-hm-disc="energy-disc" aria-labelledby="energy-title">
+    <figcaption><h2 class="hm-section-title" id="energy-title">Where the energy went</h2></figcaption>
+    <details class="hm-chart__data" open>
+      <summary>Show as a table</summary>
+      <div class="hm-table-wrap">
+        <table class="hm-table" aria-labelledby="energy-title">
+          <thead><tr><th scope="col">Use</th><th scope="col" class="hm-table__number">Energy</th></tr></thead>
+          <tbody>
+            <tr data-hm-hue="blue"><th scope="row">Heating</th><td class="hm-table__number" data-hm-value="640">640 kWh</td></tr>
+            <tr data-hm-hue="clay"><th scope="row">Hot water</th><td class="hm-table__number" data-hm-value="180">180 kWh</td></tr>
+            <tr data-hm-hue="violet"><th scope="row">Appliances</th><td class="hm-table__number" data-hm-value="145">145 kWh</td></tr>
+            <tr><th scope="row">Other</th><td class="hm-table__number" data-hm-value="75">75 kWh</td></tr>
+          </tbody>
+        </table>
       </div>
-    </li>
-    <li class="hm-overview__area hm-hue-green">
-      <div class="hm-overview__summary">
-        <h2 class="hm-overview__name"><span class="hm-dot"></span><a href="#">Budget<span class="hm-visually-hidden">, something waits</span></a></h2>
-        <span class="hm-overview__fact">2 595 kr left</span>
-        <span class="hm-overview__detail">Housing is 140 kr over</span>
-      </div>
-    </li>
-  </ul>
+    </details>
+  </figure>
 </main>
 ```
 
-- The fact is at most three words or one amount. "1 overdue" and "Tomato pasta" are good. "Cleaning tool" and "12 items" say nothing about how it is going.
-- The dot is filled when something waits and hollow when nothing does. Hidden text says the same.
-- An area either opens in place with `details`, to tick something off, or is a link to the tool. The one that opens also has a link to the tool in it.
-- The hue class on the area gives it its colour. Give each tool a hue of its own, see <a class="hm-link" href="/status-label.html">Status label</a>. Empty places in the last row stay empty.
+- At most one on a page, only on an overview, and never as decoration. It always holds a fact.
+- At most five characters above and three words below. If the fact does not fit, the page is a <a class="hm-link" href="/page-header.html">working page</a>.
+- It is ordinary text that is read after the heading. The page has to make sense without it.
+- The lower half has the hue of the page.
+- With `hm-disc--chart` a donut is drawn around the total. `data-hm-disc` on the figure is the `id` of the disc, and the values stay in a list in the figure. Without script the total stands alone and the figure shows its table.
 
 ## Card
 
@@ -830,22 +862,67 @@ A photo has `hm-image`, so that it is never wider than its card. With `hm-image-
 
 `hm-card--flush` removes the padding, for a card that a photo fills.
 
+## Tool list
+
+Every tool on the start page, each with one fact about how it is going.
+
+Apple: none. Google: none. Neither has this component. The nearest is a widget on a home screen.
+
+### Start page
+
+```html
+<div class="hm-shell">
+<main class="hm-main hm-main--dark hm-stack">
+  <header class="hm-page-header hm-page-header--overview">
+    <div class="hm-page-header__text"><h1 class="hm-title"><span class="hm-title__label">Monday, week 52</span> Good morning</h1></div>
+    <p class="hm-disc"><span class="hm-disc__fact">21</span> <span class="hm-disc__label">December</span></p>
+    <div class="hm-page-header__lead">
+      <h2 class="hm-section-title">6 readings have no category</h2>
+      <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">Sort the readings</a></div>
+    </div>
+  </header>
+  <ul class="hm-tool-list" aria-label="Tools">
+    <li><a href="#">
+      <span class="hm-tool-list__name"><span class="hm-dot hm-hue-blue"></span>Cleaning</span>
+      <span class="hm-tool-list__fact">2 left</span>
+      <span class="hm-tool-list__detail">1 is overdue</span>
+    </a></li>
+    <li><a href="#">
+      <span class="hm-tool-list__name"><span class="hm-dot hm-hue-green"></span>Meals</span>
+      <span class="hm-tool-list__fact">Tomato pasta</span>
+      <span class="hm-tool-list__detail">Robin cooks at 18:00</span>
+    </a></li>
+    <li><a href="#">
+      <span class="hm-tool-list__name"><span class="hm-dot hm-hue-teal"></span>Homework</span>
+      <span class="hm-tool-list__fact">3 today</span>
+      <span class="hm-tool-list__detail">Maja, about 45 minutes</span>
+    </a></li>
+    <li><a href="#">
+      <span class="hm-tool-list__name"><span class="hm-dot hm-hue-clay"></span>Energy</span>
+      <span class="hm-tool-list__fact">260 kWh left</span>
+      <span class="hm-tool-list__detail">Less than in November</span>
+    </a></li>
+  </ul>
+</main>
+</div>
+```
+
+- The start page is an <a class="hm-link" href="/page-header.html">overview</a> with the rose field and the dark area. The disc is the date, and the button leads to the one thing that is most in turn.
+- The fact is at most three words or one amount. "1 overdue" and "Tomato pasta" are good. "Cleaning tool" and "12 items" say nothing about how it is going.
+- The list always shows every tool, also those that have no place in the <a class="hm-link" href="/tab-bar.html">tab bar</a>.
+- The dot has the hue of the tool, the same as on its pages.
+
 ## Key figure
 
 One number that matters, with a label.
 
 Apple: none. Google: none. Neither has this component.
 
-### The answer of a page
+### How a figure is calculated
 
 ```html
 <div class="hm-stack">
-  <header class="hm-page-header">
-    <div class="hm-page-header__text">
-      <h2 class="hm-key-figure hm-key-figure--hero"><span class="hm-key-figure__label">Energy, December 2026</span> <span class="hm-key-figure__value">260 kWh left</span></h2>
-    </div>
-    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add reading</a></div>
-  </header>
+  <dl class="hm-key-figure"><dt class="hm-key-figure__label">Energy left in December</dt><dd class="hm-key-figure__value">260 kWh</dd></dl>
   <details class="hm-disclosure">
     <summary>How it is calculated <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
     <dl class="hm-description-list hm-description-list--calculation">
@@ -857,7 +934,7 @@ Apple: none. Google: none. Neither has this component.
 </div>
 ```
 
-A page opens with its answer in a few words. `hm-key-figure--hero` makes it the largest text of the page, once on each page. It is the heading of the page, so its label says what the page is about. A total shows how it was calculated.
+The answer of the whole page is in the <a class="hm-link" href="/page-header.html">page header</a> instead.
 
 ### Figures side by side
 
@@ -892,11 +969,12 @@ Apple: Label. Google: none. Not called a badge. For both, a badge is a count or 
 <div class="hm-inline">
   <span class="hm-status-label"><span class="hm-status-mark hm-status-mark--done"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span>Done</span>
   <span class="hm-status-label"><span class="hm-status-mark"></span>To do</span>
+  <span class="hm-status-label"><span class="hm-status-mark hm-status-mark--started"></span>Started</span>
   <span class="hm-status-label hm-tone-negative"><span class="hm-status-mark hm-status-mark--late"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#exclamation"/></svg></span>Overdue</span>
 </div>
 ```
 
-Use `hm-status-mark` wherever something is done or not done. The three differ in shape and fill, not only in colour. In a list the mark comes first in the row, see <a class="hm-link" href="/list.html">List</a>. What the person ticks in the page is a <a class="hm-link" href="/checkbox.html">checkbox</a>.
+Use `hm-status-mark` wherever something is done or not done. The four differ in shape and fill, not only in colour. In a list the mark comes first in the row, see <a class="hm-link" href="/list.html">List</a>. What the person ticks in the page is a <a class="hm-link" href="/checkbox.html">checkbox</a>.
 
 ### Tones
 
@@ -916,7 +994,7 @@ The classes `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` and `
 </div>
 ```
 
-A hue says which area something belongs to, never whether it is good or bad. The classes `hm-hue-clay`, `-violet`, `-blue`, `-teal` and `-green` colour dots, progress indicators, chart series and the areas of an overview. Each has a pale, a middle and a deep shade. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.
+A hue says which area something belongs to, never whether it is good or bad. The classes `hm-hue-rose`, `-clay`, `-violet`, `-blue`, `-teal` and `-green` colour the field of a page, the disc, dots, progress indicators and chart series. Rose is for the start page. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.
 
 ## Badge
 
@@ -967,6 +1045,18 @@ Apple: none. Google: Banner. Not called an alert. For Apple an alert is a dialog
 ```
 
 Use `role="status"` for the result of an action and `role="alert"` for errors. A banner that is part of the page has neither.
+
+### Undo
+
+```html
+<div class="hm-banner hm-tone-positive" role="status">
+  <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#success"/></svg>
+  <div class="hm-banner__body"><p>42 readings were saved.</p></div>
+  <form method="post" action="/readings/undo"><button class="hm-button hm-button--secondary" type="submit">Undo</button></form>
+</div>
+```
+
+After something that can be undone, say what happened and offer to undo it, instead of asking first. It stays until the person leaves the page. A <a class="hm-link" href="/dialog.html">dialog</a> is for what cannot be undone.
 
 ### Next step
 
@@ -1393,8 +1483,8 @@ Apple: Chart. Google: none.
         <tbody>
           <tr data-hm-hue="blue"><th scope="row">Heating</th><td class="hm-table__number" data-hm-value="640">640 kWh</td></tr>
           <tr data-hm-hue="clay"><th scope="row">Hot water</th><td class="hm-table__number" data-hm-value="180">180 kWh</td></tr>
-          <tr data-hm-hue="green"><th scope="row">Appliances</th><td class="hm-table__number" data-hm-value="145">145 kWh</td></tr>
-          <tr data-hm-hue="violet"><th scope="row">Lighting</th><td class="hm-table__number" data-hm-value="40">40 kWh</td></tr>
+          <tr data-hm-hue="violet"><th scope="row">Appliances</th><td class="hm-table__number" data-hm-value="145">145 kWh</td></tr>
+          <tr data-hm-hue="green"><th scope="row">Lighting</th><td class="hm-table__number" data-hm-value="40">40 kWh</td></tr>
           <tr><th scope="row">Other</th><td class="hm-table__number" data-hm-value="35">35 kWh</td></tr>
         </tbody>
       </table>
@@ -1406,9 +1496,11 @@ Apple: Chart. Google: none.
 ### Attributes
 
 - `data-hm-chart` on the figure is `bar`, `line` or `donut`. Bars compare amounts and start at zero. Lines show how a value changes over time, such as a temperature, and an empty cell breaks the line.
-- `data-hm-hue` sets the colour of a series on its heading, or of a slice on its row. Use them in the order `blue`, `clay`, `green`, `violet`, `teal`, which keeps neighbours easy to tell apart. Leave it out for grey, such as "Other" or a limit.
+- `data-hm-hue` sets the colour of a series on its heading, or of a slice on its row. Use them in the order `blue`, `clay`, `violet`, `green`, which keeps neighbours easy to tell apart. Leave it out for grey, such as "Other" or a limit. A chart with only one series gets the hue of the page without it.
 - `data-hm-value` holds the number behind a formatted cell. Write it with a decimal point.
 - The legend of a donut works out the percent of each slice, so do not write it in the cells.
+- `data-hm-selected` on a row draws its bar in full and the others paler, for example the chosen month.
+- `data-hm-disc` draws a donut in a <a class="hm-link" href="/disc.html">disc</a> instead of in the figure.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
 
 The table is the accessible version of the chart and the drawing is hidden from screen readers. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ. Use at most five slices and collect the rest as "Other".
@@ -1480,13 +1572,76 @@ One dialog on the page serves every row. The link that opens it carries the text
 - Tab stays inside the dialog. Escape and a press outside close it without doing anything.
 - Focus returns to the control that opened the dialog, or to the menu button if it was opened from a menu.
 
+## Page header
+
+The coloured field that opens every page. A tall one with a disc on an overview, a low one on a working page.
+
+Apple: Title in a toolbar. Google: Top app bar. A header inside the page. The bar at the top of a small screen is the top app bar.
+
+There are two kinds of page. Can you say in one number, or in one or two words, what the page is about? Then it is an <strong>overview</strong>. Otherwise it is a <strong>working page</strong>. When in doubt, choose a working page. A page under another page is always a working page, with a link back.
+
+### Overview
+
+```html
+<main class="hm-main hm-stack hm-hue-clay">
+  <header class="hm-page-header hm-page-header--overview">
+    <div class="hm-page-header__text">
+      <h1 class="hm-title"><span class="hm-title__label">Energy, December 2026</span> 260 kWh left</h1>
+      <p>40 kWh less than in November.</p>
+    </div>
+    <p class="hm-disc"><span class="hm-disc__fact">640</span> <span class="hm-disc__label">kWh used</span></p>
+    <div class="hm-page-header__lead">
+      <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add reading</a></div>
+      <dl class="hm-description-list hm-description-list--calculation">
+        <div><dt>Limit for the month</dt><dd>900 kWh</dd></div>
+        <div><dt>Used so far</dt><dd>−640 kWh</dd></div>
+        <div><dt>Left</dt><dd>260 kWh</dd></div>
+      </dl>
+    </div>
+  </header>
+  <section class="hm-stack" aria-labelledby="readings">
+    <h2 class="hm-section-title" id="readings">Latest readings</h2>
+    <p class="hm-text">The rest of the page follows here.</p>
+  </section>
+</main>
+```
+
+### Working page
+
+```html
+<main class="hm-main hm-stack hm-hue-clay">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text">
+      <a class="hm-page-header__back" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg>Energy</a>
+      <h1 class="hm-title">6 readings to check</h1>
+      <p>24 of 30 were read automatically.</p>
+    </div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--secondary" href="#">Change file</a></div>
+  </header>
+  <ul class="hm-list">
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Heating</span><span class="hm-list-item__meta">3 December</span></span><span class="hm-number">22 kWh</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Hot water</span><span class="hm-list-item__meta">5 December</span></span><span class="hm-number">9 kWh</span></div></li>
+  </ul>
+</main>
+```
+
+- The header is the first thing in `hm-main` and reaches its edges. It has the hue of the page, from an `hm-hue-` class on the `body`. Without one it is rose, the colour of the start page.
+- Buttons, links and focus marks on the field take their colours from it. Write them as usual.
+- On an overview the main action and what explains the fact are in `hm-page-header__lead`, just below the line. On a working page the action is in `hm-page-header__actions`, or last in a form.
+- `hm-title__label` says what an answer is about, in the same heading.
+- The disc is described under <a class="hm-link" href="/disc.html">Disc</a>.
+
+### The dark area
+
+`hm-main--dark` on `hm-main` gives the start page its dark area below the line. `hm-dark-area` is the same for a part of a page, such as what is done, see <a class="hm-link" href="/checkbox.html">Checkbox</a>. Parts in it get the colours of the dark theme, in both themes.
+
 ## App layout
 
 The frame of every page: sidebar, top app bar, content and tab bar.
 
 Apple: Split view. Google: Scaffold. Neither name is common on the web.
 
-### Overview page
+### Start page
 
 ```html
 <a class="hm-skip-link" href="#main">Skip to content</a>
@@ -1498,7 +1653,7 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Overview</a></li>
+        <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Home</a></li>
         <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg> Tasks</a></li>
         <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg> Shopping</a></li>
         <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> Calendar</a></li>
@@ -1513,20 +1668,19 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
       <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <a class="hm-button hm-button--secondary hm-button--icon" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg><span class="hm-visually-hidden">Account</span></a>
     </header>
-    <main class="hm-main hm-stack hm-stack--large" id="main" tabindex="-1">
-      <header class="hm-page-header">
-        <div class="hm-page-header__text">
-          <h1 class="hm-title">Overview</h1>
-          <p>Monday 21 December</p>
-        </div>
-        <div class="hm-page-header__actions">
-          <a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add</a>
+    <main class="hm-main hm-main--dark hm-stack" id="main" tabindex="-1">
+      <header class="hm-page-header hm-page-header--overview">
+        <div class="hm-page-header__text"><h1 class="hm-title"><span class="hm-title__label">Monday, week 52</span> Good morning</h1></div>
+        <p class="hm-disc"><span class="hm-disc__fact">21</span> <span class="hm-disc__label">December</span></p>
+        <div class="hm-page-header__lead">
+          <h2 class="hm-section-title">2 tasks are overdue</h2>
+          <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">Show the tasks</a></div>
         </div>
       </header>
-      <ul class="hm-overview">
-        <li class="hm-overview__area hm-hue-blue"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot"></span><a href="#">Tasks<span class="hm-visually-hidden">, something waits</span></a></h2><span class="hm-overview__fact">4 left</span><span class="hm-overview__detail">2 are overdue</span></div></li>
-        <li class="hm-overview__area hm-hue-teal"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Shopping<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">All bought</span><span class="hm-overview__detail">Yesterday</span></div></li>
-        <li class="hm-overview__area hm-hue-clay"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Calendar<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">Dentist 14:30</span><span class="hm-overview__detail">Maja</span></div></li>
+      <ul class="hm-tool-list" aria-label="Tools">
+        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-blue"></span>Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
+        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-teal"></span>Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
+        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-violet"></span>Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
       </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
@@ -1542,15 +1696,17 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
 </div>
 <nav class="hm-tab-bar" aria-label="Main, small screens">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Overview</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
     <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg><span>Tasks</span></a></li>
     <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg><span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#more"/></svg><span>More</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg><span>Calendar</span></a></li>
   </ul>
 </nav>
 ```
 
 Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.
+
+Every page starts with a <a class="hm-link" href="/page-header.html">page header</a>. Put the hue of the tool on the `body`, as in `class="hm-body hm-hue-clay"`. The header, the disc in the menu, checkboxes, switches and charts then get it.
 
 ### Layout classes
 
@@ -1565,7 +1721,7 @@ Only one of the two navigations is shown at a time. The hidden one is also hidde
 
 ```html
 <main class="hm-main hm-stack">
-  <h1 class="hm-title">Tasks</h1>
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
   <div class="hm-grid hm-grid--board">
     <section class="hm-stack hm-stack--small" aria-labelledby="board-waiting">
       <h2 class="hm-card-title" id="board-waiting">To do</h2>
@@ -1608,7 +1764,7 @@ Apple: Sidebar. Google: Navigation drawer.
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Overview</a></li>
+        <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Home</a></li>
         <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg> Tasks</a></li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
         <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
@@ -1616,14 +1772,14 @@ Apple: Sidebar. Google: Navigation drawer.
     </nav>
   </aside>
   <main class="hm-main hm-stack">
-    <h1 class="hm-title">Overview</h1>
+    <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Home</h1></div></header>
   </main>
 </div>
 ```
 
 Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.
 
-The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
+The line beside the content has a disc at the current page, in the hue of the page. The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
 
 ### Attributes
 
@@ -1640,38 +1796,19 @@ Apple: Tab bar. Google: Navigation bar. The name from Apple, like the sidebar. F
 
 ```html
 <main class="hm-main hm-stack">
-  <h1 class="hm-title">Overview</h1>
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Home</h1></div></header>
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Overview</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
     <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg><span>Tasks</span></a></li>
     <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg><span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#more"/></svg><span>More</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg><span>Budget</span></a></li>
   </ul>
 </nav>
 ```
 
-Three to five links, each with one short word. When the app has more, the last one leads to a page with the rest.
-
-## Page header
-
-The title of the page, with its main action.
-
-Apple: Title in a toolbar. Google: Top app bar. A header inside the page. The bar at the top of a small screen is the top app bar.
-
-### Page header
-
-```html
-<header class="hm-page-header">
-  <div class="hm-page-header__text">
-    <p class="hm-text--small">Settings</p>
-    <h2 class="hm-title">Rooms</h2>
-    <p>Rooms used in the whole app.</p>
-  </div>
-  <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> New room</a></div>
-</header>
-```
+Three to five links, each with an icon and one short word. When the app has more tools, show the ones used most. The start page lists them all, see <a class="hm-link" href="/tool-list.html">Tool list</a>. On a page that is not in the bar, mark the start page with `aria-current="true"`. Never hide or disable a link.
 
 ## Icons
 

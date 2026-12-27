@@ -4,7 +4,6 @@
   align-items: center;
   gap: var(--hm-space-2);
   min-height: var(--hm-control-height-small);
-  border-radius: var(--hm-radius-tag);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-semibold);
   list-style: none;

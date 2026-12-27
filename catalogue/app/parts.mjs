@@ -17,14 +17,25 @@ export function link(label, href, name, first = false) {
   return `<a class="hm-link hm-link--action" href="${href}">${first ? `${symbol} ${label}` : `${label} ${symbol}`}</a>`;
 }
 
-/* The answer of the page is its heading. The label says what the page is about. */
-export const pageAnswer = (label, answer, text = "", actions = "") => `<div class="hm-page-header">
-<div class="hm-page-header__text">
-<h1 class="hm-key-figure hm-key-figure--hero"><span class="hm-key-figure__label">${label}</span> <span class="hm-key-figure__value">${answer}</span></h1>
+const heading = (label, title, text) => `<div class="hm-page-header__text">
+<h1 class="hm-title">${label && `<span class="hm-title__label">${label}</span> `}${title}</h1>
 ${text && `<p>${text}</p>`}
-</div>
-${actions && `<div class="hm-page-header__actions">${actions}</div>`}
 </div>`;
+
+/* A page to understand at a glance: a tall field, a disc with the most important fact, and what explains it. */
+export const overview = ({ label, title, text = "", disc, lead }) => `<header class="hm-page-header hm-page-header--overview">
+${heading(label, title, text)}
+<p class="hm-disc${disc.chart ? " hm-disc--chart" : ""}"${disc.chart ? ` id="${disc.chart}"` : ""}><span class="hm-disc__fact">${disc.fact}</span> <span class="hm-disc__label">${disc.label}</span></p>
+<div class="hm-page-header__lead">
+${lead}
+</div>
+</header>`;
+
+/* A page to get something done on: a low field with the way back and the heading. */
+export const working = ({ back, label = "", title, text = "", actions = "" }) => `<header class="hm-page-header">
+${heading(label, title, text).replace('<h1', `${back ? `<a class="hm-page-header__back" href="${back.href}">${icon("chevron-left")}${back.name}</a>\n` : ""}<h1`)}
+${actions && `<div class="hm-page-header__actions">${actions}</div>`}
+</header>`;
 
 export function section(title, content, action = "") {
   const id = `${title.toLowerCase().replaceAll(" ", "-")}-heading`;
@@ -88,12 +99,17 @@ ${steps(value, max)}
 <span class="hm-progress-row__value"><span${value > max ? ' class="hm-number--negative"' : ""}>${text}</span>${detail && `<span class="hm-progress-row__detail">${detail}</span>`}</span>
 </div>`;
 
-export const tasks = (legend, items) => `<fieldset class="hm-field">
-<legend class="hm-visually-hidden">${legend}</legend>
-<div>
-${items.map(({ title, meta, checked }) => `<label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"${checked ? " checked" : ""}><span>${title}${meta ? ` <span class="hm-text--muted">${meta}</span>` : ""}</span></label>`).join("\n")}
-</div>
-</fieldset>`;
+/* What is ticked moves to the dark area at the end. A row that is done from the start says which list it goes back to. */
+const task = ({ title, meta, checked }, list) => `<li${checked && list ? ` data-hm-list="${list}"` : ""}><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"${checked ? " checked" : ""}><span>${title}${meta ? `<span class="hm-choice__hint">${meta}</span>` : ""}</span><span class="hm-choice__done">Done</span></label></li>`;
+export const taskList = (items, id, label) => `<ul class="hm-list" id="${id}" aria-label="${label}">
+${items.filter(({ checked }) => !checked).map((item) => task(item)).join("\n")}
+</ul>`;
+export const doneTasks = (items) => `<section class="hm-dark-area" data-hm-tasks-done aria-labelledby="done-heading"${items.some(({ checked }) => checked) ? "" : " hidden"}>
+<h2 class="hm-list__heading" id="done-heading">Done</h2>
+<ul class="hm-list">
+${items.filter(({ checked }) => checked).map((item) => task(item, item.list)).join("\n")}
+</ul>
+</section>`;
 
 const field = (id, label, control, hint = "") => `<div class="hm-field">
 <label class="hm-field__label" for="${id}">${label}</label>

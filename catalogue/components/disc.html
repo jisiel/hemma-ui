@@ -1,0 +1,50 @@
+<!--
+title: Disc
+group: Content
+summary: The most important fact of an overview, in a disc on the line where the field ends.
+also: hero number
+apple: none
+google: none
+naming: Neither has this component. It is what makes a page of Hemma easy to recognise.
+order: 39
+-->
+<!-- example: Disc -->
+<div class="hm-inline hm-hue-teal">
+  <p class="hm-disc"><span class="hm-disc__fact">45</span> <span class="hm-disc__label">minutes left</span></p>
+</div>
+<!-- /example -->
+<!-- example: Disc with a donut | frame -->
+<main class="hm-main hm-stack hm-hue-clay">
+  <header class="hm-page-header hm-page-header--overview">
+    <div class="hm-page-header__text"><h1 class="hm-title"><span class="hm-title__label">Energy, December 2026</span> 40 kWh over</h1></div>
+    <p class="hm-disc hm-disc--chart" id="energy-disc"><span class="hm-disc__fact">1 040</span> <span class="hm-disc__label">kWh used</span></p>
+    <div class="hm-page-header__lead">
+      <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">Add reading</a></div>
+    </div>
+  </header>
+  <figure class="hm-chart hm-chart--donut" data-hm-chart="donut" data-hm-disc="energy-disc" aria-labelledby="energy-title">
+    <figcaption><h2 class="hm-section-title" id="energy-title">Where the energy went</h2></figcaption>
+    <details class="hm-chart__data" open>
+      <summary>Show as a table</summary>
+      <div class="hm-table-wrap">
+        <table class="hm-table" aria-labelledby="energy-title">
+          <thead><tr><th scope="col">Use</th><th scope="col" class="hm-table__number">Energy</th></tr></thead>
+          <tbody>
+            <tr data-hm-hue="blue"><th scope="row">Heating</th><td class="hm-table__number" data-hm-value="640">640 kWh</td></tr>
+            <tr data-hm-hue="clay"><th scope="row">Hot water</th><td class="hm-table__number" data-hm-value="180">180 kWh</td></tr>
+            <tr data-hm-hue="violet"><th scope="row">Appliances</th><td class="hm-table__number" data-hm-value="145">145 kWh</td></tr>
+            <tr><th scope="row">Other</th><td class="hm-table__number" data-hm-value="75">75 kWh</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+</main>
+<!-- /example -->
+<ul>
+<li>At most one on a page, only on an overview, and never as decoration. It always holds a fact.</li>
+<li>At most five characters above and three words below. If the fact does not fit, the page is a <a class="hm-link" href="/page-header.html">working page</a>.</li>
+<li>It is ordinary text that is read after the heading. The page has to make sense without it.</li>
+<li>The lower half has the hue of the page.</li>
+<li>With <code>hm-disc--chart</code> a donut is drawn around the total. <code>data-hm-disc</code> on the figure is the <code>id</code> of the disc, and the values stay in a list in the figure. Without script the total stands alone and the figure shows its table.</li>
+</ul>

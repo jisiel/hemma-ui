@@ -98,7 +98,7 @@
   color: var(--hm-color-heading);
   font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-card-title);
-  font-weight: var(--hm-font-weight-semibold);
+  font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
   overflow-wrap: break-word;
 }

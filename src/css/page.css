@@ -1,0 +1,285 @@
+/*
+ * The two kinds of page. An overview has a tall field, a line where it ends and a disc on the
+ * line with the most important fact. A working page has a low field with only its heading.
+ * The field reaches the edges of hm-main and has the hue of the page.
+ */
+.hm-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--hm-space-4) var(--hm-space-6);
+  margin-inline: calc(-1 * var(--hm-main-padding, 0px));
+  padding: var(--hm-space-4) var(--hm-main-padding, var(--hm-space-6)) 1.25rem;
+}
+
+/* Everything on the field takes its colours from the field, also buttons, links and focus. */
+.hm-page-header:not(.hm-page-header--overview),
+.hm-page-header--overview > .hm-page-header__text,
+.hm-top-app-bar {
+  --hm-field: var(--hm-hue-field, var(--hm-hue-rose-field));
+  --hm-on-field: var(--hm-hue-on-field, var(--hm-hue-rose-on-field));
+  --hm-hue: var(--hm-on-field);
+  --hm-color-bg: var(--hm-field);
+  --hm-color-surface: var(--hm-field);
+  --hm-color-surface-raised: color-mix(in oklab, var(--hm-on-field) 16%, var(--hm-field));
+  --hm-color-text: var(--hm-on-field);
+  --hm-color-text-muted: var(--hm-on-field);
+  --hm-color-heading: var(--hm-on-field);
+  --hm-color-link: var(--hm-on-field);
+  --hm-color-negative: var(--hm-on-field);
+  --hm-color-focus: var(--hm-on-field);
+  --hm-color-control-border: var(--hm-on-field);
+  --hm-color-border: color-mix(in oklab, var(--hm-on-field) 45%, var(--hm-field));
+  background: var(--hm-field);
+  color: var(--hm-on-field);
+}
+
+.hm-main > .hm-page-header:first-child {
+  margin-top: calc(-1 * var(--hm-main-padding-block, 0px));
+}
+
+/* The action stays beside the title as long as the title fits on one line. */
+.hm-page-header__text {
+  display: grid;
+  flex: 1 1 auto;
+  justify-items: start;
+  gap: var(--hm-space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Without a width of its own a long text wraps, and does not push the action down. */
+.hm-page-header__text > p {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+}
+
+/* The way back, above the heading. */
+.hm-page-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hm-space-1);
+  min-height: var(--hm-control-height);
+  margin: -0.5rem 0 -0.5rem -0.25rem;
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+.hm-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hm-space-3);
+}
+
+/* On a phone: the heading, the disc on the line, then the action and what explains the fact. */
+.hm-page-header--overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  justify-content: normal;
+  gap: 0;
+  padding: 0;
+}
+
+.hm-page-header--overview::before {
+  content: "";
+  grid-area: 1 / 1 / 3 / 2;
+  margin-bottom: calc(var(--hm-disc-size-small) / 2);
+  background: var(--hm-hue-field, var(--hm-hue-rose-field));
+}
+
+.hm-page-header--overview > .hm-page-header__text {
+  grid-area: 1 / 1;
+  align-content: end;
+  padding: 1.25rem var(--hm-main-padding, var(--hm-space-6)) 0;
+}
+
+.hm-page-header--overview .hm-title {
+  font-size: var(--hm-font-size-overview-title);
+  letter-spacing: -0.028em;
+}
+
+.hm-page-header--overview > .hm-disc {
+  grid-area: 2 / 1;
+  justify-self: center;
+  margin-top: 1.125rem;
+}
+
+.hm-page-header__lead {
+  display: grid;
+  grid-area: 3 / 1;
+  align-content: start;
+  gap: var(--hm-space-4);
+  min-width: 0;
+  padding: 1.125rem var(--hm-main-padding, var(--hm-space-6)) 0;
+}
+
+.hm-disc {
+  --hm-disc: var(--hm-disc-size-small);
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-rows: 1fr 1fr;
+  width: var(--hm-disc);
+  height: var(--hm-disc);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(var(--hm-color-disc) 50%, var(--hm-hue-lower, var(--hm-hue-rose-lower)) 50%);
+  line-height: 1.15;
+  text-align: center;
+  print-color-adjust: exact;
+}
+
+.hm-disc__fact {
+  align-self: end;
+  padding-bottom: 0.08em;
+  color: var(--hm-color-on-disc);
+  font-family: var(--hm-font-family-heading);
+  font-size: calc(var(--hm-disc) * 0.31);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hm-disc__label {
+  padding: 0.85em 16% 0;
+  color: var(--hm-color-on-disc-lower);
+  font-size: max(0.9375rem, calc(var(--hm-disc) * 0.07));
+  font-weight: var(--hm-font-weight-medium);
+}
+
+/* Dark, with a donut that script draws around the total. The rest of the chart stands beside it. */
+.hm-disc--chart {
+  grid-template-rows: auto auto;
+  align-content: center;
+  background: var(--hm-color-disc-chart);
+}
+
+.hm-disc--chart > * {
+  color: var(--hm-color-on-earth);
+  color-scheme: dark;
+  --hm-hue-chart: initial;
+}
+
+.hm-disc--chart .hm-disc__fact {
+  font-size: calc(var(--hm-disc) * 0.125);
+  letter-spacing: -0.02em;
+}
+
+.hm-disc--chart .hm-disc__label {
+  padding: 0.2em 24% 0;
+  font-size: max(0.8125rem, calc(var(--hm-disc) * 0.06));
+}
+
+.hm-disc--chart > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width >= 700px) {
+  .hm-page-header {
+    padding-block: var(--hm-space-6);
+  }
+
+  .hm-disc {
+    --hm-disc: var(--hm-disc-size);
+  }
+
+  .hm-page-header--overview {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0;
+  }
+
+  .hm-page-header--overview::before {
+    grid-area: 1 / 1 / 2 / 3;
+    margin: 0;
+  }
+
+  .hm-page-header--overview > .hm-page-header__text {
+    align-self: end;
+    padding-block: 2.875rem 1.875rem;
+    padding-inline-end: var(--hm-space-6);
+  }
+
+  /* Half of the disc is below the line, where the lead makes room for it. */
+  .hm-page-header--overview > .hm-disc {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin: 2.5rem var(--hm-main-padding, var(--hm-space-6)) calc(var(--hm-disc-size) / -2) 0;
+  }
+
+  .hm-page-header__lead {
+    grid-area: 2 / 1;
+    min-height: calc(var(--hm-disc-size) / 2);
+    padding-block-start: 1.625rem;
+    padding-inline-end: var(--hm-space-6);
+  }
+}
+
+/* What lies in the dark area has the colours of the dark theme in both themes. */
+.hm-dark-area,
+.hm-main--dark,
+.hm-shell:has(> .hm-main--dark) {
+  background: var(--hm-color-earth);
+}
+
+.hm-dark-area > *,
+.hm-main--dark > :not(.hm-page-header),
+.hm-main--dark > .hm-page-header > .hm-page-header__lead {
+  --hm-color-text: var(--hm-color-on-earth);
+  --hm-color-heading: var(--hm-color-on-earth);
+  --hm-color-border: var(--hm-color-earth-border);
+  color: var(--hm-color-on-earth);
+  color-scheme: dark;
+}
+
+.hm-dark-area {
+  margin-inline: calc(-1 * var(--hm-main-padding, 0px));
+  padding: var(--hm-space-6) var(--hm-main-padding, var(--hm-space-6));
+}
+
+@media (forced-colors: active) {
+  .hm-page-header:not(.hm-page-header--overview) {
+    border-bottom: 1px solid CanvasText;
+  }
+
+  .hm-page-header--overview::before {
+    border-bottom: 1px solid CanvasText;
+  }
+
+  .hm-disc {
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+
+  .hm-disc--chart > svg {
+    forced-color-adjust: none;
+  }
+}
+
+/* Dark text on white paper, also for those who print without backgrounds. */
+@media print {
+  .hm-body {
+    --hm-hue-field: transparent;
+    --hm-hue-on-field: #000000;
+  }
+
+  .hm-dark-area,
+  .hm-main--dark,
+  .hm-shell:has(> .hm-main--dark) {
+    background: none;
+  }
+
+  .hm-dark-area > *,
+  .hm-main--dark > :not(.hm-page-header),
+  .hm-main--dark > .hm-page-header > .hm-page-header__lead {
+    --hm-color-on-earth: #000000;
+    color-scheme: light;
+  }
+}
