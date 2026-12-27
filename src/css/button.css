@@ -49,13 +49,13 @@
 }
 
 .hm-button--tertiary {
-  --hm-button-text: var(--hm-color-positive);
+  --hm-button-text: var(--hm-color-control);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
 .hm-button--tertiary:hover {
-  --hm-button-bg: var(--hm-color-accent-tint);
+  --hm-button-bg: var(--hm-color-selected-tint);
   --hm-button-text: var(--hm-color-text);
 }
 

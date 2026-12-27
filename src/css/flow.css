@@ -86,7 +86,7 @@
 .hm-file-upload > .hm-icon {
   width: 2.25rem;
   height: 2.25rem;
-  color: var(--hm-color-positive);
+  color: var(--hm-color-control);
 }
 
 .hm-file-upload__label {
@@ -123,6 +123,6 @@
 }
 
 .hm-file-upload[data-hm-dragging] {
-  border-color: var(--hm-color-positive);
-  background: var(--hm-color-positive-tint);
+  border-color: var(--hm-color-control);
+  background: var(--hm-color-control-tint);
 }

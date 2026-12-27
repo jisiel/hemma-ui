@@ -38,8 +38,8 @@
 
 .hm-checkbox:checked,
 .hm-checkbox:indeterminate {
-  border-color: var(--hm-color-positive);
-  background: var(--hm-color-positive);
+  border-color: var(--hm-color-control);
+  background: var(--hm-color-control);
 }
 
 .hm-checkbox:checked::after,
@@ -52,7 +52,7 @@
 }
 
 .hm-radio:checked {
-  border: 0.375rem solid var(--hm-color-positive);
+  border: 0.375rem solid var(--hm-color-control);
 }
 
 .hm-checkbox:disabled,
@@ -116,7 +116,7 @@
 }
 
 .hm-option:has(:checked) {
-  background: var(--hm-color-accent-tint);
+  background: var(--hm-color-selected-tint);
   font-weight: var(--hm-font-weight-semibold);
 }
 

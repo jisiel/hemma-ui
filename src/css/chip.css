@@ -76,13 +76,13 @@
 /* An active filter. Activating the chip removes it. */
 .hm-chip--removable {
   border-color: transparent;
-  background: var(--hm-color-positive-tint);
+  background: var(--hm-color-control-tint);
   color: var(--hm-color-text);
 }
 
 .hm-chip--removable:hover {
-  border-color: var(--hm-color-positive);
-  background: var(--hm-color-positive-tint);
+  border-color: var(--hm-color-control);
+  background: var(--hm-color-control-tint);
 }
 
 .hm-badge {

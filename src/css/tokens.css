@@ -37,6 +37,12 @@
   --hm-color-disabled: light-dark(#e9e1d3, #2f3735);
   --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
 
+  /* Controls and what is chosen. They follow the tones until an app sets them */
+  --hm-color-control: var(--hm-color-positive);
+  --hm-color-control-tint: var(--hm-color-positive-tint);
+  --hm-color-selected: var(--hm-color-accent);
+  --hm-color-selected-tint: var(--hm-color-accent-tint);
+
   /* Meaning: a foreground, a tint for the background and a solid for bars */
   --hm-color-positive: light-dark(#276548, #8fcbab);
   --hm-color-positive-tint: light-dark(#dde8d3, #23402f);

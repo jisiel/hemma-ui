@@ -127,8 +127,8 @@
 }
 
 .hm-tab-bar__link[aria-current]:not([aria-current="false"]) {
-  background: var(--hm-color-accent-tint);
-  color: var(--hm-color-accent);
+  background: var(--hm-color-selected-tint);
+  color: var(--hm-color-selected);
   font-weight: var(--hm-font-weight-semibold);
 }
 
