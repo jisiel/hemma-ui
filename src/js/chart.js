@@ -17,6 +17,7 @@ function html(name, className, ...children) {
   return element;
 }
 
+const localeOf = (figure) => figure.dataset.hmLocale || pageLanguage();
 const toneClass = (element) => `hm-tone-${element.dataset.hmTone || "neutral"}`;
 const valueOf = (cell) => Number(cell.dataset.hmValue ?? cell.textContent);
 const textOf = (cell) => cell.textContent.trim();
@@ -41,13 +42,13 @@ function barPath(x, width, base, end) {
   return `M${x} ${base}V${inner}Q${x} ${end} ${x + radius} ${end}H${x + width - radius}Q${x + width} ${end} ${x + width} ${inner}V${base}Z`;
 }
 
-function drawBars(table, width) {
+function drawBars(table, figure, width) {
   const [head] = table.tHead.rows;
   const series = [...head.cells].slice(1);
   const rows = [...table.tBodies[0].rows];
   const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf));
   const steps = ticks(Math.min(...values), Math.max(...values));
-  const format = new Intl.NumberFormat(pageLanguage());
+  const format = new Intl.NumberFormat(localeOf(figure));
 
   const longest = Math.max(...steps.map((step) => format.format(step).length));
   const left = longest * 7 + 12;
@@ -106,7 +107,7 @@ function drawDonut(table, figure) {
     value: Math.max(0, valueOf(row.cells[1])),
   }));
   const total = rows.reduce((sum, { value }) => sum + value, 0);
-  const percent = new Intl.NumberFormat(pageLanguage(), { style: "percent", maximumFractionDigits: 0 });
+  const percent = new Intl.NumberFormat(localeOf(figure), { style: "percent", maximumFractionDigits: 0 });
   const chart = svg("svg", { viewBox: `0 0 ${size} ${size}` });
   const slices = rows.filter(({ value }) => value > 0);
   const point = (radius, angle) =>
@@ -177,7 +178,7 @@ export function initCharts(root) {
       if (width === 0 || width === drawn) return;
       drawn = width;
       // Drawing changes the height, which must wait until the observer is done.
-      requestAnimationFrame(() => graphic.replaceChildren(...drawBars(table, width)));
+      requestAnimationFrame(() => graphic.replaceChildren(...drawBars(table, figure, width)));
     }).observe(graphic);
   }
 }
