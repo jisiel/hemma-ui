@@ -16,7 +16,11 @@ document.addEventListener("hm:dialog-open", (event) => {
 function restore(dialog) {
   const bar = dialog.closest("[data-hm-filter-bar]");
   const fields = dialog.querySelector(`[data-hm-filter-slot] > ${FIELDS}`);
-  if (bar && fields) bar.querySelector(":scope > .hm-filter-bar__open").before(fields);
+  if (!bar || !fields) return;
+  const opener = bar.querySelector(":scope > .hm-filter-bar__open");
+  opener.before(fields);
+  // The button is gone when the window has become wider.
+  if (opener.getClientRects().length === 0) fields.querySelector("input, select, textarea, button")?.focus();
 }
 
 document.addEventListener(
