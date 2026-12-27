@@ -5,9 +5,9 @@ summary: HTML, CSS and JavaScript components for apps that render their pages on
 also: getting started, install
 order: 1
 -->
-<p>The app writes the HTML with its own templates. The library adds the look, and script only where a behaviour needs it. This catalogue is the shared reference: every component is shown live with the HTML that produces it.</p>
+<p>The app writes the HTML with its own templates. Hemma UI adds the look, and script only where a behaviour needs it. This catalogue is the shared reference: every component is shown live with the HTML that produces it.</p>
 <p>The <a class="hm-link" href="/app/">example app</a> shows the components together, in a home app for a family.</p>
-<h2>Include the library</h2>
+<h2>Include Hemma UI</h2>
 <p>Copy <code>dist/</code> to <code>static/vendor/hemma-ui/</code> in the app and add these lines to the head of the page. Nothing is loaded from another server.</p>
 <pre tabindex="0" aria-label="HTML for the page head"><code>&lt;link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css"&gt;
 &lt;script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"&gt;&lt;/script&gt;
@@ -16,7 +16,7 @@ order: 1
 <p>The folder also has <code>GUIDE.md</code> and <code>COMPONENTS.md</code>, with the rules and the HTML for whoever builds the app. Point a coding agent to them, for example in the <code>CLAUDE.md</code> of the app.</p>
 <h2>Conventions</h2>
 <ul>
-<li>Classes start with <code>hm-</code>. Elements without such a class are left alone, so the library can be added to an existing page step by step.</li>
+<li>Classes start with <code>hm-</code>. Elements without such a class are left alone, so Hemma UI can be added to an existing page step by step.</li>
 <li>Behaviour is switched on with attributes that start with <code>data-hm-</code>. All texts come from the HTML, so they can be in any language.</li>
 <li>State is expressed in HTML: <code>disabled</code>, <code>aria-invalid</code>, <code>aria-current</code>, <code>aria-busy</code>.</li>
 <li>No component needs inline styles or inline scripts. A content security policy of <code>'self'</code> is enough.</li>

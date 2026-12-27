@@ -2,13 +2,13 @@
 
 Components in plain HTML, CSS and JavaScript for web apps that render their pages on the server, such as Flask apps with Jinja templates. There is no framework to adopt and nothing to install in the app. Pages keep working when JavaScript does not run.
 
-The library is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and can still look different.
+Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and can still look different.
 
 ![Overview of the example app in the light theme](docs/overview-light.png)
 
 ## Use it in an app
 
-1. Download the zip file of the version you want from [Releases](https://github.com/sirenelwing/hemma-component-library/releases), or check out its tag.
+1. Download the zip file of the version you want from [Releases](https://github.com/sirenelwing/hemma-ui/releases), or check out its tag.
 2. Copy the files, which are in `dist/` in this repository, to `static/vendor/hemma-ui/` in the app, by hand or with `npm run vendor -- ../my-app/static/vendor/hemma-ui`.
 3. Load the files in the page head and set the body class:
 
@@ -22,14 +22,14 @@ The library is made for a home app with many tools, such as cleaning, meals and 
 
 Commit the copy together with the app. The version in use is in `static/vendor/hemma-ui/manifest.json`, along with a checksum for every file. The app serves all files itself and never needs internet access.
 
-`GUIDE.md` in the copy tells how to build pages with the library, and `COMPONENTS.md` has the HTML of every component. If a coding agent works in the app, add this to the app's `CLAUDE.md` or `AGENTS.md`:
+`GUIDE.md` in the copy tells how to build pages with Hemma UI, and `COMPONENTS.md` has the HTML of every component. If a coding agent works in the app, add this to the app's `CLAUDE.md` or `AGENTS.md`:
 
 ```
 The user interface is built with Hemma UI. Read static/vendor/hemma-ui/GUIDE.md before
 changing a page, and look up the HTML in static/vendor/hemma-ui/COMPONENTS.md.
 ```
 
-The library works with a content security policy that only allows `'self'`.
+Hemma UI works with a content security policy that only allows `'self'`.
 
 For a Flask app, start with [jinja/README.md](jinja/README.md) instead. [jinja/](jinja) has thin macros, a base template and the helpers that a Flask app needs.
 
@@ -45,7 +45,7 @@ Override the CSS variables in a stylesheet of the app. Do not edit the copied fi
 
 Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. "Make a theme" in `GUIDE.md` lists what to change. The page "Colours and tokens" in the catalogue shows a theme with large controls and every variable.
 
-A component that only one tool needs belongs in that tool. Move it to the library when a second one needs it.
+A component that only one tool needs belongs in that tool. Move it to Hemma UI when a second one needs it.
 
 ## Component catalogue
 

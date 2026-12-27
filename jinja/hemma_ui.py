@@ -46,7 +46,7 @@ def init_app(app):
     version = json.loads((library / "manifest.json").read_text("utf-8"))["version"]
 
     def hemma_asset(name):
-        """The address of a library file. The version makes browsers fetch updates."""
+        """The address of a Hemma UI file. The version makes browsers fetch updates."""
         return url_for("static", filename=f"vendor/hemma-ui/{name}", v=version)
 
     # Globals, since imported macros do not see the values given to a page.

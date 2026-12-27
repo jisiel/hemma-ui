@@ -1,4 +1,4 @@
-/* Stands in for the server in the example app. Not part of the library. */
+/* Stands in for the server in the example app. Not part of Hemma UI. */
 
 /* Nothing is sent. A message takes the place of the saved change. */
 document.addEventListener("submit", (event) => {
@@ -6,7 +6,7 @@ document.addEventListener("submit", (event) => {
   const dialog = event.target.closest("dialog");
   event.target.reset();
   if (!dialog) return showMessage();
-  // The library first gives focus back to the control that opened the dialog.
+  // Hemma UI first gives focus back to the control that opened the dialog.
   dialog.addEventListener("close", showMessage, { once: true });
   dialog.close();
 });

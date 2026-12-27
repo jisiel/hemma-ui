@@ -1,4 +1,4 @@
-/* Behaviour for the catalogue itself. Not part of the library. */
+/* Behaviour for the catalogue itself. Not part of Hemma UI. */
 document.addEventListener("click", async (event) => {
   const button = event.target.closest("[data-copy]");
   if (!button) return;

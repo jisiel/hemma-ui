@@ -2,7 +2,7 @@
 
 The goal is WCAG 2.2 level AA. The catalogue describes what each component needs from the HTML. These rules apply to all of them.
 
-## The library takes care of
+## Hemma UI takes care of
 
 - Text contrast of at least 4.5:1 and control borders of at least 3:1, in both themes
 - A 3 pixel focus mark on everything that takes focus

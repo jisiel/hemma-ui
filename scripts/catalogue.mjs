@@ -71,7 +71,7 @@ ${preview}
   );
 }
 
-/* The same table is in the guide that comes with the library. */
+/* The same table is in the guide that comes with Hemma UI. */
 async function readThemeTable() {
   const lines = (await readFile(join(root, "src/theme-table.md"), "utf8")).trim().split(/\r?\n/);
   const cells = (line) => line.slice(1, -1).split("|").map((cell) => escape(cell.trim()).replace(/`(.+?)`/g, "<code>$1</code>"));

@@ -1,4 +1,4 @@
-/* Styles for the catalogue itself. Not part of the library. */
+/* Styles for the catalogue itself. Not part of Hemma UI. */
 .cat-main {
   display: grid;
   gap: var(--hm-space-8);

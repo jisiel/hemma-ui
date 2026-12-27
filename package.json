@@ -4,7 +4,7 @@
   "private": true,
   "description": "Accessible HTML, CSS and JavaScript components for server-rendered web apps, with no framework and no external requests.",
   "keywords": [
-    "component-library",
+    "ui",
     "design-system",
     "html",
     "css",
@@ -16,7 +16,7 @@
   "homepage": "https://hemma-component-library.sirenelwing.se",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sirenelwing/hemma-component-library.git"
+    "url": "git+https://github.com/sirenelwing/hemma-ui.git"
   },
   "license": "MIT",
   "type": "module",

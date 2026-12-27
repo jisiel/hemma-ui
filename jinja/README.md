@@ -51,7 +51,7 @@ With `novalidate` the errors from the server are shown, and not the ones of the 
 
 | Name | Used by | Purpose |
 | --- | --- | --- |
-| `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a library file, with the version from `manifest.json` |
+| `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a Hemma UI file, with the version from `manifest.json` |
 | `percent(part, whole)` | `progress`, `progress_card` | Whole percent |
 | `csrf_token()` | `csrf_field`, `confirm_dialog` | The secret that protects forms |
 | `month_name` (filter) | `month_picker` | `"2026-12"` as `December 2026` |
@@ -86,7 +86,7 @@ The other components have no macro: copy their HTML from `COMPONENTS.md`. A macr
 
 ## Test the macros
 
-The test is in the repository of the library, not in the app.
+The test is in the repository of Hemma UI, not in the app.
 
 ```
 pip install flask

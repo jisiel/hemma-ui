@@ -1,12 +1,12 @@
 /*
- * Writes the guides that follow the library into every app. The examples come
+ * Writes the guides that follow Hemma UI into every app. The examples come
  * from the catalogue, so both show the same HTML.
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { GROUPS, expandIcons, names, parse } from "./catalogue.mjs";
 
-// These pages have text about the library itself, or lists that are generated.
+// These pages have text about Hemma UI itself, or lists that are generated.
 const SKIP = ["index.html", "icons.html", "names.html", "theming.html"];
 const EXAMPLE = /<!-- example: (.+?)(?: \| \w+)? -->\n([\s\S]*?)\n<!-- \/example -->/g;
 
@@ -42,7 +42,7 @@ export async function writeGuides(root, version) {
   const icons = (await readdir(join(root, "src/icons"))).map((file) => file.replace(".svg", "")).sort();
   const components = [
     `# Hemma UI ${version}: components`,
-    `The HTML of every component. Addresses assume that the library is in \`/static/vendor/hemma-ui/\`. See [GUIDE.md](GUIDE.md) for the rules.`,
+    `The HTML of every component. Addresses assume that Hemma UI is in \`/static/vendor/hemma-ui/\`. See [GUIDE.md](GUIDE.md) for the rules.`,
     pages.map(({ title }) => `- [${title}](#${title.toLowerCase().replaceAll(" ", "-")})`).join("\n"),
     ...pages.map(component),
     `## Icons\n\n${icons.map((name) => `\`${name}\``).join(", ")}`,
