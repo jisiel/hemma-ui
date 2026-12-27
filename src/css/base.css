@@ -127,6 +127,12 @@
   white-space: nowrap;
 }
 
+/* The display value of a component must not undo the hidden attribute. */
+[class^="hm-"][hidden],
+[class*=" hm-"][hidden] {
+  display: none !important;
+}
+
 /* Controls that need JavaScript stay hidden until it runs. */
 html:not(.hm-js) .hm-js-only {
   display: none !important;
