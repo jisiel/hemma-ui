@@ -1,4 +1,4 @@
-# Hemma UI 1.1.0: components
+# Hemma UI 1.1.1: components
 
 The HTML of every component. Addresses assume that the library is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 
@@ -24,6 +24,8 @@ The HTML of every component. Addresses assume that the library is in `/static/ve
 ## Typography
 
 Headings, text, links and numbers, set in Inter.
+
+Also called: font, heading, title, text, link.
 
 ### Headings
 
@@ -62,6 +64,8 @@ Write the sign in the text. Colour alone does not tell a rise from a fall. Use a
 ## Button
 
 One family with four variants. Use one primary button per task.
+
+Also called: action, submit, link button, icon button, loading, spinner, toolbar, fab.
 
 ### Variants
 
@@ -148,6 +152,8 @@ Use `a` to go to a page and `button` to do something. They look the same.
 
 Short choices that change what a page shows.
 
+Also called: tag, pill, toggle, filter, tabs, button group, switch.
+
 ### Choice chips
 
 ```html
@@ -213,6 +219,8 @@ Arrow keys move between radio buttons. Links are reached with Tab.
 
 Further actions for a row or a page, behind one button.
 
+Also called: dropdown, kebab, actions, context menu, more, overflow.
+
 ### Row menu
 
 ```html
@@ -239,6 +247,8 @@ The panel lines up with the right edge of the button. Add `hm-menu__panel--start
 ## Fields
 
 Label, control, hint and error in the same order everywhere.
+
+Also called: input, text box, form, dropdown, select, combobox, textarea, date picker, search field, validation, error.
 
 ### Text field
 
@@ -358,6 +368,8 @@ This is the browser's own select element. Browsers that can style the open list 
 
 Native checkboxes and radio buttons, alone or in a searchable list.
 
+Also called: checkbox, radio button, toggle, option list, checklist, picker.
+
 ### Checkboxes
 
 ```html
@@ -403,6 +415,8 @@ The search field has `data-hm-filter-list` with the id of the list. The text sho
 ## Filter bar
 
 One GET form. On small screens the fields open in a sheet.
+
+Also called: search, filters, toolbar, facets.
 
 The page shows the filter in its address, so a filtered list can be bookmarked and survives going back. Resize the window below 600 px, or open the small example, to see the sheet.
 
@@ -469,6 +483,8 @@ The fields are moved, not copied, so there is one set of controls. Without scrip
 
 Previous, next and a grid of months, made of links.
 
+Also called: calendar, date picker, month, dropdown.
+
 ### Month picker
 
 ```html
@@ -523,6 +539,8 @@ In the grid the arrow keys move by month and by row, and Home and End go to the 
 
 Pick or drop a file, and show where in a task the reader is.
 
+Also called: attachment, dropzone, drag and drop, stepper, wizard, progress steps.
+
 ### File upload
 
 ```html
@@ -552,6 +570,8 @@ Each step is a page of its own. On small screens only the current step shows its
 ## Badge
 
 A short status or category. It cannot be clicked.
+
+Also called: label, tag, status, pill, counter.
 
 ### Types and states
 
@@ -583,6 +603,8 @@ The classes `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` and `
 ## Card
 
 Surfaces, key figures and empty states.
+
+Also called: panel, tile, box, kpi, stat, key figure, empty state, placeholder.
 
 ### Main figure
 
@@ -641,6 +663,8 @@ Surfaces, key figures and empty states.
 
 Tells what happened, or what to do next.
 
+Also called: alert, message, banner, toast, info box, warning, error, success.
+
 ### Messages
 
 ```html
@@ -683,6 +707,8 @@ Use `role="status"` for the result of an action and `role="alert"` for errors. A
 ## Table
 
 Sortable rows with selection, row menus and paging.
+
+Also called: data grid, sort, pagination, paging, bulk actions, rows.
 
 ### Table with selection
 
@@ -789,6 +815,8 @@ On small screens, show the same rows as list cards. Use `hm-only-wide` on the ta
 
 Compact rows for small screens, and pairs of labels and values.
 
+Also called: rows, accordion, expand, collapse, details, description list.
+
 ### Cards that open a page
 
 ```html
@@ -840,6 +868,8 @@ Compact rows for small screens, and pairs of labels and values.
 
 How much of a limit is used, or how far something has come.
 
+Also called: progress bar, meter, limit, percent, goal.
+
 ### Rows against a limit
 
 ```html
@@ -865,6 +895,8 @@ A `progress` element holds the value, so no inline style is needed. When the lim
 ## Chart
 
 A table that script draws as bars or a donut.
+
+Also called: graph, diagram, bar chart, pie chart, donut, statistics.
 
 ### Bars
 
@@ -925,6 +957,8 @@ The table is the accessible version of the chart and the drawing is hidden from 
 ## Dialog
 
 Confirms a deletion, or holds a short task.
+
+Also called: modal, popup, overlay, sheet, drawer, confirm, alert.
 
 ### Confirm a deletion
 
@@ -989,6 +1023,8 @@ One dialog on the page serves every row. The link that opens it carries the text
 ## Page shell
 
 Sidebar from 1024 px, bottom navigation below that, and the page header.
+
+Also called: layout, sidebar, navigation, navbar, menu, header, tab bar, bottom navigation, grid, stack.
 
 ### Overview page
 

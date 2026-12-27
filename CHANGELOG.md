@@ -2,6 +2,13 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.1 – 2026-12-27
+
+Nothing has to change in an app that uses 1.1.0.
+
+- A long sidebar stays where it was when a new page is opened, and always shows the current page
+- `COMPONENTS.md` gives other common names of the components, such as dropdown and modal
+
 ## 1.1.0 – 2026-12-27
 
 Nothing has to change in an app that uses 1.0.0.

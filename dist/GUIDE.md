@@ -1,4 +1,4 @@
-# Hemma UI 1.1.0: guide for building pages
+# Hemma UI 1.1.1: guide for building pages
 
 For people and coding agents who build an app with this library. It is copied into the app together with the library, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
@@ -32,7 +32,7 @@ For people and coding agents who build an app with this library. It is copied in
 </html>
 ```
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v=1.1.0`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v=1.1.1`, so that browsers fetch the new files after an update.
 
 ## Choose a component
 

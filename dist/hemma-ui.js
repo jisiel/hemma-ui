@@ -1,4 +1,4 @@
-/*! hemma-ui 1.1.0 */
+/*! hemma-ui 1.1.1 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -600,6 +600,43 @@ var Hemma = (() => {
     }
   }
 
+  // src/js/sidebar.js
+  var KEY = "hemma-sidebar";
+  function scrollerOf(element) {
+    for (let parent = element; parent; parent = parent.parentElement) {
+      if (parent.scrollHeight > parent.clientHeight && /auto|scroll/.test(getComputedStyle(parent).overflowY)) return parent;
+      if (parent.matches(".hm-sidebar")) return null;
+    }
+    return null;
+  }
+  function initSidebar(root) {
+    for (const sidebar of findAll(root, ".hm-sidebar")) {
+      if (!once(sidebar, "sidebar")) continue;
+      const nav = sidebar.querySelector("nav") ?? sidebar;
+      const current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+      const scroller = scrollerOf(current ?? nav);
+      if (scroller) {
+        try {
+          scroller.scrollTop = Number(sessionStorage.getItem(KEY));
+        } catch {
+        }
+        if (current) {
+          const view = scroller.getBoundingClientRect();
+          const link = current.getBoundingClientRect();
+          if (link.top < view.top || link.bottom > view.bottom) {
+            scroller.scrollTop += link.top - view.top - (view.height - link.height) / 2;
+          }
+        }
+      }
+      addEventListener("pagehide", () => {
+        try {
+          sessionStorage.setItem(KEY, String(scrollerOf(current ?? nav)?.scrollTop ?? 0));
+        } catch {
+        }
+      });
+    }
+  }
+
   // src/js/theme-store.js
   var STORAGE_KEY = "hemma-ui-theme";
   function readTheme() {
@@ -641,12 +678,13 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "1.1.0";
+  var version = "1.1.1";
   function init(root = document) {
     initTables(root);
     initPeriods(root);
     initCharts(root);
     initTheme(root);
+    initSidebar(root);
   }
   document.documentElement.classList.add("hm-js");
   if (document.readyState === "loading") {
