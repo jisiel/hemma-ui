@@ -6,7 +6,7 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 
 - Text contrast of at least 4.5:1 and control borders of at least 3:1, in both themes
 - A 3 pixel focus mark on everything that takes focus
-- Buttons and fields that are 48 pixels high. Chips and menu items are at least 40, and checkboxes have a larger touch area. A theme can make them larger with variables
+- Buttons, fields, chips and menu items that are at least 48 pixels high, and rows of the same height around checkboxes and switches. A theme can make them larger with variables
 - Keyboard use of menus, dialogs, the month picker and tables
 - Focus that moves into a dialog and back again
 - Less motion when the operating system asks for it

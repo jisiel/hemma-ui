@@ -20,24 +20,25 @@ IMPORTS = "".join(
     f'{{% from "hemma/{file}.html" import {names} %}}'
     for file, names in {
         "core": "icon, button, status_label, status_mark, dot, banner",
-        "forms": "csrf_field, field, input, textarea, select, checkbox, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
-        "figures": "page_answer, calculation, key_figures, progress, progress_row, overview_area",
+        "forms": "csrf_field, field, input, textarea, select, checkbox, switch, task, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
+        "figures": "overview_header, page_header, calculation, key_figures, progress, progress_row, tool_item",
         "navigation": "brand, nav, sidebar_toggle, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
     }.items()
 )
 
 PAGE = '{% extends "base.html" %}' + IMPORTS + """
-{% set section = "other" %}
+{% set section = "other" %}{% set hue = "clay" %}
 {% block title %}Everything{% endblock %}
+{% block header %}{% call overview_header("5 left", 2, "overdue", name, "2 overdue", button("Add", "plus", href="/"), "disc") %}{{ calculation([("Limit", 7), ("Left", 5)]) }}{% endcall %}{% endblock %}
 {% block content %}
-{% call page_answer(name, "5 left", "2 overdue", button("Add", "plus", href="/")) %}{{ calculation([("Limit", 7), ("Left", 5)]) }}{% endcall %}
+{{ page_header("Sort", text=name, back=("Home", "/")) }}
 {{ button("Go", "plus", href="/", icon_after="chevron-right") }}
-{{ status_label("Done", "positive", "check") }}{{ dot("blue") }}{{ status_mark("done") }}{{ status_mark() }}{{ status_mark("late") }}{{ status_label("Imported", None) }}
+{{ status_label("Done", "positive", "check") }}{{ dot("blue") }}{{ status_mark("done") }}{{ status_mark() }}{{ status_mark("late") }}{{ status_mark("started") }}{{ status_label("Imported", None) }}
 {{ banner("Saved", "All is well.", dismissible=True) }}
 {% call banner("Next", prominent=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
 {{ key_figures([("Left", 5)]) }}
 <ul>{{ progress_row("Heating", 5, 4, "1 over", "5 of 4", "green") }}{{ progress_row("Empty", 0, 0, "Nothing yet") }}</ul>
-<ul class="hm-overview">{{ overview_area("Meals", "clay", "Pasta", "Robin cooks", "/") }}{% call overview_area("Cleaning", "blue", "2 left", "1 overdue", "/", True) %}<p>Oven</p>{% endcall %}</ul>
+<ul class="hm-tool-list">{{ tool_item("Meals", "clay", "Pasta", "Robin cooks", "/") }}</ul>
 {{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
 {% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
 {{ pagination(1, 10, 21, next="/?page=2") }}
@@ -49,6 +50,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
   {{ textarea("note", "Note", optional=True) }}
   {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", ["C", "D"])], optional=True, attrs={"required": ""}) }}
   {{ checkbox("insured", "Insured", True, hint="Against theft") }}
+  {{ switch("remind", "Remind me", True) }}{{ task("done", 7, "Water the plants", True, hint=name) }}
   {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}{{ theme_setting("dark", "saved_theme") }}
   {{ file_upload("photo", "Photo", hint="At most 5 MB", accept="image/*", error="Too big") }}
 </form>
@@ -123,15 +125,20 @@ class MacroTest(unittest.TestCase):
         self.assertEqual(steps(9140, 9000), list(range(1, 11)) + ["over"])
         self.assertEqual(steps(1, 0), [])
 
-    def test_a_page_outside_the_navigation_marks_no_page_in_the_sidebar(self):
-        sidebar = self.client.get("/").text.split("</aside>")[0]
-        self.assertNotIn("aria-current", sidebar)
+    def test_a_page_outside_the_navigation_marks_no_page(self):
+        html = self.client.get("/").text
+        self.assertNotIn("aria-current", html.split("</aside>")[0])
+        self.assertNotIn("aria-current", html.split('class="hm-tab-bar"')[1].split("</nav>")[0])
 
     def test_a_separator_is_left_out_of_the_tab_bar(self):
         base = (HERE / "templates" / "base.html").read_text("utf-8")
         with self.app.test_request_context():
             page = self.app.jinja_env.from_string(base.replace('"home", home),\n]', '"home", home),\n  None,\n]')).render()
         self.assertEqual(page.count('class="hm-tab-bar__link"'), 1)
+
+    def test_the_hue_of_a_page_is_on_the_body(self):
+        self.assertIn('<body class="hm-body hm-hue-clay">', self.client.get("/").text)
+        self.assertNotIn("hm-hue-", self.client.get("/missing").text)
 
     def test_library_files_are_found(self):
         for tag, attrs in Elements(self.client.get("/").text).found:

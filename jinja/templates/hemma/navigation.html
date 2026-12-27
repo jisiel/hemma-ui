@@ -24,14 +24,12 @@
 </nav>
 {% endmacro %}
 
-{# A page that is not in the items marks the last one as current, which should be More.
-   A page without a section, such as an error page, marks none. #}
+{# A page that is not in the items marks none. #}
 {% macro tab_bar(items, current) %}
 <nav class="hm-tab-bar" aria-label="Main">
   <ul>
     {% for key, label, icon_name, href in items %}
-    {% set inside = loop.last and current and current not in items|map(attribute=0) %}
-    <li><a class="hm-tab-bar__link" href="{{ href }}" {% if key == current %}aria-current="page"{% elif inside %}aria-current="true"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span></a></li>
+    <li><a class="hm-tab-bar__link" href="{{ href }}" {% if key == current %}aria-current="page"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span></a></li>
     {% endfor %}
   </ul>
 </nav>

@@ -2,9 +2,9 @@
 
 Components in plain HTML, CSS and JavaScript for web apps that render their pages on the server, such as Flask apps with Jinja templates. There is no framework to adopt and nothing to install in the app. Pages keep working when JavaScript does not run.
 
-Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and can still look different.
+Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and the same two kinds of page, and each has a colour of its own.
 
-![Overview of the example app in the light theme](docs/overview-light.png)
+![Start page of the example app in the light theme](docs/overview-light.png)
 
 ## Use it in an app
 
@@ -43,7 +43,7 @@ Override the CSS variables in a stylesheet of the app. Do not edit the copied fi
 }
 ```
 
-Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. "Make a theme" in `GUIDE.md` lists what to change. The page "Colours and tokens" in the catalogue shows a theme with large controls and every variable.
+Colours, typefaces, text sizes, spacing and the size of controls are all variables, so a tool can have colours and sizes of its own without new components. "Make a theme" in `GUIDE.md` lists what to change. The page "Colours and tokens" in the catalogue shows a theme with large controls and every variable.
 
 A component that only one tool needs belongs in that tool. Move it to Hemma UI when a second one needs it.
 

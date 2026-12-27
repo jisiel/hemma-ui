@@ -1,22 +1,31 @@
 {% from "hemma/core.html" import icon, dot %}
 
-{# The answer of the page, as its heading. With a call block, how it was calculated. #}
-{% macro page_answer(label, answer, detail="", action="") %}
-<div class="hm-stack">
-  <header class="hm-page-header">
-    <div class="hm-page-header__text">
-      <h1 class="hm-key-figure hm-key-figure--hero"><span class="hm-key-figure__label">{{ label }}</span> <span class="hm-key-figure__value">{{ answer }}</span></h1>
-      {% if detail %}<p>{{ detail }}</p>{% endif %}
-    </div>
+{# Opens a page to understand at a glance. The fact stands in the disc: at most five characters, and three words
+   below it. With a call block, what explains the answer. disc_id is for a donut that is drawn in the disc. #}
+{% macro overview_header(title, fact, fact_label, label="", text="", action="", disc_id=None) %}
+<header class="hm-page-header hm-page-header--overview">
+  <div class="hm-page-header__text">
+    <h1 class="hm-title">{% if label %}<span class="hm-title__label">{{ label }}</span> {% endif %}{{ title }}</h1>
+    {% if text %}<p>{{ text }}</p>{% endif %}
+  </div>
+  <p class="hm-disc {{ 'hm-disc--chart' if disc_id }}" {{ {"id": disc_id}|xmlattr }}><span class="hm-disc__fact">{{ fact }}</span> <span class="hm-disc__label">{{ fact_label }}</span></p>
+  <div class="hm-page-header__lead">
     {% if action %}<div class="hm-page-header__actions">{{ action }}</div>{% endif %}
-  </header>
-  {% if caller %}
-  <details class="hm-disclosure">
-    <summary>How it is calculated {{ icon("chevron-down", "hm-icon--small") }}</summary>
-    {{ caller() }}
-  </details>
-  {% endif %}
-</div>
+    {% if caller %}{{ caller() }}{% endif %}
+  </div>
+</header>
+{% endmacro %}
+
+{# Opens a page to get something done on. back is the (label, address) of the page above it. #}
+{% macro page_header(title, label="", text="", action="", back=None) %}
+<header class="hm-page-header">
+  <div class="hm-page-header__text">
+    {% if back %}<a class="hm-page-header__back" href="{{ back[1] }}">{{ icon("chevron-left") }}{{ back[0] }}</a>{% endif %}
+    <h1 class="hm-title">{% if label %}<span class="hm-title__label">{{ label }}</span> {% endif %}{{ title }}</h1>
+    {% if text %}<p>{{ text }}</p>{% endif %}
+  </div>
+  {% if action %}<div class="hm-page-header__actions">{{ action }}</div>{% endif %}
+</header>
 {% endmacro %}
 
 {# Lines of (label, amount). The last one is the result. #}
@@ -52,19 +61,11 @@
 </li>
 {% endmacro %}
 
-{# One area of an overview. A link to the tool, or with a call block an area that opens in place. #}
-{% macro overview_area(name, hue, fact, detail, href, waits=False) %}
-<li class="hm-overview__area hm-hue-{{ hue }}">
-  {% if caller %}<details><summary class="hm-overview__summary">{% else %}<div class="hm-overview__summary">{% endif %}
-    {% set hidden %}<span class="hm-visually-hidden">, {{ "something" if waits else "nothing" }} waits</span>{% endset %}
-    {% if caller %}<span class="hm-overview__name">{{ dot(hue, not waits) }}{{ name }}{{ hidden }}</span>
-    {% else %}<h2 class="hm-overview__name">{{ dot(hue, not waits) }}<a href="{{ href }}">{{ name }}{{ hidden }}</a></h2>{% endif %}
-    <span class="hm-overview__fact">{{ fact }}</span>
-    <span class="hm-overview__detail">{{ detail }}{% if caller %} {{ icon("chevron-down", "hm-icon--small") }}{% endif %}</span>
-  {% if caller %}</summary>
-  <div class="hm-overview__more">
-    {{ caller() }}
-    <a class="hm-link hm-link--action" href="{{ href }}">Show {{ name|lower }} {{ icon("arrow-right", "hm-icon--small") }}</a>
-  </div></details>{% else %}</div>{% endif %}
-</li>
+{# One tool on the start page, with one fact about how it is going. It goes inside hm-tool-list. #}
+{% macro tool_item(name, hue, fact, detail, href) %}
+<li><a href="{{ href }}">
+  <span class="hm-tool-list__name">{{ dot(hue) }}{{ name }}</span>
+  <span class="hm-tool-list__fact">{{ fact }}</span>
+  <span class="hm-tool-list__detail">{{ detail }}</span>
+</a></li>
 {% endmacro %}

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, appNames, pages as names } from "./helpers.mjs";
 
-const pages = [...names, "frames/filter-bar-on-a-small-screen", "frames/app-layout-overview-page", "frames/app-layout-board", "frames/theming-theme-with-large-controls", "frames/theming-compact-theme", ...appNames.map((name) => `app/${name}`)];
+const pages = [...names, "frames/filter-bar-on-a-small-screen", "frames/app-layout-start-page", "frames/page-header-overview", "frames/page-header-working-page", "frames/disc-disc-with-a-donut", "frames/tool-list-start-page", "frames/app-layout-board", "frames/theming-theme-with-large-controls", "frames/theming-compact-theme", ...appNames.map((name) => `app/${name}`)];
 
 const WIDTHS = [320, 390, 768, 1024, 1440];
 

@@ -986,11 +986,11 @@ The classes `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` and `
 
 ```html
 <div class="hm-inline">
-  <span class="hm-inline"><span class="hm-dot hm-hue-clay"></span> Meals</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-green"></span> Meals</span>
   <span class="hm-inline"><span class="hm-dot hm-hue-violet"></span> Activities</span>
   <span class="hm-inline"><span class="hm-dot hm-hue-blue"></span> Cleaning</span>
   <span class="hm-inline"><span class="hm-dot hm-hue-teal"></span> Shopping</span>
-  <span class="hm-inline"><span class="hm-dot hm-dot--hollow hm-hue-green"></span> Budget</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-clay"></span> Budget</span>
 </div>
 ```
 

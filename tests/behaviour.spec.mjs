@@ -156,7 +156,7 @@ test("month picker passes months without data and stays on screen", async ({ pag
 
 test("focused controls are not covered by the tab bar", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 700 });
-  await page.goto("/frames/app-layout-overview-page.html");
+  await page.goto("/frames/app-layout-start-page.html");
   await page.evaluate(() => {
     for (let index = 0; index < 30; index += 1) {
       const button = document.createElement("button");
@@ -244,7 +244,7 @@ test("theme choice is kept on the next page", async ({ page }) => {
   await expect(page.locator('.hm-sidebar input[value="dark"]')).toBeChecked();
   await page.goto("/button.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(23, 27, 26)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(38, 33, 32)");
 });
 
 test("app overrides win whatever the stylesheet order", async ({ page }) => {
@@ -356,7 +356,7 @@ test("a long option does not make a select taller", async ({ page }) => {
 });
 
 test("four key figures fit at every width", async ({ page }) => {
-  await page.goto("/frames/app-layout-overview-page.html");
+  await page.goto("/frames/app-layout-start-page.html");
   await page.locator("main").evaluate((main) => {
     const figure = '<div class="hm-key-figure"><span class="hm-key-figure__label">Photographed</span><span class="hm-key-figure__value">26 of 41</span></div>';
     main.innerHTML = `<div class="hm-key-figures">${figure.repeat(4)}</div>`;
@@ -380,11 +380,11 @@ test("actions for selected items stay in sight", async ({ page }) => {
   await expect(list.getByRole("button")).toBeInViewport({ ratio: 1 });
 });
 
-test("the main figure and a description list stay inside the page at 320 px", async ({ page }) => {
+test("a long answer, its disc and a description list stay inside the page at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/key-figure.html");
+  await page.goto("/frames/page-header-overview.html");
   const spill = (element) => element.evaluate((node) => node.scrollWidth - node.clientWidth);
-  expect(await spill(page.locator(".hm-key-figure--hero"))).toBeLessThanOrEqual(0);
+  expect(await spill(page.locator("h1"))).toBeLessThanOrEqual(0);
   await page.goto("/description-list.html");
   for (const term of await page.locator(".hm-description-list dt").all()) expect(await spill(term)).toBeLessThanOrEqual(0);
 });
@@ -431,7 +431,7 @@ test("the arrow of a list row stays beside the text at 320 px", async ({ page })
 
 test("a wide page fills the paper when it is printed", async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 800 });
-  await page.goto("/frames/app-layout-overview-page.html");
+  await page.goto("/frames/app-layout-start-page.html");
   await page.emulateMedia({ media: "print" });
   expect((await page.locator("main").boundingBox()).width).toBeGreaterThan(900);
 });
@@ -454,4 +454,27 @@ test("paper is light in the dark theme", async ({ page }) => {
   expect(await colour()).not.toBe(light);
   await page.emulateMedia({ media: "print" });
   expect(await colour()).toBe(light);
+});
+
+test("a ticked task moves to what is done and back, and keeps focus", async ({ page }) => {
+  await page.goto("/checkbox.html");
+  const example = page.locator("main [data-hm-tasks]").first();
+  const box = example.getByLabel("Clean the oven");
+  const done = example.locator("[data-hm-tasks-done]");
+  await box.focus();
+  await page.keyboard.press("Space");
+  await expect(done.getByLabel("Clean the oven")).toBeFocused();
+  await expect(done.getByLabel("Clean the oven")).toBeChecked();
+  await page.keyboard.press("Space");
+  await expect(example.locator("#tasks-left").getByLabel("Clean the oven")).toBeFocused();
+  await example.getByLabel("Water the plants").uncheck();
+  await expect(example.locator("#tasks-left").getByLabel("Water the plants")).toBeVisible();
+  await expect(done).toBeHidden();
+});
+
+test("a donut is drawn in the disc of the page", async ({ page }) => {
+  await page.goto("/frames/disc-disc-with-a-donut.html");
+  await expect(page.locator(".hm-disc svg .hm-chart__mark")).toHaveCount(4);
+  await expect(page.locator(".hm-disc__fact")).toHaveText("1 040");
+  await expect(page.locator("figure svg")).toHaveCount(0);
 });

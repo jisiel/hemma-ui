@@ -18,9 +18,9 @@
 <span class="hm-status-label {{ 'hm-tone-' ~ tone if tone }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
 {%- endmacro %}
 
-{# state is "done", "late" or nothing. The word stands beside the mark. #}
+{# state is "done", "started", "late" or nothing. The word stands beside the mark. #}
 {% macro status_mark(state="") -%}
-<span class="hm-status-mark {{ 'hm-status-mark--' ~ state if state }}">{% if state %}{{ icon("check" if state == "done" else "exclamation") }}{% endif %}</span>
+<span class="hm-status-mark {{ 'hm-status-mark--' ~ state if state }}">{% if state in ("done", "late") %}{{ icon("check" if state == "done" else "exclamation") }}{% endif %}</span>
 {%- endmacro %}
 
 {# The hue says which area something belongs to. The name of the area stands beside the dot. #}
