@@ -1,0 +1,24 @@
+<!--
+title: Introduction
+group: Start
+summary: HTML, CSS and JavaScript components for apps that render their pages on the server.
+order: 1
+-->
+<p>The app writes the HTML with its own templates. The library adds the look, and script only where a behaviour needs it. This catalogue is the shared reference: every component is shown live with the HTML that produces it.</p>
+<h2>Include the library</h2>
+<p>Copy <code>dist/</code> to <code>static/vendor/hemma-ui/</code> in the app and add these lines to the head of the page. Nothing is loaded from another server.</p>
+<pre tabindex="0" aria-label="HTML for the page head"><code>&lt;link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css"&gt;
+&lt;script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"&gt;&lt;/script&gt;
+&lt;script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer&gt;&lt;/script&gt;</code></pre>
+<p>Set <code>class="hm-body"</code> on the body element. The theme script is optional and only needed when people can choose a theme. It has no <code>defer</code>, so a saved theme applies before the page is painted.</p>
+<h2>Conventions</h2>
+<ul>
+<li>Classes start with <code>hm-</code>. Elements without such a class are left alone, so the library can be added to an existing page step by step.</li>
+<li>Behaviour is switched on with attributes that start with <code>data-hm-</code>. All texts come from the HTML, so they can be in any language.</li>
+<li>State is expressed in HTML: <code>disabled</code>, <code>aria-invalid</code>, <code>aria-current</code>, <code>aria-busy</code>.</li>
+<li>No component needs inline styles or inline scripts. A content security policy of <code>'self'</code> is enough.</li>
+</ul>
+<h2>Without JavaScript</h2>
+<p>Links, forms, menus, expandable cards, the month picker and progress bars work as plain HTML. Dialog openers are links to a page that does the same job. Charts are shown as tables. Give a control that is useless without script the class <code>hm-js-only</code>.</p>
+<h2>HTML added after load</h2>
+<p>Most behaviour works at once for added HTML. Call <code>Hemma.init(element)</code> when the HTML contains a sortable table, row selection, a month picker, a chart or theme controls.</p>

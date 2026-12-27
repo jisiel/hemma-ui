@@ -1,0 +1,34 @@
+<!--
+title: Colours and tokens
+group: Foundations
+summary: CSS variables that decide colours, type, spacing and shape in both themes.
+order: 10
+-->
+<p>Override variables in a stylesheet of the app. The order of the stylesheets does not matter. Colours use <code>light-dark()</code>, where the first value is for the light theme and the second for the dark one.</p>
+<pre tabindex="0" aria-label="CSS for overriding variables"><code>:root {
+  --hm-color-primary: light-dark(#9ec5e8, #7fb0da);
+  --hm-radius-control: 0.5rem;
+}</code></pre>
+<p>Check the contrast after changing a colour: 4.5:1 for text and 3:1 for control borders and focus marks.</p>
+<h2>Themes</h2>
+<p>The theme follows the operating system. Set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on the html element to fix it, or let people choose with the control below. The choice is saved in the browser.</p>
+<!-- example: Theme control -->
+<fieldset class="hm-segmented hm-js-only">
+  <legend class="hm-visually-hidden">Theme</legend>
+  <label class="hm-segmented__item"><input type="radio" name="theme-example" value="light" data-hm-theme>{{icon sun}} Light</label>
+  <label class="hm-segmented__item"><input type="radio" name="theme-example" value="dark" data-hm-theme>{{icon moon}} Dark</label>
+  <label class="hm-segmented__item"><input type="radio" name="theme-example" value="system" data-hm-theme>System</label>
+</fieldset>
+<!-- /example -->
+<h2>Colours</h2>
+<ul class="cat-swatches">
+{{colours}}
+</ul>
+<h2>Spacing</h2>
+<div class="cat-spaces">
+{{spaces}}
+</div>
+<h2>All variables</h2>
+<div class="cat-table-scroll" tabindex="0" role="region" aria-label="All variables"><table class="cat-reference"><thead><tr><th scope="col">Variable</th><th scope="col">Default</th></tr></thead><tbody>
+{{tokens}}
+</tbody></table></div>
