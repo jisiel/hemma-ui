@@ -19,6 +19,7 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Step list | – | – | Not called a stepper. In the guidelines from Apple a stepper changes a number up and down. |
 | Error summary | – | – | Neither has this component. The name comes from the GOV.UK Design System. |
 | File upload | – | – | Neither has this component. It is the file input of HTML. |
+| Theme setting | – | – | Both describe dark mode, but not as a component. It is a segmented control. |
 | Card | Box | Card | Card is the common name on the web. |
 | Key figure | – | – | Neither has this component. It is placed in a card. |
 | Status label | Label | – | Not called a badge. For both, a badge is a count or a dot on something else. The word status keeps it apart from the label of a field. |

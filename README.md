@@ -43,7 +43,7 @@ Override the CSS variables in a stylesheet of the app. Do not edit the copied fi
 }
 ```
 
-Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. The page "Colours and tokens" in the catalogue lists what to change for a new theme, shows one with large controls and has every variable.
+Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. "Make a theme" in `GUIDE.md` lists what to change. The page "Colours and tokens" in the catalogue shows a theme with large controls and every variable.
 
 A component that only one tool needs belongs in that tool. Move it to the library when a second one needs it.
 

@@ -35,3 +35,15 @@ order: 51
   </li>
 </ul>
 <!-- /example -->
+<!-- example: Items with an action -->
+<ul class="hm-list">
+  <li class="hm-list-item">
+    <form class="hm-list-item__row" method="post" action="/tasks/2/done">
+      <span class="hm-icon-tile hm-icon-tile--round hm-tone-positive">{{icon sprout}}</span>
+      <span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span>
+      <button class="hm-button hm-button--secondary" type="submit">{{icon check}} Done<span class="hm-visually-hidden">, Water the plants</span></button>
+    </form>
+  </li>
+</ul>
+<!-- /example -->
+<p>The row is a form with one button. The hidden text names the item, so that the buttons can be told apart.</p>
