@@ -1,0 +1,127 @@
+/*
+ * Design tokens. This is the public theming interface: apps override any of
+ * these on :root in a stylesheet of their own. The :where() selector keeps the
+ * specificity at zero so an override wins regardless of load order.
+ * Colours use light-dark(), so one declaration covers both themes.
+ */
+:where(:root) {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --hm-color-bg: light-dark(#f7f4ec, #171b1a);
+  --hm-color-surface: light-dark(#fffdfa, #222927);
+  --hm-color-surface-raised: light-dark(#efe9dd, #2c3532);
+  --hm-color-surface-hover: light-dark(#f6f0e4, #29322f);
+  --hm-color-sidebar: light-dark(#f4ede3, #1b211f);
+  --hm-color-border: light-dark(#ddd6c9, #3a4441);
+  --hm-color-control-border: light-dark(#8c8577, #7f8a84);
+
+  /* Text */
+  --hm-color-text: light-dark(#252d28, #f4f1e7);
+  --hm-color-text-muted: light-dark(#545e57, #b9c1b8);
+  --hm-color-text-disabled: light-dark(#7d7a70, #8b938d);
+  --hm-color-heading: light-dark(#17382b, #f4f1e7);
+  --hm-color-link: light-dark(#1f4f80, #a7c9ef);
+
+  /* Actions */
+  --hm-color-primary: light-dark(#edbb56, #ddaf57);
+  --hm-color-primary-hover: light-dark(#e2ab3f, #e8bf70);
+  --hm-color-primary-active: light-dark(#8b5d0c, #a87a28);
+  --hm-color-on-primary: light-dark(#252d28, #1d211f);
+  --hm-color-on-primary-active: light-dark(#ffffff, #171b1a);
+  --hm-color-brand: light-dark(#174a33, #2a6547);
+  --hm-color-on-brand: #ffffff;
+  --hm-color-danger: light-dark(#a3413d, #a3413d);
+  --hm-color-danger-hover: light-dark(#8d3431, #b54c47);
+  --hm-color-on-danger: #ffffff;
+  --hm-color-disabled: light-dark(#e9e1d3, #2f3735);
+  --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
+
+  /* Meaning: a foreground, a tint for the background and a solid for bars */
+  --hm-color-positive: light-dark(#276548, #8fcbab);
+  --hm-color-positive-tint: light-dark(#dde8d3, #23402f);
+  --hm-color-positive-solid: light-dark(#3f8a4c, #7cc58d);
+  --hm-color-negative: light-dark(#a3413d, #f4aba1);
+  --hm-color-negative-tint: light-dark(#f9ddd6, #4a2b29);
+  --hm-color-negative-solid: light-dark(#a3413d, #ee8b7f);
+  --hm-color-info: light-dark(#345e88, #a7c9ef);
+  --hm-color-info-tint: light-dark(#dce6f0, #26394d);
+  --hm-color-info-solid: light-dark(#3a78b0, #86b7e8);
+  --hm-color-accent: light-dark(#7d530a, #ecc87f);
+  --hm-color-accent-tint: light-dark(#fbe7bd, #453717);
+  --hm-color-accent-solid: light-dark(#d49a2a, #ddaf57);
+  --hm-color-violet: light-dark(#6a3f86, #d6b8ec);
+  --hm-color-violet-tint: light-dark(#ecdcf3, #3d2e4b);
+  --hm-color-violet-solid: light-dark(#8d5fab, #bd97da);
+  --hm-color-neutral: light-dark(#545e57, #b9c1b8);
+  --hm-color-neutral-tint: light-dark(#e9e4d9, #333c39);
+  --hm-color-neutral-solid: light-dark(#8f8b80, #939c95);
+  --hm-color-track: light-dark(#ddd8ce, #434d49);
+  --hm-color-backdrop: rgb(20 28 24 / 55%);
+
+  /* Chart fills, kept apart in lightness so that they work without hue */
+  --hm-chart-positive: light-dark(#126a43, #2a7f52);
+  --hm-chart-negative: light-dark(#d9705c, #e27c6c);
+  --hm-chart-info: light-dark(#2f6fa8, #4a8ccc);
+  --hm-chart-accent: light-dark(#c08415, #c48f30);
+  --hm-chart-violet: light-dark(#8d5fab, #a573c9);
+  --hm-chart-neutral: light-dark(#8f8b80, #939c95);
+
+  /* Typography */
+  --hm-font-family: "Hemma Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hm-font-size-page-title: 1.875rem;
+  --hm-font-size-section-title: 1.5rem;
+  --hm-font-size-card-title: 1.125rem;
+  --hm-font-size-body: 1rem;
+  --hm-font-size-small: 0.875rem;
+  --hm-font-size-caption: 0.8125rem;
+  --hm-font-size-amount: 2rem;
+  --hm-line-height: 1.5;
+  --hm-line-height-tight: 1.25;
+  --hm-font-weight-regular: 400;
+  --hm-font-weight-medium: 500;
+  --hm-font-weight-semibold: 600;
+
+  /* Spacing */
+  --hm-space-1: 0.25rem;
+  --hm-space-2: 0.5rem;
+  --hm-space-3: 0.75rem;
+  --hm-space-4: 1rem;
+  --hm-space-6: 1.5rem;
+  --hm-space-8: 2rem;
+  --hm-space-12: 3rem;
+  --hm-space-16: 4rem;
+
+  /* Shape */
+  --hm-radius-control: 0.75rem;
+  --hm-radius-card: 1.125rem;
+  --hm-radius-tag: 0.5rem;
+  --hm-radius-pill: 999px;
+  --hm-shadow-card: 0 1px 2px light-dark(rgb(74 60 34 / 8%), rgb(0 0 0 / 25%));
+  --hm-shadow-popup: 0 8px 24px light-dark(rgb(74 60 34 / 20%), rgb(0 0 0 / 50%));
+
+  /* Sizes */
+  --hm-control-height: 3rem;
+  --hm-control-padding: 1rem;
+  --hm-row-height: 3.5rem;
+  --hm-icon-size: 1.25rem;
+  --hm-sidebar-width: 14rem;
+  --hm-content-width: 90rem;
+  --hm-focus-width: 3px;
+  --hm-focus-offset: 3px;
+  --hm-duration: 120ms;
+}
+
+:where(:root[data-theme="light"]) {
+  color-scheme: light;
+}
+
+:where(:root[data-theme="dark"]) {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root) {
+    --hm-duration: 0ms;
+  }
+}
