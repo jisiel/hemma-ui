@@ -1,6 +1,7 @@
 .hm-card {
+  --hm-card-padding: var(--hm-space-6);
   min-width: 0;
-  padding: var(--hm-card-padding, var(--hm-space-6));
+  padding: var(--hm-card-padding);
   border: 1px solid var(--hm-color-border);
   border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
@@ -87,7 +88,7 @@
     font-size: 1.125rem;
   }
 
-  .hm-stat > .hm-icon-tile {
+  .hm-stat > .hm-icon-tile:not(.hm-icon-tile--large) {
     width: 2rem;
     height: 2rem;
   }
