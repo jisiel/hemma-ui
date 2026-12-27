@@ -132,16 +132,9 @@
   background: var(--hm-color-positive);
 }
 
-/* The clock has a ring of its own. */
+/* The icon has a ring of its own, so it fills the mark. */
 .hm-status-mark--started {
   border: 0;
-}
-
-.hm-status-mark.hm-status-mark--started .hm-icon {
-  width: 100%;
-  height: 100%;
-  color: var(--hm-color-positive);
-  stroke-width: 2;
 }
 
 .hm-status-mark--late {
@@ -158,6 +151,13 @@
   width: 0.875rem;
   height: 0.875rem;
   color: var(--hm-color-bg);
+}
+
+.hm-status-mark.hm-status-mark--started .hm-icon {
+  width: 100%;
+  height: 100%;
+  color: var(--hm-color-positive);
+  stroke-width: 2;
 }
 
 .hm-avatar {
