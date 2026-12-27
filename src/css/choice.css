@@ -85,7 +85,7 @@
   background: var(--hm-color-surface-raised);
 }
 
-/* Pick one from a list, for example a category. */
+/* Pick one from a list, for example a room. */
 .hm-option-list {
   margin: 0;
   padding: 0;

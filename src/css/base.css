@@ -96,23 +96,23 @@
   height: 2rem;
 }
 
-.hm-amount {
+.hm-number {
   font-variant-numeric: tabular-nums;
   font-weight: var(--hm-font-weight-semibold);
   white-space: nowrap;
 }
 
-.hm-amount--large {
-  font-size: var(--hm-font-size-amount);
+.hm-number--large {
+  font-size: var(--hm-font-size-figure);
   line-height: var(--hm-line-height-tight);
   letter-spacing: -0.015em;
 }
 
-.hm-amount--positive {
+.hm-number--positive {
   color: var(--hm-color-positive);
 }
 
-.hm-amount--negative {
+.hm-number--negative {
   color: var(--hm-color-negative);
 }
 

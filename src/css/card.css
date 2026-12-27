@@ -99,7 +99,7 @@
   }
 
   .hm-stat--hero .hm-stat__value {
-    font-size: var(--hm-font-size-amount);
+    font-size: var(--hm-font-size-figure);
   }
 }
 

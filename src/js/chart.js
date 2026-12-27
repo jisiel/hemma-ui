@@ -156,7 +156,7 @@ function drawDonut(table, figure) {
       html("span", `hm-chart__swatch ${toneClass(row)}`),
       html("span", "hm-chart__legend-label", label),
       html("span", "hm-text--muted", total ? percent.format(value / total) : "–"),
-      html("span", "hm-amount", text),
+      html("span", "hm-number", text),
     ),
   );
   return [chart, html("ul", "hm-chart__legend", ...legend)];

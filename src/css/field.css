@@ -102,7 +102,7 @@ legend.hm-field__label {
   background-color: var(--hm-color-surface-raised);
 }
 
-.hm-input--amount {
+.hm-input--number {
   font-variant-numeric: tabular-nums;
 }
 

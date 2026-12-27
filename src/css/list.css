@@ -114,8 +114,8 @@ details.hm-list-card[open] .hm-list-card__row > .hm-icon:last-child {
   font-size: var(--hm-font-size-small);
 }
 
-/* A saving goal: icon, name, amounts and a progress bar. */
-.hm-goal {
+/* Progress on a card: icon, name, figures and a progress bar. */
+.hm-progress-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -129,24 +129,24 @@ details.hm-list-card[open] .hm-list-card__row > .hm-icon:last-child {
   text-decoration: none;
 }
 
-a.hm-goal:hover {
+a.hm-progress-card:hover {
   background: var(--hm-color-surface-hover);
 }
 
-.hm-goal__body {
+.hm-progress-card__body {
   display: grid;
   gap: var(--hm-space-1);
 }
 
-.hm-goal__title {
+.hm-progress-card__title {
   font-weight: var(--hm-font-weight-semibold);
 }
 
-.hm-goal__figures > :last-child {
+.hm-progress-card__figures > :last-child {
   white-space: nowrap;
 }
 
-.hm-goal__figures {
+.hm-progress-card__figures {
   display: flex;
   justify-content: space-between;
   gap: var(--hm-space-3);
