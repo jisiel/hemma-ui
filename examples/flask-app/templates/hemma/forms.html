@@ -1,0 +1,98 @@
+{% from "hemma/core.html" import icon, button %}
+
+{% macro csrf_field() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}
+
+{# The attributes that connect a control to its hint and its error message. #}
+{% macro described(name, hint, error) -%}
+{% set ids = ([name ~ "-hint"] if hint else []) + ([name ~ "-error"] if error else []) %}
+{{ {"aria-describedby": ids|join(" ") or None, "aria-invalid": "true" if error else None}|xmlattr }}
+{%- endmacro %}
+
+{% macro label_text(label, optional) -%}
+{{ label }}{% if optional %} <span class="hm-field__optional">(optional)</span>{% endif %}
+{%- endmacro %}
+
+{% macro messages(name, hint, error) %}
+{% if hint %}<p class="hm-field__hint" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+{% if error %}<p class="hm-field__error" id="{{ name }}-error">{{ icon("error") }}<span>{{ error }}</span></p>{% endif %}
+{% endmacro %}
+
+{# Call it with the control as the content. #}
+{% macro field(name, label, hint=None, error=None, optional=False) %}
+<div class="hm-field">
+  <label class="hm-field__label" for="{{ name }}">{{ label_text(label, optional) }}</label>
+  {{ caller() }}
+  {{ messages(name, hint, error) }}
+</div>
+{% endmacro %}
+
+{% macro input(name, label, value="", hint=None, error=None, optional=False, suffix=None, class="", attrs={}) %}
+{% call field(name, label, hint, error, optional) %}
+<span class="hm-input-group">
+  <input class="hm-input {{ class }}" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ described(name, hint, error) }} {{ attrs|xmlattr }}>
+  {% if suffix %}<span class="hm-input-group__suffix" aria-hidden="true">{{ suffix }}</span>{% endif %}
+</span>
+{% endcall %}
+{% endmacro %}
+
+{% macro textarea(name, label, value="", hint=None, error=None, optional=False, attrs={}) %}
+{% call field(name, label, hint, error, optional) %}
+<textarea class="hm-textarea" id="{{ name }}" name="{{ name }}" {{ described(name, hint, error) }} {{ attrs|xmlattr }}>
+{{ value }}</textarea>
+{% endcall %}
+{% endmacro %}
+
+{# Options are (value, text) pairs. Groups are (label, options) pairs. #}
+{% macro select(name, label, value="", options=[], groups=[], hint=None, error=None) %}
+{% call field(name, label, hint, error) %}
+<span class="hm-select-wrap">
+  <select class="hm-select" id="{{ name }}" name="{{ name }}" {{ described(name, hint, error) }}>
+    {% for key, text in options %}<option value="{{ key }}" {{ "selected" if key == value }}>{{ text }}</option>{% endfor %}
+    {% for group, items in groups %}
+    <optgroup label="{{ group }}">
+      {% for key, text in items %}<option value="{{ key }}" {{ "selected" if key == value }}>{{ text }}</option>{% endfor %}
+    </optgroup>
+    {% endfor %}
+  </select>
+</span>
+{% endcall %}
+{% endmacro %}
+
+{# Radio buttons drawn as one segmented control. #}
+{% macro segmented_radios(name, label, options, value=None, error=None, class="", attrs={}) %}
+<fieldset class="hm-field {{ class }}" id="{{ name }}" {{ described(name, None, error) }}>
+  <legend class="hm-field__label">{{ label }}</legend>
+  <div class="hm-segmented hm-segmented--block">
+    {% for key, text in options %}
+    <label class="hm-segmented__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ "checked" if key == value }} {{ attrs|xmlattr }}>{{ text }}</label>
+    {% endfor %}
+  </div>
+  {{ messages(name, None, error) }}
+</fieldset>
+{% endmacro %}
+
+{% macro error_summary(errors) %}
+<div class="hm-error-summary" role="alert" tabindex="-1" autofocus>
+  <h2 class="hm-card-title">Check the form</h2>
+  <ul>
+    {% for name, message in errors.items() %}<li><a href="#{{ name }}">{{ message }}</a></li>{% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{# One dialog for the page. Whatever opens it sets the name and the form action. #}
+{% macro confirm_dialog(id, title, text, confirm) %}
+<dialog class="hm-dialog" id="{{ id }}" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-text">
+  <form class="hm-dialog__content" method="post" data-hm-dialog-form data-hm-submit-once>
+    {{ csrf_field() }}
+    <h2 class="hm-card-title" id="{{ id }}-title">{{ title }}</h2>
+    <p id="{{ id }}-text"><strong data-hm-slot="name"></strong> {{ text }}</p>
+    <div class="hm-action-bar">
+      {{ button("Cancel", variant="secondary", type="button", attrs={"data-hm-dialog-close": "", "autofocus": ""}) }}
+      {{ button(confirm, "trash", "danger-solid") }}
+    </div>
+  </form>
+</dialog>
+{% endmacro %}

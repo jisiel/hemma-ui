@@ -1,0 +1,102 @@
+{% from "hemma/core.html" import icon %}
+
+{% macro brand(href) -%}
+<a class="hm-brand" href="{{ href }}"><img src="{{ hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">Hemma</a>
+{%- endmacro %}
+
+{# Items are (key, label, icon, address). None draws a separator. #}
+{% macro nav(items, current) %}
+<nav aria-label="Main">
+  <ul class="hm-nav">
+    {% for item in items %}
+    {% if item %}
+    <li><a class="hm-nav__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% endif %}>{{ icon(item[2]) }}{{ item[1] }}</a></li>
+    {% else %}
+    <li class="hm-nav__separator" aria-hidden="true"></li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endmacro %}
+
+{# Pages without a link of their own mark the last one, More, as current. #}
+{% macro bottom_nav(items, current) %}
+<nav class="hm-bottom-nav" aria-label="Main">
+  <ul>
+    {% for key, label, icon_name, href in items %}
+    {% set inside = loop.last and current not in items|map(attribute=0) %}
+    <li><a class="hm-bottom-nav__link" href="{{ href }}" {% if key == current %}aria-current="page"{% elif inside %}aria-current="true"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endmacro %}
+
+{# Months are "2026-12" strings in order, all from one year. #}
+{% macro period_picker(months, current, endpoint) %}
+{% set position = months.index(current) %}
+{% set year = current[:4] %}
+<nav class="hm-period" aria-label="Month">
+  {{ period_step(months[position - 1] if position else None, endpoint, "Previous month", "chevron-left") }}
+  <details class="hm-menu">
+    <summary class="hm-period__trigger">{{ icon("calendar") }}{{ current|month_name }}{{ icon("chevron-down", "hm-icon--small") }}</summary>
+    <div class="hm-menu__panel hm-menu__panel--start hm-period__panel">
+      <div class="hm-period__year">
+        <div class="hm-period__year-header"><span>{{ year }}</span></div>
+        <ul class="hm-period__months">
+          {% for number in range(1, 13) %}
+          {% set month = "%s-%02d"|format(year, number) %}
+          {% set name = month|month_name %}
+          <li>
+            {% if month in months %}
+            <a class="hm-period__month" href="{{ url_for(endpoint, month=month) }}" aria-label="{{ name }}" {% if month == current %}aria-current="true"{% endif %}>{{ name[:3] }}</a>
+            {% else %}
+            <a class="hm-period__month" role="link" aria-disabled="true" aria-label="{{ name }}">{{ name[:3] }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </details>
+  {{ period_step(months[position + 1] if position + 1 < months|length else None, endpoint, "Next month", "chevron-right") }}
+</nav>
+{% endmacro %}
+
+{% macro period_step(month, endpoint, label, icon_name) -%}
+<a class="hm-period__step" {% if month %}href="{{ url_for(endpoint, month=month) }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></a>
+{%- endmacro %}
+
+{# Call it with the items as the content. #}
+{% macro menu(label, outlined=False) %}
+<details class="hm-menu">
+  <summary class="hm-menu__trigger {{ 'hm-menu__trigger--outlined' if outlined }}">{{ icon("more") }}<span class="hm-visually-hidden">{{ label }}</span></summary>
+  <ul class="hm-menu__panel">{{ caller() }}</ul>
+</details>
+{% endmacro %}
+
+{% macro menu_link(label, icon_name, href, danger=False, attrs={}) -%}
+<li><a class="hm-menu__item {{ 'hm-menu__item--danger' if danger }}" href="{{ href }}" {{ attrs|xmlattr }}>{{ icon(icon_name) }}{{ label }}</a></li>
+{%- endmacro %}
+
+{% macro pagination(first, last, total, previous=None, next=None) %}
+<nav class="hm-pagination" aria-label="Pages">
+  <span>{{ first }}–{{ last }} of {{ total }}</span>
+  <span class="hm-pagination__buttons">
+    {{ page_step(previous, "Previous page", "chevron-left") }}
+    {{ page_step(next, "Next page", "chevron-right") }}
+  </span>
+</nav>
+{% endmacro %}
+
+{% macro page_step(href, label, icon_name) -%}
+<a {% if href %}href="{{ href }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></a>
+{%- endmacro %}
+
+{# A heading that the server sorts by. #}
+{% macro sort_heading(key, label, sort, direction, list_url, class="") %}
+{% set active = key == sort %}
+{% set other = "asc" if active and direction == "desc" or not active and key != "date" else "desc" %}
+<th scope="col" class="{{ class }}" {% if active %}aria-sort="{{ direction }}ending"{% endif %}>
+  <a class="hm-table__sort" href="{{ list_url(sort=key, direction=other) }}">{{ label }}</a>
+</th>
+{% endmacro %}

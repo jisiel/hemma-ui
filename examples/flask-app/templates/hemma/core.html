@@ -1,0 +1,54 @@
+{# Small parts that the other macros and the pages share. #}
+
+{% macro icon(name, class="") -%}
+<svg class="hm-icon {{ class }}" aria-hidden="true"><use href="{{ hemma_asset('icons.svg') }}#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{# A link when href is given, otherwise a button. #}
+{% macro button(label, icon_name=None, variant="primary", href=None, type="submit", class="", hide_label=False, icon_after=None, attrs={}) -%}
+{% set tag = "a" if href else "button" %}
+<{{ tag }} class="hm-button hm-button--{{ variant }} {{ class }}" {{ {"href": href, "type": None if href else type}|xmlattr }} {{ attrs|xmlattr }}>
+  {%- if icon_name %}{{ icon(icon_name) }}{% endif -%}
+  <span {% if hide_label %}class="hm-visually-hidden"{% endif %} data-hm-button-label>{{ label }}</span>
+  {%- if icon_after %}{{ icon(icon_after, "hm-icon--small") }}{% endif -%}
+</{{ tag }}>
+{%- endmacro %}
+
+{% macro badge(label, tone="neutral", icon_name=None) -%}
+<span class="hm-badge hm-tone-{{ tone }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
+{%- endmacro %}
+
+{% macro kind_badge(kind) -%}
+{{ badge(KINDS[kind].name, KINDS[kind].tone, KINDS[kind].icon) }}
+{%- endmacro %}
+
+{% macro category_badge(key) -%}
+{% if key %}{{ badge(CATEGORIES[key].name, CATEGORIES[key].tone) }}{% else %}{{ badge("Uncategorised") }}{% endif %}
+{%- endmacro %}
+
+{% macro tile(icon_name, tone="neutral", class="") -%}
+<span class="hm-icon-tile hm-tone-{{ tone }} {{ class }}">{{ icon(icon_name) }}</span>
+{%- endmacro %}
+
+{% macro category_tile(key, class="") -%}
+{% if key %}{{ tile(CATEGORIES[key].icon, CATEGORIES[key].tone, class) }}{% else %}{{ tile("tag", "neutral", class) }}{% endif %}
+{%- endmacro %}
+
+{# The amount of a transaction. Transfers have no tone since nothing is spent. #}
+{% macro amount(transaction, class="") -%}
+<span class="hm-amount {{ {'income': 'hm-amount--positive', 'expense': 'hm-amount--negative'}.get(transaction.kind, '') }} {{ class }}">{{ transaction.amount|money(plus=True) }}</span>
+{%- endmacro %}
+
+{% macro notice(title, text="", tone="info", icon_name="info", banner=False, dismissible=False, attrs={}) -%}
+<div class="hm-notice hm-tone-{{ tone }} {{ 'hm-notice--banner' if banner }}" {{ attrs|xmlattr }}>
+  {{ icon(icon_name) }}
+  <div class="hm-notice__body">
+    <p class="hm-notice__title">{{ title }}</p>
+    {% if text %}<p>{{ text }}</p>{% endif %}
+  </div>
+  {% if caller %}{{ caller() }}{% endif %}
+  {% if dismissible %}
+  <button class="hm-notice__dismiss hm-js-only" type="button" data-hm-dismiss>{{ icon("close") }}<span class="hm-visually-hidden">Dismiss</span></button>
+  {% endif %}
+</div>
+{%- endmacro %}

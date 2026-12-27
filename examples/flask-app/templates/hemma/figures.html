@@ -1,0 +1,55 @@
+{% from "hemma/core.html" import icon, tile, badge %}
+
+{% macro stat(label, value, icon_name, tone="neutral", value_class="") %}
+<div class="hm-card hm-stat">
+  {{ tile(icon_name, tone, "hm-icon-tile--round") }}
+  <div class="hm-stat__body">
+    <span class="hm-stat__label">{{ label }}</span>
+    <span class="hm-stat__value {{ value_class }}">{{ value }}</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro hero(label, value, detail, icon_name="savings", tone="positive") %}
+<div class="hm-card hm-stat hm-stat--hero hm-tone-{{ tone }}">
+  {{ icon(icon_name, "hm-icon--large") }}
+  <div class="hm-stat__body">
+    <span class="hm-stat__label">{{ label }}</span>
+    <span class="hm-stat__value">{{ value }}</span>
+    <span class="hm-stat__detail">{{ detail }}</span>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro progress(label, value, max) -%}
+<progress class="hm-progress" value="{{ [value, max]|min }}" max="{{ max }}" aria-label="{{ label }}">{{ percent(value, max) }}%</progress>
+{%- endmacro %}
+
+{# The tone says how much of the budget is left. #}
+{% macro progress_row(label, icon_name, spent, budget) %}
+{% set left = budget - spent %}
+<li class="hm-progress-row hm-tone-{{ 'negative' if left < 0 else 'accent' if spent >= budget * 0.9 else 'positive' }}">
+  {{ icon(icon_name) }}
+  <span class="hm-progress-row__label">{{ label }}</span>
+  <div class="hm-progress-row__meter">
+    <span>{{ spent|money(False) }} of {{ budget|money(False) }}</span>
+    {{ progress(label, spent, budget) }}
+  </div>
+  <span class="hm-badge">{{ left|abs|money(False) }} {{ "over" if left < 0 else "left" }}</span>
+</li>
+{% endmacro %}
+
+{% macro goal(name, icon_name, tone, saved, target, href) %}
+<a class="hm-goal hm-tone-{{ tone }}" href="{{ href }}">
+  {{ tile(icon_name, tone, "hm-icon-tile--large") }}
+  <span class="hm-goal__body">
+    <span class="hm-goal__title">{{ name }}</span>
+    <span class="hm-goal__figures">
+      <span>{{ saved|money(False) }}{% if target %} of {{ target|money(False) }}{% endif %}</span>
+      <span>{% if target %}{{ percent(saved, target) }}%{% else %}No target{% endif %}</span>
+    </span>
+    {% if target %}{{ progress(name, saved, target) }}{% endif %}
+  </span>
+  {{ icon("chevron-right") }}
+</a>
+{% endmacro %}
