@@ -52,11 +52,20 @@ for (const type of ["scroll", "resize"]) {
   window.addEventListener(type, () => openMenus().forEach(place), { capture: true, passive: true });
 }
 
+/* Safari does not focus a pressed button, so focus leaves although the press is inside. */
+let pressed = null;
+
 document.addEventListener("pointerdown", (event) => {
+  pressed = event.target;
   for (const menu of openMenus()) if (!menu.contains(event.target)) closeMenu(menu);
 });
 
+for (const type of ["click", "pointercancel", "keydown"]) {
+  document.addEventListener(type, () => (pressed = null), true);
+}
+
 delegate("focusout", "details.hm-menu[open]", (event, menu) => {
+  if (menu.contains(pressed)) return;
   if (event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenu(menu);
 });
 
