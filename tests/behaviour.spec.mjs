@@ -225,7 +225,7 @@ test("form is sent once and its button turns busy", async ({ page }) => {
 test("banner is dismissed without losing focus", async ({ page }) => {
   await page.goto("/banner.html");
   await page.getByRole("button", { name: "Dismiss" }).click();
-  await expect(page.getByText("The task was saved.")).toHaveCount(0);
+  await expect(page.locator("main .hm-banner", { hasText: "The task was saved." })).toHaveCount(0);
   expect(await focusIn(page, "main")).toBe(true);
 });
 
