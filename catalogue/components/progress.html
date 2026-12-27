@@ -1,0 +1,21 @@
+<!--
+title: Progress
+group: Data
+summary: How much of a budget is used, or how far a goal has come.
+order: 52
+-->
+<!-- example: Budget rows -->
+<ul class="hm-progress-list">
+  <li class="hm-progress-row hm-tone-positive">{{icon cart}}<span class="hm-progress-row__label" id="budget-food">Food</span><div class="hm-progress-row__meter"><span>4 250 kr of 6 000 kr</span><progress class="hm-progress" value="4250" max="6000" aria-labelledby="budget-food">71 %</progress></div><span class="hm-badge hm-tone-positive">1 750 kr left</span></li>
+  <li class="hm-progress-row hm-tone-negative">{{icon home}}<span class="hm-progress-row__label" id="budget-housing">Housing</span><div class="hm-progress-row__meter"><span>8 500 kr of 9 000 kr</span><progress class="hm-progress" value="8500" max="9000" aria-labelledby="budget-housing">94 %</progress></div><span class="hm-badge hm-tone-negative">500 kr left</span></li>
+  <li class="hm-progress-row hm-tone-info">{{icon car}}<span class="hm-progress-row__label" id="budget-transport">Transport</span><div class="hm-progress-row__meter"><span>890 kr of 1 200 kr</span><progress class="hm-progress" value="890" max="1200" aria-labelledby="budget-transport">74 %</progress></div><span class="hm-badge hm-tone-info">310 kr left</span></li>
+</ul>
+<!-- /example -->
+<p>A <code>progress</code> element holds the value, so no inline style is needed. When more than the budget is used the bar is full. Say by how much in the text.</p>
+<!-- example: Savings goals -->
+<ul class="hm-list">
+  <li><a class="hm-goal hm-tone-positive" href="#"><span class="hm-icon-tile hm-icon-tile--large hm-tone-accent">{{icon umbrella}}</span><span class="hm-goal__body"><span class="hm-goal__title">Holiday</span><span class="hm-goal__figures"><span>12 000 kr of 20 000 kr</span><span>60 %</span></span><progress class="hm-progress" value="12000" max="20000" aria-label="Holiday">60 %</progress></span>{{icon chevron-right}}</a></li>
+  <li><a class="hm-goal hm-tone-positive" href="#"><span class="hm-icon-tile hm-icon-tile--large hm-tone-positive">{{icon shield}}</span><span class="hm-goal__body"><span class="hm-goal__title">Buffer</span><span class="hm-goal__figures"><span>4 500 kr of 25 000 kr</span><span>18 %</span></span><progress class="hm-progress" value="4500" max="25000" aria-label="Buffer">18 %</progress></span>{{icon chevron-right}}</a></li>
+  <li><a class="hm-goal" href="#"><span class="hm-icon-tile hm-icon-tile--large hm-tone-info">{{icon sprout}}</span><span class="hm-goal__body"><span class="hm-goal__title">Pension</span><span class="hm-goal__figures"><span>No goal</span><span>0 kr</span></span></span>{{icon chevron-right}}</a></li>
+</ul>
+<!-- /example -->

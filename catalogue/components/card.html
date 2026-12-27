@@ -1,0 +1,46 @@
+<!--
+title: Card
+group: Content
+summary: Surfaces, key figures and empty states.
+order: 41
+-->
+<!-- example: Main figure -->
+<section class="hm-card hm-stat hm-stat--hero hm-tone-positive" aria-labelledby="result-label">
+  {{icon savings hm-icon--large}}
+  <div class="hm-stat__body">
+    <h2 class="hm-text hm-stat__label" id="result-label">Result this month</h2>
+    <span class="hm-stat__value">23 212 kr</span>
+    <span class="hm-stat__detail">Income 34 000 kr − expenses 10 788 kr</span>
+  </div>
+</section>
+<!-- /example -->
+<!-- example: Supporting figures -->
+<div class="hm-grid hm-grid--compact">
+  <div class="hm-card hm-stat">
+    <span class="hm-icon-tile hm-icon-tile--round hm-tone-positive">{{icon arrow-up-right}}</span>
+    <div class="hm-stat__body"><span class="hm-stat__label">Income</span><span class="hm-stat__value hm-amount--positive">34 000 kr</span></div>
+  </div>
+  <div class="hm-card hm-stat">
+    <span class="hm-icon-tile hm-icon-tile--round hm-tone-negative">{{icon arrow-down}}</span>
+    <div class="hm-stat__body"><span class="hm-stat__label">Expenses</span><span class="hm-stat__value hm-amount--negative">−10 788 kr</span></div>
+  </div>
+</div>
+<!-- /example -->
+<!-- example: Card with content -->
+<section class="hm-card hm-stack" aria-labelledby="card-title">
+  <div class="hm-section-header">
+    <h2 class="hm-card-title" id="card-title">Latest deposits</h2>
+    <a class="hm-link hm-link--action" href="#">Show all {{icon arrow-right hm-icon--small}}</a>
+  </div>
+  <p class="hm-text">Any content. Cards do not go inside cards.</p>
+</section>
+<!-- /example -->
+<!-- example: Empty state -->
+<div class="hm-card hm-empty">
+  <span class="hm-icon-tile hm-icon-tile--large hm-icon-tile--round hm-tone-neutral">{{icon transactions}}</span>
+  <h2 class="hm-card-title">No transactions yet</h2>
+  <p>Add the first one, or import a statement from the bank.</p>
+  <a class="hm-button hm-button--primary" href="#">{{icon plus}} New transaction</a>
+</div>
+<!-- /example -->
+<p><code>hm-card--flush</code> removes the padding, for a card that holds a list or a table.</p>

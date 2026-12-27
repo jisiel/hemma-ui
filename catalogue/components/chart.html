@@ -1,0 +1,55 @@
+<!--
+title: Chart
+group: Data
+summary: A table that script draws as bars or a donut.
+order: 53
+-->
+<!-- example: Bars -->
+<figure class="hm-card hm-chart" data-hm-chart="bar" aria-labelledby="bars-title">
+  <figcaption class="hm-card-title" id="bars-title">Income and expenses</figcaption>
+  <details class="hm-chart__data" open>
+    <summary>Figures as a table</summary>
+    <div class="hm-table-wrap">
+      <table class="hm-table" aria-labelledby="bars-title">
+        <thead><tr><th scope="col">Month</th><th scope="col" class="hm-table__number" data-hm-tone="positive">Income</th><th scope="col" class="hm-table__number" data-hm-tone="negative">Expenses</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Jul</th><td class="hm-table__number" data-hm-value="12400">12 400 kr</td><td class="hm-table__number" data-hm-value="5400">5 400 kr</td></tr>
+          <tr><th scope="row">Aug</th><td class="hm-table__number" data-hm-value="10700">10 700 kr</td><td class="hm-table__number" data-hm-value="4300">4 300 kr</td></tr>
+          <tr><th scope="row">Sep</th><td class="hm-table__number" data-hm-value="13100">13 100 kr</td><td class="hm-table__number" data-hm-value="5200">5 200 kr</td></tr>
+          <tr><th scope="row">Oct</th><td class="hm-table__number" data-hm-value="15600">15 600 kr</td><td class="hm-table__number" data-hm-value="7100">7 100 kr</td></tr>
+          <tr><th scope="row">Nov</th><td class="hm-table__number" data-hm-value="25000">25 000 kr</td><td class="hm-table__number" data-hm-value="12260">12 260 kr</td></tr>
+          <tr><th scope="row">Dec</th><td class="hm-table__number" data-hm-value="34000">34 000 kr</td><td class="hm-table__number" data-hm-value="10788">10 788 kr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+<!-- /example -->
+<!-- example: Donut -->
+<figure class="hm-card hm-chart hm-chart--donut" data-hm-chart="donut" data-hm-total="10 788 kr" data-hm-total-label="Total" aria-labelledby="donut-title">
+  <figcaption class="hm-card-title" id="donut-title">Expenses by category</figcaption>
+  <details class="hm-chart__data" open>
+    <summary>Figures as a table</summary>
+    <div class="hm-table-wrap">
+      <table class="hm-table" aria-labelledby="donut-title">
+        <thead><tr><th scope="col">Category</th><th scope="col" class="hm-table__number">Amount</th></tr></thead>
+        <tbody>
+          <tr data-hm-tone="negative"><th scope="row">Housing</th><td class="hm-table__number" data-hm-value="8500">8 500 kr</td></tr>
+          <tr data-hm-tone="info"><th scope="row">Transport</th><td class="hm-table__number" data-hm-value="890">890 kr</td></tr>
+          <tr data-hm-tone="positive"><th scope="row">Food</th><td class="hm-table__number" data-hm-value="845">845 kr</td></tr>
+          <tr data-hm-tone="violet"><th scope="row">Leisure</th><td class="hm-table__number" data-hm-value="165">165 kr</td></tr>
+          <tr data-hm-tone="neutral"><th scope="row">Other</th><td class="hm-table__number" data-hm-value="388">388 kr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+<!-- /example -->
+<h2>Attributes</h2>
+<ul>
+<li><code>data-hm-chart</code> on the figure is <code>bar</code> or <code>donut</code>.</li>
+<li><code>data-hm-tone</code> sets the colour of a series on its heading, or of a slice on its row.</li>
+<li><code>data-hm-value</code> holds the number behind a formatted cell. Write it with a decimal point.</li>
+<li><code>data-hm-total</code> and <code>data-hm-total-label</code> are written in the middle of a donut.</li>
+</ul>
+<p>The table is the accessible version of the chart and the drawing is hidden from screen readers. Leave the <code>details</code> element open in the HTML. Script closes it when the chart is drawn. Number format follows the <code>lang</code> attribute of the page. Use at most five slices and collect the rest as "Other".</p>
