@@ -238,6 +238,26 @@ legend.hm-field__label {
   align-items: start;
 }
 
+/* Short and long fields on one line, with a button last. The error of the row goes below them all. */
+.hm-form__row--items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hm-space-2);
+}
+
+.hm-form__row--items > .hm-field {
+  flex: 1 1 10rem;
+}
+
+.hm-form__row--items > .hm-field--short {
+  flex: 0 1 6rem;
+}
+
+.hm-form__row--items > .hm-field__error {
+  flex-basis: 100%;
+}
+
 /* Every error on the page in one place, linked to its field. */
 .hm-error-summary {
   padding: var(--hm-space-4);

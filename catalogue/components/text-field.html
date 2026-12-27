@@ -58,3 +58,21 @@ order: 30
 <li>Hints and errors are tied to the control with <code>aria-describedby</code>.</li>
 <li>An invalid control has <code>aria-invalid="true"</code>, which also gives it the red border.</li>
 </ul>
+<!-- example: Rows that can be added and removed -->
+<form class="hm-form" method="post" action="#">
+  <button class="hm-visually-hidden" type="submit" tabindex="-1" aria-hidden="true">Save</button>
+  <fieldset class="hm-field">
+    <legend class="hm-field__label">Ingredients</legend>
+    <div class="hm-form__row hm-form__row--items">
+      <div class="hm-field hm-field--short"><label class="hm-field__label" for="amount-1">Amount</label><input class="hm-input" id="amount-1" name="amount" value="lots" aria-invalid="true" aria-describedby="row-1-error"></div>
+      <div class="hm-field hm-field--short"><label class="hm-field__label" for="unit-1">Unit</label><input class="hm-input" id="unit-1" name="unit" value="g"></div>
+      <div class="hm-field"><label class="hm-field__label" for="ingredient-1">Name</label><input class="hm-input" id="ingredient-1" name="ingredient" value="Pasta"></div>
+      <button class="hm-button hm-button--secondary hm-button--icon" type="submit" name="remove" value="1">{{icon trash}}<span class="hm-visually-hidden">Remove Pasta</span></button>
+      <p class="hm-field__error" id="row-1-error">{{icon error}} Write the amount as a number.</p>
+    </div>
+  </fieldset>
+  <div><button class="hm-button hm-button--secondary" type="submit" name="add" value="1">{{icon plus}} Add a row</button></div>
+  <div><button class="hm-button hm-button--primary" type="submit">Save</button></div>
+</form>
+<!-- /example -->
+<p>Add and Remove submit the form, and the server shows it again with one row more or less. Enter presses the first submit button, so a hidden Save comes first.</p>
