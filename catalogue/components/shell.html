@@ -1,0 +1,85 @@
+<!--
+title: Page shell
+group: Page structure
+summary: Sidebar from 1024 px, bottom navigation below that, and the page header.
+order: 70
+-->
+<!-- example: Overview page | frame -->
+<a class="hm-skip-link" href="#main">Skip to content</a>
+<div class="hm-shell">
+  <aside class="hm-sidebar">
+    <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+    <nav aria-label="Main">
+      <ul class="hm-nav">
+        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Overview</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon transactions}} Transactions</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon budget}} Budget</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon savings}} Savings</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon analytics}} Analytics</a></li>
+        <li class="hm-nav__separator" aria-hidden="true"></li>
+        <li><a class="hm-nav__link" href="#">{{icon settings}} Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div>
+    <header class="hm-topbar">
+      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <a class="hm-button hm-button--secondary hm-button--icon hm-button--round" href="#">{{icon user}}<span class="hm-visually-hidden">Account</span></a>
+    </header>
+    <main class="hm-main hm-stack hm-stack--large" id="main" tabindex="-1">
+      <header class="hm-page-header">
+        <div class="hm-page-header__text">
+          <h1 class="hm-title">Overview</h1>
+          <p>Household finances in December 2026</p>
+        </div>
+        <div class="hm-page-header__actions">
+          <a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a>
+        </div>
+      </header>
+      <section class="hm-card hm-stat hm-stat--hero hm-tone-positive" aria-labelledby="result">
+        {{icon savings hm-icon--large}}
+        <div class="hm-stat__body">
+          <h2 class="hm-text hm-stat__label" id="result">Result this month</h2>
+          <span class="hm-stat__value">23 212 kr</span>
+          <span class="hm-stat__detail">Income 34 000 kr − expenses 10 788 kr</span>
+        </div>
+      </section>
+      <section class="hm-stack" aria-labelledby="budget">
+        <div class="hm-section-header">
+          <h2 class="hm-card-title" id="budget">Budget used this month</h2>
+          <a class="hm-link hm-link--action" href="#">View budget {{icon chevron-right hm-icon--small}}</a>
+        </div>
+        <ul class="hm-progress-list">
+          <li class="hm-progress-row hm-tone-positive">{{icon cart}}<span class="hm-progress-row__label" id="food">Food</span><div class="hm-progress-row__meter"><span>4 250 kr of 6 000 kr</span><progress class="hm-progress" value="4250" max="6000" aria-labelledby="food">71 %</progress></div><span class="hm-badge hm-tone-positive">1 750 kr left</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<nav class="hm-bottom-nav" aria-label="Main, small screens">
+  <ul>
+    <li><a class="hm-bottom-nav__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
+    <li><a class="hm-bottom-nav__link" href="#">{{icon transactions}}<span>Transactions</span></a></li>
+    <li><a class="hm-bottom-nav__link" href="#">{{icon budget}}<span>Budget</span></a></li>
+    <li><a class="hm-bottom-nav__link" href="#">{{icon more}}<span>More</span></a></li>
+  </ul>
+</nav>
+<!-- /example -->
+<p>Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.</p>
+<!-- example: Page header -->
+<header class="hm-page-header">
+  <div class="hm-page-header__text">
+    <p class="hm-text--small">Settings</p>
+    <h2 class="hm-title">Categories</h2>
+    <p>Categories used in the whole app.</p>
+  </div>
+  <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} New category</a></div>
+</header>
+<!-- /example -->
+<h2>Layout classes</h2>
+<ul>
+<li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>
+<li><code>hm-inline</code> places them in a row that wraps.</li>
+<li><code>hm-grid</code> makes equal columns as long as they fit. <code>--compact</code> keeps pairs side by side on phones.</li>
+<li><code>hm-only-wide</code> and <code>hm-only-narrow</code> show an element from 600 px or below it.</li>
+</ul>

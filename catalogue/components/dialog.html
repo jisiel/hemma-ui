@@ -1,0 +1,58 @@
+<!--
+title: Dialog
+group: Overlays
+summary: Confirms a deletion, or holds a short task.
+order: 60
+-->
+<!-- example: Confirm a deletion -->
+<a class="hm-button hm-button--danger" href="/transactions/2/delete" data-hm-dialog-open="confirm-delete" data-hm-action="/transactions/2/delete" data-hm-slot-title="Delete the transaction?" data-hm-slot-item="Grocery store · 21 December 2026 · −845.50 kr">{{icon trash}} Delete</a>
+
+<dialog class="hm-dialog" id="confirm-delete" aria-labelledby="confirm-delete-title" aria-describedby="confirm-delete-text">
+  <form class="hm-dialog__content" method="post" data-hm-dialog-form>
+    <h2 class="hm-card-title" id="confirm-delete-title" data-hm-slot="title">Delete?</h2>
+    <div id="confirm-delete-text">
+      <p data-hm-slot="item"></p>
+      <p class="hm-text--muted">It is removed from all reports.</p>
+    </div>
+    <div class="hm-action-bar">
+      <button class="hm-button hm-button--secondary" type="button" data-hm-dialog-close autofocus>Cancel</button>
+      <button class="hm-button hm-button--danger-solid" type="submit">Delete</button>
+    </div>
+  </form>
+</dialog>
+<!-- /example -->
+<p>One dialog on the page serves every row. The link that opens it carries the texts and the address of the form. Without script the link goes to a page that asks the same question.</p>
+<!-- example: Dialog with a form -->
+<button class="hm-button hm-button--secondary hm-js-only" type="button" data-hm-dialog-open="new-category">{{icon plus}} New category</button>
+
+<dialog class="hm-dialog hm-dialog--sheet" id="new-category" aria-labelledby="new-category-title">
+  <form class="hm-dialog__content" method="post" action="/categories">
+    <div class="hm-dialog__header">
+      <h2 class="hm-card-title" id="new-category-title">New category</h2>
+      <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{icon close}}<span class="hm-visually-hidden">Close</span></button>
+    </div>
+    <div class="hm-field">
+      <label class="hm-field__label" for="category-name">Name</label>
+      <input class="hm-input" id="category-name" name="name" required autofocus>
+    </div>
+    <div class="hm-action-bar">
+      <button class="hm-button hm-button--secondary" type="button" data-hm-dialog-close>Cancel</button>
+      <button class="hm-button hm-button--primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+<!-- /example -->
+<p><code>hm-dialog--sheet</code> places the dialog at the bottom edge below 600 px.</p>
+<h2>Attributes</h2>
+<ul>
+<li><code>data-hm-dialog-open</code> holds the id of the dialog.</li>
+<li><code>data-hm-slot-name</code> on the opener is written as text into elements with <code>data-hm-slot="name"</code>.</li>
+<li><code>data-hm-action</code> on the opener becomes the action of the form with <code>data-hm-dialog-form</code>.</li>
+<li><code>data-hm-dialog-close</code> closes the dialog.</li>
+</ul>
+<h2>Keyboard and focus</h2>
+<ul>
+<li>Focus starts on Cancel when something is deleted. Put <code>autofocus</code> there.</li>
+<li>Tab stays inside the dialog. Escape and a press outside close it without doing anything.</li>
+<li>Focus returns to the control that opened the dialog, or to the menu button if it was opened from a menu.</li>
+</ul>
