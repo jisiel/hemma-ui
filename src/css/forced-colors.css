@@ -1,0 +1,32 @@
+/* Forced colours remove backgrounds, so drawn shapes and states are set here. */
+@media (forced-colors: active) {
+  .hm-select-wrap::after,
+  .hm-table__sort::after,
+  .hm-badge--dot::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  a.hm-table__sort::after {
+    background: LinkText;
+  }
+
+  button.hm-table__sort::after {
+    background: ButtonText;
+  }
+
+  .hm-select-wrap:has(:disabled)::after {
+    background: GrayText;
+  }
+
+  .hm-steps__item::before {
+    border: 1px solid CanvasText;
+  }
+
+  .hm-steps__item[aria-current="step"]::before,
+  .hm-period__month[aria-current]:not([aria-current="false"]) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
