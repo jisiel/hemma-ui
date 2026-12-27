@@ -1,0 +1,180 @@
+.hm-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
+}
+
+.hm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--hm-font-size-small);
+  text-align: left;
+}
+
+.hm-table caption {
+  padding: var(--hm-space-4);
+  font-size: var(--hm-font-size-card-title);
+  font-weight: var(--hm-font-weight-semibold);
+  text-align: left;
+}
+
+.hm-table :is(th, td) {
+  height: var(--hm-row-height);
+  padding: var(--hm-space-1) var(--hm-space-4);
+}
+
+.hm-table thead th {
+  height: var(--hm-control-height);
+  background: var(--hm-color-surface-raised);
+  color: var(--hm-color-text);
+  font-weight: var(--hm-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.hm-table tbody th {
+  font-weight: var(--hm-font-weight-medium);
+}
+
+.hm-table tbody :is(th, td) {
+  border-top: 1px solid var(--hm-color-border);
+}
+
+.hm-table tbody tr:hover {
+  background: var(--hm-color-surface-hover);
+}
+
+.hm-table tbody tr:has(.hm-table__select :checked) {
+  background: var(--hm-color-positive-tint);
+}
+
+.hm-table .hm-table__number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hm-table .hm-table__date {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hm-table .hm-table__select {
+  width: 3.25rem;
+  padding-right: 0;
+}
+
+.hm-table .hm-table__select > .hm-checkbox {
+  display: block;
+}
+
+.hm-table .hm-table__actions {
+  width: 4rem;
+  padding-inline: var(--hm-space-2);
+  text-align: right;
+}
+
+.hm-table__label {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-3);
+}
+
+/* A sortable heading is a link or a button that fills the cell. */
+.hm-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hm-space-1);
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hm-table__sort:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hm-table__sort::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: currentcolor;
+  mask: url("./images/mask-sort.svg") center / contain no-repeat;
+  opacity: 0.6;
+}
+
+[aria-sort="ascending"] > .hm-table__sort::after,
+[aria-sort="descending"] > .hm-table__sort::after {
+  mask-image: url("./images/mask-arrow-up.svg");
+  opacity: 1;
+}
+
+[aria-sort="descending"] > .hm-table__sort::after {
+  transform: rotate(180deg);
+}
+
+.hm-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hm-space-3) var(--hm-space-4);
+  padding-block: var(--hm-space-3);
+}
+
+/* Actions for the selected rows. */
+.hm-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hm-space-2);
+}
+
+.hm-bulk-bar__count {
+  margin-right: var(--hm-space-2);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-medium);
+}
+
+.hm-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-3);
+  margin-left: auto;
+  font-size: var(--hm-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-pagination__buttons {
+  display: inline-flex;
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-pill);
+  background: var(--hm-color-surface);
+}
+
+.hm-pagination__buttons > * {
+  display: grid;
+  place-items: center;
+  width: var(--hm-control-height);
+  height: calc(var(--hm-control-height) - 2px);
+  border-radius: var(--hm-radius-pill);
+  color: var(--hm-color-text);
+}
+
+.hm-pagination__buttons > a:hover {
+  background: var(--hm-color-surface-raised);
+}
+
+.hm-pagination__buttons > [aria-disabled="true"] {
+  color: var(--hm-color-text-disabled);
+  opacity: 0.6;
+}
