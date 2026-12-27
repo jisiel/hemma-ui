@@ -29,7 +29,7 @@ export function parse(file, text) {
   const [, header, body] = text.match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/) ?? [];
   if (!header) throw new Error(`${file} has no header`);
   const page = Object.fromEntries(header.split("\n").map((line) => line.split(/:\s*(.*)/).slice(0, 2)));
-  for (const key of ["title", "group", "summary"]) {
+  for (const key of ["title", "group", "summary", "keywords"]) {
     if (!page[key]) throw new Error(`${file} has no ${key}`);
   }
   if (!GROUPS.includes(page.group)) throw new Error(`${file} has an unknown group: ${page.group}`);
@@ -118,6 +118,31 @@ function renderNav(pages, current) {
   }).join("\n");
 }
 
+/* Pages and their examples. Class and attribute names lead to the page that uses them. */
+function searchIndex(pages) {
+  const address = ({ name }) => (name === "index" ? "/" : `/${name}.html`);
+  const text = ({ summary, body }) =>
+    [...new Set(`${summary} ${body}`.toLowerCase().match(/[a-z0-9][\w-]*/g))].join(" ");
+  const entries = pages.flatMap((page) => [
+    { title: page.title, href: address(page), keywords: page.keywords.toLowerCase(), text: text(page) },
+    ...[...page.body.matchAll(/<!-- example: (.+?)(?: \| \w+)? -->/g)].map(([, title]) => ({
+      title,
+      page: page.title,
+      href: `${address(page)}#example-${slug(title)}`,
+      keywords: "",
+      text: "",
+    })),
+  ]);
+  entries.push({ title: "Example app", href: "/app/", keywords: "demo, template, sample, family", text: "" });
+  return `window.catalogueIndex = ${JSON.stringify(entries)};\n`;
+}
+
+const search = (id) => `<div class="hm-js-only cat-search" data-cat-search>
+<div class="hm-input-group">{{icon search}}<input class="hm-input" type="search" id="${id}" aria-label="Search the catalogue" placeholder="Search" autocomplete="off"></div>
+<div hidden><p class="cat-search__status" role="status"></p>
+<ul></ul></div>
+</div>`;
+
 const themeChoice = `<fieldset class="hm-segmented hm-segmented--block hm-js-only">
 <legend class="hm-visually-hidden">Theme</legend>
 ${["Light", "Dark", "System"].map((name) => `<label class="hm-segmented__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
@@ -129,12 +154,15 @@ function renderPage(page, pages, version, frames) {
 <link rel="stylesheet" href="/catalogue.css">
 <link rel="stylesheet" href="/tokens.css">
 <script src="/catalogue.js" defer></script>
+<script src="/search-index.js" defer></script>
+<script src="/search.js" defer></script>
 </head>
 <body class="hm-body">
 <a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
 <aside class="hm-sidebar cat-sidebar">
 <a class="hm-brand" href="/"><img src="${LIBRARY}/images/logo-mark.svg" alt="" width="32" height="32">Hemma UI</a>
+${expandIcons(search("search"))}
 <nav class="cat-nav" aria-label="Components">
 ${nav}
 </nav>
@@ -143,7 +171,8 @@ ${nav}
 </aside>
 <div>
 <details class="cat-mobile-nav">
-<summary>{{menu}} Components</summary>
+<summary>{{menu}} Menu and search</summary>
+${expandIcons(search("search-small"))}
 <nav class="cat-nav" aria-label="Components, small screens">
 ${nav}
 </nav>
@@ -190,6 +219,8 @@ export async function buildCatalogue() {
     "{{theme-example}}": escape(await readFile(join(source, "assets/theme-example.css"), "utf8")),
   };
   await writeFile(join(site, "tokens.css"), tokens.css);
+
+  await writeFile(join(site, "search-index.js"), searchIndex(pages));
 
   const frames = [];
   for (const page of pages) {
