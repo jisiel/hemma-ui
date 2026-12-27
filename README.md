@@ -66,7 +66,7 @@ A component that only one tool needs belongs in that tool. Move it to Hemma UI w
 
 ## Component catalogue
 
-The catalogue shows every component live with its variants, states, HTML, attributes and keyboard use. It needs Node.js 20.12 or later but no packages and no internet access.
+The catalogue has an overview of every component by category, a page on getting started, and a page for each component with its variants, states, HTML, attributes and keyboard use. It needs Node.js 20.12 or later but no packages and no internet access.
 
 ```
 npm run catalogue

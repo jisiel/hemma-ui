@@ -9,6 +9,7 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 - Buttons, fields, chips and menu items that are at least 48 pixels high, and rows of the same height around checkboxes and switches. A theme can make them larger with variables
 - Keyboard use of menus, dialogs, the month picker and tables
 - Focus that moves into a dialog and back again
+- What the browser finds wrong in a form: the text at the field, `aria-invalid`, `aria-describedby` and focus on the first one
 - Less motion when the operating system asks for it
 - Outlines and selected states in forced colours mode
 
@@ -19,7 +20,8 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 - A visible label for every field, and `aria-describedby` for its hint and error
 - Hidden text for buttons with only an icon. It should name the item, as in "Delete Water the plants"
 - Meaning in words or signs, not in colour alone
-- `aria-current` on the current link, `aria-sort` on the sorted heading and `aria-invalid` on fields with errors
+- `aria-current` on the current link, `aria-sort` on the sorted heading and `aria-invalid` on fields with errors from the server
+- The text of every error, in `data-hm-error` or from the server, that says how to correct it
 - A real page behind every link that opens a dialog
 
 ## Check a new component

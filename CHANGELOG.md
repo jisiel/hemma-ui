@@ -20,6 +20,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 | `data-hm-tone` in the table of a chart | `data-hm-hue`, with `blue`, `clay`, `green`, `violet` or `teal`, or nothing for grey |
 | `hm-tone-…` to tell things apart | `hm-hue-…` on the part itself. Tones are for status labels and banners |
 | `hm-stack hm-stack--large` inside `hm-main` | `hm-main hm-stack`, which has the space between sections |
+| `novalidate` on a form | Remove it, and add `data-hm-error` to controls with a rule such as `required` |
 | `--hm-tile-size`, `--hm-color-…-solid` and `--hm-chart-` with the name of a tone | `--hm-hue-…` and `--hm-chart-` with the name of a hue |
 | `--hm-radius-tag`, `--hm-radius-pill`, `--hm-color-selected-tint`, `--hm-font-size-figure`, and the shadows and tints | Removed. Corners have `--hm-radius-small`, `-control`, `-card` and `-round`, and what lies above the page has `--hm-shadow-overlay` |
 | Jinja: a last item in `tab_bar` for the other pages | The start page links to every tool |
@@ -36,10 +37,10 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - The selected row in the sidebar and the tab bar has the same colour in every tool. A segmented control raises the chosen segment
 - Something that is done keeps its place, with a tick, a line through it and another background
 - Buttons, chips and small controls are all 48 pixels high
-- New: a button in the sidebar collapses it to a narrow strip with the first level, see "Sidebar"
+- New: a button in the sidebar collapses it to a narrow strip with the first level and the names below the icons, see "Sidebar"
 - `hm-main` leaves room at the bottom only when the page has a tab bar
-- New: `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, started, left and late in the same way everywhere
-- Progress has the colour of its tool, and is red when something is over a limit
+- New: `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, started, left and late in the same way everywhere. Started is a half-filled circle, the new icon `circle-half`
+- Progress is a plain bar, has the colour of its tool, and is red when something is over a limit
 - New: a history row in the list, with a time, a dot and an explanation
 - New: `hm-disclosure`, `hm-description-list--calculation` and `hm-choice--task`
 - Headings and large figures are set in Familjen Grotesk, which is included
