@@ -97,7 +97,8 @@ legend.hm-field__label {
   cursor: not-allowed;
 }
 
-.hm-input:read-only:not(:disabled) {
+.hm-input:read-only:not(:disabled),
+.hm-textarea:read-only:not(:disabled) {
   background-color: var(--hm-color-surface-raised);
 }
 
