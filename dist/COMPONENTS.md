@@ -965,7 +965,7 @@ Apple: Label. Google: none. Not called a badge. For both, a badge is a count or 
 <div class="hm-inline">
   <span class="hm-status-label"><span class="hm-status-mark hm-status-mark--done"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span>Done</span>
   <span class="hm-status-label"><span class="hm-status-mark"></span>To do</span>
-  <span class="hm-status-label"><span class="hm-status-mark hm-status-mark--started"></span>Started</span>
+  <span class="hm-status-label"><span class="hm-status-mark hm-status-mark--started"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#clock"/></svg></span>Started</span>
   <span class="hm-status-label hm-tone-negative"><span class="hm-status-mark hm-status-mark--late"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#exclamation"/></svg></span>Overdue</span>
 </div>
 ```
@@ -1686,7 +1686,7 @@ Every page starts with a <a class="hm-link" href="/page-header.html">page header
 
 ### Several apps
 
-A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in every menu, and the pages of the open one below it. See <a class="hm-link" href="/sidebar.html">Sidebar</a>.
+A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in every menu, each with its pages below it. See <a class="hm-link" href="/sidebar.html">Sidebar</a>.
 
 ### From page to page
 
@@ -1770,7 +1770,7 @@ Apple: Sidebar. Google: Navigation drawer.
 
 Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.
 
-The current page is a filled row, in the same colour in every tool. The rows are the same on every page. Only the open app has an `hm-nav__sub`, with its other pages, and its own row leads to its first page. On small screens the <a class="hm-link" href="/tab-bar.html">tab bar</a> shows the pages of the open app.
+The current page is a filled row, in the same colour in every tool. The rows are the same on every page. An app with several pages has the others in an `hm-nav__sub`, always in sight, and its own row leads to its first page. On small screens the <a class="hm-link" href="/tab-bar.html">tab bar</a> shows the pages of the open app.
 
 The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
 
