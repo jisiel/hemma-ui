@@ -1,4 +1,4 @@
-# Hemma UI 2.0.0: guide for building pages
+# Hemma UI 2.1.0: guide for building pages
 
 For people and coding agents who build an app with this library. It is copied into the app together with the library, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
@@ -32,7 +32,7 @@ For people and coding agents who build an app with this library. It is copied in
 </html>
 ```
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v=2.0.0`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v=2.1.0`, so that browsers fetch the new files after an update.
 
 ## Choose a component
 
@@ -45,22 +45,30 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Rows on a small screen, or links to pages | List |
 | Facts about one thing | Description list |
 | Tick things off | Checkboxes, in an `hm-option-list` when there are many |
-| Choose one of a few | Radio buttons |
+| Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | How much of something is done or used | Progress row or progress card |
 | Choose one of two to five short options | Segmented control. More options: select |
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
 | Feedback after saving, or a warning inside the page | Banner |
 | A status in words | Status label |
 | A count on a link or button | Badge |
-| Actions for one row | Menu |
+| Actions for one row | Menu. One action: a list item with a button |
+| Let people choose the light or dark theme | Theme setting |
 | Confirm a deletion | Dialog, one for the whole page |
 | Nothing to show | Empty state |
 
-Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, `hm-grid` in columns, and `hm-form` keeps a form at a readable width. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
+Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, `hm-grid` in columns, and `hm-form` keeps a form at a readable width, with `hm-form__row` for fields side by side. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
 
 A tone gives a part its colour: `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` or `-neutral`. Never let the colour carry the meaning alone. Add a word or an icon.
 
 Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg>`. The names are at the end of COMPONENTS.md.
+
+## Forms
+
+- Put `novalidate` on a form that the server validates, so that its errors are shown and not the ones of the browser.
+- When something is wrong, show the page again with status 422, the values that were sent, an error at each field and, when the form has several fields, an error summary first.
+- The links in the error summary go to the `id` of the control. For radio buttons that is the first one.
+- After saving, redirect to a page that shows a banner with `role="status"`.
 
 ## Accessibility
 

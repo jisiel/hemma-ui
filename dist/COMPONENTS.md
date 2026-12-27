@@ -1,4 +1,4 @@
-# Hemma UI 2.0.0: components
+# Hemma UI 2.1.0: components
 
 The HTML of every component. Addresses assume that the library is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 
@@ -18,6 +18,7 @@ The HTML of every component. Addresses assume that the library is in `/static/ve
 - [Step list](#step-list)
 - [Error summary](#error-summary)
 - [File upload](#file-upload)
+- [Theme setting](#theme-setting)
 - [Card](#card)
 - [Key figure](#key-figure)
 - [Status label](#status-label)
@@ -453,7 +454,7 @@ Apple: Date picker. Google: Date picker.
 
 Previous, next and a grid of months, made of links.
 
-Apple: Date picker. Google: Date picker. Not called a date picker, because it chooses a whole month and moves to another page.
+Apple: none. Google: none. Neither has a picker for whole months. Not called a date picker, because no day is chosen.
 
 ### Month picker
 
@@ -504,6 +505,8 @@ Apple: Date picker. Google: Date picker. Not called a date picker, because it ch
 With script one year is shown at a time. Without it every year is listed. The current month has `aria-current="date"`. A month without data is a `span` with `aria-disabled="true"`.
 
 In the grid the arrow keys move by month and by row, and Home and End go to the first and last month.
+
+To choose a whole year, use a segmented control with links, or a select when there are more than five.
 
 ## Filter bar
 
@@ -628,6 +631,29 @@ Apple: none. Google: none. Neither has this component. It is the file input of H
 ```
 
 The file field is the browser's own, so choosing a file works without script. A dropped file is not limited by `accept`. The server must check type and size in either case.
+
+## Theme setting
+
+Lets people choose the light theme, the dark theme or the one of the device.
+
+Apple: none. Google: none. Both describe dark mode, but not as a component. It is a segmented control.
+
+### Kept in the browser
+
+```html
+<fieldset class="hm-segmented-control hm-js-only">
+  <legend class="hm-visually-hidden">Theme</legend>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="system" data-hm-theme>System</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="light" data-hm-theme><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sun"/></svg> Light</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="dark" data-hm-theme><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#moon"/></svg> Dark</label>
+</fieldset>
+```
+
+Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`. The choice applies at once and is kept in this browser. Every page needs `hemma-ui-theme.min.js`. Without script the setting is hidden and the app follows the device.
+
+### Kept on the server
+
+To let the setting work without script, or follow a person to other devices, use an ordinary form without `data-hm-theme`. Save the choice on the server and write `data-theme="light"` or `data-theme="dark"` on the html element, or nothing for the theme of the device. Leave out `hemma-ui-theme.min.js` then, since a choice kept in the browser would win over the one from the server.
 
 ## Card
 
@@ -900,7 +926,7 @@ For a table that is complete on one page, `data-hm-sort="text"` or `"number"` on
 
 A wide table scrolls sideways inside `hm-table-wrap`. If nothing in the table can take focus, add `tabindex="0"`, `role="region"` and `aria-label` to the wrapper, so that it can be scrolled with the keyboard.
 
-On small screens, show the same rows as list cards. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px.
+On small screens, show the same rows as list cards. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar. It is sent on wide screens too, so the order is kept when the filter changes.
 
 ## List
 
@@ -941,6 +967,22 @@ Apple: List, with a disclosure control to expand. Google: List.
   </li>
 </ul>
 ```
+
+### Items with an action
+
+```html
+<ul class="hm-list">
+  <li class="hm-list-item">
+    <form class="hm-list-item__row" method="post" action="/tasks/2/done">
+      <span class="hm-icon-tile hm-icon-tile--round hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span>
+      <span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span>
+      <button class="hm-button hm-button--secondary" type="submit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg> Done<span class="hm-visually-hidden">, Water the plants</span></button>
+    </form>
+  </li>
+</ul>
+```
+
+The row is a form with one button. The hidden text names the item, so that the buttons can be told apart.
 
 ## Description list
 
@@ -1050,6 +1092,8 @@ Apple: Chart. Google: none.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
 
 The table is the accessible version of the chart and the drawing is hidden from screen readers. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ. Use at most five slices and collect the rest as "Other".
+
+The chart is drawn just after the page is shown. A test or a screenshot should wait for `.hm-chart svg`.
 
 ## Dialog
 
@@ -1192,7 +1236,8 @@ Only one of the two navigations is shown at a time. The hidden one is also hidde
 ### Layout classes
 
 - `hm-stack` places children below each other with 16 px between, or 8 and 24 px with `--small` and `--large`.
-- `hm-inline` places them in a row that wraps.
+- `hm-inline` places them in a row that wraps. `--between` pushes them to the two ends.
+- `hm-form` keeps a form at a readable width, and `hm-form__row` in it places fields side by side when there is room.
 - `hm-grid` makes equal columns as long as they fit. `--compact` keeps pairs side by side on phones.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
 

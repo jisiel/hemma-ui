@@ -2,6 +2,17 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 2.1.0 – 2026-12-27
+
+Nothing has to change in an app that uses 2.0.0.
+
+- New page and macro for the theme setting, also for apps that keep the choice on the server
+- New example: list items with an action
+- The guide covers forms, sorting on small screens and how to choose between radio buttons and a segmented control
+- A long text in a select stays on one line, and the fields in the filter bar are wider
+- A segmented control with an error has a red border
+- Jinja: `base.html` has the name of the app in one place and loads `static/app.css`, the tab bar marks no page as current on an error page, and the error summary leads to the first choice in a segmented control
+
 ## 2.0.0 – 2026-12-27
 
 The components now have the names that Apple and Google use, so that it is clear what is what. `docs/names.md` has the whole list and the reasons. Nothing looks or works differently, but an app has to change these names in its HTML and CSS. Go from the top, since the old badge becomes a status label before the old count becomes a badge.

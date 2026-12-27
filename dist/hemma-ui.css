@@ -1,4 +1,4 @@
-/*! hemma-ui 2.0.0 */
+/*! hemma-ui 2.1.0 */
 /* src/css/tokens.css */
 :where(:root) {
   color-scheme: light dark;
@@ -643,7 +643,9 @@ legend.hm-field__label {
 .hm-select {
   appearance: none;
   padding-right: 2.75rem;
+  overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
 }
 .hm-select-wrap::after {
@@ -668,6 +670,8 @@ legend.hm-field__label {
   }
   .hm-select {
     align-items: center;
+    overflow: clip;
+    overflow-clip-margin: content-box;
   }
   .hm-select::picker-icon {
     display: none;
@@ -951,6 +955,10 @@ legend.hm-field__label {
   border: 1px solid var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);
   background: var(--hm-color-surface);
+}
+.hm-segmented-control[aria-invalid=true],
+[aria-invalid=true] > .hm-segmented-control {
+  border-color: var(--hm-color-negative);
 }
 .hm-segmented-control--block {
   display: flex;
@@ -1837,7 +1845,10 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   }
   .hm-filter-bar > .hm-filter-bar__fields > .hm-field {
     flex: none;
-    width: clamp(7rem, 11vw, 9rem);
+    width: clamp(7rem, 12vw, 12rem);
+  }
+  .hm-filter-bar > .hm-filter-bar__fields:not(:has(> .hm-field:nth-child(3))) > .hm-field {
+    width: clamp(10rem, 16vw, 14rem);
   }
 }
 @media (width < 1024px) {
