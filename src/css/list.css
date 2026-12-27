@@ -88,14 +88,17 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 
 /* Label and value pairs. */
 .hm-description-list {
+  display: grid;
+  grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr);
+  column-gap: var(--hm-space-3);
   margin: 0;
 }
 
 .hm-description-list > div {
   display: grid;
-  grid-template-columns: minmax(6rem, 2fr) 3fr;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: var(--hm-space-3);
   min-height: 2.75rem;
   padding: var(--hm-space-2) 0;
 }

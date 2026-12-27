@@ -355,3 +355,18 @@ test("actions for selected items stay in sight", async ({ page }) => {
   await list.getByRole("checkbox").nth(1).check();
   await expect(list.getByRole("button")).toBeInViewport({ ratio: 1 });
 });
+
+test("the main figure and a description list stay inside their cards at 320 px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/key-figure.html");
+  const spill = (element) => element.evaluate((node) => node.scrollWidth - node.clientWidth);
+  expect(await spill(page.locator(".hm-key-figure--hero"))).toBeLessThanOrEqual(0);
+  await page.goto("/description-list.html");
+  for (const term of await page.locator(".hm-description-list dt").all()) expect(await spill(term)).toBeLessThanOrEqual(0);
+});
+
+test("an option that cannot be chosen is muted", async ({ page }) => {
+  await page.goto("/radio-button.html");
+  const colour = (value) => page.locator(`.hm-option:has(input[value="${value}"]) .hm-option__label`).evaluate((node) => getComputedStyle(node).color);
+  expect(await colour("11")).not.toBe(await colour("8"));
+});
