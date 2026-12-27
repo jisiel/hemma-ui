@@ -22,6 +22,10 @@ git push --follow-tags
 
 `dist/` is committed so that a tag holds everything an app needs. The build gives the same files every time from the same sources. A published version is never changed.
 
+## Publish the catalogue
+
+A push to `main` publishes the catalogue with GitHub Pages. The workflow is in `.github/workflows/catalogue.yml` and is skipped until Pages is turned on for the repository. It uses the committed `dist/`, so changes in `src/` show after the next build is committed.
+
 ## Update an app
 
 1. Read the changelog from the version in the app's `manifest.json` to the new one.
