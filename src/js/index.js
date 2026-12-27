@@ -1,5 +1,6 @@
 import "./menu.js";
 import "./dialog.js";
+import "./bottom-nav.js";
 import "./filter-bar.js";
 import "./form.js";
 import "./notice.js";

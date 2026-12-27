@@ -132,6 +132,13 @@
   font-weight: var(--hm-font-weight-semibold);
 }
 
+/* Scrolling to a focused control stops above the fixed navigation. */
+@media (width < 1024px) {
+  html:has(.hm-bottom-nav) {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
 @media (width >= 600px) {
   .hm-main {
     padding: var(--hm-space-6);
