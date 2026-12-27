@@ -238,7 +238,7 @@ test("option list is searched", async ({ page }) => {
 });
 
 test("theme choice is kept on the next page", async ({ page }) => {
-  await page.goto("/theming.html");
+  await page.goto("/theme-setting.html");
   await page.locator('main input[data-hm-theme][value="dark"]').check();
   await expect(page.locator('.hm-sidebar input[value="dark"]')).toBeChecked();
   await page.goto("/button.html");
@@ -319,4 +319,13 @@ test.describe("without JavaScript", () => {
     await page.goto("/filter-bar.html");
     await expect(page.locator("main form.hm-filter-bar").getByLabel("Status")).toBeVisible();
   });
+});
+
+test("a long option does not make a select taller", async ({ page }) => {
+  await page.goto("/filter-bar.html");
+  const select = page.locator("#filter-room");
+  const height = () => select.evaluate((element) => element.offsetHeight);
+  const before = await height();
+  await select.evaluate((element) => element.add(new Option("The room behind the kitchen", "x", true, true)));
+  expect(await height()).toBe(before);
 });

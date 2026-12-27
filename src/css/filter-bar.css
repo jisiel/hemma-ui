@@ -27,7 +27,11 @@
 
   .hm-filter-bar > .hm-filter-bar__fields > .hm-field {
     flex: none;
-    width: clamp(7rem, 11vw, 9rem);
+    width: clamp(7rem, 12vw, 12rem);
+  }
+
+  .hm-filter-bar > .hm-filter-bar__fields:not(:has(> .hm-field:nth-child(3))) > .hm-field {
+    width: clamp(10rem, 16vw, 14rem);
   }
 }
 

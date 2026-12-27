@@ -1,0 +1,21 @@
+<!--
+title: Theme setting
+group: Forms
+summary: Lets people choose the light theme, the dark theme or the one of the device.
+also: theme switch, dark mode
+apple: none
+google: none
+naming: Both describe dark mode, but not as a component. It is a segmented control.
+order: 41
+-->
+<!-- example: Kept in the browser -->
+<fieldset class="hm-segmented-control hm-js-only">
+  <legend class="hm-visually-hidden">Theme</legend>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="system" data-hm-theme>System</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="light" data-hm-theme>{{icon sun}} Light</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="dark" data-hm-theme>{{icon moon}} Dark</label>
+</fieldset>
+<!-- /example -->
+<p>Each radio button has <code>data-hm-theme</code> and the value <code>system</code>, <code>light</code> or <code>dark</code>. The choice applies at once and is kept in this browser. Every page needs <code>hemma-ui-theme.min.js</code>. Without script the setting is hidden and the app follows the device.</p>
+<h2>Kept on the server</h2>
+<p>To let the setting work without script, or follow a person to other devices, use an ordinary form without <code>data-hm-theme</code>. Save the choice on the server and write <code>data-theme="light"</code> or <code>data-theme="dark"</code> on the html element, or nothing for the theme of the device. Leave out <code>hemma-ui-theme.min.js</code> then, since a choice kept in the browser would win over the one from the server.</p>

@@ -148,7 +148,9 @@ legend.hm-field__label {
 .hm-select {
   appearance: none;
   padding-right: 2.75rem;
+  overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -176,8 +178,11 @@ legend.hm-field__label {
     appearance: base-select;
   }
 
+  /* There is no ellipsis here, so a long text is cut before the arrow. */
   .hm-select {
     align-items: center;
+    overflow: clip;
+    overflow-clip-margin: content-box;
   }
 
   .hm-select::picker-icon {
