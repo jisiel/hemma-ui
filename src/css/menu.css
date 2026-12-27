@@ -40,6 +40,8 @@
   z-index: 40;
   min-width: 12rem;
   max-width: calc(100vw - 2 * var(--hm-space-4));
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
   margin: 0;
   padding: var(--hm-space-2);
   border: 1px solid var(--hm-color-border);

@@ -22,7 +22,8 @@ function place(menu) {
   const left = start ? trigger.left : trigger.right - width;
   const below = trigger.bottom + GAP;
   const above = trigger.top - GAP - height;
-  const top = below + height > window.innerHeight - MARGIN && above >= MARGIN ? above : below;
+  const lowest = window.innerHeight - MARGIN - height;
+  const top = below <= lowest ? below : above >= MARGIN ? above : Math.max(MARGIN, lowest);
   panel.style.left = `${Math.max(MARGIN, Math.min(left, viewportWidth - width - MARGIN))}px`;
   panel.style.top = `${top}px`;
 }
@@ -31,6 +32,14 @@ function visibleItems(menu) {
   return [...panelOf(menu).querySelectorAll("a[href], button:not(:disabled)")].filter(
     (item) => item.getClientRects().length > 0,
   );
+}
+
+/** The nearest month in steps of the given size. Months without a link are passed. */
+function monthFrom(month, step) {
+  const cells = [...month.closest(".hm-period__months").children];
+  let index = cells.indexOf(month.closest("li")) + step;
+  while (cells[index] && !cells[index].querySelector("a[href]")) index += step;
+  return cells[index]?.querySelector("a[href]") ?? month;
 }
 
 document.addEventListener(
@@ -69,7 +78,9 @@ delegate("focusout", "details.hm-menu[open]", (event, menu) => {
   if (event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenu(menu);
 });
 
-delegate("click", ".hm-menu__item", (event, item) => closeMenu(item.closest(".hm-menu")));
+delegate("click", ".hm-menu__item", (event, item) => {
+  closeMenu(item.closest(".hm-menu"), { restoreFocus: item === document.activeElement });
+});
 
 delegate("keydown", "details.hm-menu", (event, menu) => {
   if (event.key === "Escape" && menu.open) {
@@ -79,6 +90,8 @@ delegate("keydown", "details.hm-menu", (event, menu) => {
     closeMenu(menu, { restoreFocus: true });
     return;
   }
+
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
 
   // Month grids have rows, so up and down move by a whole row there.
   const inGrid = Boolean(event.target.closest(".hm-period__months"));
@@ -105,7 +118,7 @@ delegate("keydown", "details.hm-menu", (event, menu) => {
   let next;
   if (event.key === "Home") next = 0;
   else if (event.key === "End") next = last;
-  else if (inGrid) next = Math.max(0, Math.min(index + steps[event.key], last));
+  else if (inGrid) next = items.indexOf(monthFrom(event.target, steps[event.key]));
   else next = (index + steps[event.key] + items.length) % items.length;
   items[next]?.focus();
 });
