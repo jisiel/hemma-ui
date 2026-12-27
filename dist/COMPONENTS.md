@@ -77,7 +77,7 @@ Write the sign in the text. Colour alone does not tell a rise from a fall. Use a
 
 ## Button
 
-One family with four variants. Use one primary button per task.
+One family with four variants. Use one primary button in each view.
 
 Apple: Button. Google: Button.
 
@@ -609,7 +609,7 @@ The server writes the number in "Filter (0)". It is how many of the fields in th
 ### On a small screen
 
 ```html
-<main class="hm-main">
+<main class="hm-main hm-stack">
   <h1 class="hm-title">Tasks</h1>
   <form class="hm-filter-bar" method="get" data-hm-filter-bar>
     <div class="hm-input-group"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#search"/></svg><input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
@@ -1574,7 +1574,7 @@ Apple: Sidebar. Google: Navigation drawer.
       </ul>
     </nav>
   </aside>
-  <main class="hm-main">
+  <main class="hm-main hm-stack">
     <h1 class="hm-title">Overview</h1>
   </main>
 </div>
@@ -1591,7 +1591,7 @@ Apple: Tab bar. Google: Navigation bar. The name from Apple, like the sidebar. F
 ### Tab bar
 
 ```html
-<main class="hm-main">
+<main class="hm-main hm-stack">
   <h1 class="hm-title">Overview</h1>
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
