@@ -225,7 +225,8 @@
 /* What lies in the dark area has the colours of the dark theme in both themes. */
 .hm-dark-area,
 .hm-main--dark,
-.hm-shell:has(> .hm-main--dark) {
+.hm-shell:has(> .hm-main--dark),
+.hm-body:has(> .hm-main--dark) {
   background: var(--hm-color-earth);
 }
 
@@ -272,7 +273,8 @@
 
   .hm-dark-area,
   .hm-main--dark,
-  .hm-shell:has(> .hm-main--dark) {
+  .hm-shell:has(> .hm-main--dark),
+  .hm-body:has(> .hm-main--dark) {
     background: none;
   }
 

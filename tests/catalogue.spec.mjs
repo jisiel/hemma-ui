@@ -17,7 +17,7 @@ const SEARCHES = {
   menu: ["Menu"],
   checkboxes: ["Checkbox"],
   search: ["Search field", "Searchable option list"],
-  switch: [],
+  switch: ["Switch"],
   navigation: ["Sidebar", "Tab bar"],
   pagination: ["Table"],
   "progress bar": ["Progress indicator"],

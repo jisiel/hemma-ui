@@ -2146,7 +2146,8 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 }
 .hm-dark-area,
 .hm-main--dark,
-.hm-shell:has(> .hm-main--dark) {
+.hm-shell:has(> .hm-main--dark),
+.hm-body:has(> .hm-main--dark) {
   background: var(--hm-color-earth);
 }
 .hm-dark-area > *,
@@ -2184,7 +2185,8 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
   }
   .hm-dark-area,
   .hm-main--dark,
-  .hm-shell:has(> .hm-main--dark) {
+  .hm-shell:has(> .hm-main--dark),
+  .hm-body:has(> .hm-main--dark) {
     background: none;
   }
   .hm-dark-area > *,

@@ -871,7 +871,6 @@ Apple: none. Google: none. Neither has this component. The nearest is a widget o
 ### Start page
 
 ```html
-<div class="hm-shell">
 <main class="hm-main hm-main--dark hm-stack">
   <header class="hm-page-header hm-page-header--overview">
     <div class="hm-page-header__text"><h1 class="hm-title"><span class="hm-title__label">Monday, week 52</span> Good morning</h1></div>
@@ -904,7 +903,6 @@ Apple: none. Google: none. Neither has this component. The nearest is a widget o
     </a></li>
   </ul>
 </main>
-</div>
 ```
 
 - The start page is an <a class="hm-link" href="/page-header.html">overview</a> with the rose field and the dark area. The disc is the date, and the button leads to the one thing that is most in turn.

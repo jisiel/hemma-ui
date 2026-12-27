@@ -205,7 +205,7 @@ ${nav}
 <div class="hm-inline hm-inline--between"><p class="hm-text hm-text--small hm-text--muted">${escape(versionLabel)}</p>${githubLink}</div></div>
 </aside>
 <div>
-<div class="cat-bar">
+<header class="cat-bar">
 <details class="cat-mobile-nav">
 <summary>{{menu}} Menu and search <span class="cat-version">${escape(versionLabel)}</span></summary>
 ${expandIcons(search("search-small"))}
@@ -215,7 +215,7 @@ ${nav}
 ${themeSetting(pages, "theme-small")}
 </details>
 ${githubLink}
-</div>
+</header>
 <main class="hm-main cat-main" id="main" tabindex="-1">
 <header class="hm-page-header"><div class="hm-page-header__text">
 <h1 class="hm-title">${escape(page.title)}</h1>
