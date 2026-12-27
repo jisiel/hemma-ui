@@ -6,6 +6,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { appPages } from "../catalogue/app/pages.mjs";
+import { steps } from "../catalogue/app/parts.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const source = join(root, "catalogue");
@@ -17,7 +18,7 @@ const escape = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/* {{icon name}} and {{icon name class}} keep the sources readable. */
+/* {{icon name}}, {{icon name class}} and {{progress value max}} keep the sources readable. */
 export const expandIcons = (html) =>
   html.replace(
     /\{\{icon ([\w-]+)(?: ([\w -]+))?\}\}/g,

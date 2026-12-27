@@ -66,6 +66,14 @@
   --hm-hue-teal: light-dark(#3f6b70, #83b9bd);
   --hm-hue-green: light-dark(#276548, #7cc58d);
 
+  /* The same hues as chart fills, in shades that can be told apart with common colour vision deficiencies */
+  --hm-chart-clay: light-dark(#d5774c, #dd8258);
+  --hm-chart-violet: light-dark(#9a62bd, #a573c9);
+  --hm-chart-blue: light-dark(#2f6fa8, #4a8ccc);
+  --hm-chart-teal: light-dark(#1f9da3, #22a9ac);
+  --hm-chart-green: light-dark(#126a43, #2a7f52);
+  --hm-chart-neutral: light-dark(#8f8b80, #939c95);
+
   /* Typography */
   --hm-font-family: "Hemma Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --hm-font-family-heading: "Hemma Familjen", "Hemma Inter", system-ui, sans-serif;

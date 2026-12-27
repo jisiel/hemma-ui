@@ -13,10 +13,19 @@ order: 42
   <span class="hm-status-label hm-tone-positive">{{icon check}} Done</span>
   <span class="hm-status-label hm-tone-negative">{{icon warning}} Overdue</span>
   <span class="hm-status-label hm-tone-info">{{icon calendar}} Planned</span>
-  <span class="hm-status-label hm-tone-accent">Kitchen</span>
-  <span class="hm-status-label hm-tone-violet">Garden</span>
-  <span class="hm-status-label hm-tone-neutral">Imported</span>
+  <span class="hm-status-label">Imported</span>
 </div>
 <!-- /example -->
 <h2>Tones</h2>
-<p>The classes <code>hm-tone-positive</code>, <code>-negative</code>, <code>-info</code>, <code>-accent</code>, <code>-violet</code> and <code>-neutral</code> colour badges, icon tiles, notices, key figures, progress bars and chart series. The text carries the meaning, the tone supports it. Keep one tone for each category in the whole app.</p>
+<p>The classes <code>hm-tone-positive</code>, <code>-negative</code>, <code>-info</code>, <code>-accent</code>, <code>-violet</code> and <code>-neutral</code> colour the icon of a status label or a banner. Only negative colours the text too, for an error or something over a limit. The text carries the meaning, the tone supports it.</p>
+<h2>Hues</h2>
+<!-- example: Dots in the hue of an area -->
+<div class="hm-inline">
+  <span class="hm-inline"><span class="hm-dot hm-hue-clay"></span> Meals</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-violet"></span> Activities</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-blue"></span> Cleaning</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-teal"></span> Shopping</span>
+  <span class="hm-inline"><span class="hm-dot hm-dot--hollow hm-hue-green"></span> Budget</span>
+</div>
+<!-- /example -->
+<p>A hue says which area something belongs to, never whether it is good or bad. The classes <code>hm-hue-clay</code>, <code>-violet</code>, <code>-blue</code>, <code>-teal</code> and <code>-green</code> colour dots, progress indicators and chart series. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.</p>

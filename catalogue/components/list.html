@@ -7,12 +7,12 @@ apple: List, with a disclosure control to expand
 google: List
 order: 51
 -->
-<p>The text takes the free space in the row. An icon, a checkbox, a number or a status label can stand on either side of it. With more than one thing after the text, put the status label inside <code>hm-list-item__text</code>, below the title.</p>
+<p>The text takes the free space in the row. A dot, a checkbox, a number or a status label can stand on either side of it. With more than one thing after the text, put the status label inside <code>hm-list-item__text</code>, below the title.</p>
 <!-- example: Items that open a page -->
-<div class="hm-stack hm-stack--small">
+<div>
   <h2 class="hm-list__heading">21 December 2026</h2>
   <ul class="hm-list">
-    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-icon-tile hm-tone-positive">{{icon sprout}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span>{{icon chevron-right}}</span></a></li>
+    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span>{{icon chevron-right}}</span></a></li>
   </ul>
 </div>
 <!-- /example -->
@@ -20,7 +20,7 @@ order: 51
 <ul class="hm-list">
   <li>
     <details class="hm-list-item">
-      <summary class="hm-list-item__row"><span class="hm-icon-tile hm-tone-info">{{icon food}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span>{{icon chevron-down}}</summary>
+      <summary class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span>{{icon chevron-down}}</summary>
       <div class="hm-list-item__details">
         <dl class="hm-description-list">
           <div><dt>Status</dt><dd>To do</dd></div>
@@ -36,11 +36,43 @@ order: 51
   </li>
 </ul>
 <!-- /example -->
+<!-- example: History -->
+<div class="hm-stack">
+  <ul class="hm-chips" aria-label="Show">
+    <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
+    <li><a class="hm-chip" href="#">Cleaning</a></li>
+    <li><a class="hm-chip" href="#">Shopping</a></li>
+    <li><a class="hm-chip" href="#">Energy</a></li>
+  </ul>
+  <div>
+    <h2 class="hm-list__heading">Today</h2>
+    <ul class="hm-list">
+    <li><details class="hm-list-item">
+      <summary class="hm-list-item__row"><span class="hm-list-item__time">14:10</span><span class="hm-dot hm-hue-teal"></span><span class="hm-list-item__text"><span class="hm-list-item__title">7 things bought</span><span class="hm-list-item__meta">Shopping, Robin</span></span>{{icon chevron-down hm-icon--small}}</summary>
+      <div class="hm-list-item__details"><p>Milk, pasta, crushed tomatoes and 4 more. 2 are left on the list.</p></div>
+    </details></li>
+    <li><details class="hm-list-item">
+      <summary class="hm-list-item__row"><span class="hm-list-item__time">09:00</span><span class="hm-dot hm-hue-green"></span><span class="hm-list-item__text"><span class="hm-list-item__title">Electricity</span><span class="hm-list-item__meta">Energy, meter</span></span><span class="hm-number">−12 kWh</span>{{icon chevron-down hm-icon--small}}</summary>
+      <div class="hm-list-item__details"><p>Counts towards Heating in December. 640 of 900 kWh is used, so 260 kWh is left.</p></div>
+    </details></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="hm-list__heading">Yesterday</h2>
+    <ul class="hm-list">
+    <li><details class="hm-list-item">
+      <summary class="hm-list-item__row"><span class="hm-list-item__time">19:20</span><span class="hm-dot hm-hue-blue"></span><span class="hm-list-item__text"><span class="hm-list-item__title">Wiped the kitchen counters</span><span class="hm-list-item__meta">Cleaning, Robin</span></span>{{icon chevron-down hm-icon--small}}</summary>
+      <div class="hm-list-item__details"><p>Done every day. Next time is today.</p></div>
+    </details></li>
+    </ul>
+  </div>
+</div>
+<!-- /example -->
+<p>The history of a tool is a list for each day, with chips that filter it. The chips are links or a form that the server handles. An amount says what it counts towards. Write a minus sign (−), and do not colour what is spent red.</p>
 <!-- example: Items with an action -->
 <ul class="hm-list">
   <li class="hm-list-item">
     <form class="hm-list-item__row" method="post" action="/tasks/2/done">
-      <span class="hm-icon-tile hm-tone-positive">{{icon sprout}}</span>
       <span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span>
       <button class="hm-button hm-button--secondary" type="submit">{{icon check}} Done<span class="hm-visually-hidden">, Water the plants</span></button>
     </form>

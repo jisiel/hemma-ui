@@ -32,22 +32,27 @@
 /* Hues say which area something belongs to, never whether it is good or bad. */
 .hm-hue-clay {
   --hm-hue: var(--hm-hue-clay);
+  --hm-hue-chart: var(--hm-chart-clay);
 }
 
 .hm-hue-violet {
   --hm-hue: var(--hm-hue-violet);
+  --hm-hue-chart: var(--hm-chart-violet);
 }
 
 .hm-hue-blue {
   --hm-hue: var(--hm-hue-blue);
+  --hm-hue-chart: var(--hm-chart-blue);
 }
 
 .hm-hue-teal {
   --hm-hue: var(--hm-hue-teal);
+  --hm-hue-chart: var(--hm-chart-teal);
 }
 
 .hm-hue-green {
   --hm-hue: var(--hm-hue-green);
+  --hm-hue-chart: var(--hm-chart-green);
 }
 
 .hm-dot {

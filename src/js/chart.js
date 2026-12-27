@@ -18,7 +18,7 @@ function html(name, className, ...children) {
 }
 
 const localeOf = (figure) => figure.dataset.hmLocale || pageLanguage();
-const toneClass = (element) => `hm-tone-${element.dataset.hmTone || "neutral"}`;
+const hueClass = ({ dataset }) => (dataset.hmHue ? `hm-hue-${dataset.hmHue}` : "");
 const textOf = (cell) => cell?.textContent.trim() ?? "";
 
 /** NaN for a cell that is missing, empty or not a number. */
@@ -41,12 +41,8 @@ export function ticks(low, high, count = 4, zero = true) {
   return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
 }
 
-/** A bar with its data end rounded and its other end flat on the baseline. */
-function barPath(x, width, base, end) {
-  const radius = Math.min(4, width / 2, Math.abs(end - base));
-  const inner = end < base ? end + radius : end - radius;
-  return `M${x} ${base}V${inner}Q${x} ${end} ${x + radius} ${end}H${x + width - radius}Q${x + width} ${end} ${x + width} ${inner}V${base}Z`;
-}
+/** A bar from the baseline to its value. */
+const barPath = (x, width, base, end) => `M${x} ${base}V${end}H${x + width}V${base}Z`;
 
 /** Bars, or lines whose axis covers the values without reaching for zero. */
 function drawPlot(table, figure, width) {
@@ -98,7 +94,7 @@ function drawPlot(table, figure, width) {
         path += `${joined ? "L" : "M"}${centreOf(rowIndex)} ${y(value)}${joined ? "" : "h0"}`;
         last = rowIndex;
       });
-      chart.append(svg("path", { class: `hm-chart__line ${toneClass(heading)}`, d: path }));
+      chart.append(svg("path", { class: `hm-chart__line ${hueClass(heading)}`, d: path }));
     });
   }
 
@@ -120,13 +116,13 @@ function drawPlot(table, figure, width) {
       }
       const x = centre - group / 2 + index * (bar + gap);
       chart.append(
-        svg("path", { class: `hm-chart__mark ${toneClass(heading)}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title),
+        svg("path", { class: `hm-chart__mark ${hueClass(heading)}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title),
       );
     });
   });
 
   const legend = series.map((heading) =>
-    html("li", "", html("span", `hm-chart__swatch ${toneClass(heading)}`), textOf(heading)),
+    html("li", "", html("span", `hm-chart__swatch ${hueClass(heading)}`), textOf(heading)),
   );
   return series.length > 1 ? [html("ul", "hm-chart__legend", ...legend), chart] : [chart];
 }
@@ -159,7 +155,7 @@ function drawDonut(table, figure) {
       svg(
         "path",
         {
-          class: `hm-chart__mark ${toneClass(row)}`,
+          class: `hm-chart__mark ${hueClass(row)}`,
           d: `M${point(outer, from)}A${outer} ${outer} 0 ${large} 1 ${point(outer, to)}L${point(inner, to)}A${inner} ${inner} 0 ${large} 0 ${point(inner, from)}Z`,
         },
         svg("title", {}, `${label}: ${text}, ${percent.format(value / total)}`),
@@ -182,7 +178,7 @@ function drawDonut(table, figure) {
     html(
       "li",
       "",
-      html("span", `hm-chart__swatch ${toneClass(row)}`),
+      html("span", `hm-chart__swatch ${hueClass(row)}`),
       html("span", "hm-chart__legend-label", label),
       html("span", "hm-text--muted", total ? percent.format(value / total) : "–"),
       html("span", "hm-number", text),

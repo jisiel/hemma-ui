@@ -1,25 +1,58 @@
 <!--
 title: Progress indicator
 group: Data
-summary: How far something has come, or how much of a limit is used.
+summary: How far something has come, or how much of a limit is used, in steps from pale to deep.
 also: progress bar
 parts: gauge
 apple: Progress indicator, or gauge for a limit
 google: Progress indicator
 order: 53
 -->
-<!-- example: Rows against a limit -->
+<!-- example: Things that are done -->
 <ul class="hm-progress-list">
-  <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="use-heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="use-heating">71 %</progress></div><span class="hm-status-label hm-tone-positive">260 kWh left</span></li>
-  <li class="hm-progress-row hm-tone-negative">{{icon water}}<span class="hm-progress-row__label" id="use-water">Hot water</span><div class="hm-progress-row__meter"><span>180 of 190 kWh</span><progress class="hm-progress" value="180" max="190" aria-labelledby="use-water">95 %</progress></div><span class="hm-status-label hm-tone-negative">10 kWh left</span></li>
-  <li class="hm-progress-row hm-tone-info">{{icon plug}}<span class="hm-progress-row__label" id="use-appliances">Appliances</span><div class="hm-progress-row__meter"><span>145 of 195 kWh</span><progress class="hm-progress" value="145" max="195" aria-labelledby="use-appliances">74 %</progress></div><span class="hm-status-label hm-tone-info">50 kWh left</span></li>
+  <li class="hm-progress-row hm-hue-blue">
+    <span class="hm-progress-row__label">Cleaning</span>
+    {{progress 3 5}}
+    <span class="hm-progress-row__value"><span>3 of 5 done</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-violet">
+    <span class="hm-progress-row__label">Activities</span>
+    {{progress 3 8}}
+    <span class="hm-progress-row__value"><span>3 of 8 done today</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-teal">
+    <span class="hm-progress-row__label">Shopping</span>
+    {{progress 0 6}}
+    <span class="hm-progress-row__value"><span>0 of 6 bought</span></span>
+  </li>
 </ul>
 <!-- /example -->
-<p>A <code>progress</code> element holds the value, so no inline style is needed. When the limit is passed the bar is full. Say by how much in the text.</p>
-<!-- example: Progress cards -->
-<ul class="hm-list">
-  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-tone-accent">{{icon umbrella}}</span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Pack for the holiday</span><span class="hm-progress-card__figures"><span>12 of 20 things</span><span>60 %</span></span><progress class="hm-progress" value="12" max="20" aria-label="Pack for the holiday">60 %</progress></span>{{icon chevron-right}}</a></li>
-  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-tone-positive">{{icon wrench}}</span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Repair the shed</span><span class="hm-progress-card__figures"><span>2 of 11 steps</span><span>18 %</span></span><progress class="hm-progress" value="2" max="11" aria-label="Repair the shed">18 %</progress></span>{{icon chevron-right}}</a></li>
-  <li><a class="hm-progress-card" href="#"><span class="hm-icon-tile hm-tone-info">{{icon sprout}}</span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Sow the garden</span><span class="hm-progress-card__figures"><span>Not started</span><span>6 steps</span></span></span>{{icon chevron-right}}</a></li>
+<!-- example: Against a limit -->
+<ul class="hm-progress-list">
+  <li class="hm-progress-row hm-hue-green">
+    <span class="hm-progress-row__label">Heating</span>
+    {{progress 640 900}}
+    <span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-green">
+    <span class="hm-progress-row__label">Hot water</span>
+    {{progress 205 190}}
+    <span class="hm-progress-row__value"><span class="hm-number--negative">15 kWh over</span><span class="hm-progress-row__detail">205 of 190 kWh</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-green">
+    <span class="hm-progress-row__label">Appliances</span>
+    {{progress 145 195}}
+    <span class="hm-progress-row__value"><span>50 kWh left</span><span class="hm-progress-row__detail">145 of 195 kWh</span></span>
+  </li>
 </ul>
 <!-- /example -->
+<p>The text beside the steps is required, and it says the same thing. The steps are hidden from screen readers, so do not add <code>role="progressbar"</code>. The hue is the one of the area. Over the limit adds one red step, and the others keep their hue.</p>
+<h2>Which steps to fill</h2>
+<p>Use one step for each thing when there are 2 to 12 of them, otherwise 10 steps. The server works out the steps:</p>
+<pre class="cat-pre"><code>filled = round(value / max * steps)
+if value &gt; 0:    filled = max(filled, 1)          started is never shown as empty
+if value &lt; max:  filled = min(filled, steps - 1)  not done is never shown as full
+if value &gt;= max: filled = steps
+over   = value &gt; max                              one more step, hm-progress__step--over
+level  = 10 if filled is 1, else 1 + round(9 * i / (filled - 1))   for step i, from 0</code></pre>
+<p>Write the level in <code>data-level</code> on each filled step, and leave it out on the others. The last filled step always has the full hue. When <code>max</code> is 0, leave the steps out and show only the text. For something that takes an unknown time, use the busy state of the button.</p>
