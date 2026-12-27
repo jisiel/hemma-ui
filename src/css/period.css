@@ -15,14 +15,22 @@
   justify-content: center;
   gap: var(--hm-space-2);
   min-width: calc(var(--hm-control-height) - 2px);
-  height: calc(var(--hm-control-height) - 2px);
+  min-height: calc(var(--hm-control-height) - 2px);
   border-radius: var(--hm-radius-pill);
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-semibold);
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
+}
+
+.hm-period__step {
+  flex: none;
+}
+
+.hm-period > .hm-menu {
+  min-width: 0;
 }
 
 .hm-period__trigger {
@@ -41,7 +49,7 @@
 }
 
 .hm-period__panel {
-  width: 18rem;
+  width: calc(4 * var(--hm-control-height-small) + 7rem);
   padding: var(--hm-space-3);
 }
 
@@ -51,9 +59,9 @@
 
 .hm-period__year-header {
   display: grid;
-  grid-template-columns: 2.75rem 1fr 2.75rem;
+  grid-template-columns: var(--hm-control-height-small) 1fr var(--hm-control-height-small);
   align-items: center;
-  min-height: 2.75rem;
+  min-height: var(--hm-control-height-small);
   font-weight: var(--hm-font-weight-semibold);
   text-align: center;
 }
@@ -66,8 +74,8 @@
   display: grid;
   grid-row: 1;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--hm-control-height-small);
+  height: var(--hm-control-height-small);
   padding: 0;
   border: 0;
   border-radius: var(--hm-radius-tag);
@@ -101,7 +109,7 @@
 .hm-period__month {
   display: grid;
   place-items: center;
-  min-height: 2.75rem;
+  min-height: var(--hm-control-height-small);
   border-radius: var(--hm-radius-tag);
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);

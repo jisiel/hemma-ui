@@ -52,7 +52,7 @@
   color: var(--hm-tone, var(--hm-color-neutral));
   font-size: var(--hm-font-size-caption);
   font-weight: var(--hm-font-weight-semibold);
-  line-height: 1.25rem;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -73,8 +73,8 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--hm-tile-size);
+  height: var(--hm-tile-size);
   border-radius: var(--hm-radius-control);
   background: var(--hm-tone-tint, var(--hm-color-neutral-tint));
   color: var(--hm-tone, var(--hm-color-neutral));
@@ -85,8 +85,8 @@
 }
 
 .hm-icon-tile--large {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: calc(var(--hm-tile-size) * 1.4);
+  height: calc(var(--hm-tile-size) * 1.4);
 }
 
 .hm-icon-tile--large .hm-icon {

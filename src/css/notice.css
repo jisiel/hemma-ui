@@ -30,8 +30,8 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--hm-control-height-small);
+  height: var(--hm-control-height-small);
   margin: calc(var(--hm-space-2) * -1);
   margin-left: 0;
   padding: 0;

@@ -59,7 +59,7 @@ legend.hm-field__label {
   border-radius: var(--hm-radius-control);
   background-color: var(--hm-color-surface);
   color: var(--hm-color-text);
-  font: var(--hm-font-weight-regular) var(--hm-font-size-body) / 1.5rem var(--hm-font-family);
+  font: var(--hm-font-weight-regular) var(--hm-font-size-body) / 1.5 var(--hm-font-family);
 }
 
 .hm-input::placeholder,
@@ -127,7 +127,7 @@ legend.hm-field__label {
 }
 
 .hm-input-group > .hm-icon ~ .hm-input {
-  padding-left: 2.75rem;
+  padding-left: calc(1.5rem + var(--hm-icon-size));
 }
 
 .hm-input-group__suffix {
@@ -195,7 +195,7 @@ legend.hm-field__label {
   }
 
   .hm-select option {
-    min-height: 2.5rem;
+    min-height: var(--hm-control-height-small);
     padding: var(--hm-space-2) var(--hm-space-3);
     border-radius: var(--hm-radius-tag);
   }

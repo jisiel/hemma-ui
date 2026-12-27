@@ -75,6 +75,8 @@
   --hm-font-size-body: 1rem;
   --hm-font-size-small: 0.875rem;
   --hm-font-size-caption: 0.8125rem;
+  --hm-font-size-tiny: 0.75rem;
+  --hm-font-size-stat: 1.375rem;
   --hm-font-size-figure: 2rem;
   --hm-line-height: 1.5;
   --hm-line-height-tight: 1.25;
@@ -102,9 +104,15 @@
 
   /* Sizes */
   --hm-control-height: 3rem;
+  --hm-control-height-small: 2.75rem;
+  --hm-chip-height: 2.5rem;
+  --hm-checkbox-size: 1.25rem;
   --hm-control-padding: 1rem;
   --hm-row-height: 3.5rem;
   --hm-icon-size: 1.25rem;
+  --hm-tile-size: 2.5rem;
+  --hm-progress-height: 0.625rem;
+  --hm-bottom-nav-height: 3.5rem;
   --hm-sidebar-width: 14rem;
   --hm-content-width: 90rem;
   --hm-focus-width: 3px;

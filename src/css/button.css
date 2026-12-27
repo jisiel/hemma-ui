@@ -13,7 +13,7 @@
   border-radius: var(--hm-radius-control);
   background: var(--hm-button-bg);
   color: var(--hm-button-text);
-  font: var(--hm-font-weight-semibold) var(--hm-font-size-small) / 1.25rem var(--hm-font-family);
+  font: var(--hm-font-weight-semibold) var(--hm-font-size-small) / 1.43 var(--hm-font-family);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -133,10 +133,10 @@
 .hm-button--floating {
   position: fixed;
   right: var(--hm-space-4);
-  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--hm-bottom-nav-height) + 2rem + env(safe-area-inset-bottom));
   z-index: 20;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: calc(var(--hm-control-height) + 0.5rem);
+  height: calc(var(--hm-control-height) + 0.5rem);
   padding: 0;
   border-radius: var(--hm-radius-pill);
   box-shadow: var(--hm-shadow-popup);

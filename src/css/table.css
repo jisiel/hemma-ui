@@ -76,7 +76,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table .hm-table__select {
-  width: 3.25rem;
+  width: calc(var(--hm-checkbox-size) + 2rem);
   padding-right: 0;
 }
 
@@ -85,7 +85,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table .hm-table__actions {
-  width: 4rem;
+  width: calc(var(--hm-control-height-small) + 1.25rem);
   padding-inline: var(--hm-space-2);
   text-align: right;
 }
@@ -101,7 +101,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   display: inline-flex;
   align-items: center;
   gap: var(--hm-space-1);
-  min-height: 2.75rem;
+  min-height: var(--hm-control-height-small);
   margin: 0;
   padding: 0;
   border: 0;

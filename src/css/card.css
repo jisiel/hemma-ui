@@ -32,7 +32,7 @@
 }
 
 .hm-stat__value {
-  font-size: 1.375rem;
+  font-size: var(--hm-font-size-stat);
   font-variant-numeric: tabular-nums;
   font-weight: var(--hm-font-weight-semibold);
   line-height: var(--hm-line-height-tight);
@@ -63,7 +63,7 @@
 
 .hm-stat--hero .hm-stat__value {
   color: var(--hm-tone, var(--hm-color-positive));
-  font-size: 2.25rem;
+  font-size: calc(var(--hm-font-size-figure) * 1.125);
 }
 
 .hm-stat--hero .hm-stat__detail {
