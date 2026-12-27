@@ -1,4 +1,4 @@
-# Hemma UI 1.1.1: components
+# Hemma UI 1.1.2: components
 
 The HTML of every component. Addresses assume that the library is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 

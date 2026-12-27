@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.2 – 2026-12-27
+
+Nothing has to change in an app that uses 1.1.1.
+
+- The sidebar also stays where it was in Safari when the stylesheets load late
+
 ## 1.1.1 – 2026-12-27
 
 Nothing has to change in an app that uses 1.1.0.

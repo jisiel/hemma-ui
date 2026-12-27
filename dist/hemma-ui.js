@@ -1,4 +1,4 @@
-/*! hemma-ui 1.1.1 */
+/*! hemma-ui 1.1.2 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -602,38 +602,50 @@ var Hemma = (() => {
 
   // src/js/sidebar.js
   var KEY = "hemma-sidebar";
+  function readPosition() {
+    try {
+      return Number(sessionStorage.getItem(KEY));
+    } catch {
+      return 0;
+    }
+  }
+  function savePosition(position) {
+    try {
+      sessionStorage.setItem(KEY, String(position));
+    } catch {
+    }
+  }
   function scrollerOf(element) {
     for (let parent = element; parent; parent = parent.parentElement) {
       if (parent.scrollHeight > parent.clientHeight && /auto|scroll/.test(getComputedStyle(parent).overflowY)) return parent;
-      if (parent.matches(".hm-sidebar")) return null;
+      if (parent.matches(".hm-sidebar")) break;
     }
     return null;
+  }
+  function restore2(start, current) {
+    const scroller = scrollerOf(start);
+    if (!scroller) return null;
+    scroller.scrollTop = readPosition();
+    if (current) {
+      const view = scroller.getBoundingClientRect();
+      const link = current.getBoundingClientRect();
+      if (link.top < view.top || link.bottom > view.bottom) {
+        scroller.scrollTop += link.top - view.top - (view.height - link.height) / 2;
+      }
+    }
+    return scroller;
   }
   function initSidebar(root) {
     for (const sidebar of findAll(root, ".hm-sidebar")) {
       if (!once(sidebar, "sidebar")) continue;
       const nav = sidebar.querySelector("nav") ?? sidebar;
       const current = nav.querySelector('[aria-current]:not([aria-current="false"])');
-      const scroller = scrollerOf(current ?? nav);
-      if (scroller) {
-        try {
-          scroller.scrollTop = Number(sessionStorage.getItem(KEY));
-        } catch {
-        }
-        if (current) {
-          const view = scroller.getBoundingClientRect();
-          const link = current.getBoundingClientRect();
-          if (link.top < view.top || link.bottom > view.bottom) {
-            scroller.scrollTop += link.top - view.top - (view.height - link.height) / 2;
-          }
-        }
+      const start = current ?? nav;
+      const scroller = restore2(start, current);
+      if (document.readyState !== "complete") {
+        addEventListener("load", () => scrollerOf(start) !== scroller && restore2(start, current), { once: true });
       }
-      addEventListener("pagehide", () => {
-        try {
-          sessionStorage.setItem(KEY, String(scrollerOf(current ?? nav)?.scrollTop ?? 0));
-        } catch {
-        }
-      });
+      addEventListener("pagehide", () => savePosition(scrollerOf(start)?.scrollTop ?? 0));
     }
   }
 
@@ -678,7 +690,7 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "1.1.1";
+  var version = "1.1.2";
   function init(root = document) {
     initTables(root);
     initPeriods(root);
