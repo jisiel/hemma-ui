@@ -1,0 +1,123 @@
+.hm-period {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-pill);
+  background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-card);
+}
+
+.hm-period__step,
+.hm-period__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hm-space-2);
+  min-width: calc(var(--hm-control-height) - 2px);
+  height: calc(var(--hm-control-height) - 2px);
+  border-radius: var(--hm-radius-pill);
+  color: var(--hm-color-text);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hm-period__trigger {
+  padding-inline: var(--hm-space-2);
+}
+
+.hm-period__step:hover,
+.hm-period__trigger:hover {
+  background: var(--hm-color-surface-raised);
+}
+
+.hm-period__step[aria-disabled="true"] {
+  color: var(--hm-color-text-disabled);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hm-period__panel {
+  width: 18rem;
+  padding: var(--hm-space-3);
+}
+
+.hm-period__year + .hm-period__year {
+  margin-top: var(--hm-space-3);
+}
+
+.hm-period__year-header {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: var(--hm-font-weight-semibold);
+  text-align: center;
+}
+
+.hm-period__year-header > span {
+  grid-column: 2;
+}
+
+.hm-period__year-header > button {
+  display: grid;
+  grid-row: 1;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hm-radius-tag);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hm-period__year-header > button:hover:not(:disabled) {
+  background: var(--hm-color-surface-raised);
+}
+
+.hm-period__year-header > button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hm-period__year-header > button:last-child {
+  grid-column: 3;
+}
+
+.hm-period__months {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--hm-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-period__month {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border-radius: var(--hm-radius-tag);
+  color: var(--hm-color-text);
+  font-size: var(--hm-font-size-small);
+  text-decoration: none;
+}
+
+a.hm-period__month:hover {
+  background: var(--hm-color-surface-raised);
+}
+
+.hm-period__month[aria-current]:not([aria-current="false"]) {
+  background: var(--hm-color-primary);
+  color: var(--hm-color-on-primary);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-period__month[aria-disabled="true"] {
+  color: var(--hm-color-text-disabled);
+}
