@@ -5,32 +5,32 @@ summary: Sortable rows with selection, row menus and paging.
 order: 50
 -->
 <!-- example: Table with selection -->
-<form method="post" action="/transactions/bulk" data-hm-selection>
+<form method="post" action="/tasks/bulk" data-hm-selection>
   <div class="hm-table-wrap">
     <table class="hm-table">
-      <caption class="hm-visually-hidden">Transactions in December 2026</caption>
+      <caption class="hm-visually-hidden">Tasks in December 2026</caption>
       <thead>
         <tr>
           <td class="hm-table__select"><input class="hm-checkbox hm-js-only" type="checkbox" aria-label="Select all" data-hm-select-all></td>
-          <th scope="col" aria-sort="descending"><a class="hm-table__sort" href="#">Date</a></th>
-          <th scope="col"><a class="hm-table__sort" href="#">Description</a></th>
-          <th scope="col">Type</th>
-          <th scope="col">Category</th>
-          <th scope="col" class="hm-table__number">Amount</th>
+          <th scope="col" aria-sort="descending"><a class="hm-table__sort" href="#">Due</a></th>
+          <th scope="col"><a class="hm-table__sort" href="#">Task</a></th>
+          <th scope="col">Status</th>
+          <th scope="col">Room</th>
+          <th scope="col" class="hm-table__number">Time</th>
           <td class="hm-table__actions"></td>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="1" aria-label="Select Salary, 25 December" data-hm-select-row></td>
+          <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="1" aria-label="Select Change the filter, 25 December" data-hm-select-row></td>
           <td class="hm-table__date">2026-12-25</td>
-          <th scope="row">Salary</th>
-          <td><span class="hm-badge hm-tone-positive">Income</span></td>
-          <td><span class="hm-badge hm-tone-positive">Salary</span></td>
-          <td class="hm-table__number"><span class="hm-amount hm-amount--positive">+34 000.00 kr</span></td>
+          <th scope="row">Change the filter</th>
+          <td><span class="hm-badge hm-tone-positive">Done</span></td>
+          <td><span class="hm-badge hm-tone-accent">Kitchen</span></td>
+          <td class="hm-table__number"><span class="hm-number">15 min</span></td>
           <td class="hm-table__actions">
             <details class="hm-menu">
-              <summary class="hm-menu__trigger">{{icon more}}<span class="hm-visually-hidden">Actions for Salary, 25 December</span></summary>
+              <summary class="hm-menu__trigger">{{icon more}}<span class="hm-visually-hidden">Actions for Change the filter, 25 December</span></summary>
               <ul class="hm-menu__panel">
                 <li><a class="hm-menu__item" href="#">{{icon edit}} Edit</a></li>
                 <li><a class="hm-menu__item hm-menu__item--danger" href="#">{{icon trash}} Delete</a></li>
@@ -39,15 +39,15 @@ order: 50
           </td>
         </tr>
         <tr>
-          <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="2" aria-label="Select Grocery store, 21 December" data-hm-select-row checked></td>
+          <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="2" aria-label="Select Water the plants, 21 December" data-hm-select-row checked></td>
           <td class="hm-table__date">2026-12-21</td>
-          <th scope="row">Grocery store</th>
-          <td><span class="hm-badge hm-tone-negative">Expense</span></td>
-          <td><span class="hm-badge hm-tone-accent">Food</span></td>
-          <td class="hm-table__number"><span class="hm-amount hm-amount--negative">−845.50 kr</span></td>
+          <th scope="row">Water the plants</th>
+          <td><span class="hm-badge hm-tone-info">To do</span></td>
+          <td><span class="hm-badge hm-tone-violet">Garden</span></td>
+          <td class="hm-table__number"><span class="hm-number">20 min</span></td>
           <td class="hm-table__actions">
             <details class="hm-menu">
-              <summary class="hm-menu__trigger">{{icon more}}<span class="hm-visually-hidden">Actions for Grocery store, 21 December</span></summary>
+              <summary class="hm-menu__trigger">{{icon more}}<span class="hm-visually-hidden">Actions for Water the plants, 21 December</span></summary>
               <ul class="hm-menu__panel">
                 <li><a class="hm-menu__item" href="#">{{icon edit}} Edit</a></li>
                 <li><a class="hm-menu__item hm-menu__item--danger" href="#">{{icon trash}} Delete</a></li>
@@ -62,7 +62,7 @@ order: 50
     <div class="hm-bulk-bar">
       <span class="hm-bulk-bar__count hm-js-only" role="status" data-hm-selection-count="{count} selected">1 selected</span>
       <div class="hm-inline" data-hm-selection-actions>
-        <button class="hm-button hm-button--secondary" name="action" value="categorise">{{icon tag}} Categorise</button>
+        <button class="hm-button hm-button--secondary" name="action" value="done">{{icon check}} Mark as done</button>
         <button class="hm-button hm-button--danger" name="action" value="delete">{{icon trash}} Delete</button>
       </div>
     </div>
@@ -80,14 +80,14 @@ order: 50
 <!-- example: Sorted in the browser -->
 <div class="hm-table-wrap">
   <table class="hm-table">
-    <caption>Categories</caption>
+    <caption>Rooms</caption>
     <thead>
-      <tr><th scope="col" data-hm-sort="text">Category</th><th scope="col" class="hm-table__number" data-hm-sort="number">Transactions</th><th scope="col">Status</th></tr>
+      <tr><th scope="col" data-hm-sort="text">Room</th><th scope="col" class="hm-table__number" data-hm-sort="number">Tasks</th><th scope="col">Status</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-positive">{{icon cart}}</span>Food</span></th><td class="hm-table__number">42</td><td><span class="hm-badge hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-negative">{{icon home}}</span>Housing</span></th><td class="hm-table__number">12</td><td><span class="hm-badge hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span>Transport</span></th><td class="hm-table__number">6</td><td><span class="hm-badge hm-tone-neutral">Inactive</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-accent">{{icon food}}</span>Kitchen</span></th><td class="hm-table__number">42</td><td><span class="hm-badge hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-violet">{{icon sprout}}</span>Garden</span></th><td class="hm-table__number">12</td><td><span class="hm-badge hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span>Garage</span></th><td class="hm-table__number">6</td><td><span class="hm-badge hm-tone-neutral">Inactive</span></td></tr>
     </tbody>
   </table>
 </div>

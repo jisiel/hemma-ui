@@ -5,14 +5,14 @@ summary: Confirms a deletion, or holds a short task.
 order: 60
 -->
 <!-- example: Confirm a deletion -->
-<a class="hm-button hm-button--danger" href="/transactions/2/delete" data-hm-dialog-open="confirm-delete" data-hm-action="/transactions/2/delete" data-hm-slot-title="Delete the transaction?" data-hm-slot-item="Grocery store · 21 December 2026 · −845.50 kr">{{icon trash}} Delete</a>
+<a class="hm-button hm-button--danger" href="/tasks/2/delete" data-hm-dialog-open="confirm-delete" data-hm-action="/tasks/2/delete" data-hm-slot-title="Delete the task?" data-hm-slot-item="Water the plants · 21 December 2026">{{icon trash}} Delete</a>
 
 <dialog class="hm-dialog" id="confirm-delete" aria-labelledby="confirm-delete-title" aria-describedby="confirm-delete-text">
   <form class="hm-dialog__content" method="post" data-hm-dialog-form>
     <h2 class="hm-card-title" id="confirm-delete-title" data-hm-slot="title">Delete?</h2>
     <div id="confirm-delete-text">
       <p data-hm-slot="item"></p>
-      <p class="hm-text--muted">It is removed from all reports.</p>
+      <p class="hm-text--muted">It is removed for everyone in the household.</p>
     </div>
     <div class="hm-action-bar">
       <button class="hm-button hm-button--secondary" type="button" data-hm-dialog-close autofocus>Cancel</button>
@@ -23,17 +23,17 @@ order: 60
 <!-- /example -->
 <p>One dialog on the page serves every row. The link that opens it carries the texts and the address of the form. Without script the link goes to a page that asks the same question.</p>
 <!-- example: Dialog with a form -->
-<button class="hm-button hm-button--secondary hm-js-only" type="button" data-hm-dialog-open="new-category">{{icon plus}} New category</button>
+<button class="hm-button hm-button--secondary hm-js-only" type="button" data-hm-dialog-open="new-room">{{icon plus}} New room</button>
 
-<dialog class="hm-dialog hm-dialog--sheet" id="new-category" aria-labelledby="new-category-title">
-  <form class="hm-dialog__content" method="post" action="/categories">
+<dialog class="hm-dialog hm-dialog--sheet" id="new-room" aria-labelledby="new-room-title">
+  <form class="hm-dialog__content" method="post" action="/rooms">
     <div class="hm-dialog__header">
-      <h2 class="hm-card-title" id="new-category-title">New category</h2>
+      <h2 class="hm-card-title" id="new-room-title">New room</h2>
       <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{icon close}}<span class="hm-visually-hidden">Close</span></button>
     </div>
     <div class="hm-field">
-      <label class="hm-field__label" for="category-name">Name</label>
-      <input class="hm-input" id="category-name" name="name" required autofocus>
+      <label class="hm-field__label" for="room-name">Name</label>
+      <input class="hm-input" id="room-name" name="name" required autofocus>
     </div>
     <div class="hm-action-bar">
       <button class="hm-button hm-button--secondary" type="button" data-hm-dialog-close>Cancel</button>

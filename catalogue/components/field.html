@@ -8,14 +8,14 @@ order: 30
 <div class="hm-form">
   <div class="hm-field">
     <label class="hm-field__label" for="description">Description</label>
-    <input class="hm-input" id="description" name="description" value="Grocery store" aria-describedby="description-hint">
-    <p class="hm-field__hint" id="description-hint">Shown in lists and reports.</p>
+    <input class="hm-input" id="description" name="description" value="Water the plants" aria-describedby="description-hint">
+    <p class="hm-field__hint" id="description-hint">Shown in lists and reminders.</p>
   </div>
   <div class="hm-field">
-    <label class="hm-field__label" for="amount">Amount</label>
+    <label class="hm-field__label" for="weight">Weight</label>
     <div class="hm-input-group">
-      <input class="hm-input hm-input--amount" id="amount" name="amount" value="1 200" inputmode="decimal" autocomplete="off">
-      <span class="hm-input-group__suffix" aria-hidden="true">kr</span>
+      <input class="hm-input hm-input--number" id="weight" name="weight" value="1 200" inputmode="decimal" autocomplete="off">
+      <span class="hm-input-group__suffix" aria-hidden="true">g</span>
     </div>
   </div>
 </div>
@@ -23,9 +23,9 @@ order: 30
 <!-- example: Error -->
 <div class="hm-form">
   <div class="hm-field">
-    <label class="hm-field__label" for="amount-error-example">Amount</label>
-    <input class="hm-input" id="amount-error-example" name="amount" value="0" inputmode="decimal" aria-invalid="true" aria-describedby="amount-error">
-    <p class="hm-field__error" id="amount-error">{{icon error}} Enter an amount greater than 0 kr.</p>
+    <label class="hm-field__label" for="quantity">Quantity</label>
+    <input class="hm-input" id="quantity" name="quantity" value="0" inputmode="decimal" aria-invalid="true" aria-describedby="quantity-error">
+    <p class="hm-field__error" id="quantity-error">{{icon error}} Enter a quantity greater than 0.</p>
   </div>
 </div>
 <!-- /example -->
@@ -34,7 +34,7 @@ order: 30
 <div class="hm-error-summary" role="alert" tabindex="-1">
   <h2 class="hm-card-title">Check the form</h2>
   <ul>
-    <li><a href="#amount-error-example">Enter an amount greater than 0 kr.</a></li>
+    <li><a href="#quantity">Enter a quantity greater than 0.</a></li>
   </ul>
 </div>
 <!-- /example -->
@@ -42,7 +42,7 @@ order: 30
 <!-- example: Disabled and read-only -->
 <div class="hm-form">
   <div class="hm-field">
-    <label class="hm-field__label" for="disabled-example">Account</label>
+    <label class="hm-field__label" for="disabled-example">Owner</label>
     <input class="hm-input" id="disabled-example" value="Household" disabled>
   </div>
   <div class="hm-field">
@@ -54,20 +54,20 @@ order: 30
 <!-- example: Select -->
 <div class="hm-form">
   <div class="hm-field">
-    <label class="hm-field__label" for="category">Category</label>
+    <label class="hm-field__label" for="room">Room</label>
     <div class="hm-select-wrap">
-      <select class="hm-select" id="category" name="category">
-        <option>Food</option>
-        <option>Housing</option>
-        <option>Transport</option>
-        <option>Leisure</option>
+      <select class="hm-select" id="room" name="room">
+        <option>Kitchen</option>
+        <option>Garden</option>
+        <option>Garage</option>
+        <option>Storage</option>
       </select>
     </div>
   </div>
   <div class="hm-field">
-    <label class="hm-field__label" for="category-disabled">Category, disabled</label>
+    <label class="hm-field__label" for="room-disabled">Room, disabled</label>
     <div class="hm-select-wrap">
-      <select class="hm-select" id="category-disabled" disabled><option>Food</option></select>
+      <select class="hm-select" id="room-disabled" disabled><option>Kitchen</option></select>
     </div>
   </div>
 </div>
@@ -82,7 +82,7 @@ order: 30
     </div>
     <div class="hm-field">
       <label class="hm-field__label" for="search">Search</label>
-      <div class="hm-input-group">{{icon search}}<input class="hm-input" id="search" name="q" type="search" placeholder="Search transactions"></div>
+      <div class="hm-input-group">{{icon search}}<input class="hm-input" id="search" name="q" type="search" placeholder="Search tasks"></div>
     </div>
   </div>
   <div class="hm-field">

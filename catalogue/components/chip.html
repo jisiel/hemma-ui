@@ -6,11 +6,11 @@ order: 21
 -->
 <!-- example: Choice chips -->
 <fieldset class="hm-chips">
-  <legend class="hm-visually-hidden">Type</legend>
-  <label class="hm-chip"><input type="radio" name="chip-type" value="all" checked>All</label>
-  <label class="hm-chip"><input type="radio" name="chip-type" value="income">Income</label>
-  <label class="hm-chip"><input type="radio" name="chip-type" value="expense">Expense</label>
-  <label class="hm-chip"><input type="radio" name="chip-type" value="transfer" disabled>Transfer</label>
+  <legend class="hm-visually-hidden">Status</legend>
+  <label class="hm-chip"><input type="radio" name="chip-status" value="all" checked>All</label>
+  <label class="hm-chip"><input type="radio" name="chip-status" value="todo">To do</label>
+  <label class="hm-chip"><input type="radio" name="chip-status" value="done">Done</label>
+  <label class="hm-chip"><input type="radio" name="chip-status" value="archived" disabled>Archived</label>
 </fieldset>
 <!-- /example -->
 <p>Use checkboxes instead of radio buttons when several can be chosen.</p>
@@ -18,25 +18,25 @@ order: 21
 <nav aria-label="Quick filters">
   <ul class="hm-chips">
     <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
-    <li><a class="hm-chip" href="#">Uncategorised <span class="hm-count">2</span></a></li>
-    <li><a class="hm-chip" href="#">Income</a></li>
+    <li><a class="hm-chip" href="#">Overdue <span class="hm-count">2</span></a></li>
+    <li><a class="hm-chip" href="#">Mine</a></li>
   </ul>
 </nav>
 <!-- /example -->
 <!-- example: Active filters -->
 <ul class="hm-chips" aria-label="Active filters">
-  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Category: Food {{icon close hm-icon--small}}</a></li>
-  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Type: Expense {{icon close hm-icon--small}}</a></li>
+  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Room: Kitchen {{icon close hm-icon--small}}</a></li>
+  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Status: To do {{icon close hm-icon--small}}</a></li>
   <li><a class="hm-button hm-button--tertiary" href="#">Clear filters</a></li>
 </ul>
 <!-- /example -->
 <p>Each chip links to the same page without that filter.</p>
 <!-- example: Segmented control in a form -->
 <fieldset class="hm-segmented">
-  <legend class="hm-visually-hidden">Transaction type</legend>
-  <label class="hm-segmented__item"><input type="radio" name="segment-type" value="expense" checked>Expense</label>
-  <label class="hm-segmented__item"><input type="radio" name="segment-type" value="income">Income</label>
-  <label class="hm-segmented__item"><input type="radio" name="segment-type" value="transfer">Transfer</label>
+  <legend class="hm-visually-hidden">Priority</legend>
+  <label class="hm-segmented__item"><input type="radio" name="segment-priority" value="low">Low</label>
+  <label class="hm-segmented__item"><input type="radio" name="segment-priority" value="normal" checked>Normal</label>
+  <label class="hm-segmented__item"><input type="radio" name="segment-priority" value="high">High</label>
 </fieldset>
 <!-- /example -->
 <!-- example: Segmented control as navigation -->

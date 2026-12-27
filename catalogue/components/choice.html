@@ -6,10 +6,10 @@ order: 31
 -->
 <!-- example: Checkboxes -->
 <div class="hm-stack hm-stack--small">
-  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" checked>Include transfers</label>
+  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" checked>Include finished tasks</label>
   <label class="hm-choice"><input class="hm-checkbox" type="checkbox">Include drafts</label>
   <label class="hm-choice"><input class="hm-checkbox" type="checkbox" disabled>Not available</label>
-  <label class="hm-choice hm-choice--boxed"><input class="hm-checkbox" type="checkbox" checked>Remember similar transactions</label>
+  <label class="hm-choice hm-choice--boxed"><input class="hm-checkbox" type="checkbox" checked>Remind me the day before</label>
 </div>
 <!-- /example -->
 <!-- example: Radio buttons -->
@@ -22,16 +22,16 @@ order: 31
 <!-- /example -->
 <!-- example: Searchable option list -->
 <div class="hm-form">
-  <div class="hm-input-group hm-js-only">{{icon search}}<input class="hm-input" type="search" aria-label="Search category" placeholder="Search category" data-hm-filter-list="category-options"></div>
+  <div class="hm-input-group hm-js-only">{{icon search}}<input class="hm-input" type="search" aria-label="Search room" placeholder="Search room" data-hm-filter-list="room-options"></div>
   <fieldset class="hm-field">
-    <legend class="hm-visually-hidden">Category</legend>
-    <ul class="hm-option-list" id="category-options">
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-positive">{{icon cart}}</span><span class="hm-option__label">Food</span><input class="hm-radio" type="radio" name="option" value="food" checked></label></li>
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-negative">{{icon home}}</span><span class="hm-option__label">Housing</span><input class="hm-radio" type="radio" name="option" value="housing"></label></li>
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span><span class="hm-option__label">Transport</span><input class="hm-radio" type="radio" name="option" value="transport"></label></li>
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-violet">{{icon ticket}}</span><span class="hm-option__label">Leisure</span><input class="hm-radio" type="radio" name="option" value="leisure"></label></li>
+    <legend class="hm-visually-hidden">Room</legend>
+    <ul class="hm-option-list" id="room-options">
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-positive">{{icon food}}</span><span class="hm-option__label">Kitchen</span><input class="hm-radio" type="radio" name="option" value="kitchen" checked></label></li>
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-accent">{{icon sprout}}</span><span class="hm-option__label">Garden</span><input class="hm-radio" type="radio" name="option" value="garden"></label></li>
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span><span class="hm-option__label">Garage</span><input class="hm-radio" type="radio" name="option" value="garage"></label></li>
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-violet">{{icon box}}</span><span class="hm-option__label">Storage</span><input class="hm-radio" type="radio" name="option" value="storage"></label></li>
     </ul>
-    <p class="hm-option-list__empty" data-hm-filter-empty="category-options" role="status" hidden>No category matches.</p>
+    <p class="hm-option-list__empty" data-hm-filter-empty="room-options" role="status" hidden>No room matches.</p>
   </fieldset>
 </div>
 <!-- /example -->

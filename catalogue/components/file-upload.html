@@ -7,9 +7,9 @@ order: 34
 <!-- example: File upload -->
 <div class="hm-file">
   {{icon upload}}
-  <label class="hm-file__label" for="statement">Bank statement</label>
-  <p class="hm-file__hint" id="statement-hint">Choose a CSV file<span class="hm-js-only"> or drop it here</span>. At most 5 MB.</p>
-  <input class="hm-file__input" id="statement" name="statement" type="file" accept=".csv,text/csv" aria-describedby="statement-hint">
+  <label class="hm-file__label" for="import-file">List to import</label>
+  <p class="hm-file__hint" id="import-file-hint">Choose a CSV file<span class="hm-js-only"> or drop it here</span>. At most 5 MB.</p>
+  <input class="hm-file__input" id="import-file" name="import-file" type="file" accept=".csv,text/csv" aria-describedby="import-file-hint">
 </div>
 <!-- /example -->
 <p>The file field is the browser's own, so choosing a file works without script. A dropped file is not limited by <code>accept</code>. The server must check type and size in either case.</p>

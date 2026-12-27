@@ -12,10 +12,10 @@ order: 70
     <nav aria-label="Main">
       <ul class="hm-nav">
         <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Overview</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon transactions}} Transactions</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon budget}} Budget</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon savings}} Savings</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon analytics}} Analytics</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon tasks}} Tasks</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon cart}} Shopping</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon calendar}} Calendar</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon energy}} Energy</a></li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
         <li><a class="hm-nav__link" href="#">{{icon settings}} Settings</a></li>
       </ul>
@@ -30,27 +30,27 @@ order: 70
       <header class="hm-page-header">
         <div class="hm-page-header__text">
           <h1 class="hm-title">Overview</h1>
-          <p>Household finances in December 2026</p>
+          <p>The household this week</p>
         </div>
         <div class="hm-page-header__actions">
           <a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a>
         </div>
       </header>
-      <section class="hm-card hm-stat hm-stat--hero hm-tone-positive" aria-labelledby="result">
-        {{icon savings hm-icon--large}}
+      <section class="hm-card hm-stat hm-stat--hero hm-tone-positive" aria-labelledby="done">
+        {{icon tasks hm-icon--large}}
         <div class="hm-stat__body">
-          <h2 class="hm-text hm-stat__label" id="result">Result this month</h2>
-          <span class="hm-stat__value">23 212 kr</span>
-          <span class="hm-stat__detail">Income 34 000 kr − expenses 10 788 kr</span>
+          <h2 class="hm-text hm-stat__label" id="done">Done this week</h2>
+          <span class="hm-stat__value">12 of 18 tasks</span>
+          <span class="hm-stat__detail">4 left to do, 2 overdue</span>
         </div>
       </section>
-      <section class="hm-stack" aria-labelledby="budget">
+      <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
-          <h2 class="hm-card-title" id="budget">Budget used this month</h2>
-          <a class="hm-link hm-link--action" href="#">View budget {{icon chevron-right hm-icon--small}}</a>
+          <h2 class="hm-card-title" id="energy">Energy used this month</h2>
+          <a class="hm-link hm-link--action" href="#">View energy {{icon chevron-right hm-icon--small}}</a>
         </div>
         <ul class="hm-progress-list">
-          <li class="hm-progress-row hm-tone-positive">{{icon cart}}<span class="hm-progress-row__label" id="food">Food</span><div class="hm-progress-row__meter"><span>4 250 kr of 6 000 kr</span><progress class="hm-progress" value="4250" max="6000" aria-labelledby="food">71 %</progress></div><span class="hm-badge hm-tone-positive">1 750 kr left</span></li>
+          <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="heating">71 %</progress></div><span class="hm-badge hm-tone-positive">260 kWh left</span></li>
         </ul>
       </section>
     </main>
@@ -59,8 +59,8 @@ order: 70
 <nav class="hm-bottom-nav" aria-label="Main, small screens">
   <ul>
     <li><a class="hm-bottom-nav__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
-    <li><a class="hm-bottom-nav__link" href="#">{{icon transactions}}<span>Transactions</span></a></li>
-    <li><a class="hm-bottom-nav__link" href="#">{{icon budget}}<span>Budget</span></a></li>
+    <li><a class="hm-bottom-nav__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
+    <li><a class="hm-bottom-nav__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
     <li><a class="hm-bottom-nav__link" href="#">{{icon more}}<span>More</span></a></li>
   </ul>
 </nav>
@@ -70,10 +70,10 @@ order: 70
 <header class="hm-page-header">
   <div class="hm-page-header__text">
     <p class="hm-text--small">Settings</p>
-    <h2 class="hm-title">Categories</h2>
-    <p>Categories used in the whole app.</p>
+    <h2 class="hm-title">Rooms</h2>
+    <p>Rooms used in the whole app.</p>
   </div>
-  <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} New category</a></div>
+  <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} New room</a></div>
 </header>
 <!-- /example -->
 <h2>Layout classes</h2>
