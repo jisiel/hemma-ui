@@ -349,6 +349,9 @@ var Hemma = (() => {
     if (event.key === "Enter") event.preventDefault();
   });
 
+  // src/js/print.js
+  delegate("click", "[data-hm-print]", () => window.print());
+
   // src/js/table.js
   var ALL = "[data-hm-select-all]";
   var ROW = "[data-hm-select-row]";

@@ -51,12 +51,13 @@ order: 45
 <h2>Attributes</h2>
 <ul>
 <li><code>data-hm-dialog-open</code> holds the id of the dialog.</li>
-<li><code>data-hm-slot-name</code> on the opener is written as text into elements with <code>data-hm-slot="name"</code>.</li>
-<li><code>data-hm-action</code> on the opener becomes the action of the form with <code>data-hm-dialog-form</code>.</li>
+<li><code>data-hm-slot-name</code> on the opener is written as text into elements with <code>data-hm-slot="name"</code>. Any word works in place of <code>name</code>.</li>
+<li><code>data-hm-action</code> on the opener becomes the action of the form with <code>data-hm-dialog-form</code>. Put the id of the item in that address, since slots only write text.</li>
 <li><code>data-hm-dialog-close</code> closes the dialog.</li>
 </ul>
 <h2>Keyboard and focus</h2>
 <ul>
+<li>When the action itself is to cancel something, call the other button Keep or Close, not Cancel.</li>
 <li>Focus starts on Cancel when something is deleted. Put <code>autofocus</code> there.</li>
 <li>Tab stays inside the dialog. Escape and a press outside close it without doing anything.</li>
 <li>Focus returns to the control that opened the dialog, or to the menu button if it was opened from a menu.</li>

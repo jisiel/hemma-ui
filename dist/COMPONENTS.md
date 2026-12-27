@@ -768,7 +768,7 @@ Apple: Box. Google: Card. Card is the common name on the web.
 </ul>
 ```
 
-The whole card can be pressed, and the link is still only the heading for a screen reader.
+The whole card can be pressed, and the link is still only the heading for a screen reader. Buttons and other links in the card still work by themselves.
 
 A photo has `hm-image`, so that it is never wider than its card. With `hm-image--cover` every photo fills the width in the same shape.
 
@@ -1291,12 +1291,13 @@ One dialog on the page serves every row. The link that opens it carries the text
 ### Attributes
 
 - `data-hm-dialog-open` holds the id of the dialog.
-- `data-hm-slot-name` on the opener is written as text into elements with `data-hm-slot="name"`.
-- `data-hm-action` on the opener becomes the action of the form with `data-hm-dialog-form`.
+- `data-hm-slot-name` on the opener is written as text into elements with `data-hm-slot="name"`. Any word works in place of `name`.
+- `data-hm-action` on the opener becomes the action of the form with `data-hm-dialog-form`. Put the id of the item in that address, since slots only write text.
 - `data-hm-dialog-close` closes the dialog.
 
 ### Keyboard and focus
 
+- When the action itself is to cancel something, call the other button Keep or Close, not Cancel.
 - Focus starts on Cancel when something is deleted. Put `autofocus` there.
 - Tab stays inside the dialog. Escape and a press outside close it without doing anything.
 - Focus returns to the control that opened the dialog, or to the menu button if it was opened from a menu.
@@ -1377,9 +1378,40 @@ Only one of the two navigations is shown at a time. The hidden one is also hidde
 
 - `hm-stack` places children below each other with 16 px between, or 8 and 24 px with `--small` and `--large`.
 - `hm-inline` places them in a row that wraps. `--between` pushes them to the two ends.
-- `hm-form` keeps a form at a readable width, and `hm-form__row` in it places fields side by side when there is room.
-- `hm-grid` makes equal columns as long as they fit. `--compact` keeps pairs side by side on phones.
+- `hm-form` keeps a form at a readable width, and `hm-form__row` in it places fields side by side when there is room. `hm-form__row--items` keeps short and long fields, a checkbox and a button on one line, with `hm-field--short` on the narrow fields.
+- `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens.
+- `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
+
+### Board
+
+```html
+<main class="hm-main hm-stack">
+  <h1 class="hm-title">Tasks</h1>
+  <div class="hm-grid hm-grid--board">
+    <section class="hm-stack hm-stack--small" aria-labelledby="board-waiting">
+      <h2 class="hm-card-title" id="board-waiting">To do</h2>
+      <article class="hm-card hm-card--link hm-stack hm-stack--small">
+        <h3 class="hm-card-title"><a class="hm-link" href="#">Clean the oven</a></h3>
+        <p class="hm-text hm-text--muted">Kitchen</p>
+        <form method="post" action="/tasks/1/start"><button class="hm-button hm-button--secondary" type="submit">Start<span class="hm-visually-hidden"> Clean the oven</span></button></form>
+      </article>
+    </section>
+    <section class="hm-stack hm-stack--small" aria-labelledby="board-started">
+      <h2 class="hm-card-title" id="board-started">In progress</h2>
+      <p class="hm-text hm-text--muted">Nothing here.</p>
+    </section>
+    <section class="hm-stack hm-stack--small" aria-labelledby="board-checked">
+      <h2 class="hm-card-title" id="board-checked">To check</h2>
+      <p class="hm-text hm-text--muted">Nothing here.</p>
+    </section>
+    <section class="hm-stack hm-stack--small" aria-labelledby="board-done">
+      <h2 class="hm-card-title" id="board-done">Done</h2>
+      <p class="hm-text hm-text--muted">Nothing here.</p>
+    </section>
+  </div>
+</main>
+```
 
 ## Sidebar
 

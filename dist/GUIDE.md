@@ -49,6 +49,7 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
 | How far a task or a case has come | Step list |
+| Groups side by side, such as states | `hm-grid hm-grid--board`, see "Board" in COMPONENTS.md |
 | News and other short texts | Cards in an `hm-stack` |
 | How a value changes over time, or amounts to compare | Chart, with lines or bars |
 | How much of something is done or used | Progress row or progress card |
@@ -122,6 +123,7 @@ A new main colour also needs the backgrounds, text and lines, since the default 
   --hm-color-on-primary: #ffffff;
   --hm-color-on-primary-active: #ffffff;
   --hm-color-brand: light-dark(#7c1d2c, #bd4555);
+  --hm-color-on-brand: #ffffff;
   --hm-color-selected: light-dark(#7c1d2c, #f2a7b0);
   --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
   --hm-color-control: light-dark(#7c1d2c, #f2a7b0);
@@ -192,6 +194,8 @@ Large controls, for a tablet on the wall or for children, look like this:
   --hm-radius-tag: 1rem;
 }
 ```
+
+For an app that is used with both a mouse and fingers, put the larger sizes in `@media (pointer: coarse)`.
 
 With a red main colour a button that deletes looks like any other. Let the icon and the word say what it does.
 

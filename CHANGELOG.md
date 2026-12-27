@@ -11,6 +11,10 @@ Components decide more by themselves, so that they look the same everywhere. Som
 - Remove `hm-button--block`, `hm-choice--boxed`, `hm-status-label--dot` and `hm-description-list--small`
 - The theme setting is one component with `hm-theme-setting`, always with the same three choices and icons
 - Jinja: `theme_setting(current)` for an app that keeps the theme on the server, and a `file_upload` macro. The label of `theme_setting` is now the third argument
+- Buttons and links in a card that opens a page can be pressed, and `hm-grid--board` places groups side by side
+- Paper is always light, ticks and bars are printed, and `data-hm-print` prints the page
+- A long option list with a search field scrolls by itself
+- Jinja: `sort_heading` takes the order as one value such as `"due-desc"`, `confirm_dialog` has `dismiss` and `icon_name`, and `select` takes plain texts, `optional` and `attrs`
 - A long app name breaks into two lines beside the logo
 - `--hm-color-control` and `--hm-color-selected`, each with a tint, colour controls and what is chosen apart from the positive and accent tones. They look as before until an app sets them
 - The actions for selected rows stay in sight while something is selected

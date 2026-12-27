@@ -79,6 +79,12 @@
   cursor: not-allowed;
 }
 
+/* A long list with a search field scrolls by itself, so that the rest of the form stays near. */
+.hm-input-group:has([data-hm-filter-list]) ~ * > .hm-option-list {
+  max-height: 24rem;
+  overflow-y: auto;
+}
+
 /* Pick one from a list, for example a room. */
 .hm-option-list {
   margin: 0;
