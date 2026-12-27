@@ -81,7 +81,11 @@ Current versions of Chrome, Edge, Firefox and Safari. The CSS features in use ne
 
 Claude, an AI model from Anthropic, wrote the code and the documentation under my direction.
 
-## Third-party files
+## Licence
+
+[MIT](LICENSE). The files below keep their own licences.
+
+### Third-party files
 
 - [Inter](https://rsms.me/inter/), SIL Open Font License 1.1
 - [Lucide](https://lucide.dev/) icons, ISC License
