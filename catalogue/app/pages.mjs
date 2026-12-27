@@ -2,7 +2,7 @@
  * The pages of the example app: a home app for a family with invented data.
  * Every page belongs to the same day, so they always look the same.
  */
-import { button, statusLabel, icon, input, link, listItem, menu, banner, options, pageHeader, progressCard, progressRow, section, select, keyFigure, tile } from "./parts.mjs";
+import { banner, button, dot, group, icon, input, link, listItem, menu, pageAnswer, progressRow, section, select, statusLabel, steps, tasks } from "./parts.mjs";
 
 const PEOPLE = ["Kim", "Robin", "Maja", "Leo"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -19,13 +19,7 @@ const status = (key) => statusLabel(...STATUS[key]);
 
 /* Cleaning */
 
-const ROOMS = {
-  Kitchen: ["food", "accent"],
-  Bathroom: ["water", "info"],
-  Hall: ["home", "neutral"],
-  "Living room": ["sun", "violet"],
-  "Whole home": ["box", "positive"],
-};
+const ROOMS = ["Kitchen", "Bathroom", "Hall", "Living room", "Whole home"];
 const chores = [
   ["Empty the dishwasher", "Kitchen", "Monday", "Maja", 10, "done"],
   ["Wipe the kitchen counters", "Kitchen", "Monday", "Robin", 10, "done"],
@@ -48,8 +42,10 @@ const choreMenu = (chore) =>
   ]);
 
 const cleaning = `
-${pageHeader("Cleaning", "Who does what this week.", button("Add chore", { icon: "plus", href: "/app/chore.html" }))}
-${progressCard("Done this week", "tasks", doneChores, chores.length)}
+<div class="hm-stack hm-hue-blue">
+${pageAnswer("Cleaning this week", `${doneChores} of ${chores.length} done`, `${overdueChores.length} overdue, ${chores.length - doneChores - overdueChores.length} to do`, button("Add chore", { icon: "plus", href: "/app/chore.html" }))}
+${steps(doneChores, chores.length)}
+</div>
 <div class="hm-stack">
 <fieldset class="hm-chips hm-js-only" data-app-filter>
 <legend class="hm-visually-hidden">Person</legend>
@@ -57,12 +53,13 @@ ${["Everyone", ...PEOPLE].map((name, index) => `<label class="hm-chip"><input ty
 </fieldset>
 <div class="hm-table-wrap hm-only-wide">
 <table class="hm-table" aria-label="Chores this week">
-<thead><tr><th scope="col" data-hm-sort="text">Chore</th><th scope="col" data-hm-sort="number">Day</th><th scope="col" data-hm-sort="text">Person</th><th class="hm-table__number" scope="col" data-hm-sort="number">Time</th><th scope="col">Status</th><th class="hm-table__actions" scope="col"><span class="hm-visually-hidden">Actions</span></th></tr></thead>
+<thead><tr><th scope="col" data-hm-sort="text">Chore</th><th scope="col" data-hm-sort="text">Room</th><th scope="col" data-hm-sort="number">Day</th><th scope="col" data-hm-sort="text">Person</th><th class="hm-table__number" scope="col" data-hm-sort="number">Time</th><th scope="col">Status</th><th class="hm-table__actions" scope="col"><span class="hm-visually-hidden">Actions</span></th></tr></thead>
 <tbody>
 ${chores
   .map(
-    (chore) => `<tr data-app-person="${chore.person}">
-<th scope="row"><span class="hm-table__label">${tile(...ROOMS[chore.room])}${chore.title}</span></th>
+    (chore) => `<tr data-app-value="${chore.person}">
+<th scope="row">${chore.title}</th>
+<td>${chore.room}</td>
 <td data-hm-value="${DAYS.indexOf(chore.on)}">${chore.on}</td>
 <td>${chore.person}</td>
 <td class="hm-table__number" data-hm-value="${chore.minutes}">${chore.minutes}&nbsp;min</td>
@@ -78,7 +75,7 @@ ${chores
 ${chores
   .map(
     (chore) =>
-      `<li data-app-person="${chore.person}">${listItem({ icon: ROOMS[chore.room], title: chore.title, meta: `${STATUS[chore.state][0]} • ${chore.on} • ${chore.person}`, end: choreMenu(chore) })}</li>`,
+      `<li data-app-value="${chore.person}">${listItem({ title: chore.title, meta: `${STATUS[chore.state][0]}, ${chore.on}, ${chore.person}`, end: choreMenu(chore) })}</li>`,
   )
   .join("\n")}
 </ul>
@@ -120,7 +117,7 @@ ${link("Cleaning", "/app/cleaning.html", "arrow-left", true)}
 <form class="hm-form" method="get" action="/app/cleaning.html">
 ${input("title", "Chore", { attributes: 'maxlength="80" autocomplete="off" required' })}
 <div class="hm-form__row">
-${select("room", "Room", Object.keys(ROOMS).map((name) => [name, name]))}
+${select("room", "Room", ROOMS.map((name) => [name, name]))}
 ${select("who", "Person", personOptions, "required")}
 </div>
 <fieldset class="hm-field">
@@ -146,50 +143,34 @@ ${button("Save", { icon: "check" })}
 /* Activities */
 
 const activities = {
-  Maja: {
-    icon: "education",
-    tone: "violet",
-    today: [["Pack the school bag", "07:30", true], ["Read for 20 minutes", "16:00", true], ["Football practice", "17:30", false], ["Brush teeth", "20:00", false]],
-  },
-  Leo: {
-    icon: "heart",
-    tone: "accent",
-    today: [["Get dressed", "07:15", true], ["Feed the cat", "16:00", false], ["Draw a holiday card", "16:30", false], ["Bedtime story", "19:00", false]],
-  },
+  Maja: [["Pack the school bag", "07:30", true], ["Read for 20 minutes", "16:00", true], ["Football practice", "17:30", false], ["Brush teeth", "20:00", false]],
+  Leo: [["Get dressed", "07:15", true], ["Feed the cat", "16:00", false], ["Draw a holiday card", "16:30", false], ["Bedtime story", "19:00", false]],
 };
 const week = [
-  ["Thursday", "Swimming lesson", "Leo", "16:00", "water", "info"],
-  ["Thursday", "Library visit", "Maja", "17:00", "note", "violet"],
-  ["Friday", "Bake gingerbread", "Maja and Leo", "15:00", "food", "accent"],
-  ["Saturday", "Ice skating", "Maja and Leo", "11:00", "ticket", "positive"],
-  ["Sunday", "Visit the grandparents", "Everyone", "13:00", "users", "neutral"],
+  ["Thursday", "Swimming lesson", "Leo", "16:00"],
+  ["Thursday", "Library visit", "Maja", "17:00"],
+  ["Friday", "Bake gingerbread", "Maja and Leo", "15:00"],
+  ["Saturday", "Ice skating", "Maja and Leo", "11:00"],
+  ["Sunday", "Visit the grandparents", "Everyone", "13:00"],
 ];
-const activityLeft = Object.values(activities).flatMap(({ today }) => today).filter(([, , done]) => !done).length;
+const activityLeft = Object.entries(activities).flatMap(([who, today]) => today.filter(([, , done]) => !done).map(([title, time]) => ({ title, time, who })));
 
 const kids = `
-${pageHeader("Activities", `What the children do on ${day(TODAY)}.`, button("Add activity", { icon: "plus", attributes: 'type="button" data-hm-dialog-open="new-activity"', className: "hm-js-only" }))}
+${pageAnswer(`Activities, ${day(TODAY)}`, `<span data-app-left>${activityLeft.length}</span> left today`, "", button("Add activity", { icon: "plus", attributes: 'type="button" data-hm-dialog-open="new-activity"', className: "hm-js-only" }))}
 <div class="hm-grid">
 ${Object.entries(activities)
-  .map(([name, { icon: symbol, tone, today }]) => {
+  .map(([name, today]) => {
     const done = today.filter(([, , checked]) => checked).length;
     return `<section class="hm-stack hm-stack--small" aria-label="${name}" data-app-progress>
-${progressCard(name, symbol, done, today.length, tone, "h2")}
-${options(`Today for ${name}`, today.map(([title, time, checked]) => ({ title, meta: time, checked })))}
+<div class="hm-progress-list">${progressRow(name, "violet", done, today.length, `<span data-app-done>${done}</span> of ${today.length} done`, "", "h2")}</div>
+${tasks(`Today for ${name}`, today.map(([title, time, checked]) => ({ title, meta: time, checked })))}
 </section>`;
   })
   .join("\n")}
 </div>
-${section("Later this week", [...new Set(week.map(([on]) => on))]
-  .map(
-    (on) => `<h3 class="hm-list__heading">${day(on)}</h3>
-<ul class="hm-list">
-${week
-  .filter(([other]) => other === on)
-  .map(([, title, who, time, symbol, tone]) => `<li>${listItem({ icon: [symbol, tone], title, meta: who, end: statusLabel(time, "neutral", "clock") })}</li>`)
-  .join("\n")}
-</ul>`,
-  )
-  .join("\n"))}`;
+${section("Later this week", `<div class="hm-stack hm-stack--large">${[...new Set(week.map(([on]) => on))]
+  .map((on) => group(day(on), week.filter(([other]) => other === on).map(([, title, who, time]) => `<li>${listItem({ time, hue: "violet", title, meta: who })}</li>`)))
+  .join("\n")}</div>`)}`;
 
 const kidsDialogs = `
 <dialog class="hm-dialog hm-dialog--sheet" id="new-activity" aria-labelledby="new-activity-title">
@@ -231,25 +212,17 @@ const today = DAYS.indexOf(TODAY);
 const dinner = meals[today];
 
 const mealPage = `
-${pageHeader("Meals", "Dinner for the whole week.", button("Shopping list", { icon: "cart", variant: "secondary", href: "/app/shopping.html" }))}
-<section class="hm-card hm-stack" aria-labelledby="today-heading">
-<div class="hm-section-header">
-<h2 class="hm-card-title" id="today-heading">${dinner.dish}</h2>
-${statusLabel("Today", "positive", "calendar")}
-</div>
+${pageAnswer(`Meals, ${day(TODAY)}`, dinner.dish, `${dinner.cook} cooks at 18:00. It takes ${dinner.minutes} minutes and feeds four.`, button("Shopping list", { icon: "cart", variant: "secondary", href: "/app/shopping.html" }))}
 <dl class="hm-description-list">
-<div><dt>${icon("user")} Cook</dt><dd>${dinner.cook}</dd></div>
-<div><dt>${icon("clock")} Time</dt><dd>${dinner.minutes} min</dd></div>
-<div><dt>${icon("users")} Portions</dt><dd>4</dd></div>
 <div><dt>${icon("basket")} Ingredients</dt><dd>Pasta, crushed tomatoes, onion, garlic, cheese</dd></div>
+<div><dt>${icon("cart")} To buy</dt><dd>Nothing, it is all at home</dd></div>
 </dl>
-</section>
 ${section("The rest of the week", `<ul class="hm-list">
 ${meals
   .slice(today + 1)
   .map(({ on, dish, cook, minutes }) => {
-    const change = `<button class="hm-button hm-button--secondary hm-button--icon hm-js-only" type="button" data-hm-dialog-open="change-meal" data-hm-slot-day="${day(on)}">${icon("edit")}<span class="hm-visually-hidden">Change dinner on ${on}</span></button>`;
-    return `<li>${listItem({ icon: ["food", "accent"], title: dish, meta: `${day(on)} • ${cook} • ${minutes} min`, end: change })}</li>`;
+    const change = `<button class="hm-button hm-button--tertiary hm-button--icon hm-js-only" type="button" data-hm-dialog-open="change-meal" data-hm-slot-day="${day(on)}">${icon("edit")}<span class="hm-visually-hidden">Change dinner on ${on}</span></button>`;
+    return `<li>${listItem({ title: dish, meta: `${day(on)}, ${cook}, ${minutes} min`, end: change })}</li>`;
   })
   .join("\n")}
 </ul>`)}`;
@@ -282,30 +255,35 @@ const groceries = [["Milk", true], ["Crushed tomatoes", true], ["Pasta", true], 
 const bought = groceries.filter(([, checked]) => checked).length;
 
 const shopping = `
-${pageHeader("Shopping", "One list for everyone at home.")}
+<div class="hm-stack hm-hue-teal" data-app-progress>
+${pageAnswer("Shopping", `<span data-app-left>${groceries.length - bought}</span> to buy`, `<span data-app-done>${bought}</span> of ${groceries.length} bought`)}
+${steps(bought, groceries.length)}
+${tasks("Tick what is bought", groceries.map(([title, checked]) => ({ title, checked })))}
+</div>
 <form class="hm-form" method="get" action="/app/shopping.html">
 ${input("item", "Add to the list", { attributes: 'maxlength="60" autocomplete="off" required' })}
-<div>${button("Add", { icon: "plus", variant: "secondary" })}</div>
-</form>
-<div class="hm-form" data-app-progress>
-${progressCard("Bought", "cart", bought, groceries.length)}
-${options("Tick what is bought", groceries.map(([title, checked]) => ({ title, checked })), true)}
-</div>`;
+<div>${button("Add", { icon: "plus" })}</div>
+</form>`;
 
 /* Budget */
 
 const MONTHS = ["September", "October", "November", "December"];
 const CATEGORIES = [
-  ["Housing", "home", "negative", 9000, [8500, 8500, 8500, 9140]],
-  ["Food", "cart", "positive", 7000, [6310, 6875, 6120, 5250]],
-  ["Children", "education", "accent", 1500, [1240, 980, 1180, 1390]],
-  ["Transport", "car", "info", 1200, [890, 890, 890, 890]],
-  ["Leisure", "ticket", "violet", 1800, [640, 480, 1495, 1235]],
+  ["Housing", 9000, [8500, 8500, 8500, 9140], "blue"],
+  ["Food", 7000, [6310, 6875, 6120, 5250], "clay"],
+  ["Children", 1500, [1240, 980, 1180, 1390], "green"],
+  ["Transport", 1200, [890, 890, 890, 890], "violet"],
+  ["Leisure", 1800, [640, 480, 1495, 1235], "teal"],
 ];
+const EXPENSES = {
+  Today: [["14:10", "Groceries", "Food", 845], ["08:20", "Bus ticket", "Transport", 38]],
+  Yesterday: [["17:45", "Cinema", "Leisure", 290], ["09:00", "Electricity", "Housing", 612]],
+  "Monday 21 December": [["15:30", "Winter shoes", "Children", 499]],
+};
 const ALL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", ...MONTHS];
 const money = (amount) => `${amount < 0 ? "−" : ""}${String(Math.abs(amount)).replace(/\B(?=(\d{3})+$)/g, "&nbsp;")}&nbsp;kr`;
-const limit = CATEGORIES.reduce((sum, [, , , most]) => sum + most, 0);
-const spentIn = (index) => CATEGORIES.reduce((sum, category) => sum + category[4][index], 0);
+const limit = CATEGORIES.reduce((sum, [, most]) => sum + most, 0);
+const spentIn = (index) => CATEGORIES.reduce((sum, category) => sum + category[2][index], 0);
 const budgetName = (index) => (index === MONTHS.length - 1 ? "budget" : `budget-${MONTHS[index].toLowerCase()}`);
 
 function monthPicker(index) {
@@ -334,8 +312,8 @@ ${step(index + 1, "Next month", "chevron-right")}
 
 function chart(kind, title, head, rows, attributes = "") {
   const id = `${kind}-heading`;
-  return `<figure class="hm-card hm-chart${kind === "donut" ? " hm-chart--donut" : ""}" data-hm-chart="${kind}"${attributes}>
-<figcaption><h2 class="hm-card-title" id="${id}">${title}</h2></figcaption>
+  return `<figure class="hm-chart${kind === "donut" ? " hm-chart--donut" : ""}" data-hm-chart="${kind}"${attributes}>
+<figcaption><h2 class="hm-section-title" id="${id}">${title}</h2></figcaption>
 <details class="hm-chart__data" open>
 <summary>Show as a table</summary>
 <div class="hm-table-wrap">
@@ -354,84 +332,130 @@ const amountCell = (amount) => `<td class="hm-table__number" data-hm-value="${am
 function budget(index) {
   const spent = spentIn(index);
   const left = limit - spent;
-  const over = CATEGORIES.filter(([, , , most, sums]) => sums[index] > most).map(([name]) => name);
+  const rest = Object.fromEntries(CATEGORIES.map(([name, most, sums]) => [name, most - sums[index]]));
+  const remark = (name) => `${money(Math.abs(rest[name]))} ${rest[name] < 0 ? "over" : "left"}`;
+  const history = Object.entries(EXPENSES).map(([title, rows]) =>
+    group(title, rows.map(([time, what, name, amount]) => {
+      const [, most, sums] = CATEGORIES.find(([other]) => other === name);
+      const details = `Counts towards ${name} in ${MONTHS[index]}. ${money(sums[index])} of ${money(most)} is used, so it is ${remark(name)}.`;
+      return `<li data-app-value="${name}">${listItem({ time, hue: "green", title: what, meta: name, end: `<span class="hm-number">${money(-amount)}</span>`, details })}</li>`;
+    })),
+  );
   return `
-${pageHeader("Budget", "Follow what is spent in each category.", monthPicker(index))}
-<div class="hm-grid hm-grid--compact">
-${keyFigure("Spent", money(spent), "wallet", "info")}
-${keyFigure("Left", money(left), "flag", left < 0 ? "negative" : "positive")}
+<div class="hm-stack">
+${pageAnswer(`Budget, ${MONTHS[index]} 2026`, `${money(Math.abs(left))} ${left < 0 ? "over" : "left"}`, "", button("Add expense", { icon: "plus", attributes: 'type="button" data-hm-dialog-open="new-expense"', className: "hm-js-only" }))}
+<details class="hm-disclosure">
+<summary>How it is calculated ${icon("chevron-down", "hm-icon--small")}</summary>
+<dl class="hm-description-list hm-description-list--calculation">
+<div><dt>Limit for the month</dt><dd>${money(limit)}</dd></div>
+<div><dt>Spent so far</dt><dd>${money(-spent)}</dd></div>
+<div><dt>Left</dt><dd>${money(left)}</dd></div>
+</dl>
+</details>
+${monthPicker(index)}
 </div>
 ${section("Categories", `<ul class="hm-progress-list">
-${CATEGORIES.map(([name, symbol, , most, sums]) => {
-  const rest = most - sums[index];
-  const tone = rest < 0 ? "negative" : sums[index] >= most * 0.9 ? "accent" : "positive";
-  return progressRow(name, symbol, sums[index], most, `${money(sums[index])} of ${money(most)}`, `${money(Math.abs(rest))} ${rest < 0 ? "over" : "left"}`, tone);
-}).join("\n")}
-</ul>
-${over.length ? banner(`${count(over.length, "category is", "categories are")} over the limit`, over.join(", "), "negative", "warning") : ""}`)}
+${CATEGORIES.map(([name, most, sums]) => `<li>${progressRow(name, "green", sums[index], most, remark(name), `${money(sums[index])} of ${money(most)}`)}</li>`).join("\n")}
+</ul>`)}
+${index === MONTHS.length - 1 ? section("History", `<fieldset class="hm-chips hm-js-only" data-app-filter>
+<legend class="hm-visually-hidden">Category</legend>
+${["All", ...CATEGORIES.map(([name]) => name)].map((name, position) => `<label class="hm-chip"><input type="radio" name="category" value="${position ? name : ""}"${position ? "" : " checked"}>${name}</label>`).join("\n")}
+</fieldset>
+<div class="hm-stack hm-stack--large">
+${history.join("\n")}
+</div>`) : ""}
 ${chart(
   "bar",
   "Spent and limit",
-  '<th scope="col">Month</th><th class="hm-table__number" scope="col" data-hm-tone="info">Spent</th><th class="hm-table__number" scope="col" data-hm-tone="neutral">Limit</th>',
+  '<th scope="col">Month</th><th class="hm-table__number" scope="col" data-hm-hue="green">Spent</th><th class="hm-table__number" scope="col">Limit</th>',
   MONTHS.map((name, position) => `<tr><th scope="row">${name.slice(0, 3)}</th>${amountCell(spentIn(position))}${amountCell(limit)}</tr>`),
 )}
 ${chart(
   "donut",
   `Spent by category in ${MONTHS[index]}`,
   '<th scope="col">Category</th><th class="hm-table__number" scope="col">Spent</th>',
-  CATEGORIES.map(([name, , tone, , sums]) => `<tr data-hm-tone="${tone}"><th scope="row">${name}</th>${amountCell(sums[index])}</tr>`),
+  CATEGORIES.map(([name, , sums, hue]) => `<tr data-hm-hue="${hue}"><th scope="row">${name}</th>${amountCell(sums[index])}</tr>`),
   ` data-hm-total="${money(spent)}" data-hm-total-label="Total"`,
 )}`;
 }
 
+const budgetDialogs = `
+<dialog class="hm-dialog hm-dialog--sheet" id="new-expense" aria-labelledby="new-expense-title">
+<form class="hm-dialog__content" method="get" action="/app/budget.html">
+<div class="hm-dialog__header">
+<h2 class="hm-card-title" id="new-expense-title">Add expense</h2>
+<button class="hm-dialog__close" type="button" data-hm-dialog-close>${icon("close")}<span class="hm-visually-hidden">Close</span></button>
+</div>
+${input("expense", "What", { attributes: 'maxlength="80" autocomplete="off" required autofocus' })}
+<div class="hm-form__row">
+${input("amount", "Amount", { suffix: "kr", attributes: 'inputmode="decimal" autocomplete="off" required' })}
+${select("category", "Category", CATEGORIES.map(([name]) => [name, name]))}
+</div>
+<div class="hm-button-group">
+${button("Cancel", { variant: "secondary", attributes: 'type="button" data-hm-dialog-close' })}
+${button("Save", { icon: "check" })}
+</div>
+</form>
+</dialog>`;
+
 /* Overview, more and settings */
 
 const TOOLS = [
-  { key: "cleaning", name: "Cleaning", icon: "tasks", tone: "info", now: `${count(chores.length - doneChores, "chore")} left this week` },
-  { key: "activities", name: "Activities", icon: "users", tone: "violet", now: `${count(activityLeft, "thing")} left for the children today` },
-  { key: "meals", name: "Meals", icon: "food", tone: "accent", now: `${dinner.dish} today` },
-  { key: "shopping", name: "Shopping", icon: "cart", tone: "neutral", now: `${count(groceries.length - bought, "thing")} to buy` },
-  { key: "budget", name: "Budget", icon: "pie", tone: "positive", now: `${money(limit - spentIn(MONTHS.length - 1))} left this month` },
+  { key: "cleaning", name: "Cleaning", icon: "tasks", hue: "blue", detail: `${count(overdueChores.length, "is", "are")} overdue`, left: "left", todo: chores.filter(({ state }) => state !== "done").map(({ title, on }) => ({ title, meta: on })) },
+  { key: "activities", name: "Activities", icon: "users", hue: "violet", detail: "For the children today", left: "left", todo: activityLeft.map(({ title, time, who }) => ({ title, meta: `${who}, ${time}` })) },
+  { key: "meals", name: "Meals", icon: "food", hue: "clay", fact: dinner.dish, detail: `${dinner.cook} cooks at 18:00` },
+  { key: "shopping", name: "Shopping", icon: "cart", hue: "teal", detail: `${bought} of ${groceries.length} are bought`, left: "to buy", todo: groceries.filter(([, checked]) => !checked).map(([title]) => ({ title })) },
+  { key: "budget", name: "Budget", icon: "pie", hue: "green", fact: `${money(limit - spentIn(MONTHS.length - 1))} left`, detail: `Housing is ${money(140)} over`, waits: true },
 ];
-const SETTINGS = { key: "settings", name: "Settings", icon: "settings", tone: "neutral", now: "Family and appearance" };
-const toolCards = (tools) => `<ul class="hm-list">
-${tools.map((tool) => `<li>${listItem({ icon: [tool.icon, tool.tone], title: tool.name, meta: tool.now, href: `/app/${tool.key}.html` })}</li>`).join("\n")}
+const SETTINGS = { key: "settings", name: "Settings", icon: "settings", detail: "Family and appearance" };
+const factOf = ({ fact, todo, left }) => fact ?? `${todo.length} ${left}`;
+const toolLinks = (tools) => `<ul class="hm-list">
+${tools.map((tool) => `<li>${listItem({ title: tool.name, meta: tool.hue ? `${factOf(tool)}. ${tool.detail}` : tool.detail, href: `/app/${tool.key}.html` })}</li>`).join("\n")}
 </ul>`;
 
+function area(tool) {
+  const waits = tool.waits ?? Boolean(tool.todo);
+  const hidden = `<span class="hm-visually-hidden" data-app-waits>, ${waits ? "something" : "nothing"} waits</span>`;
+  const href = `/app/${tool.key}.html`;
+  if (!tool.todo) {
+    return `<li class="hm-overview__area"><div class="hm-overview__summary">
+<h2 class="hm-overview__name">${dot(tool.hue, waits)}<a href="${href}">${tool.name}${hidden}</a></h2>
+<span class="hm-overview__fact">${tool.fact}</span>
+<span class="hm-overview__detail">${tool.detail}</span>
+</div></li>`;
+  }
+  return `<li class="hm-overview__area"><details data-app-progress>
+<summary class="hm-overview__summary">
+<span class="hm-overview__name">${dot(tool.hue)}${tool.name}${hidden}</span>
+<span class="hm-overview__fact"><span data-app-left>${tool.todo.length}</span> ${tool.left}</span>
+<span class="hm-overview__detail">${tool.detail} ${icon("chevron-down", "hm-icon--small")}</span>
+</summary>
+<div class="hm-overview__more">
+${tasks(`${tool.name}, to do`, tool.todo)}
+${link(`Show ${tool.name.toLowerCase()}`, href, "arrow-right")}
+</div>
+</details></li>`;
+}
+
+const next = [
+  ...activityLeft.filter(({ time }) => time > "16:00").map(({ time, title, who }) => ({ time, hue: "violet", title, meta: `Activities, ${who}`, href: "/app/activities.html" })),
+  { time: "18:00", hue: "clay", title: dinner.dish, meta: `Meals, ${dinner.cook}`, href: "/app/meals.html" },
+].sort((a, b) => a.time.localeCompare(b.time));
+
 const overview = `
-${pageHeader("Overview", `The family on ${day(TODAY)}`, button("Add chore", { icon: "plus", href: "/app/chore.html" }))}
-<div class="hm-stack">
-<div class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive">
-${icon("food", "hm-icon--large")}
-<div class="hm-key-figure__body">
-<span class="hm-key-figure__label">Dinner today</span>
-<span class="hm-key-figure__value">${dinner.dish}</span>
-<span class="hm-key-figure__detail">${dinner.cook} cooks, ${dinner.minutes} min</span>
-</div>
-</div>
-${banner(`${count(overdueChores.length, "chore is", "chores are")} overdue`, overdueChores.map(({ title }) => title).join(", "), "accent", "bell", button("Show cleaning", { variant: "secondary", href: "/app/cleaning.html", iconAfter: "chevron-right" }))}
-</div>
-${section("Tools", toolCards(TOOLS))}
-${section(
-  "Next for the children",
-  `<ul class="hm-list">
-${Object.entries(activities)
-  .map(([name, { icon: symbol, tone, today }]) => {
-    const [title, time] = today.find(([, , done]) => !done);
-    return `<li>${listItem({ icon: [symbol, tone], title, meta: `${name} • ${time}`, href: "/app/activities.html" })}</li>`;
-  })
-  .join("\n")}
-</ul>`,
-  link("Show activities", "/app/activities.html", "chevron-right"),
-)}`;
+${pageAnswer(day(TODAY), `${dinner.dish} at 18:00`, "", button("Add chore", { icon: "plus", href: "/app/chore.html" }))}
+<ul class="hm-overview">
+${TOOLS.map(area).join("\n")}
+</ul>
+${group("Next today", next.slice(0, 4).map((row) => `<li>${listItem(row)}</li>`), 2)}`;
 
 const settings = `
-${pageHeader("Settings", "Shared by all tools.")}
+<header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Settings</h1><p>Shared by all tools.</p></div></header>
 ${section("Family", `<div class="hm-table-wrap">
 <table class="hm-table" aria-labelledby="family-heading">
 <thead><tr><th scope="col" data-hm-sort="text">Name</th><th class="hm-table__number" scope="col" data-hm-sort="number">Chores this week</th></tr></thead>
 <tbody>
-${PEOPLE.map((name) => `<tr><th scope="row"><span class="hm-table__label">${tile("user", name in activities ? activities[name].tone : "info")}${name}</span></th><td class="hm-table__number">${chores.filter(({ person }) => person === name).length}</td></tr>`).join("\n")}
+${PEOPLE.map((name) => `<tr><th scope="row"><span class="hm-table__label"><span class="hm-avatar" aria-hidden="true">${name[0]}</span>${name}</span></th><td class="hm-table__number">${chores.filter(({ person }) => person === name).length}</td></tr>`).join("\n")}
 </tbody>
 </table>
 </div>`)}
@@ -467,11 +491,9 @@ ${NAV.map((item) => `${item === SETTINGS ? '<li class="hm-nav__separator" aria-h
 </ul>
 </nav>
 </header>
-<main class="hm-main" id="main" tabindex="-1">
-<div class="hm-stack hm-stack--large" data-app-content>
-${banner("This is a demo", "The family is invented, and nothing you enter is saved.", "info", "info", button("Back to the catalogue", { variant: "secondary", href: "/" }))}
+<main class="hm-main hm-stack" id="main" tabindex="-1" data-app-content>
 ${content}
-</div>
+${banner("This is a demo", "The family is invented, and nothing you enter is saved.", "info", "info", button("Back to the catalogue", { variant: "secondary", href: "/" }))}
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
 <ul>
@@ -498,7 +520,7 @@ export const appPages = (library) =>
     { name: "activities", title: "Activities", section: "activities", content: kids, dialogs: kidsDialogs },
     { name: "meals", title: "Meals", section: "meals", content: mealPage, dialogs: mealDialogs },
     { name: "shopping", title: "Shopping", section: "shopping", content: shopping },
-    ...MONTHS.map((month, index) => ({ name: budgetName(index), title: `Budget for ${month}`, section: "budget", content: budget(index) })),
+    ...MONTHS.map((month, index) => ({ name: budgetName(index), title: `Budget for ${month}`, section: "budget", content: budget(index), dialogs: budgetDialogs })),
     { name: "settings", title: "Settings", section: "settings", content: settings },
-    { name: "more", title: "More", section: "more", content: `<h1 class="hm-title">More</h1>\n${toolCards([...TOOLS.slice(3), SETTINGS])}` },
+    { name: "more", title: "More", section: "more", content: `<h1 class="hm-title">More</h1>\n${toolLinks([...TOOLS.slice(3), SETTINGS])}` },
   ].map((page) => ({ name: page.name, title: page.title, body: layout(page, library) }));

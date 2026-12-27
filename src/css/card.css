@@ -19,6 +19,8 @@
   align-content: start;
   gap: var(--hm-space-1);
   min-width: 0;
+  margin: 0;
+  font-weight: var(--hm-font-weight-regular);
 }
 
 .hm-key-figure__label {
@@ -33,6 +35,7 @@
   font-weight: var(--hm-font-weight-medium);
   line-height: 1.1;
   letter-spacing: -0.015em;
+  margin: 0;
   overflow-wrap: break-word;
 }
 
@@ -43,7 +46,6 @@
 
 /* The answer of the page, instead of its title. */
 .hm-key-figure--hero .hm-key-figure__value {
-  margin: 0;
   font-size: var(--hm-font-size-figure);
   line-height: 1;
   letter-spacing: -0.03em;

@@ -39,6 +39,12 @@ ol:is(.hm-grid, .hm-stack) {
   list-style: none;
 }
 
+@media (width >= 600px) {
+  .hm-grid:not(.hm-grid--compact) {
+    column-gap: var(--hm-space-6);
+  }
+}
+
 /* One column for each child, for groups side by side such as states. */
 @media (width >= 600px) {
   .hm-grid--board {
@@ -85,15 +91,19 @@ ol:is(.hm-grid, .hm-stack) {
   gap: var(--hm-space-4) var(--hm-space-6);
 }
 
-/* The action stays beside the title while there is room for a word or two. */
+/* The action stays beside the title as long as the title fits on one line. */
 .hm-page-header__text {
   display: grid;
-  flex: 1 1 10rem;
-  gap: var(--hm-space-1);
+  flex: 1 1 auto;
+  gap: var(--hm-space-2);
+  max-width: 100%;
   min-width: 0;
 }
 
+/* Without a width of its own a long text wraps, and does not push the action down. */
 .hm-page-header__text p {
+  width: 0;
+  min-width: 100%;
   margin: 0;
   color: var(--hm-color-text-muted);
 }

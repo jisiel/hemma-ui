@@ -35,27 +35,24 @@ order: 70
       <header class="hm-page-header">
         <div class="hm-page-header__text">
           <h1 class="hm-title">Overview</h1>
-          <p>The household this week</p>
+          <p>Monday 21 December</p>
         </div>
         <div class="hm-page-header__actions">
           <a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a>
         </div>
       </header>
-      <section class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive" aria-labelledby="done">
-        {{icon tasks hm-icon--large}}
-        <div class="hm-key-figure__body">
-          <h2 class="hm-text hm-key-figure__label" id="done">Done this week</h2>
-          <span class="hm-key-figure__value">12 of 18 tasks</span>
-          <span class="hm-key-figure__detail">4 left to do, 2 overdue</span>
-        </div>
-      </section>
+      <ul class="hm-overview">
+        <li class="hm-overview__area hm-hue-blue"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot"></span><a href="#">Tasks<span class="hm-visually-hidden">, something waits</span></a></h2><span class="hm-overview__fact">4 left</span><span class="hm-overview__detail">2 are overdue</span></div></li>
+        <li class="hm-overview__area hm-hue-teal"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Shopping<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">All bought</span><span class="hm-overview__detail">Yesterday</span></div></li>
+        <li class="hm-overview__area hm-hue-clay"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Calendar<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">Dentist 14:30</span><span class="hm-overview__detail">Maja</span></div></li>
+      </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
           <h2 class="hm-card-title" id="energy">Energy used this month</h2>
           <a class="hm-link hm-link--action" href="#">View energy {{icon chevron-right hm-icon--small}}</a>
         </div>
         <ul class="hm-progress-list">
-          <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="heating">71 %</progress></div><span class="hm-status-label hm-tone-positive">260 kWh left</span></li>
+          <li class="hm-progress-row hm-hue-green"><span class="hm-progress-row__label">Heating</span>{{progress 640 900}}<span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span></li>
         </ul>
       </section>
     </main>
@@ -76,7 +73,7 @@ order: 70
 <li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>
 <li><code>hm-inline</code> places them in a row that wraps. <code>--between</code> pushes them to the two ends.</li>
 <li><code>hm-form</code> keeps a form at a readable width, and <code>hm-form__row</code> in it places fields side by side when there is room. <code>hm-form__row--items</code> keeps short and long fields, a checkbox and a button on one line, with <code>hm-field--short</code> on the narrow fields.</li>
-<li><code>hm-grid</code> makes equal columns as long as they fit. A column is at least 16rem. <code>--compact</code> keeps pairs side by side on phones, and <code>--board</code> gives each child a column of its own on wide screens.</li>
+<li><code>hm-grid</code> makes equal columns as long as they fit. A column is at least 16rem. <code>--compact</code> keeps pairs side by side on phones, and <code>--board</code> gives each child a column of its own on wide screens, with lines between.</li>
 <li><code>hm-no-print</code> hides an element on paper. The navigation is hidden already, and paper is always light. A button with <code>data-hm-print</code> prints the page.</li>
 <li><code>hm-only-wide</code> and <code>hm-only-narrow</code> show an element from 600 px or below it.</li>
 </ul>

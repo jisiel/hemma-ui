@@ -1,0 +1,54 @@
+<!--
+title: Overview
+group: Content
+summary: One equal area for each tool, with one fact that answers how it is going.
+also: dashboard, start page, home
+apple: none
+google: none
+naming: Neither has this component. The nearest is a widget on a home screen.
+order: 39
+-->
+<!-- example: Overview | wide -->
+<main class="hm-main hm-stack">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text"><h1 class="hm-title">Overview</h1><p>Monday 21 December</p></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a></div>
+  </header>
+  <ul class="hm-overview">
+    <li class="hm-overview__area hm-hue-blue">
+      <details>
+        <summary class="hm-overview__summary">
+          <span class="hm-overview__name"><span class="hm-dot"></span>Cleaning<span class="hm-visually-hidden">, something waits</span></span>
+          <span class="hm-overview__fact">2 left</span>
+          <span class="hm-overview__detail">1 is overdue {{icon chevron-down hm-icon--small}}</span>
+        </summary>
+        <div class="hm-overview__more">
+          <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Clean the oven</label>
+          <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Vacuum all floors</label>
+          <a class="hm-link hm-link--action" href="#">Show cleaning {{icon arrow-right hm-icon--small}}</a>
+        </div>
+      </details>
+    </li>
+    <li class="hm-overview__area hm-hue-clay">
+      <div class="hm-overview__summary">
+        <h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Meals<span class="hm-visually-hidden">, nothing waits</span></a></h2>
+        <span class="hm-overview__fact">Tomato pasta</span>
+        <span class="hm-overview__detail">Robin cooks at 18:00</span>
+      </div>
+    </li>
+    <li class="hm-overview__area hm-hue-green">
+      <div class="hm-overview__summary">
+        <h2 class="hm-overview__name"><span class="hm-dot"></span><a href="#">Budget<span class="hm-visually-hidden">, something waits</span></a></h2>
+        <span class="hm-overview__fact">2 595 kr left</span>
+        <span class="hm-overview__detail">Housing is 140 kr over</span>
+      </div>
+    </li>
+  </ul>
+</main>
+<!-- /example -->
+<ul>
+<li>The fact is at most three words or one amount. "1 overdue" and "Tomato pasta" are good. "Cleaning tool" and "12 items" say nothing about how it is going.</li>
+<li>The dot is filled when something waits and hollow when nothing does. Hidden text says the same.</li>
+<li>An area either opens in place with <code>details</code>, to tick something off, or is a link to the tool. The one that opens also has a link to the tool in it.</li>
+<li>Give each tool a hue of its own, see <a class="hm-link" href="/status-label.html">Status label</a>. Empty places in the last row stay empty.</li>
+</ul>

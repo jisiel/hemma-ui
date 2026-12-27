@@ -21,6 +21,12 @@
   line-height: var(--hm-line-height-tight);
 }
 
+/* A group inside a section. */
+h3.hm-list__heading {
+  font-size: var(--hm-font-size-card-title);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
 .hm-list__heading + .hm-list > li:first-child {
   border-top: 0;
 }

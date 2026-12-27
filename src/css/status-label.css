@@ -79,6 +79,7 @@
   font-weight: var(--hm-font-weight-semibold);
   line-height: 1.5;
   white-space: nowrap;
+  vertical-align: middle;
 }
 
 .hm-status-label.hm-tone-negative {

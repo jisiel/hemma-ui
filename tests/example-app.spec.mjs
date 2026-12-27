@@ -37,14 +37,43 @@ test("a chore is deleted through the shared dialog", async ({ page }) => {
   await expect(page.getByRole("status")).toBeFocused();
 });
 
-test("chores are filtered by person and ticks move the progress bar", async ({ page }) => {
+test("chores are filtered by person and ticks move the progress indicator", async ({ page }) => {
   await page.goto("/app/cleaning.html");
   await page.getByText("Leo", { exact: true }).first().click();
   await expect(page.locator("tbody tr:visible")).toHaveCount(2);
   await page.goto("/app/shopping.html");
   await page.getByLabel("Potatoes").check();
-  await expect(page.locator("progress")).toHaveJSProperty("value", 4);
+  await expect(page.locator(".hm-progress__step[data-level]")).toHaveCount(4);
   await expect(page.getByText("4 of 9")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "5 to buy" })).toBeVisible();
+});
+
+test("an area of the overview opens and counts what is left", async ({ page }) => {
+  await page.goto("/app/");
+  const area = page.locator(".hm-overview__area", { hasText: "Shopping" });
+  await area.locator("summary").click();
+  for (const box of await area.getByRole("checkbox").all()) await box.check();
+  await expect(area.locator(".hm-overview__fact")).toHaveText("0 to buy");
+  await expect(area.locator("summary")).toContainText("nothing waits");
+  await expect(area.locator(".hm-dot")).toHaveClass(/hm-dot--hollow/);
+  await expect(area.getByRole("link", { name: "Show shopping" })).toBeVisible();
+});
+
+test("the history of the budget is filtered and explains an amount", async ({ page }) => {
+  await page.goto("/app/budget.html");
+  await page.getByText("Food", { exact: true }).and(page.locator("label")).click();
+  await expect(page.getByRole("heading", { name: "Yesterday" })).toBeHidden();
+  await page.locator("summary", { hasText: "Groceries" }).click();
+  await expect(page.getByText("Counts towards Food in December")).toBeVisible();
+});
+
+test("every view has at most one primary button, and every progress indicator has a text", async ({ page }) => {
+  for (const name of appNames) {
+    await page.goto(`/app/${name}.html`);
+    expect(await page.locator("main .hm-button--primary").count(), name).toBeLessThanOrEqual(1);
+    for (const dialog of await page.locator("dialog").all()) expect(await dialog.locator(".hm-button--primary").count()).toBeLessThanOrEqual(1);
+    for (const row of await page.locator(".hm-progress-row").all()) await expect(row.locator(".hm-progress-row__value")).toHaveText(/\d/);
+  }
 });
 
 test.describe("without script", () => {

@@ -65,9 +65,9 @@
 }
 
 .cat-nav__link[aria-current] {
-  background: var(--hm-color-primary);
-  color: var(--hm-color-on-primary);
-  font-weight: var(--hm-font-weight-semibold);
+  box-shadow: inset 3px 0 var(--hm-color-selected);
+  border-radius: 0;
+  font-weight: 700;
 }
 
 .cat-search ul {
@@ -334,8 +334,7 @@
 
 .cat-space {
   height: 1rem;
-  border-radius: 0.25rem;
-  background: var(--hm-color-primary);
+  background: var(--hm-color-control-border);
 }
 
 @media (width >= 1024px) {

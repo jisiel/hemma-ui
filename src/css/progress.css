@@ -102,6 +102,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.hm-progress-row__value > .hm-number--negative {
+  font-weight: var(--hm-font-weight-semibold);
+}
+
 .hm-progress-row__detail {
   color: var(--hm-color-text-muted);
 }

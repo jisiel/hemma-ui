@@ -358,8 +358,8 @@ test("a long option does not make a select taller", async ({ page }) => {
 test("four key figures fit at every width", async ({ page }) => {
   await page.goto("/frames/app-layout-overview-page.html");
   await page.locator("main").evaluate((main) => {
-    const figure = '<div class="hm-card hm-key-figure"><span class="hm-icon-tile"></span><div class="hm-key-figure__body"><span class="hm-key-figure__label">Photographed</span><span class="hm-key-figure__value">26 of 41</span></div></div>';
-    main.innerHTML = `<div class="hm-grid hm-grid--compact">${figure.repeat(4)}</div>`;
+    const figure = '<div class="hm-key-figure"><span class="hm-key-figure__label">Photographed</span><span class="hm-key-figure__value">26 of 41</span></div>';
+    main.innerHTML = `<div class="hm-key-figures">${figure.repeat(4)}</div>`;
   });
   for (let width = 320; width <= 1100; width += 30) {
     await page.setViewportSize({ width, height: 700 });
@@ -380,7 +380,7 @@ test("actions for selected items stay in sight", async ({ page }) => {
   await expect(list.getByRole("button")).toBeInViewport({ ratio: 1 });
 });
 
-test("the main figure and a description list stay inside their cards at 320 px", async ({ page }) => {
+test("the main figure and a description list stay inside the page at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/key-figure.html");
   const spill = (element) => element.evaluate((node) => node.scrollWidth - node.clientWidth);

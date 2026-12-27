@@ -20,11 +20,13 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^
 
 /* {{icon name}}, {{icon name class}} and {{progress value max}} keep the sources readable. */
 export const expandIcons = (html) =>
-  html.replace(
-    /\{\{icon ([\w-]+)(?: ([\w -]+))?\}\}/g,
-    (_, name, extra) =>
-      `<svg class="hm-icon${extra ? ` ${extra}` : ""}" aria-hidden="true"><use href="${LIBRARY}/icons.svg#${name}"/></svg>`,
-  );
+  html
+    .replace(
+      /\{\{icon ([\w-]+)(?: ([\w -]+))?\}\}/g,
+      (_, name, extra) =>
+        `<svg class="hm-icon${extra ? ` ${extra}` : ""}" aria-hidden="true"><use href="${LIBRARY}/icons.svg#${name}"/></svg>`,
+    )
+    .replace(/\{\{progress (\d+) (\d+)\}\}/g, (_, value, max) => steps(Number(value), Number(max)));
 
 export function parse(file, text) {
   const [, header, body] = text.match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/) ?? [];

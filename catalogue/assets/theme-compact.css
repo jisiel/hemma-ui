@@ -6,16 +6,14 @@
   --hm-color-primary-active: light-dark(#4f0f1a, #8f2736);
   --hm-color-on-primary: #ffffff;
   --hm-color-on-primary-active: #ffffff;
-  --hm-color-brand: light-dark(#7c1d2c, #bd4555);
-  --hm-color-on-brand: #ffffff;
-  --hm-color-selected: light-dark(#7c1d2c, #f2a7b0);
-  --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
-  --hm-color-control: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-brand: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-on-brand: light-dark(#ffffff, #1a1718);
   --hm-color-control-tint: light-dark(#f7dfe2, #49252b);
+  --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
 
   /* Backgrounds, text and lines, which are warm and green by default */
   --hm-color-bg: light-dark(#f7f4f4, #1a1718);
-  --hm-color-sidebar: light-dark(#f1ebeb, #1f1b1c);
+  --hm-color-sidebar: light-dark(#f7f4f4, #1a1718);
   --hm-color-surface: light-dark(#fffdfd, #262122);
   --hm-color-surface-raised: light-dark(#efe8e8, #312a2c);
   --hm-color-surface-hover: light-dark(#f6eeef, #2d2628);
@@ -43,11 +41,14 @@
   --hm-control-height-small: 2.25rem;
   --hm-chip-height: 2rem;
   --hm-row-height: 2.75rem;
-  --hm-tile-size: 2rem;
   --hm-space-4: 0.75rem;
   --hm-space-6: 1rem;
   --hm-space-8: 1.5rem;
+  --hm-page-gap: 1.25rem;
+  --hm-progress-height: 1.25rem;
   --hm-font-size-page-title: 1.5rem;
   --hm-font-size-section-title: 1.25rem;
-  --hm-font-size-figure: 1.75rem;
+  --hm-font-size-card-title: 1.0625rem;
+  --hm-font-size-stat: 1.5rem;
+  --hm-font-size-figure: 2rem;
 }
