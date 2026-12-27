@@ -37,7 +37,7 @@
   --hm-radius-tag: 0.125rem;
   --hm-radius-pill: 0.25rem;
 
-  /* Compact. For large controls, raise the same variables */
+  /* Compact */
   --hm-control-height: 2.5rem;
   --hm-control-height-small: 2.25rem;
   --hm-chip-height: 2rem;

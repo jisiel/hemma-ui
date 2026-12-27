@@ -16,9 +16,11 @@ Nothing has to change in an app that uses 2.1.0.
 - `hm-option__hint` and `hm-choice__hint` for a second line, and `hm-image` for a photo in a card
 - An option that cannot be chosen is muted in an option list too
 - The labels of a description list no longer run into the values on small screens, and the main figure stays inside its card
+- A line chart, for values that change over time
+- A donut chart fits in a narrow card, and a list row keeps its arrow beside the text on the smallest screens
 - Charts are drawn at once instead of just after the page is shown
 - Twenty more icons for the home
-- Jinja: a `checkbox` macro, and `base.html` has the logo, the sidebar and the tab bar at the top
+- Jinja: a `checkbox` macro, a hint in `checkbox`, and `base.html` has the logo, `nav_items` and `tab_items` at the top
 
 ## 2.1.0 – 2026-12-27
 

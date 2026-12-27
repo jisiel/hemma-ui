@@ -572,7 +572,7 @@ The page shows the filter in its address, so a filtered list can be bookmarked a
 </form>
 ```
 
-The number in "Filter (0)" is how many of the fields in the sheet that have a value. The search is not counted.
+The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted.
 
 ### On a small screen
 
@@ -614,14 +614,14 @@ Apple: none. Google: none. Not called a stepper. In the guidelines from Apple a 
 
 ```html
 <ol class="hm-step-list" aria-label="Import">
-  <li class="hm-step-list__item hm-step-list__item--done"><span>Choose file<span class="hm-visually-hidden">, done</span></span></li>
+  <li class="hm-step-list__item hm-step-list__item--done"><a href="#">Choose file<span class="hm-visually-hidden">, done</span></a></li>
   <li class="hm-step-list__item" aria-current="step"><span>Match columns</span></li>
   <li class="hm-step-list__item"><span>Preview</span></li>
   <li class="hm-step-list__item"><span>Import</span></li>
 </ol>
 ```
 
-In a task of several pages, each step is a page of its own. It also suits a case, such as received, planned and done. On small screens only the current step shows its name, so do not let the list be the only place where the others are named.
+In a task of several pages, each step is a page of its own, and a step that is done can be a link back to it. It also suits a case, such as received, planned and done. On small screens only the current step shows its name, so do not let the list be the only place where the others are named.
 
 ## Error summary
 
@@ -1019,7 +1019,7 @@ Items in rows that open a page or expand.
 
 Apple: List, with a disclosure control to expand. Google: List.
 
-The text takes the free space in the row. An icon, a checkbox, a number or a status label can stand on either side of it.
+The text takes the free space in the row. An icon, a checkbox, a number or a status label can stand on either side of it. With more than one thing after the text, put the status label inside `hm-list-item__text`, below the title.
 
 ### Items that open a page
 
@@ -1120,7 +1120,7 @@ A `progress` element holds the value, so no inline style is needed. When the lim
 
 ## Chart
 
-A table that script draws as bars or a donut.
+A table that script draws as bars, lines or a donut.
 
 Apple: Chart. Google: none.
 
@@ -1141,6 +1141,32 @@ Apple: Chart. Google: none.
           <tr><th scope="row">Oct</th><td class="hm-table__number" data-hm-value="390">390 kWh</td><td class="hm-table__number" data-hm-value="420">420 kWh</td></tr>
           <tr><th scope="row">Nov</th><td class="hm-table__number" data-hm-value="410">410 kWh</td><td class="hm-table__number" data-hm-value="560">560 kWh</td></tr>
           <tr><th scope="row">Dec</th><td class="hm-table__number" data-hm-value="400">400 kWh</td><td class="hm-table__number" data-hm-value="640">640 kWh</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+```
+
+### Lines
+
+```html
+<figure class="hm-card hm-chart" data-hm-chart="line" aria-labelledby="lines-title">
+  <figcaption class="hm-card-title" id="lines-title">Freezer, last 24 hours</figcaption>
+  <details class="hm-chart__data" open>
+    <summary>Figures as a table</summary>
+    <div class="hm-table-wrap">
+      <table class="hm-table" aria-labelledby="lines-title">
+        <thead><tr><th scope="col">Time</th><th scope="col" class="hm-table__number" data-hm-tone="info">Temperature</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">00:00</th><td class="hm-table__number" data-hm-value="-18.4">−18.4 °C</td></tr>
+          <tr><th scope="row">03:00</th><td class="hm-table__number" data-hm-value="-18.6">−18.6 °C</td></tr>
+          <tr><th scope="row">06:00</th><td class="hm-table__number" data-hm-value="-18.5">−18.5 °C</td></tr>
+          <tr><th scope="row">09:00</th><td class="hm-table__number" data-hm-value="-17.9">−17.9 °C</td></tr>
+          <tr><th scope="row">12:00</th><td class="hm-table__number" data-hm-value="-16.2">−16.2 °C</td></tr>
+          <tr><th scope="row">15:00</th><td class="hm-table__number" data-hm-value="-14.8">−14.8 °C</td></tr>
+          <tr><th scope="row">18:00</th><td class="hm-table__number" data-hm-value="-16.9">−16.9 °C</td></tr>
+          <tr><th scope="row">21:00</th><td class="hm-table__number" data-hm-value="-18.1">−18.1 °C</td></tr>
         </tbody>
       </table>
     </div>
@@ -1173,7 +1199,7 @@ Apple: Chart. Google: none.
 
 ### Attributes
 
-- `data-hm-chart` on the figure is `bar` or `donut`.
+- `data-hm-chart` on the figure is `bar`, `line` or `donut`. Bars compare amounts and start at zero. Lines show how a value changes over time, such as a temperature, and an empty cell breaks the line.
 - `data-hm-tone` sets the colour of a series on its heading, or of a slice on its row.
 - `data-hm-value` holds the number behind a formatted cell. Write it with a decimal point.
 - The legend of a donut works out the percent of each slice, so do not write it in the cells.

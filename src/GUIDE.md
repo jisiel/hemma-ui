@@ -44,11 +44,13 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Rows to compare or sort | Table in `hm-table-wrap` |
 | Rows on a small screen, or links to pages | List |
 | Facts about one thing | Description list |
+| A setting that is on or off | Checkbox. There is no switch |
 | Tick things off | Checkboxes, in an `hm-option-list` when there are many |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
 | How far a task or a case has come | Step list |
 | News and other short texts | Cards in an `hm-stack` |
+| How a value changes over time, or amounts to compare | Chart, with lines or bars |
 | How much of something is done or used | Progress row or progress card |
 | Choose one of two to five short options | Segmented control. More options: select |
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
@@ -72,6 +74,7 @@ Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-
 - When something is wrong, show the page again with status 422, the values that were sent, an error at each field and, when the form has several fields, an error summary first.
 - The links in the error summary go to the `id` of the control. For radio buttons that is the first one.
 - After saving, redirect to a page that shows a banner with `role="status"`.
+- In a task of several pages, save each step on the server when it is sent. Then Back can be a link, and what was entered is still there.
 
 ## Accessibility
 
@@ -91,6 +94,12 @@ A new main colour also needs the backgrounds, text and lines, since the default 
 
 ```css
 {{theme-compact}}
+```
+
+Large controls, for a tablet on the wall or for children, look like this:
+
+```css
+{{theme-large}}
 ```
 
 With a red main colour a button that deletes looks like any other. Let the icon and the word say what it does.
