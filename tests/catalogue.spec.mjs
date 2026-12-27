@@ -111,3 +111,25 @@ test("the whole card opens the page", async ({ page }) => {
   await page.locator(".hm-card--link").first().click({ position: { x: 60, y: 60 } });
   await expect(page).toHaveURL(/meals/);
 });
+
+test("the menu on a phone opens where it was left", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 600 });
+  await page.goto("/");
+  const menu = page.locator(".cat-mobile-nav");
+  const summary = menu.locator("summary");
+  const current = menu.locator(".cat-nav [aria-current]");
+  await summary.click();
+  await menu.locator(".cat-nav a").filter({ hasText: "Description list" }).click();
+  await expect(page).toHaveURL(/description-list/);
+  await summary.click();
+  await expect(current).toBeInViewport({ ratio: 1 });
+
+  await menu.evaluate((element) => element.scrollBy(0, -120));
+  await page.waitForTimeout(200);
+  const place = await menu.evaluate((element) => element.scrollTop);
+  expect(place).toBeGreaterThan(100);
+  await summary.click();
+  await expect(menu).not.toHaveAttribute("open");
+  await summary.click();
+  await expect.poll(() => menu.evaluate((element) => element.scrollTop)).toBe(place);
+});

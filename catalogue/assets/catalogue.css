@@ -125,6 +125,10 @@
 }
 
 .cat-mobile-nav > summary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--hm-color-bg);
   display: flex;
   align-items: center;
   gap: var(--hm-space-2);
