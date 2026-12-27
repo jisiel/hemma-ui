@@ -1,0 +1,96 @@
+/* A details element, so it opens without script. Script adds Escape, arrow
+   keys, closing on outside click and placement outside scrolling containers. */
+.hm-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.hm-menu > summary {
+  list-style: none;
+}
+
+.hm-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hm-menu__trigger {
+  display: inline-grid;
+  place-items: center;
+  width: var(--hm-control-height);
+  height: var(--hm-control-height);
+  border-radius: var(--hm-radius-control);
+  color: var(--hm-color-text);
+  cursor: pointer;
+}
+
+.hm-menu__trigger:hover,
+.hm-menu[open] > .hm-menu__trigger {
+  background: var(--hm-color-surface-raised);
+}
+
+.hm-menu__trigger--outlined {
+  border: 1px solid var(--hm-color-control-border);
+  background: var(--hm-color-surface);
+}
+
+.hm-menu__panel {
+  position: absolute;
+  top: calc(100% + var(--hm-space-1));
+  right: 0;
+  z-index: 40;
+  min-width: 12rem;
+  max-width: calc(100vw - 2 * var(--hm-space-4));
+  margin: 0;
+  padding: var(--hm-space-2);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-popup);
+  font-weight: var(--hm-font-weight-regular);
+  text-align: left;
+  list-style: none;
+}
+
+.hm-menu__panel--start {
+  right: auto;
+  left: 0;
+}
+
+.hm-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-3);
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: var(--hm-space-2) var(--hm-space-3);
+  border: 0;
+  border-radius: var(--hm-radius-tag);
+  background: transparent;
+  color: var(--hm-color-text);
+  font: inherit;
+  font-size: var(--hm-font-size-small);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hm-menu__item:hover {
+  background: var(--hm-color-surface-raised);
+}
+
+.hm-menu__item:focus-visible {
+  outline-offset: -3px;
+}
+
+.hm-menu__item--danger {
+  color: var(--hm-color-negative);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-menu__separator {
+  height: 1px;
+  margin: var(--hm-space-2);
+  background: var(--hm-color-border);
+}
