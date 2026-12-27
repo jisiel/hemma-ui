@@ -1,4 +1,4 @@
-# Hemma UI 3.0.0: guide for building pages
+# Hemma UI 4.0.0: guide for building pages
 
 For people and coding agents who build an app with Hemma UI. It is copied into the app together with Hemma UI, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
@@ -32,27 +32,42 @@ For people and coding agents who build an app with Hemma UI. It is copied into t
 </html>
 ```
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md. Add the version to the addresses, as in `hemma-ui.min.css?v=3.0.0`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md. Add the version to the addresses, as in `hemma-ui.min.css?v=4.0.0`, so that browsers fetch the new files after an update.
+
+## How a page looks
+
+These rules are what makes apps with Hemma UI look and feel the same.
+
+1. **Open with the answer.** The first thing on a page is what people came for, large and in a few words: "2 595 kr left", "1 overdue". Not a description of the page.
+2. **Details on demand.** Hide what few need in a `details` element: how an amount was calculated, what a row counts towards. One level only, never one inside another.
+3. **Space and lines, not boxes.** A section is a heading with rows below it. Use a card only for a thing that is opened, moved or chosen as a whole, such as a dish with a photo.
+4. **One primary button in each view**, for the main action, in the page header or last in a form. An open dialog is a view of its own. Everything else is secondary or tertiary. A page without a main action has none.
+5. **Hues say where, tones say how.** Each tool has one hue in the whole app, on its dot and its progress indicators. Tones are for status labels and banners. Red is only for errors, deletion and what is over a limit.
+6. **Never colour alone.** The same fact is always in text.
+7. **The same on a phone.** The same order, actions and ways to open details. Only the number of columns changes.
 
 ## Choose a component
 
 | Need | Use |
 | --- | --- |
 | Frame and navigation of a page | App layout, with a sidebar and a tab bar |
-| The one thing a page is about | Key figure with `hm-key-figure--hero`. The value is short and stays on one line |
-| A few figures | Key figures in `hm-grid hm-grid--compact` |
+| The start page of an app with several tools | Overview, with one area and one fact for each tool |
+| The answer that a page opens with | Key figure with `hm-key-figure--hero` in the page header, as the `h1`. A page that has no answer, such as settings, has an `hm-title` |
+| How an amount was worked out | `hm-disclosure` with `hm-description-list--calculation`, see "Key figure" |
+| A few figures | Key figures in `hm-key-figures` |
 | Rows to compare or sort | Table in `hm-table-wrap`. With more than three columns, show the same rows as a list below 600 px, see "Table" |
 | Rows on a small screen, or links to pages | List |
+| What has happened, day by day | List with the history row, and chips that filter it |
 | Facts about one thing | Description list |
 | A setting that is on or off | Checkbox. There is no switch |
-| Tick things off | Checkboxes, in an `hm-option-list` when there are many |
+| Tick things off | Checkboxes with `hm-choice--task` |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
 | How far a task or a case has come | Step list |
 | Groups side by side, such as states | `hm-grid hm-grid--board`, see "Board" in COMPONENTS.md |
-| News and other short texts | Cards in an `hm-stack` |
+| News and other short texts | List, with items that expand |
 | How a value changes over time, or amounts to compare | Chart, with lines or bars |
-| How much of something is done or used | Progress row or progress card |
+| How much of something is done or used | Progress indicator. It is the only way to show progress and limits |
 | Choose one of two to five short options | Segmented control. More options: select |
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
 | Feedback after saving, or a warning inside the page | Banner |
@@ -66,15 +81,33 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Confirm a deletion | Dialog, one for the whole page |
 | Confirm something else, such as an approval | The same dialog with `hm-button--primary` |
 | A form with a row for each person or thing | `hm-form__row--items` in a `fieldset` for each row, see "Text field" |
+| More about the thing beside it | `hm-disclosure`, see "Key figure" |
 | Nothing to show | Empty state |
 
 Text: `hm-text` on paragraphs and plain lists takes away the margins of the browser, which `hm-stack` replaces. A `fieldset` always has `hm-field`. `hm-no-print` hides something on paper.
 
 Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, with `hm-inline--between` to push them apart, `hm-grid` in columns, and `hm-form` keeps a form at a readable width, with `hm-form__row` for fields side by side. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
 
-A tone gives a part its colour: `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` or `-neutral`. Never let the colour carry the meaning alone. Add a word or an icon.
+Space between the header and the sections of a page comes from `hm-main hm-stack`. Each section is an `hm-stack` with an `hm-section-title`.
+
+A tone, on status labels and banners, says what something means: `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` or `-neutral`. A hue, on dots, progress indicators and the areas of an overview, says which tool it belongs to: `hm-hue-clay`, `-violet`, `-blue`, `-teal` or `-green`. A progress indicator takes the hue from an element around it. Icons belong in navigation, buttons, status labels and banners, not as decoration in rows.
 
 Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg>`. The names are at the end of COMPONENTS.md.
+
+## Steps of a progress indicator
+
+The server writes the steps, so there is neither script nor inline style. Use one step for each thing when there are 2 to 12, otherwise 10 steps:
+
+```text
+filled = round(value / max * steps)
+if value > 0:    filled = max(filled, 1)
+if value < max:  filled = min(filled, steps - 1)
+if value >= max: filled = steps
+if value > max:  add one step with hm-progress__step--over
+data-level of filled step i, from 0 = 10 if filled is 1, else 1 + round(9 * i / (filled - 1))
+```
+
+Leave `data-level` out on the empty steps. When `max` is 0, show only the text. There is always a text beside the steps, such as "3 of 5 done" or "140 kr over", since the steps are hidden from screen readers. The Jinja macro `progress_row` does all of this.
 
 ## Forms
 
@@ -90,7 +123,7 @@ Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-
 - A visible label for every field. `aria-describedby` points to its hint and error, and a field with an error has `aria-invalid="true"`
 - A button with only an icon has text in `hm-visually-hidden` that names the item, as in "Delete Water the plants"
 - `aria-current="page"` on the current link in the navigation
-- After a colour is changed, check the contrast in both themes. 4.5:1 for text: each `on-` colour on its colour, each tone on its tint, and muted text on the page and on raised surfaces. 3:1 for control borders, focus marks, chosen segments and progress bars against what is behind them
+- After a colour is changed, check the contrast in both themes. 4.5:1 for text: each `on-` colour on its colour, negative and muted text on the page and on raised surfaces. 3:1 for control borders, focus marks, what is chosen and the hues against the page
 
 ## Make a theme
 
@@ -98,22 +131,24 @@ Set the variables on `:root` in the app's stylesheet. Colours take a value for e
 
 | To change | Set | Where it shows |
 | --- | --- | --- |
-| Main buttons and the current page in the sidebar | `--hm-color-primary`, `--hm-color-primary-hover`, `--hm-color-primary-active`, `--hm-color-on-primary`, `--hm-color-on-primary-active` | Also the chosen month and the current step |
-| The current page in the tab bar | `--hm-color-selected`, `--hm-color-selected-tint` | Also ticked rows in option lists. Amber until you set them, and they do not follow the primary colour |
-| Chosen chips and segments | `--hm-color-brand`, `--hm-color-on-brand` | Also finished steps |
-| Ticked checkboxes and radio buttons | `--hm-color-control`, `--hm-color-control-tint` | Also text buttons, selected table rows and the file field. Green until you set them |
-| Backgrounds | `--hm-color-bg`, `--hm-color-sidebar`, `--hm-color-surface`, `--hm-color-surface-raised`, `--hm-color-surface-hover` | Page, sidebar, cards, table headings and rows under the pointer |
+| The main action | `--hm-color-primary`, `--hm-color-primary-hover`, `--hm-color-primary-active`, `--hm-color-on-primary`, `--hm-color-on-primary-active` | The primary button, and nothing else |
+| What is chosen | `--hm-color-brand`, `--hm-color-on-brand` | Chosen chips and segments, badges, the chosen month and the current step. Ticks and the current page follow it |
+| Ticked checkboxes and radio buttons apart from what is chosen | `--hm-color-control`, `--hm-color-control-tint` | Also selected table rows |
+| The current page apart from what is chosen | `--hm-color-selected`, `--hm-color-selected-tint` | The line in the sidebar and the tab bar |
+| Backgrounds | `--hm-color-bg`, `--hm-color-sidebar`, `--hm-color-surface`, `--hm-color-surface-raised`, `--hm-color-surface-hover` | Page, sidebar, then fields, menus and dialogs, then controls and rows under the pointer |
 | Text | `--hm-color-text`, `--hm-color-text-muted`, `--hm-color-heading`, `--hm-color-link` | |
 | Lines and focus | `--hm-color-border`, `--hm-color-control-border`, `--hm-color-focus` | |
-| Disabled parts and the empty part of a bar | `--hm-color-disabled`, `--hm-color-text-disabled`, `--hm-color-track` | |
-| Tones | `--hm-color-positive`, `--hm-color-accent`, `--hm-color-info`, `--hm-color-violet`, `--hm-color-neutral`, each also with `-tint` and `-solid` | Status labels, icon tiles, banners, key figures and progress. Positive is green for what is good and accent is amber for a warning, so keep them unless they clash. Neutral should match the backgrounds |
-| Charts | `--hm-chart-positive` and one for each other tone | They do not follow the tones |
+| Disabled parts | `--hm-color-disabled`, `--hm-color-text-disabled`, `--hm-color-track` | |
+| Areas | `--hm-hue-clay`, `--hm-hue-violet`, `--hm-hue-blue`, `--hm-hue-teal`, `--hm-hue-green` | Dots and progress indicators. The pale steps are mixed with the background |
+| Charts | `--hm-chart-clay` and one for each other hue, and `--hm-chart-neutral` | Shades of the hues that can be told apart beside each other. They do not follow the hues |
+| Tones | `--hm-color-positive`, `--hm-color-accent`, `--hm-color-info`, `--hm-color-violet`, `--hm-color-neutral` | The icon of status labels and banners |
+| Typeface | `--hm-font-family`, `--hm-font-family-heading` | All text, and headings with the large figures |
 | Shape | `--hm-radius-control`, `--hm-radius-card`, `--hm-radius-tag`, `--hm-radius-pill` | |
-| Larger or more compact controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-tile-size`, `--hm-row-height`, `--hm-tab-bar-height` | |
-| Space between things | `--hm-space-1` to `--hm-space-16` | |
-| Text sizes | `--hm-font-size-page-title`, `--hm-font-size-section-title`, `--hm-font-size-figure`, `--hm-font-size-body`, `--hm-font-size-small`, `--hm-font-size-caption`, `--hm-font-size-tiny`, `--hm-font-size-card-title` | |
+| Larger or more compact controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-row-height`, `--hm-progress-height`, `--hm-tab-bar-height` | |
+| Space between things | `--hm-space-1` to `--hm-space-16`, `--hm-page-gap` | `--hm-page-gap` is between the header and the sections of a page |
+| Text sizes | `--hm-font-size-page-title`, `--hm-font-size-section-title`, `--hm-font-size-card-title`, `--hm-font-size-figure`, `--hm-font-size-stat`, `--hm-font-size-body`, `--hm-font-size-small`, `--hm-font-size-caption`, `--hm-font-size-tiny` | |
 
-A new main colour also needs the backgrounds, text and lines, since the default ones are warm and slightly green. This theme has it all, with the contrast checked in both themes. Start from it and change the hue:
+A new main colour also needs the backgrounds, text and lines, since the default ones are warm. This theme has it all, with the contrast checked in both themes. Start from it and change the hue:
 
 ```css
 /* Dark red, square and compact. Every variable that a new hue needs is here. */
@@ -124,16 +159,14 @@ A new main colour also needs the backgrounds, text and lines, since the default 
   --hm-color-primary-active: light-dark(#4f0f1a, #8f2736);
   --hm-color-on-primary: #ffffff;
   --hm-color-on-primary-active: #ffffff;
-  --hm-color-brand: light-dark(#7c1d2c, #bd4555);
-  --hm-color-on-brand: #ffffff;
-  --hm-color-selected: light-dark(#7c1d2c, #f2a7b0);
-  --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
-  --hm-color-control: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-brand: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-on-brand: light-dark(#ffffff, #1a1718);
   --hm-color-control-tint: light-dark(#f7dfe2, #49252b);
+  --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
 
   /* Backgrounds, text and lines, which are warm and green by default */
   --hm-color-bg: light-dark(#f7f4f4, #1a1718);
-  --hm-color-sidebar: light-dark(#f1ebeb, #1f1b1c);
+  --hm-color-sidebar: light-dark(#f7f4f4, #1a1718);
   --hm-color-surface: light-dark(#fffdfd, #262122);
   --hm-color-surface-raised: light-dark(#efe8e8, #312a2c);
   --hm-color-surface-hover: light-dark(#f6eeef, #2d2628);
@@ -161,13 +194,16 @@ A new main colour also needs the backgrounds, text and lines, since the default 
   --hm-control-height-small: 2.25rem;
   --hm-chip-height: 2rem;
   --hm-row-height: 2.75rem;
-  --hm-tile-size: 2rem;
   --hm-space-4: 0.75rem;
   --hm-space-6: 1rem;
   --hm-space-8: 1.5rem;
+  --hm-page-gap: 1.25rem;
+  --hm-progress-height: 1.25rem;
   --hm-font-size-page-title: 1.5rem;
   --hm-font-size-section-title: 1.25rem;
-  --hm-font-size-figure: 1.75rem;
+  --hm-font-size-card-title: 1.0625rem;
+  --hm-font-size-stat: 1.5rem;
+  --hm-font-size-figure: 2rem;
 }
 ```
 
@@ -186,9 +222,8 @@ Large controls, for a tablet on the wall or for children, look like this:
   --hm-chip-height: 3.25rem;
   --hm-checkbox-size: 2rem;
   --hm-icon-size: 1.75rem;
-  --hm-tile-size: 3.5rem;
   --hm-row-height: 4.5rem;
-  --hm-progress-height: 1rem;
+  --hm-progress-height: 2.5rem;
   --hm-tab-bar-height: 4.5rem;
 
   --hm-radius-control: 1.5rem;
@@ -199,7 +234,7 @@ Large controls, for a tablet on the wall or for children, look like this:
 
 For an app that is used with both a mouse and fingers, put the larger sizes in `@media (pointer: coarse)`.
 
-With a red main colour a button that deletes looks like any other. Let the icon and the word say what it does.
+With a red main colour a button that deletes looks much like any other. Let the icon and the word say what it does.
 
 Text on a changed colour has a variable of its own, such as `--hm-color-on-primary`. `--hm-color-negative` and `--hm-color-danger` mean errors and deletion, so keep them red. All variables and their defaults are at the top of `hemma-ui.css`.
 
@@ -209,7 +244,9 @@ Most behaviour works at once. Call `Hemma.init(element)` when the added HTML has
 
 ## Before you are done
 
-1. Go through the page with only the keyboard.
-2. Look at it at 320, 700, 1000 and 1440 pixels, in the light and the dark theme.
-3. Turn JavaScript off and try the forms.
-4. Check that the console shows no errors, except the browser's note about a page with status 422, and that nothing is loaded from another server.
+1. Read only the largest text on each page. It should say how things are going.
+2. Count the primary buttons. There is one, or none.
+3. Go through the page with only the keyboard.
+4. Look at it at 320, 700, 1000 and 1440 pixels, in the light and the dark theme.
+5. Turn JavaScript off and try the forms.
+6. Check that the console shows no errors, except the browser's note about a page with status 422, and that nothing is loaded from another server.

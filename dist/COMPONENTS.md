@@ -1,4 +1,4 @@
-# Hemma UI 3.0.0: components
+# Hemma UI 4.0.0: components
 
 The HTML of every component. Addresses assume that Hemma UI is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 
@@ -19,6 +19,7 @@ The HTML of every component. Addresses assume that Hemma UI is in `/static/vendo
 - [Error summary](#error-summary)
 - [File upload](#file-upload)
 - [Theme setting](#theme-setting)
+- [Overview](#overview)
 - [Card](#card)
 - [Key figure](#key-figure)
 - [Status label](#status-label)
@@ -38,15 +39,15 @@ The HTML of every component. Addresses assume that Hemma UI is in `/static/vendo
 
 ## Typography
 
-Headings, text, links and numbers, set in Inter.
+Headings, text, links and numbers, set in Familjen Grotesk and Inter.
 
 ### Headings
 
 ```html
 <div class="hm-stack">
-  <p class="hm-title">Page title, 30 px</p>
-  <p class="hm-section-title">Section title, 24 px</p>
-  <p class="hm-card-title">Card title, 18 px</p>
+  <p class="hm-title">Page title, 28 to 52 px</p>
+  <p class="hm-section-title">Section title, 22 px</p>
+  <p class="hm-card-title">Card title, 19 px</p>
 </div>
 ```
 
@@ -157,7 +158,6 @@ Use `a` to go to a page and `button` to do something. They look the same.
 
 ### Classes and attributes
 
-- `hm-button--floating` places a round main action above the tab bar, below 1024 px.
 - `data-hm-submit-once` on the form, `data-hm-busy-label` on the button.
 
 ## Chip
@@ -370,6 +370,17 @@ Apple: Checkbox, a style of toggle. Google: Checkbox.
 </div>
 ```
 
+### Things to do
+
+```html
+<div>
+  <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" checked>Water the plants</label>
+  <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Clean the oven</label>
+</div>
+```
+
+With `hm-choice--task` a ticked thing is crossed out. Leave it out for a setting.
+
 ## Radio button
 
 Choose one of a few options that are all visible.
@@ -420,10 +431,10 @@ An option that cannot be chosen is `disabled` and says why. For a radio button o
   <fieldset class="hm-field">
     <legend class="hm-visually-hidden">Room</legend>
     <ul class="hm-option-list" id="room-options">
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg></span><span class="hm-option__label">Kitchen</span><input class="hm-radio" type="radio" name="option" value="kitchen" checked></label></li>
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-accent"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span><span class="hm-option__label">Garden</span><input class="hm-radio" type="radio" name="option" value="garden"></label></li>
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#car"/></svg></span><span class="hm-option__label">Garage</span><input class="hm-radio" type="radio" name="option" value="garage"></label></li>
-      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-violet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#box"/></svg></span><span class="hm-option__label">Storage</span><input class="hm-radio" type="radio" name="option" value="storage"></label></li>
+      <li><label class="hm-option"><span class="hm-option__label">Kitchen</span><input class="hm-radio" type="radio" name="option" value="kitchen" checked></label></li>
+      <li><label class="hm-option"><span class="hm-option__label">Garden</span><input class="hm-radio" type="radio" name="option" value="garden"></label></li>
+      <li><label class="hm-option"><span class="hm-option__label">Garage</span><input class="hm-radio" type="radio" name="option" value="garage"></label></li>
+      <li><label class="hm-option"><span class="hm-option__label">Storage</span><input class="hm-radio" type="radio" name="option" value="storage"></label></li>
     </ul>
     <p class="hm-option-list__empty" data-hm-filter-empty="room-options" role="status" hidden>No room matches.</p>
   </fieldset>
@@ -654,7 +665,7 @@ Apple: none. Google: none. Neither has this component. The name comes from the G
 
 ```html
 <div class="hm-error-summary" role="alert" tabindex="-1">
-  <h2 class="hm-card-title">Check the form</h2>
+  <h2 class="hm-card-title"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> Check the form</h2>
   <ul>
     <li><a href="#quantity">Enter a quantity greater than 0.</a></li>
   </ul>
@@ -735,23 +746,65 @@ Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`.
 
 To let the setting work without script, or follow a person to other devices, use an ordinary form without `data-hm-theme`. Save the choice on the server and write `data-theme="light"` or `data-theme="dark"` on the html element, or nothing for the theme of the device. Leave out `hemma-ui-theme.min.js` then, since a choice kept in the browser would win over the one from the server.
 
+## Overview
+
+One equal area for each tool, with one fact that answers how it is going.
+
+Apple: none. Google: none. Neither has this component. The nearest is a widget on a home screen.
+
+### Overview
+
+```html
+<main class="hm-main hm-stack">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text"><h1 class="hm-title">Overview</h1><p>Monday 21 December</p></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add</a></div>
+  </header>
+  <ul class="hm-overview">
+    <li class="hm-overview__area hm-hue-blue">
+      <details>
+        <summary class="hm-overview__summary">
+          <span class="hm-overview__name"><span class="hm-dot"></span>Cleaning<span class="hm-visually-hidden">, something waits</span></span>
+          <span class="hm-overview__fact">2 left</span>
+          <span class="hm-overview__detail">1 is overdue <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></span>
+        </summary>
+        <div class="hm-overview__more">
+          <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Clean the oven</label>
+          <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox">Vacuum all floors</label>
+          <a class="hm-link hm-link--action" href="#">Show cleaning <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#arrow-right"/></svg></a>
+        </div>
+      </details>
+    </li>
+    <li class="hm-overview__area hm-hue-clay">
+      <div class="hm-overview__summary">
+        <h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Meals<span class="hm-visually-hidden">, nothing waits</span></a></h2>
+        <span class="hm-overview__fact">Tomato pasta</span>
+        <span class="hm-overview__detail">Robin cooks at 18:00</span>
+      </div>
+    </li>
+    <li class="hm-overview__area hm-hue-green">
+      <div class="hm-overview__summary">
+        <h2 class="hm-overview__name"><span class="hm-dot"></span><a href="#">Budget<span class="hm-visually-hidden">, something waits</span></a></h2>
+        <span class="hm-overview__fact">2 595 kr left</span>
+        <span class="hm-overview__detail">Housing is 140 kr over</span>
+      </div>
+    </li>
+  </ul>
+</main>
+```
+
+- The fact is at most three words or one amount. "1 overdue" and "Tomato pasta" are good. "Cleaning tool" and "12 items" say nothing about how it is going.
+- The dot is filled when something waits and hollow when nothing does. Hidden text says the same.
+- An area either opens in place with `details`, to tick something off, or is a link to the tool. The one that opens also has a link to the tool in it.
+- Give each tool a hue of its own, see <a class="hm-link" href="/status-label.html">Status label</a>. Empty places in the last row stay empty.
+
 ## Card
 
-A surface that keeps related content together.
+One thing that can be opened, moved or chosen as a whole.
 
 Apple: Box. Google: Card. Card is the common name on the web.
 
-### Card with content
-
-```html
-<section class="hm-card hm-stack" aria-labelledby="card-title">
-  <div class="hm-section-header">
-    <h2 class="hm-card-title" id="card-title">Latest activity</h2>
-    <a class="hm-link hm-link--action" href="#">Show all <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#arrow-right"/></svg></a>
-  </div>
-  <p class="hm-text">Any content. Cards do not go inside cards.</p>
-</section>
-```
+Use a card only for a unit, such as a dish with a photo or a task on a board. Anything else is a heading with lines below it, see <a class="hm-link" href="/list.html">List</a> and <a class="hm-link" href="/page-header.html">Page header</a>. Cards do not go inside cards.
 
 ### Cards that open a page
 
@@ -774,45 +827,46 @@ The whole card can be pressed, and the link is still only the heading for a scre
 
 A photo has `hm-image`, so that it is never wider than its card. With `hm-image--cover` every photo fills the width in the same shape.
 
-For news and other short texts, place one card for each in an `hm-stack`. Use a banner for the one that matters most.
+`hm-card--flush` removes the padding, for a card that a photo fills.
 
 ## Key figure
 
 One number that matters, with a label.
 
-Apple: none. Google: none. Neither has this component. It is placed in a card.
+Apple: none. Google: none. Neither has this component.
 
-### Main figure
-
-```html
-<section class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive" aria-labelledby="done-label">
-  <svg class="hm-icon hm-icon--large" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg>
-  <div class="hm-key-figure__body">
-    <h2 class="hm-text hm-key-figure__label" id="done-label">Done this week</h2>
-    <span class="hm-key-figure__value">12 of 18 tasks</span>
-    <span class="hm-key-figure__detail">4 left to do, 2 overdue</span>
-  </div>
-</section>
-```
-
-The main figure is green unless it has a tone. Keep its value short.
-
-### Supporting figures
+### The answer of a page
 
 ```html
-<div class="hm-grid hm-grid--compact">
-  <div class="hm-card hm-key-figure">
-    <span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span>
-    <div class="hm-key-figure__body"><span class="hm-key-figure__label">Done</span><span class="hm-key-figure__value hm-number--positive">12</span></div>
-  </div>
-  <div class="hm-card hm-key-figure">
-    <span class="hm-icon-tile hm-tone-negative"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg></span>
-    <div class="hm-key-figure__body"><span class="hm-key-figure__label">Overdue</span><span class="hm-key-figure__value hm-number--negative">2</span></div>
-  </div>
+<div class="hm-stack">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text">
+      <h2 class="hm-key-figure hm-key-figure--hero"><span class="hm-key-figure__label">Energy, December 2026</span> <span class="hm-key-figure__value">260 kWh left</span></h2>
+    </div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add reading</a></div>
+  </header>
+  <details class="hm-disclosure">
+    <summary>How it is calculated <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
+    <dl class="hm-description-list hm-description-list--calculation">
+      <div><dt>Limit for the month</dt><dd>900 kWh</dd></div>
+      <div><dt>Used so far</dt><dd>−640 kWh</dd></div>
+      <div><dt>Left</dt><dd>260 kWh</dd></div>
+    </dl>
+  </details>
 </div>
 ```
 
-The columns are narrow, so keep the labels to one or two short words.
+A page opens with its answer in a few words. `hm-key-figure--hero` makes it the largest text of the page, once on each page. It is the heading of the page, so its label says what the page is about. A total shows how it was calculated.
+
+### Figures side by side
+
+```html
+<dl class="hm-key-figures">
+  <div class="hm-key-figure"><dt class="hm-key-figure__label">Done</dt><dd class="hm-key-figure__value">12</dd></div>
+  <div class="hm-key-figure"><dt class="hm-key-figure__label">Left</dt><dd class="hm-key-figure__value">4</dd></div>
+  <div class="hm-key-figure"><dt class="hm-key-figure__label">Overdue</dt><dd class="hm-key-figure__value hm-number--negative">2</dd></div>
+</dl>
+```
 
 ## Status label
 
@@ -827,15 +881,29 @@ Apple: Label. Google: none. Not called a badge. For both, a badge is a count or 
   <span class="hm-status-label hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg> Done</span>
   <span class="hm-status-label hm-tone-negative"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg> Overdue</span>
   <span class="hm-status-label hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> Planned</span>
-  <span class="hm-status-label hm-tone-accent">Kitchen</span>
-  <span class="hm-status-label hm-tone-violet">Garden</span>
-  <span class="hm-status-label hm-tone-neutral">Imported</span>
+  <span class="hm-status-label">Imported</span>
 </div>
 ```
 
 ### Tones
 
-The classes `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` and `-neutral` colour badges, icon tiles, notices, key figures, progress bars and chart series. The text carries the meaning, the tone supports it. Keep one tone for each category in the whole app.
+The classes `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` and `-neutral` colour the icon of a status label or a banner. Only negative colours the text too, for an error or something over a limit. The text carries the meaning, the tone supports it.
+
+### Hues
+
+### Dots in the hue of an area
+
+```html
+<div class="hm-inline">
+  <span class="hm-inline"><span class="hm-dot hm-hue-clay"></span> Meals</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-violet"></span> Activities</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-blue"></span> Cleaning</span>
+  <span class="hm-inline"><span class="hm-dot hm-hue-teal"></span> Shopping</span>
+  <span class="hm-inline"><span class="hm-dot hm-dot--hollow hm-hue-green"></span> Budget</span>
+</div>
+```
+
+A hue says which area something belongs to, never whether it is good or bad. The classes `hm-hue-clay`, `-violet`, `-blue`, `-teal` and `-green` colour dots, progress indicators and chart series. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.
 
 ## Badge
 
@@ -849,10 +917,11 @@ Apple: Badge. Google: Badge.
 <ul class="hm-chips" aria-label="Quick filters">
   <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
   <li><a class="hm-chip" href="#">Overdue <span class="hm-badge">2</span></a></li>
+  <li><a class="hm-chip" href="#">News <span class="hm-badge"></span><span class="hm-visually-hidden">, something new</span></a></li>
 </ul>
 ```
 
-The badge is read out with the text before it, so the two must make sense together. For a status in words, use a status label.
+The badge is read out with the text before it, so the two must make sense together. Without a number it is a dot, which needs hidden text. For a status in words, use a status label.
 
 ## Banner
 
@@ -863,7 +932,7 @@ Apple: none. Google: Banner. Not called an alert. For Apple an alert is a dialog
 ### Messages
 
 ```html
-<div class="hm-stack hm-stack--small">
+<div class="hm-stack">
   <div class="hm-banner hm-tone-positive" role="status">
     <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#success"/></svg>
     <div class="hm-banner__body"><p>The task was saved.</p></div>
@@ -884,7 +953,7 @@ Apple: none. Google: Banner. Not called an alert. For Apple an alert is a dialog
 </div>
 ```
 
-Use `role="status"` for the result of an action and `role="alert"` for errors. A notice that is part of the page has neither.
+Use `role="status"` for the result of an action and `role="alert"` for errors. A banner that is part of the page has neither.
 
 ### Next step
 
@@ -908,15 +977,14 @@ Apple: none. Google: none. Neither lists it as a component.
 ### Empty state
 
 ```html
-<div class="hm-card hm-empty-state">
-  <span class="hm-icon-tile hm-tone-neutral"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg></span>
-  <h2 class="hm-card-title">No tasks yet</h2>
+<div class="hm-empty-state">
+  <h2 class="hm-section-title">No tasks yet</h2>
   <p>Add the first one, or import a list from a file.</p>
   <a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> New task</a>
 </div>
 ```
 
-`hm-card--flush` removes the padding, for a card that holds a list or a table.
+One sentence and one button. The button is the main action of the page, so leave it out of the page header.
 
 ## Table
 
@@ -1029,9 +1097,9 @@ To show a table on wide screens and a list on small ones, make two forms, one wi
       <tr><th scope="col" data-hm-sort="text">Room</th><th scope="col" class="hm-table__number" data-hm-sort="number">Tasks</th><th scope="col">Status</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-accent"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg></span>Kitchen</span></th><td class="hm-table__number">42</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-violet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span>Garden</span></th><td class="hm-table__number">12</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#car"/></svg></span>Garage</span></th><td class="hm-table__number">6</td><td><span class="hm-status-label hm-tone-neutral">Inactive</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label">Kitchen</span></th><td class="hm-table__number">42</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label">Garden</span></th><td class="hm-table__number">12</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label">Garage</span></th><td class="hm-table__number">6</td><td><span class="hm-status-label hm-tone-neutral">Inactive</span></td></tr>
     </tbody>
   </table>
 </div>
@@ -1049,15 +1117,15 @@ Items in rows that open a page or expand.
 
 Apple: List, with a disclosure control to expand. Google: List.
 
-The text takes the free space in the row. An icon, a checkbox, a number or a status label can stand on either side of it. With more than one thing after the text, put the status label inside `hm-list-item__text`, below the title.
+The text takes the free space in the row. A dot, a checkbox, a number or a status label can stand on either side of it. With more than one thing after the text, put the status label inside `hm-list-item__text`, below the title.
 
 ### Items that open a page
 
 ```html
-<div class="hm-stack hm-stack--small">
+<div>
   <h2 class="hm-list__heading">21 December 2026</h2>
   <ul class="hm-list">
-    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></span></a></li>
+    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></span></a></li>
   </ul>
 </div>
 ```
@@ -1068,7 +1136,7 @@ The text takes the free space in the row. An icon, a checkbox, a number or a sta
 <ul class="hm-list">
   <li>
     <details class="hm-list-item">
-      <summary class="hm-list-item__row"><span class="hm-icon-tile hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
+      <summary class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
       <div class="hm-list-item__details">
         <dl class="hm-description-list">
           <div><dt>Status</dt><dd>To do</dd></div>
@@ -1085,13 +1153,49 @@ The text takes the free space in the row. An icon, a checkbox, a number or a sta
 </ul>
 ```
 
+### History
+
+```html
+<div class="hm-stack">
+  <ul class="hm-chips" aria-label="Show">
+    <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
+    <li><a class="hm-chip" href="#">Cleaning</a></li>
+    <li><a class="hm-chip" href="#">Shopping</a></li>
+    <li><a class="hm-chip" href="#">Energy</a></li>
+  </ul>
+  <div>
+    <h2 class="hm-list__heading">Today</h2>
+    <ul class="hm-list">
+    <li><details class="hm-list-item">
+      <summary class="hm-list-item__row"><span class="hm-list-item__time">14:10</span><span class="hm-dot hm-hue-teal"></span><span class="hm-list-item__text"><span class="hm-list-item__title">7 things bought</span><span class="hm-list-item__meta">Shopping, Robin</span></span><svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
+      <div class="hm-list-item__details"><p>Milk, pasta, crushed tomatoes and 4 more. 2 are left on the list.</p></div>
+    </details></li>
+    <li><details class="hm-list-item">
+      <summary class="hm-list-item__row"><span class="hm-list-item__time">09:00</span><span class="hm-dot hm-hue-green"></span><span class="hm-list-item__text"><span class="hm-list-item__title">Electricity</span><span class="hm-list-item__meta">Energy, meter</span></span><span class="hm-number">−12 kWh</span><svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
+      <div class="hm-list-item__details"><p>Counts towards Heating in December. 640 of 900 kWh is used, so 260 kWh is left.</p></div>
+    </details></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="hm-list__heading">Yesterday</h2>
+    <ul class="hm-list">
+    <li><details class="hm-list-item">
+      <summary class="hm-list-item__row"><span class="hm-list-item__time">19:20</span><span class="hm-dot hm-hue-blue"></span><span class="hm-list-item__text"><span class="hm-list-item__title">Wiped the kitchen counters</span><span class="hm-list-item__meta">Cleaning, Robin</span></span><svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
+      <div class="hm-list-item__details"><p>Done every day. Next time is today.</p></div>
+    </details></li>
+    </ul>
+  </div>
+</div>
+```
+
+The history of a tool is a list for each day, with chips that filter it. The chips are links or a form that the server handles. An amount says what it counts towards. Write a minus sign (−), and do not colour what is spent red.
+
 ### Items with an action
 
 ```html
 <ul class="hm-list">
   <li class="hm-list-item">
     <form class="hm-list-item__row" method="post" action="/tasks/2/done">
-      <span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span>
       <span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span>
       <button class="hm-button hm-button--secondary" type="submit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg> Done<span class="hm-visually-hidden">, Water the plants</span></button>
     </form>
@@ -1110,43 +1214,80 @@ Apple: none. Google: none. Named after the HTML element.
 ### Details
 
 ```html
-<div class="hm-card">
-  <dl class="hm-description-list">
-    <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#flag"/></svg> Status</dt><dd>To do</dd></div>
-    <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Room</dt><dd>Garden</dd></div>
-    <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> Due</dt><dd>2026-12-21</dd></div>
-    <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg> Assigned to</dt><dd>Everyone</dd></div>
-  </dl>
-</div>
+<dl class="hm-description-list">
+  <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#flag"/></svg> Status</dt><dd>To do</dd></div>
+  <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Room</dt><dd>Garden</dd></div>
+  <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> Due</dt><dd>2026-12-21</dd></div>
+  <div><dt><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg> Assigned to</dt><dd>Everyone</dd></div>
+</dl>
 ```
+
+For how an amount was worked out, add `hm-description-list--calculation`. See <a class="hm-link" href="/key-figure.html">Key figure</a>.
 
 ## Progress indicator
 
-How far something has come, or how much of a limit is used.
+How far something has come, or how much of a limit is used, in steps from pale to deep.
 
 Apple: Progress indicator, or gauge for a limit. Google: Progress indicator.
 
-### Rows against a limit
+### Things that are done
 
 ```html
 <ul class="hm-progress-list">
-  <li class="hm-progress-row hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#flame"/></svg><span class="hm-progress-row__label" id="use-heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="use-heating">71 %</progress></div><span class="hm-status-label hm-tone-positive">260 kWh left</span></li>
-  <li class="hm-progress-row hm-tone-negative"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#water"/></svg><span class="hm-progress-row__label" id="use-water">Hot water</span><div class="hm-progress-row__meter"><span>180 of 190 kWh</span><progress class="hm-progress" value="180" max="190" aria-labelledby="use-water">95 %</progress></div><span class="hm-status-label hm-tone-negative">10 kWh left</span></li>
-  <li class="hm-progress-row hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plug"/></svg><span class="hm-progress-row__label" id="use-appliances">Appliances</span><div class="hm-progress-row__meter"><span>145 of 195 kWh</span><progress class="hm-progress" value="145" max="195" aria-labelledby="use-appliances">74 %</progress></div><span class="hm-status-label hm-tone-info">50 kWh left</span></li>
+  <li class="hm-progress-row hm-hue-blue">
+    <span class="hm-progress-row__label">Cleaning</span>
+    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <span class="hm-progress-row__value"><span>3 of 5 done</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-violet">
+    <span class="hm-progress-row__label">Activities</span>
+    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <span class="hm-progress-row__value"><span>3 of 8 done today</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-teal">
+    <span class="hm-progress-row__label">Shopping</span>
+    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <span class="hm-progress-row__value"><span>0 of 6 bought</span></span>
+  </li>
 </ul>
 ```
 
-A `progress` element holds the value, so no inline style is needed. When the limit is passed the bar is full. Say by how much in the text.
-
-### Progress cards
+### Against a limit
 
 ```html
-<ul class="hm-list">
-  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-tone-accent"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#umbrella"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Pack for the holiday</span><span class="hm-progress-card__figures"><span>12 of 20 things</span><span>60 %</span></span><progress class="hm-progress" value="12" max="20" aria-label="Pack for the holiday">60 %</progress></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
-  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#wrench"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Repair the shed</span><span class="hm-progress-card__figures"><span>2 of 11 steps</span><span>18 %</span></span><progress class="hm-progress" value="2" max="11" aria-label="Repair the shed">18 %</progress></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
-  <li><a class="hm-progress-card" href="#"><span class="hm-icon-tile hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Sow the garden</span><span class="hm-progress-card__figures"><span>Not started</span><span>6 steps</span></span></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
+<ul class="hm-progress-list">
+  <li class="hm-progress-row hm-hue-green">
+    <span class="hm-progress-row__label">Heating</span>
+    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-green">
+    <span class="hm-progress-row__label">Hot water</span>
+    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="2"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="5"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="8"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step hm-progress__step--over"></span></span>
+    <span class="hm-progress-row__value"><span class="hm-number--negative">15 kWh over</span><span class="hm-progress-row__detail">205 of 190 kWh</span></span>
+  </li>
+  <li class="hm-progress-row hm-hue-green">
+    <span class="hm-progress-row__label">Appliances</span>
+    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <span class="hm-progress-row__value"><span>50 kWh left</span><span class="hm-progress-row__detail">145 of 195 kWh</span></span>
+  </li>
 </ul>
 ```
+
+The text beside the steps is required, and it says the same thing. The steps are hidden from screen readers, so do not add `role="progressbar"`. The hue is the one of the area. Over the limit adds one red step, and the others keep their hue.
+
+### Which steps to fill
+
+Use one step for each thing when there are 2 to 12 of them, otherwise 10 steps. The server works out the steps:
+
+<pre class="cat-pre">`filled = round(value / max * steps)
+if value > 0:    filled = max(filled, 1)          started is never shown as empty
+if value < max:  filled = min(filled, steps - 1)  not done is never shown as full
+if value >= max: filled = steps
+over   = value > max                              one more step, hm-progress__step--over
+level  = 10 if filled is 1, else 1 + round(9 * i / (filled - 1))   for step i, from 0`</pre>
+
+Write the level in `data-level` on each filled step, and leave it out on the others. The last filled step always has the full hue. When `max` is 0, leave the steps out and show only the text. For something that takes an unknown time, use the busy state of the button.
 
 ## Chart
 
@@ -1157,13 +1298,13 @@ Apple: Chart. Google: none.
 ### Bars
 
 ```html
-<figure class="hm-card hm-chart" data-hm-chart="bar" aria-labelledby="bars-title">
+<figure class="hm-chart" data-hm-chart="bar" aria-labelledby="bars-title">
   <figcaption class="hm-card-title" id="bars-title">Electricity and heating</figcaption>
   <details class="hm-chart__data" open>
     <summary>Figures as a table</summary>
     <div class="hm-table-wrap">
       <table class="hm-table" aria-labelledby="bars-title">
-        <thead><tr><th scope="col">Month</th><th scope="col" class="hm-table__number" data-hm-tone="info">Electricity</th><th scope="col" class="hm-table__number" data-hm-tone="negative">Heating</th></tr></thead>
+        <thead><tr><th scope="col">Month</th><th scope="col" class="hm-table__number" data-hm-hue="blue">Electricity</th><th scope="col" class="hm-table__number" data-hm-hue="clay">Heating</th></tr></thead>
         <tbody>
           <tr><th scope="row">Jul</th><td class="hm-table__number" data-hm-value="410">410 kWh</td><td class="hm-table__number" data-hm-value="290">290 kWh</td></tr>
           <tr><th scope="row">Aug</th><td class="hm-table__number" data-hm-value="400">400 kWh</td><td class="hm-table__number" data-hm-value="270">270 kWh</td></tr>
@@ -1181,13 +1322,13 @@ Apple: Chart. Google: none.
 ### Lines
 
 ```html
-<figure class="hm-card hm-chart" data-hm-chart="line" aria-labelledby="lines-title">
+<figure class="hm-chart" data-hm-chart="line" aria-labelledby="lines-title">
   <figcaption class="hm-card-title" id="lines-title">Freezer, last 24 hours</figcaption>
   <details class="hm-chart__data" open>
     <summary>Figures as a table</summary>
     <div class="hm-table-wrap">
       <table class="hm-table" aria-labelledby="lines-title">
-        <thead><tr><th scope="col">Time</th><th scope="col" class="hm-table__number" data-hm-tone="info">Temperature</th></tr></thead>
+        <thead><tr><th scope="col">Time</th><th scope="col" class="hm-table__number" data-hm-hue="blue">Temperature</th></tr></thead>
         <tbody>
           <tr><th scope="row">00:00</th><td class="hm-table__number" data-hm-value="-18.4">−18.4 °C</td></tr>
           <tr><th scope="row">03:00</th><td class="hm-table__number" data-hm-value="-18.6">−18.6 °C</td></tr>
@@ -1207,7 +1348,7 @@ Apple: Chart. Google: none.
 ### Donut
 
 ```html
-<figure class="hm-card hm-chart hm-chart--donut" data-hm-chart="donut" data-hm-total="1 040 kWh" data-hm-total-label="Total" aria-labelledby="donut-title">
+<figure class="hm-chart hm-chart--donut" data-hm-chart="donut" data-hm-total="1 040 kWh" data-hm-total-label="Total" aria-labelledby="donut-title">
   <figcaption class="hm-card-title" id="donut-title">Energy by use</figcaption>
   <details class="hm-chart__data" open>
     <summary>Figures as a table</summary>
@@ -1215,11 +1356,11 @@ Apple: Chart. Google: none.
       <table class="hm-table" aria-labelledby="donut-title">
         <thead><tr><th scope="col">Use</th><th scope="col" class="hm-table__number">Energy</th></tr></thead>
         <tbody>
-          <tr data-hm-tone="negative"><th scope="row">Heating</th><td class="hm-table__number" data-hm-value="640">640 kWh</td></tr>
-          <tr data-hm-tone="info"><th scope="row">Hot water</th><td class="hm-table__number" data-hm-value="180">180 kWh</td></tr>
-          <tr data-hm-tone="positive"><th scope="row">Appliances</th><td class="hm-table__number" data-hm-value="145">145 kWh</td></tr>
-          <tr data-hm-tone="violet"><th scope="row">Lighting</th><td class="hm-table__number" data-hm-value="40">40 kWh</td></tr>
-          <tr data-hm-tone="neutral"><th scope="row">Other</th><td class="hm-table__number" data-hm-value="35">35 kWh</td></tr>
+          <tr data-hm-hue="blue"><th scope="row">Heating</th><td class="hm-table__number" data-hm-value="640">640 kWh</td></tr>
+          <tr data-hm-hue="clay"><th scope="row">Hot water</th><td class="hm-table__number" data-hm-value="180">180 kWh</td></tr>
+          <tr data-hm-hue="green"><th scope="row">Appliances</th><td class="hm-table__number" data-hm-value="145">145 kWh</td></tr>
+          <tr data-hm-hue="violet"><th scope="row">Lighting</th><td class="hm-table__number" data-hm-value="40">40 kWh</td></tr>
+          <tr><th scope="row">Other</th><td class="hm-table__number" data-hm-value="35">35 kWh</td></tr>
         </tbody>
       </table>
     </div>
@@ -1230,7 +1371,7 @@ Apple: Chart. Google: none.
 ### Attributes
 
 - `data-hm-chart` on the figure is `bar`, `line` or `donut`. Bars compare amounts and start at zero. Lines show how a value changes over time, such as a temperature, and an empty cell breaks the line.
-- `data-hm-tone` sets the colour of a series on its heading, or of a slice on its row.
+- `data-hm-hue` sets the colour of a series on its heading, or of a slice on its row. Use them in the order `blue`, `clay`, `green`, `violet`, `teal`, which keeps neighbours easy to tell apart. Leave it out for grey, such as "Other" or a limit.
 - `data-hm-value` holds the number behind a formatted cell. Write it with a decimal point.
 - The legend of a donut works out the percent of each slice, so do not write it in the cells.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
@@ -1338,27 +1479,24 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
       <header class="hm-page-header">
         <div class="hm-page-header__text">
           <h1 class="hm-title">Overview</h1>
-          <p>The household this week</p>
+          <p>Monday 21 December</p>
         </div>
         <div class="hm-page-header__actions">
           <a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add</a>
         </div>
       </header>
-      <section class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive" aria-labelledby="done">
-        <svg class="hm-icon hm-icon--large" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg>
-        <div class="hm-key-figure__body">
-          <h2 class="hm-text hm-key-figure__label" id="done">Done this week</h2>
-          <span class="hm-key-figure__value">12 of 18 tasks</span>
-          <span class="hm-key-figure__detail">4 left to do, 2 overdue</span>
-        </div>
-      </section>
+      <ul class="hm-overview">
+        <li class="hm-overview__area hm-hue-blue"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot"></span><a href="#">Tasks<span class="hm-visually-hidden">, something waits</span></a></h2><span class="hm-overview__fact">4 left</span><span class="hm-overview__detail">2 are overdue</span></div></li>
+        <li class="hm-overview__area hm-hue-teal"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Shopping<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">All bought</span><span class="hm-overview__detail">Yesterday</span></div></li>
+        <li class="hm-overview__area hm-hue-clay"><div class="hm-overview__summary"><h2 class="hm-overview__name"><span class="hm-dot hm-dot--hollow"></span><a href="#">Calendar<span class="hm-visually-hidden">, nothing waits</span></a></h2><span class="hm-overview__fact">Dentist 14:30</span><span class="hm-overview__detail">Maja</span></div></li>
+      </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
           <h2 class="hm-card-title" id="energy">Energy used this month</h2>
           <a class="hm-link hm-link--action" href="#">View energy <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a>
         </div>
         <ul class="hm-progress-list">
-          <li class="hm-progress-row hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#flame"/></svg><span class="hm-progress-row__label" id="heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="heating">71 %</progress></div><span class="hm-status-label hm-tone-positive">260 kWh left</span></li>
+          <li class="hm-progress-row hm-hue-green"><span class="hm-progress-row__label">Heating</span><span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span><span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span></li>
         </ul>
       </section>
     </main>
@@ -1381,7 +1519,7 @@ Only one of the two navigations is shown at a time. The hidden one is also hidde
 - `hm-stack` places children below each other with 16 px between, or 8 and 24 px with `--small` and `--large`.
 - `hm-inline` places them in a row that wraps. `--between` pushes them to the two ends.
 - `hm-form` keeps a form at a readable width, and `hm-form__row` in it places fields side by side when there is room. `hm-form__row--items` keeps short and long fields, a checkbox and a button on one line, with `hm-field--short` on the narrow fields.
-- `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens.
+- `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens, with lines between.
 - `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
 
