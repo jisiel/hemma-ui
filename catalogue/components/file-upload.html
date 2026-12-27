@@ -16,4 +16,15 @@ order: 40
   <input class="hm-file-upload__input" id="import-file" name="import-file" type="file" accept=".csv,text/csv" aria-describedby="import-file-hint">
 </div>
 <!-- /example -->
+<!-- example: File upload with an error -->
+<div class="hm-field">
+  <div class="hm-file-upload">
+    {{icon upload}}
+    <label class="hm-file-upload__label" for="wrong-file">List to import</label>
+    <p class="hm-file-upload__hint" id="wrong-file-hint">Choose a CSV file. At most 5 MB.</p>
+    <input class="hm-file-upload__input" id="wrong-file" name="wrong-file" type="file" accept=".csv,text/csv" aria-invalid="true" aria-describedby="wrong-file-hint wrong-file-error">
+  </div>
+  <p class="hm-field__error" id="wrong-file-error">{{icon error}} The file has no column called Name.</p>
+</div>
+<!-- /example -->
 <p>The file field is the browser's own, so choosing a file works without script. A dropped file is not limited by <code>accept</code>. The server must check type and size in either case.</p>

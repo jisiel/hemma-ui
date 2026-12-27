@@ -2,6 +2,18 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 2.2.0 – Unreleased
+
+Nothing has to change in an app that uses 2.1.0.
+
+- `--hm-color-control` and `--hm-color-selected`, each with a tint, colour controls and what is chosen apart from the positive and accent tones. They look as before until an app sets them
+- The actions for selected rows stay in sight while something is selected
+- New examples: selection on a small screen, and a file upload with an error
+- The text in a list item takes the free space wherever it stands, and a row that is too narrow wraps
+- Four key figures in a compact grid fit at every width, and so does an open month picker without script
+- The month picker can list the newest year first
+- Jinja: a `checkbox` macro, and `base.html` has the logo, the sidebar and the tab bar at the top
+
 ## 2.1.0 – 2026-12-27
 
 Nothing has to change in an app that uses 2.0.0.

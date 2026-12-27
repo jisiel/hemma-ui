@@ -7,7 +7,7 @@ For people and coding agents who build an app with this library. It is copied in
 1. Write the HTML with the app's own templates. There is no framework and no build step.
 2. Copy the structure and classes from COMPONENTS.md. Do not invent `hm-` classes or `data-hm-` attributes.
 3. Never edit the files in this folder. The next update replaces them. Put changes in the app's own stylesheet.
-4. Change the look with CSS variables, not by overriding `hm-` classes.
+4. Change the look with CSS variables, not by overriding `hm-` classes. A variable can be set on `:root`, or on one part of a page.
 5. No inline styles, inline scripts or files from other servers. The app may use a content security policy of `'self'`.
 6. Every page has to work without JavaScript. Forms post to the server, and a link that opens a dialog leads to a page that does the same job.
 7. Before writing CSS of your own, check that no component or layout class does it already.
@@ -76,7 +76,7 @@ Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-
 - A visible label for every field. `aria-describedby` points to its hint and error, and a field with an error has `aria-invalid="true"`
 - A button with only an icon has text in `hm-visually-hidden` that names the item, as in "Delete Water the plants"
 - `aria-current="page"` on the current link in the navigation
-- Text contrast of at least 4.5:1, and 3:1 for borders and focus marks, after a colour is changed
+- After a colour is changed, check the contrast in both themes. 4.5:1 for text: each `on-` colour on its colour, each tone on its tint, and muted text on the page and on raised surfaces. 3:1 for control borders, focus marks, chosen segments and progress bars against what is behind them
 
 ## Make a theme
 
@@ -93,6 +93,6 @@ Most behaviour works at once. Call `Hemma.init(element)` when the added HTML has
 ## Before you are done
 
 1. Go through the page with only the keyboard.
-2. Look at it at 320 and 1440 pixels, in the light and the dark theme.
+2. Look at it at 320, 700, 1000 and 1440 pixels, in the light and the dark theme.
 3. Turn JavaScript off and try the forms.
-4. Check that the console shows no errors and that nothing is loaded from another server.
+4. Check that the console shows no errors, except the browser's note about a page with status 422, and that nothing is loaded from another server.
