@@ -1,35 +1,33 @@
 <!--
 title: Page header
 group: Page structure
-summary: The coloured field that opens every page. A tall one with a disc on an overview, a low one on a working page.
+summary: The heading of a page and its main action, in the same place on every page.
 also: page types, overview, dashboard, start page
-parts: overview page, working page, field, back link
+parts: overview page, working page, back link
 apple: Title in a toolbar
 google: Top app bar
 naming: A header inside the page. The bar at the top of a small screen is the top app bar.
 order: 69
 -->
-<p>There are two kinds of page. Can you say in one number, or in one or two words, what the page is about? Then it is an <strong>overview</strong>. Otherwise it is a <strong>working page</strong>. When in doubt, choose a working page. A page under another page is always a working page, with a link back.</p>
+<p>There are two kinds of page. Can you say in one number, or in one or two words, how things are going? Then it is an <strong>overview</strong>, with a <a class="hm-link" href="/summary.html">summary</a> after the header. Otherwise it is a <strong>working page</strong>, and the work comes straight after the header. When in doubt, choose a working page.</p>
 <!-- example: Overview | frame -->
 <main class="hm-main hm-stack hm-hue-clay">
-  <header class="hm-page-header hm-page-header--overview">
-    <div class="hm-page-header__text">
-      <h1 class="hm-title"><span class="hm-title__label">Energy, December 2026</span> 260 kWh left</h1>
-      <p>40 kWh less than in November.</p>
+  <header class="hm-page-header">
+    <div class="hm-page-header__text"><h1 class="hm-title">Energy</h1></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Add reading</a></div>
+  </header>
+  <section class="hm-summary" aria-label="Summary">
+    <div class="hm-summary__text">
+      <h2 class="hm-summary__value"><span class="hm-summary__label">December 2026</span> 260 kWh left</h2>
     </div>
     <p class="hm-disc"><span class="hm-disc__fact">640</span> <span class="hm-disc__label">kWh used</span></p>
-    <div class="hm-page-header__lead">
-      <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Add reading</a></div>
-      <dl class="hm-description-list hm-description-list--calculation">
-        <div><dt>Limit for the month</dt><dd>900 kWh</dd></div>
-        <div><dt>Used so far</dt><dd>−640 kWh</dd></div>
-        <div><dt>Left</dt><dd>260 kWh</dd></div>
-      </dl>
-    </div>
-  </header>
+    <div class="hm-summary__more"><p>40 kWh less than in November.</p></div>
+  </section>
   <section class="hm-stack" aria-labelledby="readings">
     <h2 class="hm-section-title" id="readings">Latest readings</h2>
-    <p class="hm-text">The rest of the page follows here.</p>
+    <ul class="hm-list">
+      <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Heating</span><span class="hm-list-item__meta">21 December</span></span><span class="hm-number">22 kWh</span></div></li>
+    </ul>
   </section>
 </main>
 <!-- /example -->
@@ -50,11 +48,7 @@ order: 69
 </main>
 <!-- /example -->
 <ul>
-<li>The header is the first thing in <code>hm-main</code> and reaches its edges. It has the hue of the page, from an <code>hm-hue-</code> class on the <code>body</code>. Without one it is rose, the colour of the start page.</li>
-<li>Buttons, links and focus marks on the field take their colours from it. Write them as usual.</li>
-<li>On an overview the main action and what explains the fact are in <code>hm-page-header__lead</code>, just below the line. On a working page the action is in <code>hm-page-header__actions</code>, or last in a form.</li>
-<li><code>hm-title__label</code> says what an answer is about, in the same heading.</li>
-<li>The disc is described under <a class="hm-link" href="/disc.html">Disc</a>.</li>
+<li>The header is the first thing in <code>hm-main</code>. It looks the same on every page, so that nothing moves when someone goes between them.</li>
+<li>The main action is in <code>hm-page-header__actions</code>, beside the heading at every width where it fits. In a form it is last in the form instead.</li>
+<li>A page under another page has a link back above its heading.</li>
 </ul>
-<h2>The dark area</h2>
-<p><code>hm-main--dark</code> on <code>hm-main</code> gives the start page its dark area below the line. <code>hm-dark-area</code> is the same for a part of a page, such as what is done, see <a class="hm-link" href="/checkbox.html">Checkbox</a>. Parts in it get the colours of the dark theme, in both themes.</p>

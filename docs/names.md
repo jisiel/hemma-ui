@@ -21,7 +21,7 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Error summary | – | – | Neither has this component. The name comes from the GOV.UK Design System. |
 | File upload | – | – | Neither has this component. It is the file input of HTML. |
 | Theme setting | – | – | Both describe dark mode, but not as a component. It is a segmented control. |
-| Disc | – | – | Neither has this component. It is what makes a page of Hemma easy to recognise. |
+| Summary | – | – | Neither has this component. It is what makes a page of Hemma easy to recognise. |
 | Card | Box | Card | Card is the common name on the web. |
 | Tool list | – | – | Neither has this component. The nearest is a widget on a home screen. |
 | Key figure | – | – | Neither has this component. |

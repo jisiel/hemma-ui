@@ -34,23 +34,21 @@ order: 70
       <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <a class="hm-button hm-button--secondary hm-button--icon" href="#">{{icon user}}<span class="hm-visually-hidden">Account</span></a>
     </header>
-    <main class="hm-main hm-main--dark hm-stack" id="main" tabindex="-1">
-      <header class="hm-page-header hm-page-header--overview">
-        <div class="hm-page-header__text"><h1 class="hm-title"><span class="hm-title__label">Monday, week 52</span> Good morning</h1></div>
+    <main class="hm-main hm-stack" id="main" tabindex="-1">
+      <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Good morning</h1></div></header>
+      <section class="hm-summary" aria-label="Summary">
+        <div class="hm-summary__text"><h2 class="hm-summary__value"><span class="hm-summary__label">Monday, week 52</span> 2 tasks are overdue</h2></div>
         <p class="hm-disc"><span class="hm-disc__fact">21</span> <span class="hm-disc__label">December</span></p>
-        <div class="hm-page-header__lead">
-          <h2 class="hm-section-title">2 tasks are overdue</h2>
-          <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">Show the tasks</a></div>
-        </div>
-      </header>
+        <div class="hm-summary__more"><a class="hm-button hm-button--primary" href="#">Show the tasks</a></div>
+      </section>
       <ul class="hm-tool-list" aria-label="Tools">
-        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-blue"></span>Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
-        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-teal"></span>Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
-        <li><a href="#"><span class="hm-tool-list__name"><span class="hm-dot hm-hue-violet"></span>Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
+        <li><a href="#"><span class="hm-tool-mark hm-hue-blue">{{icon tasks}}</span> <span class="hm-tool-list__name">Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
+        <li><a href="#"><span class="hm-tool-mark hm-hue-teal">{{icon cart}}</span> <span class="hm-tool-list__name">Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
+        <li><a href="#"><span class="hm-tool-mark hm-hue-violet">{{icon calendar}}</span> <span class="hm-tool-list__name">Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
       </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
-          <h2 class="hm-card-title" id="energy">Energy used this month</h2>
+          <h2 class="hm-section-title" id="energy">Energy used this month</h2>
           <a class="hm-link hm-link--action" href="#">View energy {{icon chevron-right hm-icon--small}}</a>
         </div>
         <ul class="hm-progress-list">
@@ -70,7 +68,11 @@ order: 70
 </nav>
 <!-- /example -->
 <p>Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.</p>
-<p>Every page starts with a <a class="hm-link" href="/page-header.html">page header</a>. Put the hue of the tool on the <code>body</code>, as in <code>class="hm-body hm-hue-clay"</code>. The header, the disc in the menu, checkboxes, switches and charts then get it.</p>
+<p>Every page starts with a <a class="hm-link" href="/page-header.html">page header</a>. Put the hue of the tool on the <code>body</code>, as in <code>class="hm-body hm-hue-clay"</code>. The summary, checkboxes, switches and charts then get it. The frame has the same colours in every tool, so that only the content changes.</p>
+<h2>Several apps</h2>
+<p>A home often has a start page and several apps. Keep the frame the same in all of them: Home first in every menu, then the pages of the open app, then settings. See <a class="hm-link" href="/sidebar.html">Sidebar</a>.</p>
+<h2>From page to page</h2>
+<p>Where the browser can, the old page stays until the new one is ready and the navigation stands still. Two things in the head help: preload the two fonts, and write <code>blocking="render"</code> on the script. The guide has the whole head.</p>
 <h2>Layout classes</h2>
 <ul>
 <li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>

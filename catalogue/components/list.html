@@ -37,23 +37,13 @@ order: 51
 </ul>
 <!-- /example -->
 <!-- example: Done and not done -->
-<div class="hm-stack">
-  <div>
-    <h2 class="hm-list__heading">To do</h2>
-    <ul class="hm-list">
-      <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-status-mark hm-status-mark--late">{{icon exclamation}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Overdue, Monday</span></span></div></div></li>
-      <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-status-mark"></span><span class="hm-list-item__text"><span class="hm-list-item__title">Vacuum all floors</span><span class="hm-list-item__meta">To do, Wednesday</span></span></div></div></li>
-    </ul>
-  </div>
-  <div>
-    <h2 class="hm-list__heading">Done</h2>
-    <ul class="hm-list">
-      <li><div class="hm-list-item hm-list-item--done"><div class="hm-list-item__row"><span class="hm-status-mark hm-status-mark--done">{{icon check}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Done, Tuesday</span></span></div></div></li>
-    </ul>
-  </div>
-</div>
+<ul class="hm-list" aria-label="Chores">
+  <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-status-mark hm-status-mark--late">{{icon exclamation}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Overdue, Monday</span></span></div></div></li>
+  <li><div class="hm-list-item hm-list-item--done"><div class="hm-list-item__row"><span class="hm-status-mark hm-status-mark--done">{{icon check}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Done, Tuesday</span></span></div></div></li>
+  <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-status-mark"></span><span class="hm-list-item__text"><span class="hm-list-item__title">Vacuum all floors</span><span class="hm-list-item__meta">To do, Wednesday</span></span></div></div></li>
+</ul>
 <!-- /example -->
-<p>What is left comes first and what is done comes last. A done row has <code>hm-list-item--done</code>, and in a table <code>hm-table__row--done</code>. The word stands in the row too, since the mark has no text.</p>
+<p>A row that is done stays where it is, so that the order never changes under someone. It has <code>hm-list-item--done</code>, and in a table <code>hm-table__row--done</code>. The word stands in the row too, since the mark has no text.</p>
 <!-- example: History -->
 <div class="hm-stack">
   <ul class="hm-chips" aria-label="Show">

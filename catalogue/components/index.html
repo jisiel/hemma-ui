@@ -11,8 +11,8 @@ order: 1
 <p>Copy <code>dist/</code> to <code>static/vendor/hemma-ui/</code> in the app and add these lines to the head of the page. Nothing is loaded from another server.</p>
 <pre tabindex="0" aria-label="HTML for the page head"><code>&lt;link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css"&gt;
 &lt;script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"&gt;&lt;/script&gt;
-&lt;script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer&gt;&lt;/script&gt;</code></pre>
-<p>Set <code>class="hm-body"</code> on the body element. The theme script is optional and only needed when people can choose a theme. It has no <code>defer</code>, so a saved theme applies before the page is painted.</p>
+&lt;script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer blocking="render"&gt;&lt;/script&gt;</code></pre>
+<p>Set <code>class="hm-body"</code> on the body element. The theme script has no <code>defer</code>, so a saved theme and a collapsed sidebar apply before the page is painted, and <code>blocking="render"</code> lets the rest find its place before that too. The guide has the whole head, with the fonts preloaded.</p>
 <p>The folder also has <code>GUIDE.md</code> and <code>COMPONENTS.md</code>, with the rules and the HTML for whoever builds the app. Point a coding agent to them, for example in the <code>CLAUDE.md</code> of the app.</p>
 <h2>Conventions</h2>
 <ul>

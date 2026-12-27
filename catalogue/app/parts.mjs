@@ -3,7 +3,7 @@
  * macros do in a template language. The texts are written by us and not escaped.
  */
 export const icon = (name, extra = "") => `{{icon ${name}${extra && ` ${extra}`}}}`;
-export const mark = (state) => `<span class="hm-status-mark${{ done: " hm-status-mark--done", overdue: " hm-status-mark--late" }[state] ?? ""}">${{ done: icon("check"), overdue: icon("exclamation") }[state] ?? ""}</span>`;
+export const mark = (state) => `<span class="hm-status-mark${{ done: " hm-status-mark--done", started: " hm-status-mark--started", overdue: " hm-status-mark--late" }[state] ?? ""}">${{ done: icon("check"), overdue: icon("exclamation") }[state] ?? ""}</span>`;
 export const dot = (hue, waits = true) => `<span class="hm-dot${waits ? "" : " hm-dot--hollow"} hm-hue-${hue}"></span>`;
 
 export function button(label, { icon: name, iconAfter, variant = "primary", href, className = "", attributes = 'type="submit"' } = {}) {
@@ -17,25 +17,28 @@ export function link(label, href, name, first = false) {
   return `<a class="hm-link hm-link--action" href="${href}">${first ? `${symbol} ${label}` : `${label} ${symbol}`}</a>`;
 }
 
-const heading = (label, title, text) => `<div class="hm-page-header__text">
-<h1 class="hm-title">${label && `<span class="hm-title__label">${label}</span> `}${title}</h1>
+/* Opens every page, with the way back on a page under another one. */
+export const pageHeader = ({ back, title, text = "", actions = "" }) => `<header class="hm-page-header">
+<div class="hm-page-header__text">
+${back ? `<a class="hm-page-header__back" href="${back.href}">${icon("chevron-left")}${back.name}</a>\n` : ""}<h1 class="hm-title">${title}</h1>
 ${text && `<p>${text}</p>`}
-</div>`;
-
-/* A page to understand at a glance: a tall field, a disc with the most important fact, and what explains it. */
-export const overview = ({ label, title, text = "", disc, lead }) => `<header class="hm-page-header hm-page-header--overview">
-${heading(label, title, text)}
-<p class="hm-disc${disc.chart ? " hm-disc--chart" : ""}"${disc.chart ? ` id="${disc.chart}"` : ""}><span class="hm-disc__fact">${disc.fact}</span> <span class="hm-disc__label">${disc.label}</span></p>
-<div class="hm-page-header__lead">
-${lead}
 </div>
-</header>`;
-
-/* A page to get something done on: a low field with the way back and the heading. */
-export const working = ({ back, label = "", title, text = "", actions = "" }) => `<header class="hm-page-header">
-${heading(label, title, text).replace('<h1', `${back ? `<a class="hm-page-header__back" href="${back.href}">${icon("chevron-left")}${back.name}</a>\n` : ""}<h1`)}
 ${actions && `<div class="hm-page-header__actions">${actions}</div>`}
 </header>`;
+
+/* The answer of a page to understand at a glance, with the most important fact in a disc. */
+export const summary = ({ label, value, text = "", disc, more = "" }) => `<section class="hm-summary" aria-label="Summary">
+<div class="hm-summary__text">
+<h2 class="hm-summary__value"><span class="hm-summary__label">${label}</span> ${value}</h2>
+</div>
+<p class="hm-disc${disc.chart ? " hm-disc--chart" : ""}"${disc.chart ? ` id="${disc.chart}"` : ""}><span class="hm-disc__fact">${disc.fact}</span> <span class="hm-disc__label">${disc.label}</span></p>
+<div class="hm-summary__more">
+${text && `<p>${text}</p>`}
+${more}
+</div>
+</section>`;
+
+export const toolMark = (hue, name, small = false) => `<span class="hm-tool-mark${small ? " hm-tool-mark--small" : ""} hm-hue-${hue}">${icon(name)}</span>`;
 
 export function section(title, content, action = "") {
   const id = `${title.toLowerCase().replaceAll(" ", "-")}-heading`;
@@ -99,17 +102,10 @@ ${steps(value, max)}
 <span class="hm-progress-row__value"><span${value > max ? ' class="hm-number--negative"' : ""}>${text}</span>${detail && `<span class="hm-progress-row__detail">${detail}</span>`}</span>
 </div>`;
 
-/* What is ticked moves to the dark area at the end. A row that is done from the start says which list it goes back to. */
-const task = ({ title, meta, checked }, list) => `<li${checked && list ? ` data-hm-list="${list}"` : ""}><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"${checked ? " checked" : ""}><span>${title}${meta ? `<span class="hm-choice__hint">${meta}</span>` : ""}</span><span class="hm-choice__done">Done</span></label></li>`;
-export const taskList = (items, id, label) => `<ul class="hm-list" id="${id}" aria-label="${label}">
-${items.filter(({ checked }) => !checked).map((item) => task(item)).join("\n")}
+/* Things to tick off. A row stays where it is when it is done. */
+export const taskList = (items, label) => `<ul class="hm-list" aria-label="${label}">
+${items.map(({ title, meta, checked }) => `<li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"${checked ? " checked" : ""}><span>${title}${meta ? `<span class="hm-choice__hint">${meta}</span>` : ""}</span><span class="hm-choice__done">Done</span></label></li>`).join("\n")}
 </ul>`;
-export const doneTasks = (items) => `<section class="hm-dark-area" data-hm-tasks-done aria-labelledby="done-heading"${items.some(({ checked }) => checked) ? "" : " hidden"}>
-<h2 class="hm-list__heading" id="done-heading">Done</h2>
-<ul class="hm-list">
-${items.filter(({ checked }) => checked).map((item) => task(item, item.list)).join("\n")}
-</ul>
-</section>`;
 
 const field = (id, label, control, hint = "") => `<div class="hm-field">
 <label class="hm-field__label" for="${id}">${label}</label>
