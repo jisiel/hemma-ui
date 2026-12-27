@@ -1194,6 +1194,11 @@ legend.hm-field__label {
 [aria-invalid=true] > .hm-segmented-control {
   outline: 2px solid var(--hm-color-negative);
 }
+@media (width >= 1024px) {
+  .hm-segmented-control--pages {
+    display: none;
+  }
+}
 .hm-field > .hm-segmented-control {
   display: flex;
   align-self: stretch;
@@ -2225,14 +2230,6 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
   background: linear-gradient(var(--hm-hue-field, var(--hm-hue-rose-field)) 50%, var(--hm-hue-ground, var(--hm-hue-rose-ground)) 50%);
   color: var(--hm-color-text);
 }
-.hm-tool-mark--small {
-  width: 2rem;
-  height: 2rem;
-  & > .hm-icon {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-}
 .hm-tool-list .hm-tool-mark {
   grid-row: 1 / span 3;
 }
@@ -2833,20 +2830,6 @@ a.hm-month-picker__month:hover {
   margin: var(--hm-space-3);
   background: var(--hm-color-border);
 }
-.hm-nav__heading {
-  display: flex;
-  align-items: center;
-  gap: var(--hm-space-3);
-  min-height: var(--hm-control-height);
-  margin-top: var(--hm-space-3);
-  padding: var(--hm-space-2) var(--hm-space-3);
-  color: var(--hm-color-text-muted);
-  font-size: var(--hm-font-size-small);
-  font-weight: var(--hm-font-weight-semibold);
-}
-.hm-nav__heading > .hm-tool-mark {
-  margin-inline: -0.375rem;
-}
 .hm-nav__link {
   display: flex;
   align-items: center;
@@ -2856,6 +2839,19 @@ a.hm-month-picker__month:hover {
   border-radius: var(--hm-radius-control);
   color: var(--hm-color-text);
   text-decoration: none;
+}
+.hm-nav__sub {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0.125rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hm-nav__sub .hm-nav__link {
+  padding-left: calc(var(--hm-space-3) * 2 + var(--hm-icon-size));
+}
+.hm-nav__link:has(+ .hm-nav__sub [aria-current]:not([aria-current=false])) {
+  font-weight: var(--hm-font-weight-semibold);
 }
 .hm-nav__link:hover {
   background: var(--hm-color-surface-raised);
@@ -2997,20 +2993,8 @@ a.hm-month-picker__month:hover {
       overflow: hidden;
       white-space: nowrap;
     }
-    & .hm-nav {
+    & :is(.hm-nav, .hm-nav__sub) {
       grid-template-columns: minmax(0, 1fr);
-    }
-    & .hm-nav__heading {
-      gap: 4rem;
-      padding-left: calc((var(--hm-sidebar-width-collapsed) - 2rem) / 2 - var(--hm-space-3));
-      overflow: hidden;
-      white-space: nowrap;
-      & > .hm-tool-mark {
-        margin: 0;
-      }
-      &:not(:has(> .hm-tool-mark)) {
-        visibility: hidden;
-      }
     }
     & .hm-nav__link {
       gap: 4rem;
@@ -3042,6 +3026,7 @@ a.hm-month-picker__month:hover {
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
+  .hm-segmented-control--pages,
   .hm-no-print {
     display: none;
   }

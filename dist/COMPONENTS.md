@@ -234,6 +234,32 @@ Apple: Segmented control. Google: Segmented button.
 </nav>
 ```
 
+### Pages of an app on a small screen
+
+```html
+<main class="hm-main hm-stack">
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Budget</h1></div></header>
+  <nav class="hm-segmented-control hm-segmented-control--pages" aria-label="Budget">
+    <a class="hm-segmented-control__item" href="#" aria-current="page">Overview</a>
+    <a class="hm-segmented-control__item" href="#">Expenses</a>
+    <a class="hm-segmented-control__item" href="#">Import</a>
+  </nav>
+  <ul class="hm-list">
+    <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Food</span><span class="hm-list-item__meta">5 250 kr</span></span></div></div></li>
+    <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Transport</span><span class="hm-list-item__meta">890 kr</span></span></div></div></li>
+  </ul>
+</main>
+<nav class="hm-tab-bar" aria-label="Main">
+  <ul>
+    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg><span>Meals</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg><span>Budget</span></a></li>
+  </ul>
+</nav>
+```
+
+With `hm-segmented-control--pages` it is only shown below 1024 px, where there is no sidebar with the pages of the open app. Place it after the page header. Four short names fit on a phone.
+
 Arrow keys move between radio buttons. Links are reached with Tab.
 
 ## Menu
@@ -906,7 +932,7 @@ Apple: none. Google: none. Neither has this component. The nearest is a widget o
 
 - It comes after the <a class="hm-link" href="/summary.html">summary</a> on the start page, and always shows every tool.
 - The fact is at most three words or one amount. "1 overdue" and "Tomato pasta" are good. "Cleaning tool" and "12 items" say nothing about how it is going.
-- `hm-tool-mark` is the mark of a tool, with its icon and its hue. The same mark, with `hm-tool-mark--small`, stands in the <a class="hm-link" href="/sidebar.html">sidebar</a> of the tool.
+- `hm-tool-mark` is the mark of a tool, with its icon and its hue.
 
 ## Key figure
 
@@ -1686,7 +1712,7 @@ Every page starts with a <a class="hm-link" href="/page-header.html">page header
 
 ### Several apps
 
-A home often has a start page and several apps. Keep the frame the same in all of them: Home first in every menu, then the pages of the open app, then settings. See <a class="hm-link" href="/sidebar.html">Sidebar</a>.
+A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in every menu, and the pages of the open one below it. See <a class="hm-link" href="/sidebar.html">Sidebar</a>.
 
 ### From page to page
 
@@ -1749,23 +1775,28 @@ Apple: Sidebar. Google: Navigation drawer.
     <nav aria-label="Main">
       <ul class="hm-nav">
         <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Home</a></li>
-        <li class="hm-nav__heading"><span class="hm-tool-mark hm-tool-mark--small hm-hue-blue"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg></span><span>Cleaning</span></li>
-        <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> This week</a></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#bed"/></svg> Rooms</a></li>
+        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg> Meals</a></li>
+        <li>
+          <a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg> Budget</a>
+          <ul class="hm-nav__sub">
+            <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#list"/></svg> Expenses</a></li>
+            <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#upload"/></svg> Import</a></li>
+          </ul>
+        </li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
         <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
       </ul>
     </nav>
   </aside>
   <main class="hm-main hm-stack">
-    <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Cleaning</h1></div></header>
+    <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Budget</h1></div></header>
   </main>
 </div>
 ```
 
 Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.
 
-The current page is a filled row, in the same colour in every tool. `hm-nav__heading` names the open app, or a group of links.
+The current page is a filled row, in the same colour in every tool. The rows are the same on every page. Only the open app has an `hm-nav__sub`, with its other pages, and its own row leads to its first page. On small screens these pages are at the top of the page instead, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>.
 
 The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
 
