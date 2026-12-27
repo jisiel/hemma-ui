@@ -1,0 +1,32 @@
+# Accessibility
+
+The goal is WCAG 2.2 level AA. The catalogue describes what each component needs from the HTML. These rules apply to all of them.
+
+## The library takes care of
+
+- Text contrast of at least 4.5:1 and control borders of at least 3:1, in both themes
+- A 3 pixel focus mark on everything that takes focus
+- Controls that are 48 pixels high. Small ones, such as checkboxes, have a larger touch area
+- Keyboard use of menus, dialogs, the month picker and tables
+- Focus that moves into a dialog and back again
+- Less motion when the operating system asks for it
+- Outlines and selected states in forced colours mode
+
+## The app takes care of
+
+- The `lang` attribute on the html element. It also decides number format in charts and sort order in tables
+- One `h1` for each page and headings in order
+- A visible label for every field, and `aria-describedby` for its hint and error
+- Hidden text for buttons with only an icon. It should name the item, as in "Delete Rent"
+- Meaning in words or signs, not in colour alone
+- `aria-current` on the current link, `aria-sort` on the sorted heading and `aria-invalid` on fields with errors
+- A real page behind every link that opens a dialog
+
+## Check a new component
+
+1. Use it with only the keyboard. Focus is always visible and never lost.
+2. Try it at 320 pixels and at 200 % zoom.
+3. Try it with JavaScript off.
+4. Try both themes and forced colours.
+5. Listen to it with a screen reader.
+6. Run `npm test`, which checks every catalogue page against the axe rules.
