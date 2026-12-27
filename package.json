@@ -2,7 +2,22 @@
   "name": "hemma-ui",
   "version": "1.0.0",
   "private": true,
-  "description": "Framework-free HTML, CSS and JavaScript components for server-rendered web apps.",
+  "description": "Accessible HTML, CSS and JavaScript components for server-rendered web apps, with no framework and no external requests.",
+  "keywords": [
+    "component-library",
+    "design-system",
+    "html",
+    "css",
+    "javascript",
+    "accessibility",
+    "flask",
+    "jinja"
+  ],
+  "homepage": "https://hemma-component-library.sirenelwing.se",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sirenelwing/hemma-component-library.git"
+  },
   "license": "MIT",
   "type": "module",
   "engines": {
