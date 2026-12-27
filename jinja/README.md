@@ -77,10 +77,10 @@ An app that already has its own form protection or headers can leave those parts
 - `nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`. When the key is not in the items, `tab_bar` marks the last one, so let that be More if the app has pages outside the tab bar.
 - `month_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`. For several years, write the HTML from `COMPONENTS.md` instead.
 - `checkbox(name, label, checked, hint=…)` suits a setting that is on or off. The browser sends nothing for a box that is not ticked.
-- `sort_heading(key, label, sort, direction, list_url)` calls `list_url(sort=…, direction=…)` for the address of the sorted list.
+- `sort_heading(key, label, sort, list_url)` takes the current order as one value, such as `"due-desc"`, and calls `list_url(sort="due-asc")` for the address of the sorted list.
 - `theme_setting()` keeps the choice in the browser. To keep it on the server, remove `hemma-ui-theme.min.js` from `base.html`, write `data-theme` on the html element there and put `theme_setting(current)` in a form.
 - `field`, `menu` and `banner` can be used with `{% call %}` to put content inside them.
-- `confirm_dialog` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.
+- `confirm_dialog(id, title, text, confirm, dismiss="Cancel", icon_name="trash")` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.
 
 The other components have no macro: copy their HTML from `COMPONENTS.md`. A macro is worth writing when an app repeats the same HTML.
 

@@ -9,7 +9,8 @@
 {% set nav_items = [
   ("overview", "Overview", "home", home),
 ] %}
-{# At most five, for the tab bar. With more pages, let the last one be a page that links to the rest:
+{# At most five, for the tab bar, with labels of about seven letters. Longer ones are cut off on a phone.
+   With more pages, let the last one be a page that links to the rest:
    (nav_items|select|list)[:4] + [("more", "More", "more", url_for("more"))] #}
 {% set tab_items = nav_items|select|list %}
 {% set section = section|default("") %}

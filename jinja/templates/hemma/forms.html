@@ -45,14 +45,17 @@
 {% endmacro %}
 
 {# Options are (value, text) pairs. Groups are (label, options) pairs. #}
-{% macro select(name, label, value="", options=[], groups=[], hint=None, error=None) %}
-{% call field(name, label, hint, error) %}
+{% macro select_option(option, value) %}{% set key, text = (option, option) if option is string else option %}<option value="{{ key }}" {{ "selected" if key == value }}>{{ text }}</option>{% endmacro %}
+
+{# An option is a (value, text) pair, or only a text. #}
+{% macro select(name, label, value="", options=[], groups=[], hint=None, error=None, optional=False, attrs={}) %}
+{% call field(name, label, hint, error, optional) %}
 <span class="hm-select-wrap">
-  <select class="hm-select" id="{{ name }}" name="{{ name }}" {{ described(name, hint, error) }}>
-    {% for key, text in options %}<option value="{{ key }}" {{ "selected" if key == value }}>{{ text }}</option>{% endfor %}
+  <select class="hm-select" id="{{ name }}" name="{{ name }}" {{ described(name, hint, error) }} {{ attrs|xmlattr }}>
+    {% for option in options %}{{ select_option(option, value) }}{% endfor %}
     {% for group, items in groups %}
     <optgroup label="{{ group }}">
-      {% for key, text in items %}<option value="{{ key }}" {{ "selected" if key == value }}>{{ text }}</option>{% endfor %}
+      {% for option in items %}{{ select_option(option, value) }}{% endfor %}
     </optgroup>
     {% endfor %}
   </select>
@@ -115,15 +118,15 @@
 {% endmacro %}
 
 {# One dialog for the page. Whatever opens it sets the name and the form action. #}
-{% macro confirm_dialog(id, title, text, confirm) %}
+{% macro confirm_dialog(id, title, text, confirm, dismiss="Cancel", icon_name="trash") %}
 <dialog class="hm-dialog" id="{{ id }}" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-text">
   <form class="hm-dialog__content" method="post" data-hm-dialog-form data-hm-submit-once>
     {{ csrf_field() }}
     <h2 class="hm-card-title" id="{{ id }}-title">{{ title }}</h2>
     <p id="{{ id }}-text"><strong data-hm-slot="name"></strong> {{ text }}</p>
     <div class="hm-button-group">
-      {{ button("Cancel", variant="secondary", type="button", attrs={"data-hm-dialog-close": "", "autofocus": ""}) }}
-      {{ button(confirm, "trash", "danger-solid") }}
+      {{ button(dismiss, variant="secondary", type="button", attrs={"data-hm-dialog-close": "", "autofocus": ""}) }}
+      {{ button(confirm, icon_name, "danger-solid") }}
     </div>
   </form>
 </dialog>

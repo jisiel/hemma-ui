@@ -40,13 +40,13 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 {{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
 {% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
 {{ pagination(1, 10, 21, next="/?page=2") }}
-<table><tr>{{ sort_heading("due", "Due", "due", "asc", list_url) }}</tr></table>
+<table><tr>{{ sort_heading("due", "Due", "due-asc", list_url) }}</tr></table>
 {{ nav([("a", "A", "home", "/"), None], "a") }}
 <form method="post">
   {{ csrf_field() }}{{ error_summary({"title": "Enter a title."}) }}
   {{ input("title", "Title", name, hint="Short", error="Enter a title.", suffix="min") }}
   {{ textarea("note", "Note", optional=True) }}
-  {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", [("c", "C")])]) }}
+  {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", ["C", "D"])], optional=True, attrs={"required": ""}) }}
   {{ checkbox("insured", "Insured", True, hint="Against theft") }}
   {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}{{ theme_setting("dark", "saved_theme") }}
   {{ file_upload("photo", "Photo", hint="At most 5 MB", accept="image/*", error="Too big") }}
@@ -92,7 +92,7 @@ class MacroTest(unittest.TestCase):
         defined = set()
         for path in (HERE / "templates" / "hemma").glob("*.html"):
             defined |= set(re.findall(r"{% macro (\w+)", path.read_text("utf-8")))
-        internal = {"described", "label_text", "messages", "month_step", "page_step"}
+        internal = {"select_option", "described", "label_text", "messages", "month_step", "page_step"}
         self.assertEqual(defined - internal, set(re.findall(r"\w+", IMPORTS)) & defined)
         self.assertEqual(self.client.get("/").status_code, 200)
 
@@ -141,7 +141,7 @@ class MacroTest(unittest.TestCase):
             response = self.client.get(path)
             self.assertEqual(response.status_code, status)
             self.assertEqual(response.headers["Content-Security-Policy"], hemma_ui.CSP)
-        self.assertIn("Go to the overview", response.text)
+        self.assertIn("Go to the start page", response.text)
 
 
 if __name__ == "__main__":
