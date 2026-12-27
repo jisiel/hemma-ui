@@ -1,0 +1,51 @@
+<!--
+title: Month picker
+group: Forms
+summary: Previous, next and a grid of months, made of links.
+order: 33
+-->
+<!-- example: Month picker -->
+<nav class="hm-period" aria-label="Period">
+  <a class="hm-period__step" href="#" rel="prev">{{icon chevron-left}}<span class="hm-visually-hidden">Previous month</span></a>
+  <details class="hm-menu">
+    <summary class="hm-period__trigger">{{icon calendar}} December 2026 {{icon chevron-down hm-icon--small}}</summary>
+    <div class="hm-menu__panel hm-menu__panel--start hm-period__panel">
+      <div class="hm-period__year">
+        <div class="hm-period__year-header">
+          <button class="hm-js-only" type="button" data-hm-year-step="-1">{{icon chevron-left}}<span class="hm-visually-hidden">Previous year</span></button>
+          <span>2025</span>
+          <button class="hm-js-only" type="button" data-hm-year-step="1">{{icon chevron-right}}<span class="hm-visually-hidden">Next year</span></button>
+        </div>
+        <ul class="hm-period__months">
+          <li><a class="hm-period__month" href="#" aria-label="November 2025">Nov</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="December 2025">Dec</a></li>
+        </ul>
+      </div>
+      <div class="hm-period__year">
+        <div class="hm-period__year-header">
+          <button class="hm-js-only" type="button" data-hm-year-step="-1">{{icon chevron-left}}<span class="hm-visually-hidden">Previous year</span></button>
+          <span>2026</span>
+          <button class="hm-js-only" type="button" data-hm-year-step="1">{{icon chevron-right}}<span class="hm-visually-hidden">Next year</span></button>
+        </div>
+        <ul class="hm-period__months">
+          <li><a class="hm-period__month" href="#" aria-label="January 2026">Jan</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="February 2026">Feb</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="March 2026">Mar</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="April 2026">Apr</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="May 2026">May</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="June 2026">Jun</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="July 2026">Jul</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="August 2026">Aug</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="September 2026">Sep</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="October 2026">Oct</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="November 2026">Nov</a></li>
+          <li><a class="hm-period__month" href="#" aria-label="December 2026" aria-current="date">Dec</a></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+  <span class="hm-period__step" aria-disabled="true">{{icon chevron-right}}<span class="hm-visually-hidden">No later month</span></span>
+</nav>
+<!-- /example -->
+<p>With script one year is shown at a time. Without it every year is listed. The current month has <code>aria-current="date"</code>. A month without data is a <code>span</code> with <code>aria-disabled="true"</code>.</p>
+<p>In the grid the arrow keys move by month and by row, and Home and End go to the first and last month.</p>

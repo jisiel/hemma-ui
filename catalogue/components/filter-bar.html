@@ -1,0 +1,59 @@
+<!--
+title: Filter bar
+group: Forms
+summary: One GET form. On small screens the fields open in a sheet.
+order: 32
+-->
+<p>The page shows the filter in its address, so a filtered list can be bookmarked and survives going back. Resize the window below 600 px, or open the small example, to see the sheet.</p>
+<!-- example: Filter bar -->
+<form class="hm-filter-bar" method="get" action="/transactions" data-hm-filter-bar>
+  <div class="hm-input-group">{{icon search}}<input class="hm-input" type="search" name="q" aria-label="Search transactions" placeholder="Search transactions"></div>
+  <div class="hm-filter-bar__fields">
+    <div class="hm-field">
+      <label class="hm-field__label" for="filter-type">Type</label>
+      <div class="hm-select-wrap"><select class="hm-select" id="filter-type" name="type"><option value="">All</option><option>Income</option><option>Expense</option></select></div>
+    </div>
+    <div class="hm-field">
+      <label class="hm-field__label" for="filter-category">Category</label>
+      <div class="hm-select-wrap"><select class="hm-select" id="filter-category" name="category"><option value="">All</option><option>Food</option><option>Housing</option></select></div>
+    </div>
+    <button class="hm-button hm-button--secondary" type="submit">{{icon filter}} Show</button>
+  </div>
+  <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet">{{icon filter}} Filter (0)</button>
+  <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+    <div class="hm-dialog__content">
+      <div class="hm-dialog__header">
+        <h2 class="hm-card-title" id="filter-sheet-title">Filter</h2>
+        <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{icon close}}<span class="hm-visually-hidden">Close</span></button>
+      </div>
+      <div data-hm-filter-slot></div>
+    </div>
+  </dialog>
+</form>
+<!-- /example -->
+<!-- example: On a small screen | narrow -->
+<main class="hm-main">
+  <h1 class="hm-title">Transactions</h1>
+  <form class="hm-filter-bar" method="get" data-hm-filter-bar>
+    <div class="hm-input-group">{{icon search}}<input class="hm-input" type="search" name="q" aria-label="Search transactions" placeholder="Search transactions"></div>
+    <div class="hm-filter-bar__fields">
+      <div class="hm-field">
+        <label class="hm-field__label" for="filter-type">Type</label>
+        <div class="hm-select-wrap"><select class="hm-select" id="filter-type" name="type"><option value="">All</option><option>Income</option><option>Expense</option></select></div>
+      </div>
+      <button class="hm-button hm-button--primary" type="submit">Show transactions</button>
+    </div>
+    <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet">{{icon filter}} Filter (1)</button>
+    <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+      <div class="hm-dialog__content">
+        <div class="hm-dialog__header">
+          <h2 class="hm-card-title" id="filter-sheet-title">Filter</h2>
+          <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{icon close}}<span class="hm-visually-hidden">Close</span></button>
+        </div>
+        <div data-hm-filter-slot></div>
+      </div>
+    </dialog>
+  </form>
+</main>
+<!-- /example -->
+<p>The fields are moved, not copied, so there is one set of controls. Without script they stay visible below the search field.</p>

@@ -1,0 +1,99 @@
+<!--
+title: Fields
+group: Forms
+summary: Label, control, hint and error in the same order everywhere.
+order: 30
+-->
+<!-- example: Text field -->
+<div class="hm-form">
+  <div class="hm-field">
+    <label class="hm-field__label" for="description">Description</label>
+    <input class="hm-input" id="description" name="description" value="Grocery store" aria-describedby="description-hint">
+    <p class="hm-field__hint" id="description-hint">Shown in lists and reports.</p>
+  </div>
+  <div class="hm-field">
+    <label class="hm-field__label" for="amount">Amount</label>
+    <div class="hm-input-group">
+      <input class="hm-input hm-input--amount" id="amount" name="amount" value="1 200" inputmode="decimal" autocomplete="off">
+      <span class="hm-input-group__suffix" aria-hidden="true">kr</span>
+    </div>
+  </div>
+</div>
+<!-- /example -->
+<!-- example: Error -->
+<div class="hm-form">
+  <div class="hm-field">
+    <label class="hm-field__label" for="amount-error-example">Amount</label>
+    <input class="hm-input" id="amount-error-example" name="amount" value="0" inputmode="decimal" aria-invalid="true" aria-describedby="amount-error">
+    <p class="hm-field__error" id="amount-error">{{icon error}} Enter an amount greater than 0 kr.</p>
+  </div>
+</div>
+<!-- /example -->
+<p>The server decides what is valid and writes the error into the page. Say how to fix it.</p>
+<!-- example: Error summary -->
+<div class="hm-error-summary" role="alert" tabindex="-1">
+  <h2 class="hm-card-title">Check the form</h2>
+  <ul>
+    <li><a href="#amount-error-example">Enter an amount greater than 0 kr.</a></li>
+  </ul>
+</div>
+<!-- /example -->
+<p>Place the summary first in the form when it has several fields.</p>
+<!-- example: Disabled and read-only -->
+<div class="hm-form">
+  <div class="hm-field">
+    <label class="hm-field__label" for="disabled-example">Account</label>
+    <input class="hm-input" id="disabled-example" value="Household" disabled>
+  </div>
+  <div class="hm-field">
+    <label class="hm-field__label" for="readonly-example">Reference</label>
+    <input class="hm-input" id="readonly-example" value="2026-0042" readonly>
+  </div>
+</div>
+<!-- /example -->
+<!-- example: Select -->
+<div class="hm-form">
+  <div class="hm-field">
+    <label class="hm-field__label" for="category">Category</label>
+    <div class="hm-select-wrap">
+      <select class="hm-select" id="category" name="category">
+        <option>Food</option>
+        <option>Housing</option>
+        <option>Transport</option>
+        <option>Leisure</option>
+      </select>
+    </div>
+  </div>
+  <div class="hm-field">
+    <label class="hm-field__label" for="category-disabled">Category, disabled</label>
+    <div class="hm-select-wrap">
+      <select class="hm-select" id="category-disabled" disabled><option>Food</option></select>
+    </div>
+  </div>
+</div>
+<!-- /example -->
+<p>This is the browser's own select element. Browsers that can style the open list show it in the design of the library, others show their own.</p>
+<!-- example: Date, search and long text -->
+<div class="hm-form">
+  <div class="hm-form__row">
+    <div class="hm-field">
+      <label class="hm-field__label" for="date">Date</label>
+      <input class="hm-input" id="date" name="date" type="date" value="2026-12-21">
+    </div>
+    <div class="hm-field">
+      <label class="hm-field__label" for="search">Search</label>
+      <div class="hm-input-group">{{icon search}}<input class="hm-input" id="search" name="q" type="search" placeholder="Search transactions"></div>
+    </div>
+  </div>
+  <div class="hm-field">
+    <label class="hm-field__label" for="note">Note <span class="hm-field__optional">(optional)</span></label>
+    <textarea class="hm-textarea" id="note" name="note"></textarea>
+  </div>
+</div>
+<!-- /example -->
+<h2>Accessibility</h2>
+<ul>
+<li>Every control has a visible label, tied with <code>for</code> and <code>id</code>. A placeholder is not a label.</li>
+<li>Hints and errors are tied to the control with <code>aria-describedby</code>.</li>
+<li>An invalid control has <code>aria-invalid="true"</code>, which also gives it the red border.</li>
+</ul>

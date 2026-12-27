@@ -1,0 +1,38 @@
+<!--
+title: Checkboxes and options
+group: Forms
+summary: Native checkboxes and radio buttons, alone or in a searchable list.
+order: 31
+-->
+<!-- example: Checkboxes -->
+<div class="hm-stack hm-stack--small">
+  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" checked>Include transfers</label>
+  <label class="hm-choice"><input class="hm-checkbox" type="checkbox">Include drafts</label>
+  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" disabled>Not available</label>
+  <label class="hm-choice hm-choice--boxed"><input class="hm-checkbox" type="checkbox" checked>Remember similar transactions</label>
+</div>
+<!-- /example -->
+<!-- example: Radio buttons -->
+<fieldset class="hm-field">
+  <legend class="hm-field__label">Repeat</legend>
+  <label class="hm-choice"><input class="hm-radio" type="radio" name="repeat" value="never" checked>Never</label>
+  <label class="hm-choice"><input class="hm-radio" type="radio" name="repeat" value="monthly">Every month</label>
+  <label class="hm-choice"><input class="hm-radio" type="radio" name="repeat" value="yearly" disabled>Every year</label>
+</fieldset>
+<!-- /example -->
+<!-- example: Searchable option list -->
+<div class="hm-form">
+  <div class="hm-input-group hm-js-only">{{icon search}}<input class="hm-input" type="search" aria-label="Search category" placeholder="Search category" data-hm-filter-list="category-options"></div>
+  <fieldset class="hm-field">
+    <legend class="hm-visually-hidden">Category</legend>
+    <ul class="hm-option-list" id="category-options">
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-positive">{{icon cart}}</span><span class="hm-option__label">Food</span><input class="hm-radio" type="radio" name="option" value="food" checked></label></li>
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-negative">{{icon home}}</span><span class="hm-option__label">Housing</span><input class="hm-radio" type="radio" name="option" value="housing"></label></li>
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span><span class="hm-option__label">Transport</span><input class="hm-radio" type="radio" name="option" value="transport"></label></li>
+      <li><label class="hm-option"><span class="hm-icon-tile hm-tone-violet">{{icon ticket}}</span><span class="hm-option__label">Leisure</span><input class="hm-radio" type="radio" name="option" value="leisure"></label></li>
+    </ul>
+    <p class="hm-option-list__empty" data-hm-filter-empty="category-options" role="status" hidden>No category matches.</p>
+  </fieldset>
+</div>
+<!-- /example -->
+<p>The search field has <code>data-hm-filter-list</code> with the id of the list. The text shown when nothing matches has <code>data-hm-filter-empty</code> with the same id.</p>
