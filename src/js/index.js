@@ -9,6 +9,7 @@ import "./filter-list.js";
 import { initTables } from "./table.js";
 import { initPeriods } from "./period.js";
 import { initCharts } from "./chart.js";
+import { initSidebar } from "./sidebar.js";
 import { initTheme, setTheme, getTheme } from "./theme.js";
 
 /* global __VERSION__ */
@@ -23,6 +24,7 @@ export function init(root = document) {
   initPeriods(root);
   initCharts(root);
   initTheme(root);
+  initSidebar(root);
 }
 
 export { setTheme, getTheme };
