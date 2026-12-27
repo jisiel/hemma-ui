@@ -22,7 +22,7 @@ git tag -a v1.2.0 -m "Hemma UI 1.2.0"
 git push origin v1.2.0
 ```
 
-7. The tag starts `.github/workflows/release.yml`, which makes a release on GitHub with the text from the changelog and a zip file. `scripts/package.mjs` decides what is in it: `dist/` as `hemma-ui/`, the files for Flask and the licence. Check that it is there.
+7. The tag starts `.github/workflows/release.yml`, which makes a release on GitHub with the text from the changelog and a zip file. The text begins with which file to download, since GitHub always adds "Source code" too. `scripts/package.mjs` decides what is in it: `dist/` as `hemma-ui/`, the files for Flask and the licence. Check that it is there.
 
 `dist/` is committed so that a tag holds everything an app needs. The build gives the same files every time from the same sources. A published version is never changed.
 
