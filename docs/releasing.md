@@ -11,8 +11,7 @@ Versions follow [Semantic Versioning](https://semver.org/). The public interface
 1. Set the version: `npm version 1.2.0 --no-git-tag-version`
 2. Describe the changes in `CHANGELOG.md`. For a major version, say what an app has to change.
 3. Run `npm run build` and `npm test`.
-4. Update the example app: `npm run vendor -- examples/flask-app/static/vendor/hemma-ui`
-5. Commit, tag and push:
+4. Commit, tag and push:
 
 ```
 git commit -am "Release 1.2.0"

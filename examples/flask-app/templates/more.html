@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% from "_tool_cards.html" import tool_cards %}
-{% from "hemma/core.html" import icon, tile %}
-{% set section = "more" %}
-{% block title %}More{% endblock %}
-{% block content %}
-<h1 class="hm-title">More</h1>
-{{ tool_cards(TOOLS[2:] + ({"key": "settings", "name": "Settings", "text": "Rooms and appearance", "icon": "settings", "tone": "neutral"},)) }}
-{% endblock %}

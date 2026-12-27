@@ -2,7 +2,7 @@
 
 Components in plain HTML, CSS and JavaScript for web apps that render their pages on the server, such as Flask apps with Jinja templates. There is no framework to adopt and nothing to install in the app. Pages keep working when JavaScript does not run.
 
-The library is made for a home app with many tools, such as tasks, shopping and a budget. The tools share the same components and can still look different.
+The library is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and can still look different.
 
 ![Overview of the example app in the light theme](docs/overview-light.png)
 
@@ -24,7 +24,7 @@ Commit the copy together with the app. The version in use is in `static/vendor/h
 
 The library works with a content security policy that only allows `'self'`.
 
-[examples/flask-app](examples/flask-app) is a complete Flask app with three tools and thin Jinja macros to copy from.
+[jinja/](jinja) has thin macros, a base template and the helpers that a Flask app needs.
 
 ### Adapt the look
 
@@ -48,7 +48,9 @@ The catalogue shows every component live with its variants, states, HTML, attrib
 npm run catalogue
 ```
 
-Open http://localhost:4173. The catalogue is not part of `dist/`.
+Open http://localhost:4173. It also has an example app for a family, with invented data. The catalogue is not part of `dist/`.
+
+It is published at https://hemma-component-library.sirenelwing.se.
 
 ## Develop
 
@@ -56,7 +58,7 @@ Open http://localhost:4173. The catalogue is not part of `dist/`.
 | --- | --- |
 | `src/` | Stylesheets, scripts, icons, fonts and images |
 | `catalogue/` | Source of the catalogue |
-| `examples/` | Example app |
+| `jinja/` | Macros, base template and helpers for Flask apps |
 | `tests/` | Browser tests |
 | `dist/` | Built files. Never edited by hand |
 
