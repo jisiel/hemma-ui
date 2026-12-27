@@ -7,7 +7,7 @@ For people and coding agents who build an app with Hemma UI. It is copied into t
 1. Write the HTML with the app's own templates. There is no framework and no build step.
 2. Copy the structure and classes from COMPONENTS.md. Do not invent `hm-` classes or `data-hm-` attributes.
 3. Never edit the files in this folder. The next update replaces them. Put changes in the app's own stylesheet.
-4. Change the look with CSS variables, not by overriding `hm-` classes. A variable can be set on `:root`, or on one part of a page.
+4. Never restyle a component: no rules of your own for `hm-` classes, and no copies with small differences. The components are there so that the same thing looks and works the same everywhere. Change the look of the whole app with CSS variables. If a component does not fit, use another one or change it in Hemma UI.
 5. No inline styles, inline scripts or files from other servers. The app may use a content security policy of `'self'`.
 6. Every page has to work without JavaScript. Forms post to the server, and a link that opens a dialog leads to a page that does the same job.
 7. Before writing CSS of your own, check that no component or layout class does it already.

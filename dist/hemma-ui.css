@@ -1,4 +1,4 @@
-/*! hemma-ui 2.2.0 */
+/*! hemma-ui 3.0.0 */
 /* src/css/tokens.css */
 :where(:root) {
   color-scheme: light dark;
@@ -468,12 +468,6 @@ ol:is(.hm-grid, .hm-stack) {
   width: var(--hm-control-height);
   padding: 0;
 }
-.hm-button--round {
-  border-radius: var(--hm-radius-pill);
-}
-.hm-button--block {
-  width: 100%;
-}
 .hm-button:disabled,
 .hm-button[aria-disabled=true] {
   --hm-button-bg: var(--hm-color-disabled);
@@ -831,11 +825,6 @@ legend.hm-field__label {
   color: var(--hm-color-text-disabled);
   cursor: not-allowed;
 }
-.hm-choice--boxed {
-  padding: var(--hm-space-3) var(--hm-space-4);
-  border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface-raised);
-}
 .hm-option-list {
   margin: 0;
   padding: 0;
@@ -1005,7 +994,7 @@ legend.hm-field__label {
 [aria-invalid=true] > .hm-segmented-control {
   border-color: var(--hm-color-negative);
 }
-.hm-segmented-control--block {
+.hm-field > .hm-segmented-control {
   display: flex;
   align-self: stretch;
 }
@@ -1049,6 +1038,26 @@ legend.hm-field__label {
   z-index: 1;
   outline: var(--hm-focus-width) solid var(--hm-color-focus);
   outline-offset: var(--hm-focus-offset);
+}
+.hm-theme-setting {
+  display: flex;
+  align-self: stretch;
+  width: 100%;
+  max-width: 26rem;
+}
+.hm-theme-setting > .hm-segmented-control__item {
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0 var(--hm-space-2);
+  min-width: 0;
+  padding: var(--hm-space-1);
+}
+.hm-sidebar .hm-theme-setting > .hm-segmented-control__item {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  font-size: var(--hm-font-size-tiny);
 }
 @media (width < 600px) {
   .hm-segmented-control__item {
@@ -1122,13 +1131,6 @@ legend.hm-field__label {
   width: 1rem;
   height: 1rem;
 }
-.hm-status-label--dot::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: currentcolor;
-}
 .hm-icon-tile {
   display: inline-grid;
   flex: none;
@@ -1139,14 +1141,14 @@ legend.hm-field__label {
   background: var(--hm-tone-tint, var(--hm-color-neutral-tint));
   color: var(--hm-tone, var(--hm-color-neutral));
 }
-.hm-icon-tile--round {
+:is(.hm-key-figure, .hm-empty-state) > .hm-icon-tile {
   border-radius: 50%;
 }
-.hm-icon-tile--large {
+:is(.hm-progress-card, .hm-empty-state) > .hm-icon-tile {
   width: calc(var(--hm-tile-size) * 1.4);
   height: calc(var(--hm-tile-size) * 1.4);
 }
-.hm-icon-tile--large .hm-icon {
+:is(.hm-progress-card, .hm-empty-state) > .hm-icon-tile .hm-icon {
   width: 1.75rem;
   height: 1.75rem;
 }
@@ -1257,7 +1259,7 @@ legend.hm-field__label {
   .hm-key-figure__value {
     font-size: 1.125rem;
   }
-  .hm-key-figure > .hm-icon-tile:not(.hm-icon-tile--large) {
+  .hm-key-figure > .hm-icon-tile {
     width: 2rem;
     height: 2rem;
   }
@@ -1570,9 +1572,6 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 .hm-description-list dd {
   margin: 0;
   overflow-wrap: anywhere;
-}
-.hm-description-list--small {
-  font-size: var(--hm-font-size-small);
 }
 .hm-progress-card {
   display: grid;
@@ -2136,13 +2135,17 @@ a.hm-month-picker__month:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--hm-space-2);
+  min-width: 0;
   min-height: var(--hm-control-height-small);
   color: var(--hm-color-heading);
   font-size: 1.25rem;
+  line-height: var(--hm-line-height-tight);
+  overflow-wrap: anywhere;
   font-weight: 700;
   text-decoration: none;
 }
 .hm-brand img {
+  flex: none;
   width: 2rem;
   height: 2rem;
 }
@@ -2152,6 +2155,9 @@ a.hm-month-picker__month:hover {
   justify-content: space-between;
   gap: var(--hm-space-4);
   padding: var(--hm-space-3) var(--hm-space-4) 0;
+}
+.hm-top-app-bar > .hm-button--icon {
+  border-radius: var(--hm-radius-pill);
 }
 .hm-sidebar {
   display: none;
@@ -2532,8 +2538,7 @@ a.hm-month-picker__month:hover {
 /* src/css/forced-colors.css */
 @media (forced-colors: active) {
   .hm-select-wrap::after,
-  .hm-table__sort::after,
-  .hm-status-label--dot::before {
+  .hm-table__sort::after {
     forced-color-adjust: none;
     background: CanvasText;
   }

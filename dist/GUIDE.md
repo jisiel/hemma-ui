@@ -1,13 +1,13 @@
-# Hemma UI 2.2.0: guide for building pages
+# Hemma UI 3.0.0: guide for building pages
 
-For people and coding agents who build an app with this library. It is copied into the app together with the library, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
+For people and coding agents who build an app with Hemma UI. It is copied into the app together with Hemma UI, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
 ## Rules
 
 1. Write the HTML with the app's own templates. There is no framework and no build step.
 2. Copy the structure and classes from COMPONENTS.md. Do not invent `hm-` classes or `data-hm-` attributes.
 3. Never edit the files in this folder. The next update replaces them. Put changes in the app's own stylesheet.
-4. Change the look with CSS variables, not by overriding `hm-` classes. A variable can be set on `:root`, or on one part of a page.
+4. Never restyle a component: no rules of your own for `hm-` classes, and no copies with small differences. The components are there so that the same thing looks and works the same everywhere. Change the look of the whole app with CSS variables. If a component does not fit, use another one or change it in Hemma UI.
 5. No inline styles, inline scripts or files from other servers. The app may use a content security policy of `'self'`.
 6. Every page has to work without JavaScript. Forms post to the server, and a link that opens a dialog leads to a page that does the same job.
 7. Before writing CSS of your own, check that no component or layout class does it already.
@@ -32,7 +32,7 @@ For people and coding agents who build an app with this library. It is copied in
 </html>
 ```
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md. Add the version to the addresses, as in `hemma-ui.min.css?v=2.2.0`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md. Add the version to the addresses, as in `hemma-ui.min.css?v=3.0.0`, so that browsers fetch the new files after an update.
 
 ## Choose a component
 

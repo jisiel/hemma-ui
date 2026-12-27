@@ -1,6 +1,6 @@
-# Hemma UI 2.2.0: components
+# Hemma UI 3.0.0: components
 
-The HTML of every component. Addresses assume that the library is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
+The HTML of every component. Addresses assume that Hemma UI is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 
 - [Typography](#typography)
 - [Button](#button)
@@ -140,7 +140,7 @@ Use `a` to go to a page and `button` to do something. They look the same.
 
 ```html
 <div class="hm-inline">
-  <button class="hm-button hm-button--primary hm-button--icon hm-button--round" type="button"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg><span class="hm-visually-hidden">Add</span></button>
+  <button class="hm-button hm-button--primary hm-button--icon" type="button"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg><span class="hm-visually-hidden">Add</span></button>
   <button class="hm-button hm-button--secondary hm-button--icon" type="button"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg><span class="hm-visually-hidden">Edit</span></button>
   <button class="hm-button hm-button--danger hm-button--icon" type="button"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg><span class="hm-visually-hidden">Delete</span></button>
 </div>
@@ -157,8 +157,7 @@ Use `a` to go to a page and `button` to do something. They look the same.
 
 ### Classes and attributes
 
-- `hm-button--block` fills the width.
-- `hm-button--floating` places a round main action above the bottom navigation, below 1024 px.
+- `hm-button--floating` places a round main action above the tab bar, below 1024 px.
 - `data-hm-submit-once` on the form, `data-hm-busy-label` on the button.
 
 ## Chip
@@ -231,8 +230,6 @@ Apple: Segmented control. Google: Segmented button.
   <a class="hm-segmented-control__item" href="#">Year</a>
 </nav>
 ```
-
-`hm-segmented-control--block` fills the width.
 
 Arrow keys move between radio buttons. Links are reached with Tab.
 
@@ -369,7 +366,7 @@ Apple: Checkbox, a style of toggle. Google: Checkbox.
   <label class="hm-choice"><input class="hm-checkbox" type="checkbox" checked>Include finished tasks</label>
   <label class="hm-choice"><input class="hm-checkbox" type="checkbox">Include drafts</label>
   <label class="hm-choice"><input class="hm-checkbox" type="checkbox" disabled>Not available</label>
-  <label class="hm-choice hm-choice--boxed"><input class="hm-checkbox" type="checkbox" checked>Remind me the day before</label>
+  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" checked>Remind me the day before</label>
 </div>
 ```
 
@@ -482,7 +479,7 @@ Apple: Pop-up button. Google: Exposed dropdown menu. Named after the HTML elemen
 </div>
 ```
 
-This is the browser's own select element. Browsers that can style the open list show it in the design of the library, others show their own.
+This is the browser's own select element. Browsers that can style the open list show it in the design of Hemma UI, others show their own.
 
 ## Date picker
 
@@ -706,13 +703,15 @@ Apple: none. Google: none. Both describe dark mode, but not as a component. It i
 ### Kept in the browser
 
 ```html
-<fieldset class="hm-segmented-control hm-js-only">
+<fieldset class="hm-segmented-control hm-theme-setting hm-js-only">
   <legend class="hm-visually-hidden">Theme</legend>
-  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="system" data-hm-theme>System</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="system" data-hm-theme><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#monitor"/></svg> System</label>
   <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="light" data-hm-theme><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sun"/></svg> Light</label>
   <label class="hm-segmented-control__item"><input type="radio" name="theme-example" value="dark" data-hm-theme><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#moon"/></svg> Dark</label>
 </fieldset>
 ```
+
+It always has these three choices, in this order and with these icons. The icons go above the words by themselves when it is narrow.
 
 Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`. The choice applies at once and is kept in this browser. Every page needs `hemma-ui-theme.min.js`. Without script the setting is hidden and the app follows the device.
 
@@ -722,13 +721,11 @@ Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`.
 
 ```html
 <form class="hm-form" method="post" action="/settings/theme">
-  <fieldset class="hm-field">
-    <legend class="hm-field__label">Theme</legend>
-    <div class="hm-segmented-control">
-      <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="system" checked>System</label>
-      <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="light">Light</label>
-      <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="dark">Dark</label>
-    </div>
+  <fieldset class="hm-segmented-control hm-theme-setting">
+    <legend class="hm-visually-hidden">Theme</legend>
+    <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="system" checked><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#monitor"/></svg> System</label>
+    <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="light"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sun"/></svg> Light</label>
+    <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="dark"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#moon"/></svg> Dark</label>
   </fieldset>
   <div><button class="hm-button hm-button--primary" type="submit">Save</button></div>
 </form>
@@ -759,17 +756,19 @@ Apple: Box. Google: Card. Card is the common name on the web.
 ```html
 <ul class="hm-grid">
   <li class="hm-card hm-card--link hm-stack hm-stack--small">
-    <img class="hm-image hm-image--cover" src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="">
-    <h2 class="hm-card-title"><a class="hm-link" href="#">Tomato pasta</a></h2>
+    <img class="hm-image hm-image--cover" src="/meal-pasta.svg" alt="">
+    <h2 class="hm-card-title"><a class="hm-link" href="/app/meals.html">Tomato pasta</a></h2>
     <p class="hm-text hm-text--muted">25 min</p>
   </li>
   <li class="hm-card hm-card--link hm-stack hm-stack--small">
-    <img class="hm-image hm-image--cover" src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="">
-    <h2 class="hm-card-title"><a class="hm-link" href="#">Pea soup</a></h2>
+    <img class="hm-image hm-image--cover" src="/meal-soup.svg" alt="">
+    <h2 class="hm-card-title"><a class="hm-link" href="/app/meals.html">Pea soup</a></h2>
     <p class="hm-text hm-text--muted">40 min</p>
   </li>
 </ul>
 ```
+
+The whole card can be pressed, and the link is still only the heading for a screen reader.
 
 A photo has `hm-image`, so that it is never wider than its card. With `hm-image--cover` every photo fills the width in the same shape.
 
@@ -801,11 +800,11 @@ The main figure is green unless it has a tone. Keep its value short.
 ```html
 <div class="hm-grid hm-grid--compact">
   <div class="hm-card hm-key-figure">
-    <span class="hm-icon-tile hm-icon-tile--round hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span>
+    <span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span>
     <div class="hm-key-figure__body"><span class="hm-key-figure__label">Done</span><span class="hm-key-figure__value hm-number--positive">12</span></div>
   </div>
   <div class="hm-card hm-key-figure">
-    <span class="hm-icon-tile hm-icon-tile--round hm-tone-negative"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg></span>
+    <span class="hm-icon-tile hm-tone-negative"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg></span>
     <div class="hm-key-figure__body"><span class="hm-key-figure__label">Overdue</span><span class="hm-key-figure__value hm-number--negative">2</span></div>
   </div>
 </div>
@@ -829,16 +828,6 @@ Apple: Label. Google: none. Not called a badge. For both, a badge is a count or 
   <span class="hm-status-label hm-tone-accent">Kitchen</span>
   <span class="hm-status-label hm-tone-violet">Garden</span>
   <span class="hm-status-label hm-tone-neutral">Imported</span>
-</div>
-```
-
-### Status with a dot
-
-```html
-<div class="hm-inline">
-  <span class="hm-status-label hm-status-label--dot hm-tone-positive">Active</span>
-  <span class="hm-status-label hm-status-label--dot hm-tone-neutral">Inactive</span>
-  <span class="hm-status-label hm-tone-accent"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#clock"/></svg> Draft</span>
 </div>
 ```
 
@@ -918,7 +907,7 @@ Apple: none. Google: none. Neither lists it as a component.
 
 ```html
 <div class="hm-card hm-empty-state">
-  <span class="hm-icon-tile hm-icon-tile--large hm-icon-tile--round hm-tone-neutral"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg></span>
+  <span class="hm-icon-tile hm-tone-neutral"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg></span>
   <h2 class="hm-card-title">No tasks yet</h2>
   <p>Add the first one, or import a list from a file.</p>
   <a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> New task</a>
@@ -1066,7 +1055,7 @@ The text takes the free space in the row. An icon, a checkbox, a number or a sta
 <div class="hm-stack hm-stack--small">
   <h2 class="hm-list__heading">21 December 2026</h2>
   <ul class="hm-list">
-    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-icon-tile hm-icon-tile--round hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></span></a></li>
+    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></span></a></li>
   </ul>
 </div>
 ```
@@ -1077,9 +1066,9 @@ The text takes the free space in the row. An icon, a checkbox, a number or a sta
 <ul class="hm-list">
   <li>
     <details class="hm-list-item">
-      <summary class="hm-list-item__row"><span class="hm-icon-tile hm-icon-tile--round hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
+      <summary class="hm-list-item__row"><span class="hm-icon-tile hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
       <div class="hm-list-item__details">
-        <dl class="hm-description-list hm-description-list--small">
+        <dl class="hm-description-list">
           <div><dt>Status</dt><dd>To do</dd></div>
           <div><dt>Assigned to</dt><dd>Everyone</dd></div>
           <div><dt>Note</dt><dd>Let it cool first</dd></div>
@@ -1100,7 +1089,7 @@ The text takes the free space in the row. An icon, a checkbox, a number or a sta
 <ul class="hm-list">
   <li class="hm-list-item">
     <form class="hm-list-item__row" method="post" action="/tasks/2/done">
-      <span class="hm-icon-tile hm-icon-tile--round hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span>
+      <span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span>
       <span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span>
       <button class="hm-button hm-button--secondary" type="submit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg> Done<span class="hm-visually-hidden">, Water the plants</span></button>
     </form>
@@ -1151,9 +1140,9 @@ A `progress` element holds the value, so no inline style is needed. When the lim
 
 ```html
 <ul class="hm-list">
-  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-icon-tile--large hm-tone-accent"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#umbrella"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Pack for the holiday</span><span class="hm-progress-card__figures"><span>12 of 20 things</span><span>60 %</span></span><progress class="hm-progress" value="12" max="20" aria-label="Pack for the holiday">60 %</progress></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
-  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-icon-tile--large hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#wrench"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Repair the shed</span><span class="hm-progress-card__figures"><span>2 of 11 steps</span><span>18 %</span></span><progress class="hm-progress" value="2" max="11" aria-label="Repair the shed">18 %</progress></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
-  <li><a class="hm-progress-card" href="#"><span class="hm-icon-tile hm-icon-tile--large hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Sow the garden</span><span class="hm-progress-card__figures"><span>Not started</span><span>6 steps</span></span></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
+  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-tone-accent"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#umbrella"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Pack for the holiday</span><span class="hm-progress-card__figures"><span>12 of 20 things</span><span>60 %</span></span><progress class="hm-progress" value="12" max="20" aria-label="Pack for the holiday">60 %</progress></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
+  <li><a class="hm-progress-card hm-tone-positive" href="#"><span class="hm-icon-tile hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#wrench"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Repair the shed</span><span class="hm-progress-card__figures"><span>2 of 11 steps</span><span>18 %</span></span><progress class="hm-progress" value="2" max="11" aria-label="Repair the shed">18 %</progress></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
+  <li><a class="hm-progress-card" href="#"><span class="hm-icon-tile hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sprout"/></svg></span><span class="hm-progress-card__body"><span class="hm-progress-card__title">Sow the garden</span><span class="hm-progress-card__figures"><span>Not started</span><span>6 steps</span></span></span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></li>
 </ul>
 ```
 
@@ -1340,7 +1329,7 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
   <div>
     <header class="hm-top-app-bar">
       <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
-      <a class="hm-button hm-button--secondary hm-button--icon hm-button--round" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg><span class="hm-visually-hidden">Account</span></a>
+      <a class="hm-button hm-button--secondary hm-button--icon" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg><span class="hm-visually-hidden">Account</span></a>
     </header>
     <main class="hm-main hm-stack hm-stack--large" id="main" tabindex="-1">
       <header class="hm-page-header">
@@ -1466,4 +1455,4 @@ Apple: Title in a toolbar. Google: Top app bar. A header inside the page. The ba
 
 ## Icons
 
-`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sprout`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wrench`
+`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `monitor`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sprout`, `star`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wrench`

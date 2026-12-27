@@ -2,10 +2,16 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## 2.2.0 – Unreleased
+## 3.0.0 – Unreleased
 
-Nothing has to change in an app that uses 2.1.0.
+Components decide more by themselves, so that they look the same everywhere. Some variants are gone, and an app that uses them has to change.
 
+- Remove `hm-icon-tile--round`, `hm-icon-tile--large` and `hm-button--round`. The part that the tile or button sits in now gives it its shape and size
+- Remove `hm-segmented-control--block`. A segmented control fills the width in an `hm-field`
+- Remove `hm-button--block`, `hm-choice--boxed`, `hm-status-label--dot` and `hm-description-list--small`
+- The theme setting is one component with `hm-theme-setting`, always with the same three choices and icons
+- Jinja: `theme_setting(current)` for an app that keeps the theme on the server, and a `file_upload` macro. The label of `theme_setting` is now the third argument
+- A long app name breaks into two lines beside the logo
 - `--hm-color-control` and `--hm-color-selected`, each with a tint, colour controls and what is chosen apart from the positive and accent tones. They look as before until an app sets them
 - The actions for selected rows stay in sight while something is selected
 - New examples: selection on a small screen, and a file upload with an error
