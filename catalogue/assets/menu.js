@@ -19,10 +19,12 @@
   for (const group of groups) {
     const name = group.dataset.catGroup;
     group.open = open.has(name);
-    // The menu is there twice, for wide and small screens.
-    group.addEventListener("toggle", () => {
-      open[group.open ? "add" : "delete"](name);
-      for (const other of groups) if (other.dataset.catGroup === name && other.open !== group.open) other.open = group.open;
+    // A click comes before the change. The toggle event can come too late, when someone goes on to a page at once.
+    group.querySelector("summary").addEventListener("click", () => {
+      const opens = !group.open;
+      open[opens ? "add" : "delete"](name);
+      // The menu is there twice, for wide and small screens.
+      for (const other of groups) if (other !== group && other.dataset.catGroup === name) other.open = opens;
       save();
     });
   }

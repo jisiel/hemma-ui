@@ -478,3 +478,66 @@ test("a donut is drawn in the disc of the page", async ({ page }) => {
   await expect(page.locator("#energy-disc .hm-disc__fact")).toHaveText("1 040");
   await expect(page.locator("figure svg")).toHaveCount(0);
 });
+
+test.describe("errors that the browser finds", () => {
+  const errors = (page) => page.locator(".hm-field__error:visible");
+
+  test("are shown at the fields and go away when corrected", async ({ page }) => {
+    await page.goto("/app/chore.html");
+    await page.getByRole("button", { name: "Save" }).click();
+    const title = page.getByLabel("Chore", { exact: true });
+    await expect(title).toBeFocused();
+    await expect(errors(page)).toHaveText(["Write what to do", "Choose a person"]);
+    await expect(title).toHaveAccessibleDescription("Write what to do");
+    await expect(title).toHaveAttribute("aria-invalid", "true");
+    await title.fill("Water the plants");
+    await expect(errors(page)).toHaveText(["Choose a person"]);
+    await expect(title).not.toHaveAttribute("aria-invalid");
+    await page.getByLabel("Person").selectOption("Kim");
+    await page.getByLabel("Time").fill("soon");
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(errors(page)).toHaveText(["Write a whole number from 1 to 999"]);
+    await expect(page.getByLabel("Time")).toHaveAccessibleDescription("About how long it takes, in minutes. Write a whole number from 1 to 999");
+    await page.getByLabel("Time").fill("10");
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.locator("[role=status]").first()).toBeFocused();
+  });
+
+  test("have a text for an empty field and one for a wrong value", async ({ page }) => {
+    await page.goto("/text-field.html");
+    const form = page.locator("form", { has: page.getByLabel("Plant") });
+    await form.getByRole("button").click();
+    await expect(form.locator(".hm-field__error")).toHaveText(["Write the name of the plant", "Enter the number of days"]);
+    await page.getByLabel("Days between watering").fill("x");
+    await expect(form.locator(".hm-field__error").last()).toHaveText("Write a whole number from 1 to 99");
+  });
+
+  test("are one for a group of radio buttons, and are gone when the dialog opens again", async ({ page }) => {
+    await page.goto("/app/meals.html");
+    const open = page.getByRole("button", { name: /Change dinner/ }).first();
+    await open.click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Save" }).click();
+    await expect(errors(page)).toHaveText(["Choose a dish"]);
+    await expect(dialog.getByRole("radio").first()).toBeFocused();
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await open.click();
+    await expect(errors(page)).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Save" }).click();
+    await dialog.getByText("Tacos").click();
+    await expect(errors(page)).toHaveCount(0);
+  });
+
+  test("tell at once when a file has the wrong type or size", async ({ page }) => {
+    await page.goto("/app/budget-import.html");
+    const file = page.getByLabel("File from the bank");
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(errors(page)).toHaveText(["Choose a file"]);
+    await file.setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: Buffer.from("x") });
+    await expect(errors(page)).toHaveText(["Choose a CSV file of at most 5 MB"]);
+    await file.setInputFiles({ name: "large.csv", mimeType: "text/csv", buffer: Buffer.alloc(5 * 1024 * 1024 + 1) });
+    await expect(errors(page)).toHaveText(["Choose a CSV file of at most 5 MB"]);
+    await file.setInputFiles({ name: "bank.csv", mimeType: "text/csv", buffer: Buffer.from("x") });
+    await expect(errors(page)).toHaveCount(0);
+  });
+});

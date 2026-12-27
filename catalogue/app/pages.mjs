@@ -122,10 +122,10 @@ ${button("Delete", { icon: "trash", variant: "danger-solid" })}
 const chore = `
 ${pageHeader({ back: { name: "Cleaning", href: "/app/cleaning.html" }, title: "Add chore" })}
 <form class="hm-card hm-form" method="get" action="/app/cleaning.html">
-${input("title", "Chore", { attributes: 'maxlength="80" autocomplete="off" required' })}
+${input("title", "Chore", { attributes: 'maxlength="80" autocomplete="off" required data-hm-error="Write what to do"' })}
 <div class="hm-form__row">
 ${select("room", "Room", ROOMS.map((name) => [name, name]))}
-${select("who", "Person", personOptions, "required")}
+${select("who", "Person", personOptions, 'required data-hm-error="Choose a person"')}
 </div>
 <fieldset class="hm-field">
 <legend class="hm-field__label">Repeat</legend>
@@ -135,7 +135,7 @@ ${["Once", "Weekly", "Monthly"].map((name) => `<label class="hm-segmented-contro
 </fieldset>
 <div class="hm-form__row">
 ${select("day", "Day", dayOptions)}
-${input("minutes", "Time", { value: "15", suffix: "min", hint: "About how long it takes, in minutes.", attributes: 'inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,2}" title="A whole number from 1 to 999" required' })}
+${input("minutes", "Time", { value: "15", suffix: "min", hint: "About how long it takes, in minutes.", attributes: 'inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]{0,2}" required data-hm-error="Write a whole number from 1 to 999"' })}
 </div>
 <div class="hm-field">
 <label class="hm-field__label" for="note">Note <span class="hm-field__optional">(optional)</span></label>
@@ -193,7 +193,7 @@ const kidsDialogs = `
 <h2 class="hm-card-title" id="new-activity-title">Add activity</h2>
 <button class="hm-dialog__close" type="button" data-hm-dialog-close>${icon("close")}<span class="hm-visually-hidden">Close</span></button>
 </div>
-${input("activity", "Activity", { attributes: 'maxlength="80" autocomplete="off" required autofocus' })}
+${input("activity", "Activity", { attributes: 'maxlength="80" autocomplete="off" required data-hm-error="Write what the activity is" autofocus' })}
 <fieldset class="hm-field">
 <legend class="hm-field__label">For</legend>
 <div>
@@ -202,7 +202,7 @@ ${Object.keys(activities).map((name) => `<label class="hm-choice"><input class="
 </fieldset>
 <div class="hm-form__row">
 ${select("activity-day", "Day", dayOptions)}
-${input("activity-time", "Time", { value: "16:00", attributes: 'type="time" required' })}
+${input("activity-time", "Time", { value: "16:00", attributes: 'type="time" required data-hm-error="Choose a time"' })}
 </div>
 <div class="hm-button-group">
 ${button("Cancel", { variant: "secondary", attributes: 'type="button" data-hm-dialog-close' })}
@@ -260,7 +260,7 @@ const mealDialogs = `
 <fieldset class="hm-field">
 <legend class="hm-visually-hidden">Dish</legend>
 <ul class="hm-option-list" id="dishes">
-${["Lentil stew", "Meatballs", "Omelette", "Tacos", "Vegetable curry"].map((dish) => `<li><label class="hm-option"><span class="hm-option__label">${dish}</span><input class="hm-radio" type="radio" name="dish" value="${dish}" required></label></li>`).join("\n")}
+${["Lentil stew", "Meatballs", "Omelette", "Tacos", "Vegetable curry"].map((dish) => `<li><label class="hm-option"><span class="hm-option__label">${dish}</span><input class="hm-radio" type="radio" name="dish" value="${dish}" required data-hm-error="Choose a dish"></label></li>`).join("\n")}
 </ul>
 <p class="hm-option-list__empty" data-hm-filter-empty="dishes" role="status" hidden>No dish matches.</p>
 </fieldset>
@@ -283,7 +283,7 @@ ${pageHeader({
 })}
 <form class="hm-form" method="get" action="/app/shopping.html">
 <div class="hm-form__row hm-form__row--items">
-${input("item", "Add to the list", { attributes: 'maxlength="60" autocomplete="off" required' })}
+${input("item", "Add to the list", { attributes: 'maxlength="60" autocomplete="off" required data-hm-error="Write what to buy"' })}
 ${button("Add", { icon: "plus" })}
 </div>
 </form>
@@ -423,11 +423,13 @@ ${pageHeader({ title: "Import from the bank", text: "Expenses that look like ear
 <li class="hm-step-list__item"><span>Save</span></li>
 </ol>
 <form class="hm-form" method="get" action="/app/budget-import.html">
+<div class="hm-field">
 <div class="hm-file-upload">
 ${icon("upload")}
 <label class="hm-file-upload__label" for="bank-file">File from the bank</label>
 <p class="hm-file-upload__hint" id="bank-file-hint">Choose a CSV file<span class="hm-js-only"> or drop it here</span>. At most 5 MB.</p>
-<input class="hm-file-upload__input" id="bank-file" name="bank-file" type="file" accept=".csv,text/csv" aria-describedby="bank-file-hint" required>
+<input class="hm-file-upload__input" id="bank-file" name="bank-file" type="file" accept=".csv,text/csv" aria-describedby="bank-file-hint" required data-hm-max-size="5" data-hm-error="Choose a CSV file of at most 5 MB" data-hm-error-missing="Choose a file">
+</div>
 </div>
 <div class="hm-button-group">${button("Next", { iconAfter: "arrow-right" })}</div>
 </form>`;
@@ -439,9 +441,9 @@ const budgetDialogs = `
 <h2 class="hm-card-title" id="new-expense-title">Add expense</h2>
 <button class="hm-dialog__close" type="button" data-hm-dialog-close>${icon("close")}<span class="hm-visually-hidden">Close</span></button>
 </div>
-${input("expense", "What", { attributes: 'maxlength="80" autocomplete="off" required autofocus' })}
+${input("expense", "What", { attributes: 'maxlength="80" autocomplete="off" required data-hm-error="Write what the money was for" autofocus' })}
 <div class="hm-form__row">
-${input("amount", "Amount", { suffix: "kr", attributes: 'inputmode="decimal" autocomplete="off" required' })}
+${input("amount", "Amount", { suffix: "kr", attributes: 'inputmode="decimal" autocomplete="off" pattern="[0-9 ]+([.,][0-9]{1,2})?" required data-hm-error="Write the amount as a number, for example 120.50" data-hm-error-missing="Enter an amount"' })}
 ${select("category", "Category", CATEGORIES.map(([name]) => [name, name]))}
 </div>
 <div class="hm-button-group">

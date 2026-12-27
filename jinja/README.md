@@ -36,9 +36,9 @@ def overview():
 {% block title %}Home{% endblock %}
 {% block header %}{{ page_header("Home") }}{% endblock %}
 {% block content %}
-<form class="hm-form" method="post" novalidate>
+<form class="hm-form" method="post">
   {{ csrf_field() }}
-  {{ input("name", "Name") }}
+  {{ input("name", "Name", attrs={"required": True, "data-hm-error": "Write the name of the plant"}) }}
   <div>{{ button("Save", "check") }}</div>
 </form>
 {% endblock %}
@@ -46,7 +46,7 @@ def overview():
 
 5. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items`. Pages must not use these names for values of their own, nor `home`, `section` or `hue`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`.
 
-With `novalidate` the errors from the server are shown, and not the ones of the browser. After saving, call `flash("The plant was saved.", "positive")` and redirect. The second value is a tone.
+What is missing is shown at the field before the form is sent. The server has to check it too, and gives its errors to the macros with `error`, where they look the same. After saving, call `flash("The plant was saved.", "positive")` and redirect. The second value is a tone.
 
 ## What `hemma_ui.init_app` adds
 
