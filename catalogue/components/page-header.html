@@ -1,19 +1,53 @@
 <!--
 title: Page header
-group: Page structure
-summary: The title of the page, with its main action.
+group: Layout and navigation
+summary: The heading of a page and its main action, in the same place on every page.
+also: page types, overview, dashboard, start page
+parts: overview page, working page, back link
 apple: Title in a toolbar
 google: Top app bar
 naming: A header inside the page. The bar at the top of a small screen is the top app bar.
-order: 73
 -->
-<!-- example: Page header -->
-<header class="hm-page-header">
-  <div class="hm-page-header__text">
-    <p class="hm-text--small">Settings</p>
-    <h2 class="hm-title">Rooms</h2>
-    <p>Rooms used in the whole app.</p>
-  </div>
-  <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} New room</a></div>
-</header>
+<p>There are two kinds of page. Can you say in one number, or in one or two words, how things are going? Then it is an <strong>overview</strong>, with a <a class="hm-link" href="/summary.html">summary</a> after the header. Otherwise it is a <strong>working page</strong>, and the work comes straight after the header. When in doubt, choose a working page.</p>
+<!-- example: Overview | frame -->
+<main class="hm-main hm-stack hm-hue-clay">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text"><h1 class="hm-title">Energy</h1></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Add reading</a></div>
+  </header>
+  <section class="hm-summary" aria-label="Summary">
+    <div class="hm-summary__text">
+      <h2 class="hm-summary__value"><span class="hm-summary__label">December 2026</span> 260 kWh left</h2>
+    </div>
+    <p class="hm-disc"><span class="hm-disc__fact">640</span> <span class="hm-disc__label">kWh used</span></p>
+    <div class="hm-summary__more"><p>40 kWh less than in November.</p></div>
+  </section>
+  <section class="hm-stack" aria-labelledby="readings">
+    <h2 class="hm-section-title" id="readings">Latest readings</h2>
+    <ul class="hm-list">
+      <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Heating</span><span class="hm-list-item__meta">21 December</span></span><span class="hm-number">22 kWh</span></div></li>
+    </ul>
+  </section>
+</main>
 <!-- /example -->
+<!-- example: Working page | frame -->
+<main class="hm-main hm-stack hm-hue-clay">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text">
+      <a class="hm-page-header__back" href="#">{{icon chevron-left}}Energy</a>
+      <h1 class="hm-title">6 readings to check</h1>
+      <p>24 of 30 were read automatically.</p>
+    </div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--secondary" href="#">Change file</a></div>
+  </header>
+  <ul class="hm-list">
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Heating</span><span class="hm-list-item__meta">3 December</span></span><span class="hm-number">22 kWh</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Hot water</span><span class="hm-list-item__meta">5 December</span></span><span class="hm-number">9 kWh</span></div></li>
+  </ul>
+</main>
+<!-- /example -->
+<ul>
+<li>The header is the first thing in <code>hm-main</code>. It looks the same on every page, so that nothing moves when someone goes between them.</li>
+<li>The main action is in <code>hm-page-header__actions</code>, beside the heading at every width where it fits. In a form it is last in the form instead.</li>
+<li>A page under another page has a link back above its heading.</li>
+</ul>

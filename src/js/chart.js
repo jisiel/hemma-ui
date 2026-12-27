@@ -18,7 +18,9 @@ function html(name, className, ...children) {
 }
 
 const localeOf = (figure) => figure.dataset.hmLocale || pageLanguage();
-const toneClass = (element) => `hm-tone-${element.dataset.hmTone || "neutral"}`;
+const hueClass = ({ dataset }) => (dataset.hmHue ? `hm-hue-${dataset.hmHue}` : "");
+/* A chart with only one series has the hue of the page, unless it says something else. */
+const seriesClass = (heading, series) => (series.length === 1 && !heading.dataset.hmHue ? "hm-chart__mark--page" : hueClass(heading));
 const textOf = (cell) => cell?.textContent.trim() ?? "";
 
 /** NaN for a cell that is missing, empty or not a number. */
@@ -41,12 +43,8 @@ export function ticks(low, high, count = 4, zero = true) {
   return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
 }
 
-/** A bar with its data end rounded and its other end flat on the baseline. */
-function barPath(x, width, base, end) {
-  const radius = Math.min(4, width / 2, Math.abs(end - base));
-  const inner = end < base ? end + radius : end - radius;
-  return `M${x} ${base}V${inner}Q${x} ${end} ${x + radius} ${end}H${x + width - radius}Q${x + width} ${end} ${x + width} ${inner}V${base}Z`;
-}
+/** A bar from the baseline to its value. */
+const barPath = (x, width, base, end) => `M${x} ${base}V${end}H${x + width}V${base}Z`;
 
 /** Bars, or lines whose axis covers the values without reaching for zero. */
 function drawPlot(table, figure, width) {
@@ -85,6 +83,9 @@ function drawPlot(table, figure, width) {
   const bar = Math.max(2, Math.min(24, (band * 0.7 - gap * (series.length - 1)) / series.length));
   const group = bar * series.length + gap * (series.length - 1);
 
+  // A chosen row is drawn in full and the others paler.
+  const chosen = rows.some((row) => "hmSelected" in row.dataset);
+
   const centreOf = (rowIndex) => left + band * (rowIndex + 0.5);
   if (lines) {
     series.forEach((heading, index) => {
@@ -98,17 +99,18 @@ function drawPlot(table, figure, width) {
         path += `${joined ? "L" : "M"}${centreOf(rowIndex)} ${y(value)}${joined ? "" : "h0"}`;
         last = rowIndex;
       });
-      chart.append(svg("path", { class: `hm-chart__line ${toneClass(heading)}`, d: path }));
+      chart.append(svg("path", { class: `hm-chart__line ${seriesClass(heading, series)}`, d: path }));
     });
   }
 
   rows.forEach((row, rowIndex) => {
     const centre = centreOf(rowIndex);
     const label = labels[rowIndex];
+    const selected = "hmSelected" in row.dataset;
     if (labelRows > 1 || rowIndex % every === 0) {
       const half = label.length * 3.5;
       const x = labelRows > 1 ? Math.max(half, Math.min(centre, width - half)) : centre;
-      chart.append(svg("text", { x, y: HEIGHT - 8 + (rowIndex % labelRows) * 16, "text-anchor": "middle" }, label));
+      chart.append(svg("text", { x, y: HEIGHT - 8 + (rowIndex % labelRows) * 16, "text-anchor": "middle", class: selected ? "hm-chart__selected" : "" }, label));
     }
     series.forEach((heading, index) => {
       const cell = row.cells[index + 1];
@@ -120,21 +122,22 @@ function drawPlot(table, figure, width) {
       }
       const x = centre - group / 2 + index * (bar + gap);
       chart.append(
-        svg("path", { class: `hm-chart__mark ${toneClass(heading)}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title),
+        svg("path", { class: `hm-chart__mark ${seriesClass(heading, series)}${chosen && !selected ? " hm-chart__mark--other" : ""}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title),
       );
     });
   });
 
   const legend = series.map((heading) =>
-    html("li", "", html("span", `hm-chart__swatch ${toneClass(heading)}`), textOf(heading)),
+    html("li", "", html("span", `hm-chart__swatch ${hueClass(heading)}`), textOf(heading)),
   );
   return series.length > 1 ? [html("ul", "hm-chart__legend", ...legend), chart] : [chart];
 }
 
-function drawDonut(table, figure) {
+/** Drawn in the figure, or around the total in a disc on the page. */
+function drawDonut(table, figure, disc) {
   const size = 200;
-  const outer = 96;
-  const inner = 62;
+  const outer = disc ? 84 : 96;
+  const inner = 64;
   const rows = [...table.tBodies[0].rows].map((row) => ({
     row,
     label: textOf(row.cells[0]),
@@ -159,7 +162,7 @@ function drawDonut(table, figure) {
       svg(
         "path",
         {
-          class: `hm-chart__mark ${toneClass(row)}`,
+          class: `hm-chart__mark ${hueClass(row)}`,
           d: `M${point(outer, from)}A${outer} ${outer} 0 ${large} 1 ${point(outer, to)}L${point(inner, to)}A${inner} ${inner} 0 ${large} 0 ${point(inner, from)}Z`,
         },
         svg("title", {}, `${label}: ${text}, ${percent.format(value / total)}`),
@@ -169,12 +172,12 @@ function drawDonut(table, figure) {
   }
 
   const { hmTotal, hmTotalLabel } = figure.dataset;
-  if (hmTotal) {
+  if (hmTotal && !disc) {
     chart.append(
       svg("text", { class: "hm-chart__total", x: size / 2, y: size / 2 + (hmTotalLabel ? 0 : 7), "text-anchor": "middle" }, hmTotal),
     );
   }
-  if (hmTotalLabel) {
+  if (hmTotalLabel && !disc) {
     chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, hmTotalLabel));
   }
 
@@ -182,10 +185,10 @@ function drawDonut(table, figure) {
     html(
       "li",
       "",
-      html("span", `hm-chart__swatch ${toneClass(row)}`),
+      html("span", `hm-chart__swatch ${hueClass(row)}`),
       html("span", "hm-chart__legend-label", label),
-      html("span", "hm-text--muted", total ? percent.format(value / total) : "–"),
       html("span", "hm-number", text),
+      html("span", "hm-chart__percent", total ? percent.format(value / total) : "–"),
     ),
   );
   return [chart, html("ul", "hm-chart__legend", ...legend)];
@@ -203,7 +206,15 @@ export function initCharts(root) {
     (data ?? table).before(graphic);
 
     if (figure.dataset.hmChart === "donut") {
-      graphic.append(...drawDonut(table, figure));
+      const disc = document.getElementById(figure.dataset.hmDisc);
+      const [chart, legend] = drawDonut(table, figure, disc);
+      if (disc) {
+        chart.setAttribute("aria-hidden", "true");
+        disc.append(chart);
+        graphic.append(legend);
+      } else {
+        graphic.append(chart, legend);
+      }
       if (data) data.open = false;
       continue;
     }

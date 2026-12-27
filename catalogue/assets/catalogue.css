@@ -1,8 +1,8 @@
 /* Styles for the catalogue itself. Not part of Hemma UI. */
 .cat-main {
   display: grid;
+  --hm-content-width: 64rem;
   gap: var(--hm-space-8);
-  max-width: 64rem;
   align-content: start;
 }
 
@@ -10,15 +10,15 @@
   min-width: 0;
 }
 
-.cat-main > :is(p, ul, h2, h3) {
+.cat-main > :is(p, ul, ol, h2, h3) {
   margin: 0;
 }
 
-.cat-main > :is(p, ul) {
+.cat-main > :is(p, ul, ol) {
   max-width: 44rem;
 }
 
-.cat-main > ul {
+.cat-main > :is(ul, ol) {
   padding-left: 1.25rem;
 }
 
@@ -35,39 +35,178 @@
   overflow-wrap: anywhere;
 }
 
+/* The categories fold. Their names are larger than those of the pages, which are indented below. */
 .cat-nav ul {
-  margin: 0 0 var(--hm-space-4);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.cat-nav__group {
-  margin: 0;
+.cat-nav > ul {
+  margin-bottom: var(--hm-space-3);
+  padding-bottom: var(--hm-space-3);
+  border-bottom: 1px solid var(--hm-color-border);
+}
+
+.cat-nav__group > ul {
+  padding-bottom: var(--hm-space-3);
+}
+
+.cat-nav__group > summary,
+.cat-nav > ul .cat-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 2.625rem;
   padding: var(--hm-space-1) var(--hm-space-3);
-  color: var(--hm-color-text-muted);
-  font-size: var(--hm-font-size-caption);
+  border-radius: 0.625rem;
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
+  font-size: 1rem;
   font-weight: var(--hm-font-weight-semibold);
+}
+
+.cat-nav__group > summary {
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+}
+
+.cat-nav__group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cat-nav__group > summary:hover {
+  background: var(--hm-color-surface-raised);
+}
+
+.cat-nav__group[open] > summary > .hm-icon {
+  rotate: 180deg;
 }
 
 .cat-nav__link {
   display: flex;
   align-items: center;
   min-height: 2.25rem;
-  padding: var(--hm-space-1) var(--hm-space-3);
-  border-radius: var(--hm-radius-tag);
+  padding: var(--hm-space-1) var(--hm-space-3) var(--hm-space-1) var(--hm-space-6);
+  border-radius: 0.625rem;
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
   text-decoration: none;
+}
+
+/* The way to the example app is not in the menu, so that nobody takes it for a component. */
+.cat-app {
+  display: grid;
+  padding-block: var(--hm-space-3) 0;
+  border-top: 1px solid var(--hm-color-border);
+}
+
+.cat-app > .hm-button {
+  padding-inline: var(--hm-space-2);
+  white-space: nowrap;
+}
+
+.cat-mobile-nav > .cat-app {
+  padding-bottom: var(--hm-space-3);
+  margin-top: var(--hm-space-3);
+}
+
+.cat-overview {
+  display: grid;
+  gap: var(--hm-space-4);
+  scroll-margin-top: 5rem;
+}
+
+.cat-overview > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--hm-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-overview > ul > li {
+  --hm-card-padding: var(--hm-space-4);
+}
+
+.cat-overview > ul > li > :is(h3, p) {
+  margin: 0;
+}
+
+.cat-overview > ul > li > p {
+  margin-top: var(--hm-space-1);
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+}
+
+.cat-overview__preview {
+  display: grid;
+  place-items: center;
+  height: 8.5rem;
+  margin: calc(var(--hm-space-4) * -1) calc(var(--hm-space-4) * -1) var(--hm-space-4);
+  padding: var(--hm-space-3);
+  overflow: hidden;
+  border-bottom: 1px solid var(--hm-color-border);
+  border-radius: calc(var(--hm-radius-card) - 1px) calc(var(--hm-radius-card) - 1px) 0 0;
+  background: var(--hm-color-bg);
+}
+
+.cat-overview__preview > div {
+  max-width: 100%;
+  zoom: 0.85;
+}
+
+.cat-overview__preview .hm-disc {
+  zoom: 0.85;
+}
+
+.cat-overview__preview p {
+  margin: 0;
+}
+
+/* The icon in a field lies above it, although the card lifts its controls. */
+.cat-overview__preview .hm-input-group > .hm-input {
+  position: static;
+}
+
+/* In an app these lie on top of the page. */
+.cat-overview__preview :is(.hm-tab-bar, .hm-menu__panel) {
+  position: static;
+  display: block;
+  min-width: 12rem;
+}
+
+.cat-overview__colour {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--hm-hue);
+}
+
+.cat-overview__layout {
+  display: flex;
+  gap: var(--hm-space-4);
+
+  & > .hm-nav {
+    padding: var(--hm-space-2);
+    border-radius: var(--hm-radius-control);
+    background: var(--hm-color-sidebar);
+  }
+}
+
+.cat-overview__empty {
+  align-items: center;
 }
 
 .cat-nav__link:hover {
   background: var(--hm-color-surface-raised);
 }
 
-.cat-nav__link[aria-current] {
-  background: var(--hm-color-primary);
-  color: var(--hm-color-on-primary);
-  font-weight: var(--hm-font-weight-semibold);
+.cat-nav .cat-nav__link[aria-current] {
+  background: var(--hm-color-selected);
+  color: var(--hm-color-on-selected);
+  font-weight: 600;
 }
 
 .cat-search ul {
@@ -107,7 +246,7 @@
   padding-block: var(--hm-space-2);
 }
 
-.cat-nav__link:focus-visible {
+:is(.cat-nav__link, .cat-nav__group > summary):focus-visible {
   outline: var(--hm-focus-width) solid var(--hm-color-focus);
   outline-offset: -3px;
 }
@@ -123,13 +262,6 @@
   top: var(--hm-space-2);
   right: var(--hm-space-3);
   z-index: 1;
-}
-
-.cat-brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: var(--hm-space-3);
 }
 
 .cat-github {
@@ -207,8 +339,11 @@
 }
 
 .cat-example__preview {
+  --hm-main-padding: var(--hm-space-6);
   min-width: 0;
   padding: var(--hm-space-6);
+  overflow: clip;
+  overflow-clip-margin: 6px;
   border: 1px solid var(--hm-color-border);
   border-radius: var(--hm-radius-card);
 }
@@ -262,7 +397,7 @@
   padding: var(--hm-space-4);
   overflow: auto;
   border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface-raised);
+  background: var(--hm-color-surface);
   font-size: var(--hm-font-size-small);
   line-height: 1.6;
 }
@@ -334,8 +469,7 @@
 
 .cat-space {
   height: 1rem;
-  border-radius: 0.25rem;
-  background: var(--hm-color-primary);
+  background: var(--hm-color-control-border);
 }
 
 @media (width >= 1024px) {
@@ -343,9 +477,18 @@
     display: none;
   }
 
+  .cat-sidebar > .cat-search {
+    padding-inline: var(--hm-space-3);
+  }
+
   .cat-sidebar :is(.cat-nav, .cat-search:has(+ [hidden])) {
     flex: 1;
     min-height: 12rem;
+  }
+
+  /* These links have no icons, so nothing but the button is left when the sidebar is collapsed. */
+  :root[data-hm-sidebar="collapsed"] .cat-sidebar > :not(.hm-sidebar__header) {
+    display: none;
   }
 
   .cat-sidebar .cat-search:has(+ [hidden]) {
@@ -360,6 +503,7 @@
 
 @media (width < 600px) {
   .cat-example__preview:not(.cat-example__preview--frame) {
+    --hm-main-padding: var(--hm-space-3);
     padding: var(--hm-space-3);
   }
 }

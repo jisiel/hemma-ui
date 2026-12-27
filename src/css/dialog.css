@@ -8,8 +8,8 @@
   border: 1px solid var(--hm-color-border);
   border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-overlay);
   color: var(--hm-color-text);
-  box-shadow: var(--hm-shadow-popup);
 }
 
 .hm-dialog::backdrop {
@@ -19,6 +19,10 @@
 .hm-dialog__content {
   display: grid;
   gap: var(--hm-space-4);
+}
+
+.hm-dialog__content .hm-card-title {
+  font-size: 1.375rem;
 }
 
 .hm-dialog__content p {
@@ -62,8 +66,4 @@
     border-width: 1px 0 0;
     border-radius: var(--hm-radius-card) var(--hm-radius-card) 0 0;
   }
-}
-
-.hm-dialog__content .hm-button-group > * {
-  flex: 1 1 8rem;
 }

@@ -11,7 +11,7 @@
   padding: 0;
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
-  font-weight: var(--hm-font-weight-medium);
+  font-weight: var(--hm-font-weight-semibold);
 }
 
 /* The grid gap has no effect after a legend. */
@@ -73,6 +73,10 @@ legend.hm-field__label {
   resize: vertical;
 }
 
+:is(.hm-input, .hm-select, .hm-textarea):hover:not(:disabled, [aria-invalid="true"]) {
+  border-color: var(--hm-color-text);
+}
+
 .hm-input:focus-visible,
 .hm-select:focus-visible,
 .hm-textarea:focus-visible {
@@ -99,7 +103,7 @@ legend.hm-field__label {
 
 .hm-input:read-only:not(:disabled),
 .hm-textarea:read-only:not(:disabled) {
-  background-color: var(--hm-color-surface-raised);
+  background-color: transparent;
 }
 
 .hm-input--number {
@@ -190,19 +194,20 @@ legend.hm-field__label {
   }
 
   .hm-select::picker(select) {
-    margin-block: var(--hm-space-1);
-    padding: var(--hm-space-1);
+    margin-block: -1px;
+    padding: 0.375rem;
     border: 1px solid var(--hm-color-border);
     border-radius: var(--hm-radius-control);
+    box-shadow: var(--hm-shadow-overlay);
     background: var(--hm-color-surface);
     color: var(--hm-color-text);
-    box-shadow: var(--hm-shadow-popup);
   }
 
   .hm-select option {
+    gap: var(--hm-space-3);
+    border-radius: calc(var(--hm-radius-control) - 0.375rem);
     min-height: var(--hm-control-height-small);
-    padding: var(--hm-space-2) var(--hm-space-3);
-    border-radius: var(--hm-radius-tag);
+    padding: var(--hm-space-2) var(--hm-control-padding);
   }
 
   .hm-select option:hover,
@@ -211,8 +216,6 @@ legend.hm-field__label {
   }
 
   .hm-select option:checked {
-    background: var(--hm-color-primary);
-    color: var(--hm-color-on-primary);
     font-weight: var(--hm-font-weight-semibold);
   }
 
@@ -228,7 +231,6 @@ legend.hm-field__label {
 .hm-form {
   display: grid;
   gap: var(--hm-space-4);
-  max-width: 36rem;
 }
 
 .hm-form__row {
@@ -261,10 +263,20 @@ legend.hm-field__label {
 /* Every error on the page in one place, linked to its field. */
 .hm-error-summary {
   padding: var(--hm-space-4);
-  border: 1px solid var(--hm-color-negative);
+  border:  1px solid var(--hm-color-negative);
+  background: var(--hm-color-surface);
   border-radius: var(--hm-radius-control);
-  background: var(--hm-color-negative-tint);
   color: var(--hm-color-text);
+}
+
+.hm-error-summary .hm-card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-2);
+}
+
+.hm-error-summary .hm-icon {
+  color: var(--hm-color-negative);
 }
 
 .hm-error-summary ul {

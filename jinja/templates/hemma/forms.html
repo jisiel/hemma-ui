@@ -71,6 +71,16 @@
 </div>
 {% endmacro %}
 
+{# Turns something on or off at once, with a script of the app. In a form that is saved, use a checkbox. #}
+{% macro switch(name, label, checked=False, attrs={}) %}
+<label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" id="{{ name }}" name="{{ name }}" value="1" {{ "checked" if checked }} {{ attrs|xmlattr }}>{{ label }}</label>
+{% endmacro %}
+
+{# Something to tick off. It goes in a li of an hm-list. #}
+{% macro task(name, value, label, checked=False, hint=None, done="Done", attrs={}) %}
+<label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" name="{{ name }}" value="{{ value }}" {{ "checked" if checked }} {{ attrs|xmlattr }}><span>{{ label }}{% if hint %}<span class="hm-choice__hint">{{ hint }}</span>{% endif %}</span><span class="hm-choice__done">{{ done }}</span></label>
+{% endmacro %}
+
 {# Radio buttons drawn as one segmented control. #}
 {% macro segmented_control(name, label, options, value=None, error=None, class="", attrs={}) %}
 <fieldset class="hm-field {{ class }}" {{ described(name, None, error) }}>
@@ -110,7 +120,7 @@
 
 {% macro error_summary(errors) %}
 <div class="hm-error-summary" role="alert" tabindex="-1" autofocus>
-  <h2 class="hm-card-title">Check the form</h2>
+  <h2 class="hm-card-title">{{ icon("error") }} Check the form</h2>
   <ul>
     {% for name, message in errors.items() %}<li><a href="#{{ name }}">{{ message }}</a></li>{% endfor %}
   </ul>

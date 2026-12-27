@@ -3,8 +3,8 @@
  * macros do in a template language. The texts are written by us and not escaped.
  */
 export const icon = (name, extra = "") => `{{icon ${name}${extra && ` ${extra}`}}}`;
-export const tile = (name, tone) => `<span class="hm-icon-tile hm-tone-${tone}">${icon(name)}</span>`;
-export const statusLabel = (label, tone, name) => `<span class="hm-status-label hm-tone-${tone}">${name ? icon(name) : ""}${label}</span>`;
+export const mark = (state) => `<span class="hm-status-mark${{ done: " hm-status-mark--done", started: " hm-status-mark--started", overdue: " hm-status-mark--late" }[state] ?? ""}">${{ done: icon("check"), started: icon("circle-half"), overdue: icon("exclamation") }[state] ?? ""}</span>`;
+export const dot = (hue, waits = true) => `<span class="hm-dot${waits ? "" : " hm-dot--hollow"} hm-hue-${hue}"></span>`;
 
 export function button(label, { icon: name, iconAfter, variant = "primary", href, className = "", attributes = 'type="submit"' } = {}) {
   const classes = `hm-button hm-button--${variant}${className && ` ${className}`}`;
@@ -17,18 +17,33 @@ export function link(label, href, name, first = false) {
   return `<a class="hm-link hm-link--action" href="${href}">${first ? `${symbol} ${label}` : `${label} ${symbol}`}</a>`;
 }
 
-export const pageHeader = (title, text, actions = "") => `<div class="hm-page-header">
+/* Opens every page, with the way back on a page under another one. */
+export const pageHeader = ({ back, title, text = "", actions = "" }) => `<header class="hm-page-header">
 <div class="hm-page-header__text">
-<h1 class="hm-title">${title}</h1>
-<p>${text}</p>
+${back ? `<a class="hm-page-header__back" href="${back.href}">${icon("chevron-left")}${back.name}</a>\n` : ""}<h1 class="hm-title">${title}</h1>
+${text && `<p>${text}</p>`}
 </div>
 ${actions && `<div class="hm-page-header__actions">${actions}</div>`}
-</div>`;
+</header>`;
+
+/* The answer of a page to understand at a glance, with the most important fact in a disc. */
+export const summary = ({ label, value, text = "", disc, more = "" }) => `<section class="hm-summary" aria-label="Summary">
+<div class="hm-summary__text">
+<h2 class="hm-summary__value"><span class="hm-summary__label">${label}</span> ${value}</h2>
+</div>
+<p class="hm-disc${disc.chart ? " hm-disc--chart" : ""}"${disc.chart ? ` id="${disc.chart}"` : ""}><span class="hm-disc__fact">${disc.fact}</span> <span class="hm-disc__label">${disc.label}</span></p>
+<div class="hm-summary__more">
+${text && `<p>${text}</p>`}
+${more}
+</div>
+</section>`;
+
+export const toolMark = (hue, name) => `<span class="hm-tool-mark hm-hue-${hue}">${icon(name)}</span>`;
 
 export function section(title, content, action = "") {
   const id = `${title.toLowerCase().replaceAll(" ", "-")}-heading`;
-  const heading = `<h2 class="hm-card-title" id="${id}">${title}</h2>`;
-  return `<section class="hm-stack hm-stack--small" aria-labelledby="${id}">
+  const heading = `<h2 class="hm-section-title" id="${id}">${title}</h2>`;
+  return `<section class="hm-stack" aria-labelledby="${id}">
 ${action ? `<div class="hm-section-header">${heading}${action}</div>` : heading}
 ${content}
 </section>`;
@@ -40,14 +55,25 @@ ${icon(name)}
 ${action}
 </div>`;
 
-export function listItem({ icon: [name, tone], title, meta, end = "", href }) {
-  const row = `<span class="hm-list-item__row">
-${tile(name, tone)}
-<span class="hm-list-item__text"><span class="hm-list-item__title">${title}</span><span class="hm-list-item__meta">${meta}</span></span>
-${end}${href ? icon("chevron-right", "hm-icon--small") : ""}
-</span>`;
-  return href ? `<a class="hm-list-item" href="${href}">${row}</a>` : `<div class="hm-list-item">${row.replace(/^<span/, "<div").replace(/<\/span>$/, "</div>")}</div>`;
+/* A row with a time and a dot, a link to a page, or one that opens with more text. */
+export function listItem({ state, time, hue, title, meta, end = "", href, details }) {
+  const content = `${state ? mark(state) : ""}${time ? `<span class="hm-list-item__time">${time}</span>` : ""}${hue ? dot(hue) : ""}
+<span class="hm-list-item__text"><span class="hm-list-item__title">${title}</span>${meta ? `<span class="hm-list-item__meta">${meta}</span>` : ""}</span>
+${end}`;
+  if (details) {
+    return `<details class="hm-list-item"><summary class="hm-list-item__row">${content}${icon("chevron-down", "hm-icon--small")}</summary>
+<div class="hm-list-item__details"><p>${details}</p></div></details>`;
+  }
+  if (href) return `<a class="hm-list-item" href="${href}"><span class="hm-list-item__row">${content}${icon("chevron-right", "hm-icon--small")}</span></a>`;
+  return `<div class="hm-list-item${state === "done" ? " hm-list-item--done" : ""}"><div class="hm-list-item__row">${content}</div></div>`;
 }
+
+export const group = (title, rows, level = 3) => `<div data-app-group>
+<h${level} class="hm-list__heading">${title}</h${level}>
+<ul class="hm-list">
+${rows.join("\n")}
+</ul>
+</div>`;
 
 /* A shared dialog does the work, so the menu is only there with script. */
 export const menu = (label, items) => `<details class="hm-menu hm-js-only">
@@ -57,41 +83,18 @@ ${items.map((item) => `<li><button class="hm-menu__item${item.danger ? " hm-menu
 </ul>
 </details>`;
 
-const percent = (value, max) => Math.round((100 * value) / max);
-const progress = (label, value, max) => `<progress class="hm-progress" value="${Math.min(value, max)}" max="${max}" aria-label="${label}">${percent(value, max)} %</progress>`;
+export const progress = (value, max) => `<progress class="hm-progress${value > max ? " hm-progress--over" : ""}" value="${Math.min(value, max)}" max="${max}" aria-hidden="true"></progress>`;
 
-export const keyFigure = (label, value, name, tone) => `<div class="hm-card hm-key-figure">
-<span class="hm-icon-tile hm-tone-${tone}">${icon(name)}</span>
-<div class="hm-key-figure__body"><span class="hm-key-figure__label">${label}</span><span class="hm-key-figure__value">${value}</span></div>
+export const progressRow = (label, hue, value, max, text, detail = "", heading = "span") => `<div class="hm-progress-row hm-hue-${hue}">
+<${heading} class="hm-progress-row__label">${label}</${heading}>
+${progress(value, max)}
+<span class="hm-progress-row__value"><span${value > max ? ' class="hm-number--negative"' : ""}>${value > max ? icon("warning", "hm-icon--small") : ""}${text}</span>${detail && `<span class="hm-progress-row__detail">${detail}</span>`}</span>
 </div>`;
 
-export const progressCard = (label, name, value, max, tone = "positive", heading = "span") => `<div class="hm-progress-card hm-tone-${tone}">
-<span class="hm-icon-tile hm-tone-${tone}">${icon(name)}</span>
-<div class="hm-progress-card__body">
-<${heading} class="${heading === "span" ? "" : "hm-card-title "}hm-progress-card__title">${label}</${heading}>
-<span class="hm-progress-card__figures"><span data-app-count>${value} of ${max}</span><span data-app-percent>${percent(value, max)} %</span></span>
-${progress(label, value, max)}
-</div>
-</div>`;
-
-export const progressRow = (label, name, value, max, text, remark, tone) => `<li class="hm-progress-row hm-tone-${tone}">
-${icon(name)}
-<span class="hm-progress-row__label">${label}</span>
-<div class="hm-progress-row__meter"><span>${text}</span>${progress(label, value, max)}</div>
-<span class="hm-status-label">${remark}</span>
-</li>`;
-
-export const options = (legend, items, visible = false) => `<fieldset class="hm-field">
-<legend class="${visible ? "hm-field__label" : "hm-visually-hidden"}">${legend}</legend>
-<ul class="hm-option-list">
-${items
-  .map(({ title, meta, checked }) => {
-    const text = meta ? `<span class="hm-list-item__text"><span>${title}</span><span class="hm-list-item__meta">${meta}</span></span>` : title;
-    return `<li><label class="hm-option"><span class="hm-option__label">${text}</span><input class="hm-checkbox" type="checkbox"${checked ? " checked" : ""}></label></li>`;
-  })
-  .join("\n")}
-</ul>
-</fieldset>`;
+/* Things to tick off. A row stays where it is when it is done. */
+export const taskList = (items, label) => `<ul class="hm-list" aria-label="${label}">
+${items.map(({ title, meta, checked }) => `<li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"${checked ? " checked" : ""}><span>${title}${meta ? `<span class="hm-choice__hint">${meta}</span>` : ""}</span><span class="hm-choice__done">Done</span></label></li>`).join("\n")}
+</ul>`;
 
 const field = (id, label, control, hint = "") => `<div class="hm-field">
 <label class="hm-field__label" for="${id}">${label}</label>

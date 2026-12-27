@@ -1,16 +1,15 @@
 <!--
 title: Typography
 group: Foundations
-summary: Headings, text, links and numbers, set in Inter.
+summary: Headings, text, links and numbers, set in Familjen Grotesk and Inter.
 also: text
 parts: heading, font, link
-order: 11
 -->
 <!-- example: Headings -->
 <div class="hm-stack">
-  <p class="hm-title">Page title, 30 px</p>
-  <p class="hm-section-title">Section title, 24 px</p>
-  <p class="hm-card-title">Card title, 18 px</p>
+  <p class="hm-title">Page title</p>
+  <p class="hm-section-title">Section title, 22 px</p>
+  <p class="hm-card-title">Card title, 19 px</p>
 </div>
 <!-- /example -->
 <p>The classes set the look only. Choose the heading element from the structure of the page, with one <code>h1</code>.</p>
@@ -24,8 +23,9 @@ order: 11
 <!-- example: Numbers -->
 <div class="hm-stack hm-stack--small">
   <span class="hm-number hm-number--large">1 040 kWh</span>
-  <span class="hm-number hm-number--positive">+12 %</span>
-  <span class="hm-number hm-number--negative">−4.5 °C</span>
+  <span class="hm-number">−4.5 °C</span>
+  <span class="hm-number hm-number--positive">All 12 done</span>
+  <span class="hm-number hm-number--negative">15 kWh over</span>
 </div>
 <!-- /example -->
-<p>Write the sign in the text. Colour alone does not tell a rise from a fall. Use a real minus sign and non-breaking spaces.</p>
+<p>Write the sign in the text. A number below zero is not red for that reason: <code>hm-number--negative</code> is for what is wrong or over a limit, and <code>hm-number--positive</code> for what is as it should be. Use a real minus sign and non-breaking spaces.</p>

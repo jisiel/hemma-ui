@@ -1,0 +1,267 @@
+/* The start of every page: where it is, and its main action. The same place and size on all pages. */
+.hm-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--hm-space-3) var(--hm-space-6);
+}
+
+/* The action stays beside the title as long as the title fits on one line. */
+.hm-page-header__text {
+  display: grid;
+  flex: 1 1 auto;
+  justify-items: start;
+  gap: var(--hm-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* As high as a button, so that the title is in the same place with and without one. */
+.hm-page-header .hm-title {
+  padding-block: max(0px, calc((var(--hm-control-height) - 1lh) / 2));
+}
+
+/* Without a width of its own a long text wraps, and does not push the action down. */
+.hm-page-header__text > p {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  color: var(--hm-color-text-muted);
+}
+
+/* The way back, above the heading. */
+.hm-page-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hm-space-1);
+  min-height: var(--hm-control-height);
+  margin: -0.75rem 0 -0.5rem -0.25rem;
+  color: var(--hm-color-link);
+  font-weight: var(--hm-font-weight-medium);
+  text-decoration: none;
+}
+
+.hm-page-header__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hm-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hm-space-3);
+}
+
+/*
+ * The answer of an overview, as a picture in the page: a pale field, a line and the ground below
+ * it, and a disc on the line with the most important fact.
+ */
+.hm-summary {
+  --hm-disc: var(--hm-disc-size-small);
+  --hm-summary-padding: var(--hm-space-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  overflow: clip;
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-hue-ground, var(--hm-hue-rose-ground));
+  color: var(--hm-color-text);
+}
+
+/* The field reaches behind the disc. */
+.hm-summary::before {
+  content: "";
+  grid-area: 1 / 1 / 2 / 3;
+  background: var(--hm-hue-field, var(--hm-hue-rose-field));
+}
+
+.hm-summary__text {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: end;
+  gap: var(--hm-space-1);
+  min-width: 0;
+  min-height: calc(var(--hm-disc) / 2 + var(--hm-summary-padding));
+  padding: var(--hm-summary-padding);
+}
+
+/* What is left of a progress indicator, on a coloured ground. */
+.hm-summary .hm-progress {
+  --hm-color-track: color-mix(in oklab, var(--hm-color-surface) 55%, transparent);
+}
+
+.hm-summary :is(p, h2) {
+  margin: 0;
+}
+
+.hm-summary__label {
+  display: block;
+  margin-bottom: var(--hm-space-1);
+  font-family: var(--hm-font-family);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-medium);
+  letter-spacing: 0;
+  line-height: var(--hm-line-height);
+}
+
+.hm-summary__value {
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
+  font-size: var(--hm-font-size-summary);
+  font-weight: var(--hm-font-weight-medium);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* What explains the answer, or the next step. */
+.hm-summary__more {
+  display: grid;
+  grid-area: 2 / 1;
+  align-content: start;
+  justify-items: start;
+  gap: var(--hm-space-3);
+  min-width: 0;
+  min-height: calc(var(--hm-disc) / 2 + var(--hm-summary-padding));
+  padding: var(--hm-summary-padding);
+}
+
+.hm-summary__more > .hm-progress {
+  justify-self: stretch;
+}
+
+/* The line goes through the middle of the disc. */
+.hm-summary > .hm-disc {
+  grid-area: 1 / 2;
+  align-self: end;
+  margin: var(--hm-summary-padding) var(--hm-summary-padding) calc(var(--hm-disc) / -2) 0;
+}
+
+@media (width >= 700px) {
+  .hm-summary {
+    --hm-disc: var(--hm-disc-size);
+    --hm-summary-padding: var(--hm-space-6);
+  }
+
+  .hm-summary > .hm-disc {
+    margin-right: var(--hm-space-8);
+  }
+}
+
+.hm-disc {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  grid-template-rows: 1fr 1fr;
+  width: var(--hm-disc, var(--hm-disc-size));
+  height: var(--hm-disc, var(--hm-disc-size));
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(var(--hm-color-disc) 50%, var(--hm-hue-lower, var(--hm-hue-rose-lower)) 50%);
+  line-height: 1.15;
+  text-align: center;
+  print-color-adjust: exact;
+}
+
+.hm-disc__fact {
+  align-self: end;
+  padding-bottom: 0.08em;
+  color: var(--hm-color-on-disc);
+  font-family: var(--hm-font-family-heading);
+  font-size: calc(var(--hm-disc, var(--hm-disc-size)) * 0.3);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hm-disc__label {
+  padding: 0.5em 14% 0;
+  color: var(--hm-color-on-disc-lower);
+  font-size: max(0.8125rem, calc(var(--hm-disc, var(--hm-disc-size)) * 0.08));
+  font-weight: var(--hm-font-weight-medium);
+}
+
+/* With a donut that script draws around the total. The rest of the chart stands beside it. */
+.hm-disc--chart {
+  grid-template-rows: auto auto;
+  align-content: center;
+  background: var(--hm-color-surface);
+}
+
+.hm-disc--chart > * {
+  color: var(--hm-color-text);
+  --hm-hue-chart: initial;
+}
+
+.hm-disc--chart .hm-disc__fact {
+  font-size: max(0.9375rem, calc(var(--hm-disc, var(--hm-disc-size)) * 0.125));
+  font-weight: var(--hm-font-weight-medium);
+  letter-spacing: -0.02em;
+}
+
+.hm-disc--chart .hm-disc__label {
+  padding: 0.1em 20% 0;
+  font-weight: var(--hm-font-weight-regular);
+}
+
+.hm-disc--chart > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (forced-colors: active) {
+  .hm-summary,
+  .hm-disc {
+    border: 1px solid CanvasText;
+  }
+
+  .hm-disc {
+    background: Canvas;
+  }
+
+  .hm-disc--chart > svg {
+    forced-color-adjust: none;
+  }
+}
+
+/*
+ * Between pages of the same app the old page stays until the new one can be painted, and the
+ * navigation does not move. Browsers without it change page as usual.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .hm-shell > .hm-sidebar {
+    view-transition-name: hm-sidebar;
+  }
+
+  .hm-shell > .hm-tab-bar,
+  .hm-body > .hm-tab-bar {
+    view-transition-name: hm-tab-bar;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 120ms;
+  }
+
+  ::view-transition-old(hm-sidebar),
+  ::view-transition-old(hm-tab-bar) {
+    display: none;
+  }
+
+  ::view-transition-new(hm-sidebar),
+  ::view-transition-new(hm-tab-bar) {
+    animation: none;
+  }
+}

@@ -4,13 +4,28 @@
 <a class="hm-brand" href="{{ href }}"><img src="{{ logo or hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">{{ name }}</a>
 {%- endmacro %}
 
-{# Items are (key, label, icon, address). None draws a separator. #}
+{# Collapses the sidebar to a narrow strip. Place it beside the brand in hm-sidebar__header. #}
+{% macro sidebar_toggle(label="Sidebar") -%}
+<button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{ icon("sidebar") }}<span class="hm-visually-hidden">{{ label }}</span></button>
+{%- endmacro %}
+
+{# Items are (key, label, icon, address), or (key, label, icon, address, pages) for an app with several pages. Its pages
+   are (key, label, address), and the first is the app itself under the same key. None draws a separator. #}
 {% macro nav(items, current) %}
 <nav aria-label="Main">
   <ul class="hm-nav">
     {% for item in items %}
     {% if item %}
-    <li><a class="hm-nav__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% endif %}>{{ icon(item[2]) }}{{ item[1] }}</a></li>
+    {% set pages = (item[4]|default([]))[1:] %}
+    <li>{{ nav_link(item[0], icon(item[2]) ~ item[1], item[3], current) }}
+      {% if pages %}
+      <ul class="hm-nav__sub">
+        {% for page in pages %}
+        <li>{{ nav_link(page[0], page[1], page[2], current) }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
     {% else %}
     <li class="hm-nav__separator" aria-hidden="true"></li>
     {% endif %}
@@ -19,14 +34,27 @@
 </nav>
 {% endmacro %}
 
-{# A page that is not in the items marks the last one as current, which should be More.
-   A page without a section, such as an error page, marks none. #}
+{% macro nav_link(key, content, href, current) -%}
+<a class="hm-nav__link" href="{{ href }}" {% if key == current %}aria-current="page"{% endif %}>{{ content }}</a>
+{%- endmacro %}
+
+{# The pages of the open app, for small screens and a collapsed sidebar. It goes first in main. #}
+{% macro page_nav(items, current) %}
+{% for item in items if item and current in item[4]|default([])|map(attribute=0) %}
+<nav class="hm-segmented-control hm-segmented-control--pages" aria-label="{{ item[1] }}">
+  {% for key, label, href in item[4] %}
+  <a class="hm-segmented-control__item" href="{{ href }}" {% if key == current %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% endfor %}
+{% endmacro %}
+
+{# The app is marked on all its pages. A page that is not in the items marks none. #}
 {% macro tab_bar(items, current) %}
 <nav class="hm-tab-bar" aria-label="Main">
   <ul>
-    {% for key, label, icon_name, href in items %}
-    {% set inside = loop.last and current and current not in items|map(attribute=0) %}
-    <li><a class="hm-tab-bar__link" href="{{ href }}" {% if key == current %}aria-current="page"{% elif inside %}aria-current="true"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span></a></li>
+    {% for item in items %}
+    <li><a class="hm-tab-bar__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% elif current in item[4]|default([])|map(attribute=0) %}aria-current="true"{% endif %}>{{ icon(item[2]) }}<span>{{ item[1] }}</span></a></li>
     {% endfor %}
   </ul>
 </nav>

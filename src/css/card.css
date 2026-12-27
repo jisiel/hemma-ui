@@ -1,3 +1,4 @@
+/* Only for something that is opened, moved or chosen as a whole. Everything else is a heading and lines. */
 .hm-card {
   --hm-card-padding: var(--hm-space-6);
   min-width: 0;
@@ -5,7 +6,6 @@
   border: 1px solid var(--hm-color-border);
   border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
-  box-shadow: var(--hm-shadow-card);
 }
 
 .hm-card--flush {
@@ -13,30 +13,30 @@
   overflow: hidden;
 }
 
-/* One value with a label and an optional icon. */
+/* A value with its label. Several side by side get lines between them. */
 .hm-key-figure {
-  display: flex;
-  align-items: center;
-  gap: var(--hm-space-4);
-  padding: var(--hm-space-4) var(--hm-space-6);
-}
-
-.hm-key-figure__body {
   display: grid;
+  align-content: start;
+  gap: var(--hm-space-1);
   min-width: 0;
+  margin: 0;
+  font-weight: var(--hm-font-weight-regular);
 }
 
 .hm-key-figure__label {
-  font-weight: var(--hm-font-weight-regular);
+  color: var(--hm-color-text-muted);
   font-size: var(--hm-font-size-small);
 }
 
 .hm-key-figure__value {
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-stat);
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--hm-font-weight-semibold);
-  line-height: var(--hm-line-height-tight);
-  white-space: nowrap;
+  font-weight: var(--hm-font-weight-regular);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+  overflow-wrap: break-word;
 }
 
 .hm-key-figure__detail {
@@ -44,52 +44,50 @@
   font-size: var(--hm-font-size-small);
 }
 
-/* Narrow columns: less space around, and a long value may take two lines. */
-.hm-grid--compact > .hm-key-figure {
-  flex-wrap: wrap;
-  gap: var(--hm-space-2) var(--hm-space-3);
-  padding-inline: var(--hm-space-4);
+/* The outer lines fall outside and are cut off, so there are only lines between. */
+.hm-key-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
+  list-style: none;
 }
 
-.hm-key-figure--hero .hm-key-figure__value,
-.hm-grid--compact .hm-key-figure__value {
-  white-space: normal;
+.hm-key-figures > * {
+  margin: -1px 0 0 -1px;
+  padding: var(--hm-space-4);
+  border: solid var(--hm-color-border);
+  border-width: 1px 0 0 1px;
 }
 
-/* Goes below the icon when there is no room for a word beside it. */
-.hm-grid--compact .hm-key-figure__body {
-  flex: 1 1 4.75rem;
+@media (width >= 600px) {
+  .hm-key-figures {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+
+  .hm-key-figures > * {
+    padding: var(--hm-space-6);
+  }
 }
 
-.hm-grid--compact .hm-key-figure__label {
-  hyphens: auto;
-  overflow-wrap: anywhere;
-}
-
-/* The one figure a page is about. */
-.hm-key-figure--hero {
-  align-items: flex-start;
+.hm-empty-state {
+  display: grid;
+  justify-items: start;
+  gap: var(--hm-space-3);
   padding: var(--hm-space-6);
-  border-color: transparent;
-  background: var(--hm-tone-tint, var(--hm-color-positive-tint));
-  box-shadow: none;
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
 }
 
-.hm-key-figure--hero > .hm-icon {
-  color: var(--hm-tone, var(--hm-color-positive));
-}
-
-.hm-key-figure--hero .hm-key-figure__label {
-  font-size: var(--hm-font-size-body);
-}
-
-.hm-key-figure--hero .hm-key-figure__value {
-  color: var(--hm-tone, var(--hm-color-positive));
-  font-size: calc(var(--hm-font-size-figure) * 1.125);
-}
-
-.hm-key-figure--hero .hm-key-figure__detail {
-  color: var(--hm-color-text);
+.hm-empty-state p {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--hm-color-text-muted);
 }
 
 @media (width < 600px) {
@@ -100,43 +98,6 @@
   .hm-card--flush {
     --hm-card-padding: 0;
   }
-
-  .hm-key-figure {
-    gap: var(--hm-space-2);
-    padding: var(--hm-space-3);
-  }
-
-  .hm-key-figure__value {
-    font-size: 1.125rem;
-  }
-
-  .hm-key-figure > .hm-icon-tile {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .hm-key-figure--hero {
-    gap: var(--hm-space-4);
-    padding: var(--hm-space-4);
-  }
-
-  .hm-key-figure--hero .hm-key-figure__value {
-    font-size: var(--hm-font-size-figure);
-  }
-}
-
-.hm-empty-state {
-  display: grid;
-  justify-items: center;
-  gap: var(--hm-space-3);
-  padding: var(--hm-space-8) var(--hm-space-4);
-  text-align: center;
-}
-
-.hm-empty-state p {
-  max-width: 28rem;
-  margin: 0;
-  color: var(--hm-color-text-muted);
 }
 
 /* A photo that never grows wider than its place. */
@@ -144,7 +105,6 @@
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--hm-radius-control);
 }
 
 /* Fills its width in one shape, whatever the shape of the photo. */

@@ -6,13 +6,18 @@
   min-height: 100dvh;
 }
 
+/* The padding grows on very wide screens, so that the content keeps a readable width. */
 .hm-main {
+  --hm-main-padding: 1.125rem;
+  --hm-main-padding-block: var(--hm-main-padding);
   width: 100%;
-  max-width: var(--hm-content-width);
   min-width: 0;
-  margin-inline: auto;
-  padding: var(--hm-space-4);
-  padding-bottom: calc(var(--hm-tab-bar-height) + 2.5rem + env(safe-area-inset-bottom));
+  padding: var(--hm-main-padding-block) var(--hm-main-padding) var(--hm-space-8);
+}
+
+/* The header and the sections of a page. */
+.hm-main.hm-stack {
+  --hm-stack-gap: var(--hm-page-gap);
 }
 
 .hm-main:focus {
@@ -26,10 +31,11 @@
   min-width: 0;
   min-height: var(--hm-control-height-small);
   color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
   font-size: 1.25rem;
   line-height: var(--hm-line-height-tight);
   overflow-wrap: anywhere;
-  font-weight: 700;
+  font-weight: var(--hm-font-weight-medium);
   text-decoration: none;
 }
 
@@ -44,11 +50,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--hm-space-4);
-  padding: var(--hm-space-3) var(--hm-space-4) 0;
-}
-
-.hm-top-app-bar > .hm-button--icon {
-  border-radius: var(--hm-radius-pill);
+  padding: var(--hm-space-2) 1.125rem;
 }
 
 .hm-sidebar {
@@ -57,7 +59,7 @@
 
 .hm-nav {
   display: grid;
-  gap: var(--hm-space-1);
+  gap: 0.125rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -65,7 +67,7 @@
 
 .hm-nav__separator {
   height: 1px;
-  margin: var(--hm-space-3) 0;
+  margin: var(--hm-space-3);
   background: var(--hm-color-border);
 }
 
@@ -74,28 +76,49 @@
   align-items: center;
   gap: var(--hm-space-3);
   min-height: var(--hm-control-height);
-  padding: var(--hm-space-2) var(--hm-space-4);
+  padding: var(--hm-space-2) var(--hm-space-3);
   border-radius: var(--hm-radius-control);
   color: var(--hm-color-text);
   text-decoration: none;
+}
+
+/* The other pages of an app, as plain text below its own row. */
+.hm-nav__sub {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0.125rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-nav__sub .hm-nav__link {
+  padding-left: calc(var(--hm-space-3) * 2 + var(--hm-icon-size));
+}
+
+.hm-nav__link:has(+ .hm-nav__sub [aria-current]:not([aria-current="false"])) {
+  font-weight: var(--hm-font-weight-semibold);
 }
 
 .hm-nav__link:hover {
   background: var(--hm-color-surface-raised);
 }
 
-.hm-nav__link[aria-current]:not([aria-current="false"]) {
-  background: var(--hm-color-primary);
-  color: var(--hm-color-on-primary);
+/* The current page is a filled row. Its colour is the same in every tool, so the menu stays still. */
+:is(.hm-nav__link, .hm-tab-bar__link)[aria-current]:not([aria-current="false"]) {
+  background: var(--hm-color-selected);
+  color: var(--hm-color-on-selected);
   font-weight: var(--hm-font-weight-semibold);
+}
+
+:is(.hm-nav__link, .hm-tab-bar__link):focus-visible {
+  outline-offset: -2px;
 }
 
 .hm-tab-bar {
   position: fixed;
   inset: auto 0 0;
   z-index: 30;
-  padding: var(--hm-space-2);
-  padding-bottom: calc(var(--hm-space-2) + env(safe-area-inset-bottom));
+  padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--hm-color-border);
   background: var(--hm-color-surface);
 }
@@ -104,7 +127,6 @@
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: var(--hm-space-1);
   max-width: 36rem;
   margin: 0 auto;
   padding: 0;
@@ -116,12 +138,18 @@
   justify-items: center;
   align-content: center;
   gap: 0.125rem;
-  min-height: var(--hm-tab-bar-height);
+  min-height: calc(var(--hm-tab-bar-height) - 0.5rem - 1px);
   border-radius: var(--hm-radius-control);
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-tiny);
-  font-weight: var(--hm-font-weight-medium);
   text-decoration: none;
+}
+
+/* Five tabs fit on the smallest phones too. */
+@media (width < 360px) {
+  .hm-tab-bar__link {
+    letter-spacing: -0.03em;
+  }
 }
 
 .hm-tab-bar__link > span {
@@ -135,14 +163,12 @@
   background: var(--hm-color-surface-raised);
 }
 
-.hm-tab-bar__link[aria-current]:not([aria-current="false"]) {
-  background: var(--hm-color-selected-tint);
-  color: var(--hm-color-selected);
-  font-weight: var(--hm-font-weight-semibold);
-}
-
-/* Scrolling to a focused control stops above the fixed navigation. */
+/* Room for the fixed navigation, and scrolling to a focused control stops above it. */
 @media (width < 1024px) {
+  html:has(.hm-tab-bar) .hm-main {
+    padding-bottom: calc(var(--hm-tab-bar-height) + 2rem + env(safe-area-inset-bottom));
+  }
+
   html:has(.hm-tab-bar) {
     scroll-padding-bottom: calc(var(--hm-tab-bar-height) + 2.5rem + env(safe-area-inset-bottom));
   }
@@ -150,8 +176,7 @@
 
 @media (width >= 600px) {
   .hm-main {
-    padding: var(--hm-space-6);
-    padding-bottom: calc(var(--hm-tab-bar-height) + 3rem + env(safe-area-inset-bottom));
+    --hm-main-padding: var(--hm-space-6);
   }
 
   .hm-top-app-bar {
@@ -161,11 +186,13 @@
 
 @media (width >= 1024px) {
   .hm-shell {
-    grid-template-columns: var(--hm-sidebar-width) minmax(0, 1fr);
+    --hm-sidebar-now: var(--hm-sidebar-width);
+    grid-template-columns: var(--hm-sidebar-now) minmax(0, 1fr);
   }
 
   .hm-main {
-    padding: var(--hm-space-8);
+    --hm-main-padding: max(2.25rem, calc((100vw - var(--hm-sidebar-now, 0px) - var(--hm-content-width)) / 2));
+    --hm-main-padding-block: 2.25rem;
   }
 
   .hm-sidebar {
@@ -173,6 +200,7 @@
     top: 0;
     display: flex;
     flex-direction: column;
+    z-index: 31;
     gap: var(--hm-space-6);
     height: 100dvh;
     padding: var(--hm-space-6) var(--hm-space-3);
@@ -180,12 +208,106 @@
     background: var(--hm-color-sidebar);
   }
 
-  .hm-sidebar > .hm-brand {
-    padding-inline: var(--hm-space-3);
+  .hm-sidebar > .hm-brand,
+  .hm-sidebar__header > .hm-brand {
+    padding-left: var(--hm-space-3);
+  }
+
+  .hm-sidebar__header > .hm-brand {
+    padding-right: 0;
+  }
+
+  .hm-sidebar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hm-sidebar__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hm-radius-control);
+    background: none;
+    color: var(--hm-color-text-muted);
+    cursor: pointer;
+  }
+
+  .hm-sidebar__toggle:hover {
+    background: var(--hm-color-surface-raised);
+    color: var(--hm-color-text);
+  }
+
+  .hm-sidebar__toggle:focus-visible {
+    outline: var(--hm-focus-width) solid var(--hm-color-focus);
+    outline-offset: -2px;
+  }
+
+  /* The sidebar already shows these. */
+  .hm-segmented-control.hm-segmented-control--pages {
+    display: none;
+  }
+
+  /* Collapsed to a narrow strip, with each name below its icon. The other pages of an app are then at the top of the page. */
+  :root[data-hm-sidebar="collapsed"] .hm-shell:has(.hm-sidebar__toggle) {
+    --hm-sidebar-now: var(--hm-sidebar-width-collapsed);
+
+    & .hm-sidebar {
+      padding-inline: 0.375rem;
+      overflow-x: hidden;
+    }
+
+    & .hm-sidebar__header {
+      flex-direction: column;
+      gap: var(--hm-space-3);
+    }
+
+    & .hm-brand {
+      justify-content: start;
+      width: 2rem;
+      padding: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    & .hm-nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & .hm-nav__link {
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.125rem;
+      min-height: var(--hm-tab-bar-height);
+      padding: var(--hm-space-2) 0;
+      font-size: var(--hm-font-size-tiny);
+      line-height: var(--hm-line-height-tight);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    & :is(.hm-nav__sub, .hm-sidebar__footer) {
+      display: none;
+    }
+
+    /* The app is marked while one of its other pages is open. */
+    & .hm-nav__link:has(+ .hm-nav__sub [aria-current]:not([aria-current="false"])) {
+      background: var(--hm-color-selected);
+      color: var(--hm-color-on-selected);
+    }
+
+    & .hm-segmented-control--pages {
+      display: inline-flex;
+    }
   }
 
   .hm-sidebar__footer {
     margin-top: auto;
+    padding-inline: var(--hm-space-2);
   }
 
   .hm-top-app-bar,
@@ -200,14 +322,15 @@
     color-scheme: light;
   }
 
-  :is(.hm-checkbox, .hm-radio, .hm-progress, .hm-status-label, .hm-chart__swatch, .hm-step-list__item)::before,
-  :is(.hm-checkbox, .hm-radio, .hm-progress, .hm-status-label, .hm-chart__swatch) {
+  .hm-step-list__item::before,
+  :is(.hm-checkbox, .hm-radio, .hm-switch, .hm-status-mark, .hm-progress, .hm-dot, .hm-chart__swatch) {
     print-color-adjust: exact;
   }
 
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
+  .hm-segmented-control.hm-segmented-control--pages,
   .hm-no-print {
     display: none;
   }
@@ -218,9 +341,14 @@
 }
 
 @media (forced-colors: active) {
+  :root[data-hm-sidebar="collapsed"] .hm-nav__link:has(+ .hm-nav__sub [aria-current]:not([aria-current="false"])),
   .hm-nav__link[aria-current]:not([aria-current="false"]),
   .hm-tab-bar__link[aria-current]:not([aria-current="false"]) {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+
+  .hm-sidebar {
+    border-right: 1px solid CanvasText;
   }
 }

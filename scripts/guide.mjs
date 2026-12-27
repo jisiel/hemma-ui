@@ -4,10 +4,10 @@
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { GROUPS, expandIcons, names, parse } from "./catalogue.mjs";
+import { byPlace, expandIcons, names, parse } from "./catalogue.mjs";
 
 // These pages have text about Hemma UI itself, or lists that are generated.
-const SKIP = ["index.html", "icons.html", "names.html", "theming.html"];
+const SKIP = ["index.html", "getting-started.html", "icons.html", "names.html", "theming.html"];
 const EXAMPLE = /<!-- example: (.+?)(?: \| \w+)? -->\n([\s\S]*?)\n<!-- \/example -->/g;
 
 const toMarkdown = (html) =>
@@ -37,7 +37,7 @@ export async function writeGuides(root, version) {
   const read = async (path) => (await readFile(join(root, path), "utf8")).replaceAll("\r\n", "\n");
   const files = (await readdir(folder)).filter((file) => !SKIP.includes(file));
   const pages = await Promise.all(files.map(async (file) => parse(file, await read(`catalogue/components/${file}`))));
-  pages.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.order - b.order || (a.title < b.title ? -1 : 1));
+  pages.sort(byPlace);
 
   const icons = (await readdir(join(root, "src/icons"))).map((file) => file.replace(".svg", "")).sort();
   const components = [

@@ -15,11 +15,17 @@
 {%- endmacro %}
 
 {% macro status_label(label, tone="neutral", icon_name=None) -%}
-<span class="hm-status-label hm-tone-{{ tone }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
+<span class="hm-status-label {{ 'hm-tone-' ~ tone if tone }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
 {%- endmacro %}
 
-{% macro tile(icon_name, tone="neutral", class="") -%}
-<span class="hm-icon-tile hm-tone-{{ tone }} {{ class }}">{{ icon(icon_name) }}</span>
+{# state is "done", "started", "late" or nothing. The word stands beside the mark. #}
+{% macro status_mark(state="") -%}
+<span class="hm-status-mark {{ 'hm-status-mark--' ~ state if state }}">{% if state %}{{ icon({"done": "check", "started": "circle-half", "late": "exclamation"}[state]) }}{% endif %}</span>
+{%- endmacro %}
+
+{# The hue says which area something belongs to. The name of the area stands beside the dot. #}
+{% macro dot(hue, hollow=False) -%}
+<span class="hm-dot {{ 'hm-dot--hollow' if hollow }} hm-hue-{{ hue }}"></span>
 {%- endmacro %}
 
 {% macro banner(title, text="", tone="info", icon_name="info", prominent=False, dismissible=False, attrs={}) -%}

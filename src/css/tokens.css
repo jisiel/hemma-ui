@@ -8,82 +8,106 @@
   color-scheme: light dark;
 
   /* Surfaces */
-  --hm-color-bg: light-dark(#f7f4ec, #171b1a);
-  --hm-color-surface: light-dark(#fffdfa, #222927);
-  --hm-color-surface-raised: light-dark(#efe9dd, #2c3532);
-  --hm-color-surface-hover: light-dark(#f6f0e4, #29322f);
-  --hm-color-sidebar: light-dark(#f4ede3, #1b211f);
-  --hm-color-border: light-dark(#ddd6c9, #3a4441);
-  --hm-color-control-border: light-dark(#8c8577, #7f8a84);
+  --hm-color-bg: light-dark(#f8f2eb, #1f1b1a);
+  --hm-color-surface: light-dark(#fffdfa, #2b2624);
+  --hm-color-surface-raised: light-dark(#f1e6dc, #3b3330);
+  --hm-color-surface-hover: light-dark(#faf4ed, #342d2b);
+  --hm-color-sidebar: light-dark(#f2e8de, #262120);
+  --hm-color-border: light-dark(#e2d5c9, #463c38);
+  --hm-color-control-border: light-dark(#8a796d, #9a8b82);
 
   /* Text */
-  --hm-color-text: light-dark(#252d28, #f4f1e7);
-  --hm-color-text-muted: light-dark(#545e57, #b9c1b8);
-  --hm-color-text-disabled: light-dark(#7d7a70, #8b938d);
-  --hm-color-heading: light-dark(#17382b, #f4f1e7);
-  --hm-color-link: light-dark(#1f4f80, #a7c9ef);
+  --hm-color-text: light-dark(#2f2723, #f4eae1);
+  --hm-color-text-muted: light-dark(#62554e, #c9bbb1);
+  --hm-color-text-disabled: light-dark(#7c6d64, #9d8f86);
+  --hm-color-heading: var(--hm-color-text);
+  --hm-color-link: light-dark(#1d4b7c, #a7c9ef);
 
   /* Actions */
-  --hm-color-primary: light-dark(#edbb56, #ddaf57);
-  --hm-color-primary-hover: light-dark(#e2ab3f, #e8bf70);
-  --hm-color-primary-active: light-dark(#8b5d0c, #a87a28);
-  --hm-color-on-primary: light-dark(#252d28, #1d211f);
-  --hm-color-on-primary-active: light-dark(#ffffff, #171b1a);
-  --hm-color-brand: light-dark(#174a33, #2a6547);
-  --hm-color-on-brand: #ffffff;
-  --hm-color-danger: light-dark(#a3413d, #a3413d);
-  --hm-color-danger-hover: light-dark(#8d3431, #b54c47);
-  --hm-color-on-danger: #ffffff;
-  --hm-color-disabled: light-dark(#e9e1d3, #2f3735);
+  --hm-color-primary: light-dark(#e3ad4a, #dcaa50);
+  --hm-color-primary-hover: light-dark(#d79c33, #ebbd68);
+  --hm-color-primary-active: #c98f2c;
+  --hm-color-on-primary: #2a2320;
+  --hm-color-on-primary-active: #2a2320;
+  --hm-color-brand: light-dark(#2f2723, #f4eae1);
+  --hm-color-on-brand: light-dark(#f4eae1, #262120);
+  --hm-color-danger: light-dark(#a8242b, #ff9d96);
+  --hm-color-danger-hover: light-dark(#8c1a21, #ffb8b2);
+  --hm-color-on-danger: light-dark(#ffffff, #2a1210);
+  --hm-color-disabled: light-dark(#eaddd2, #3a3230);
   --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
 
-  /* Controls and what is chosen. They follow the tones until an app sets them */
-  --hm-color-control: var(--hm-color-positive);
-  --hm-color-control-tint: var(--hm-color-positive-tint);
-  --hm-color-selected: var(--hm-color-accent);
-  --hm-color-selected-tint: var(--hm-color-accent-tint);
+  /* Ticked controls follow the brand colour until an app sets them. Selected is the current page in the navigation, the same in every tool */
+  --hm-color-control: var(--hm-color-brand);
+  --hm-color-control-tint: var(--hm-color-surface-raised);
+  --hm-color-selected: light-dark(#f0d59d, #5b4522);
+  --hm-color-on-selected: var(--hm-color-text);
 
-  /* Meaning: a foreground, a tint for the background and a solid for bars */
-  --hm-color-positive: light-dark(#276548, #8fcbab);
-  --hm-color-positive-tint: light-dark(#dde8d3, #23402f);
-  --hm-color-positive-solid: light-dark(#3f8a4c, #7cc58d);
-  --hm-color-negative: light-dark(#a3413d, #f4aba1);
-  --hm-color-negative-tint: light-dark(#f9ddd6, #4a2b29);
-  --hm-color-negative-solid: light-dark(#a3413d, #ee8b7f);
-  --hm-color-info: light-dark(#345e88, #a7c9ef);
-  --hm-color-info-tint: light-dark(#dce6f0, #26394d);
-  --hm-color-info-solid: light-dark(#3a78b0, #86b7e8);
+  /* The disc in a summary. Its lower half has the hue of the tool */
+  --hm-color-disc: light-dark(#fffdfb, #e8dcd1);
+  --hm-color-on-disc: #2a2320;
+  --hm-color-on-disc-lower: #fff6ee;
+
+  /* Meaning */
+  --hm-color-positive: light-dark(#1f5c5a, #6fb5ae);
+  --hm-color-negative: light-dark(#a8242b, #ff9d96);
+  --hm-color-info: light-dark(#3f6da8, #82aade);
   --hm-color-accent: light-dark(#7d530a, #ecc87f);
-  --hm-color-accent-tint: light-dark(#fbe7bd, #453717);
-  --hm-color-accent-solid: light-dark(#d49a2a, #ddaf57);
-  --hm-color-violet: light-dark(#6a3f86, #d6b8ec);
-  --hm-color-violet-tint: light-dark(#ecdcf3, #3d2e4b);
-  --hm-color-violet-solid: light-dark(#8d5fab, #bd97da);
-  --hm-color-neutral: light-dark(#545e57, #b9c1b8);
-  --hm-color-neutral-tint: light-dark(#e9e4d9, #333c39);
-  --hm-color-neutral-solid: light-dark(#8f8b80, #939c95);
-  --hm-color-track: light-dark(#ddd8ce, #434d49);
-  --hm-color-backdrop: rgb(20 28 24 / 55%);
+  --hm-color-violet: light-dark(#6a5592, #b5a3d6);
+  --hm-color-neutral: var(--hm-color-text-muted);
+  --hm-color-track: light-dark(#dccdc1, #4d433e);
+  --hm-color-backdrop: rgb(22 19 18 / 70%);
 
-  /* Chart fills. Neighbours can be told apart with common colour vision deficiencies */
-  --hm-chart-positive: light-dark(#126a43, #2a7f52);
-  --hm-chart-negative: light-dark(#d9705c, #e27c6c);
-  --hm-chart-info: light-dark(#2f6fa8, #4a8ccc);
-  --hm-chart-accent: light-dark(#c08415, #c48f30);
-  --hm-chart-violet: light-dark(#8d5fab, #a573c9);
-  --hm-chart-neutral: light-dark(#8f8b80, #939c95);
+  /*
+   * Which tool something belongs to. The hue itself is for dots, marks and bars. A summary has the
+   * field above its line and the ground below it, and lower is the lower half of the disc. Progress
+   * goes from start, over the hue, to end. A hue never means good or bad.
+   */
+  --hm-hue-rose: var(--hm-color-text);
+  --hm-hue-rose-field: light-dark(#f1dcdc, #46373b);
+  --hm-hue-rose-ground: light-dark(#dfc3b6, #33292a);
+  --hm-hue-rose-lower: #a04a24;
+  --hm-hue-clay: light-dark(#a04a24, #e08a5a);
+  --hm-hue-clay-field: light-dark(#f4dac9, #5a3324);
+  --hm-hue-clay-ground: light-dark(#e5b99c, #41261b);
+  --hm-hue-clay-lower: #a04a24;
+  --hm-hue-violet: light-dark(#6a5592, #b5a3d6);
+  --hm-hue-violet-field: light-dark(#e4ddef, #43385a);
+  --hm-hue-violet-ground: light-dark(#cbbfde, #302843);
+  --hm-hue-violet-lower: #6a5592;
+  --hm-hue-blue: light-dark(#3f6da8, #82aade);
+  --hm-hue-blue-field: light-dark(#d7e3f0, #2b415a);
+  --hm-hue-blue-ground: light-dark(#b5cae2, #1f3045);
+  --hm-hue-blue-lower: #3a659c;
+  --hm-hue-teal: light-dark(#1f5c5a, #6fb5ae);
+  --hm-hue-teal-field: light-dark(#d2e5e1, #224b49);
+  --hm-hue-teal-ground: light-dark(#a9cbc5, #193836);
+  --hm-hue-teal-lower: #1f5c5a;
+  --hm-hue-green: light-dark(#4a6d3c, #98bd80);
+  --hm-hue-green-field: light-dark(#dde8d3, #36492e);
+  --hm-hue-green-ground: light-dark(#bdd2ad, #283622);
+  --hm-hue-green-lower: #4a6d3c;
+
+  /* Charts with several categories, in this order, which can be told apart with common colour vision deficiencies */
+  --hm-chart-blue: light-dark(#3a6fc0, #4f86d6);
+  --hm-chart-clay: light-dark(#c4642a, #d1702f);
+  --hm-chart-violet: light-dark(#7f55b5, #9a73cf);
+  --hm-chart-green: light-dark(#2f8a4c, #3f9a5a);
+  --hm-chart-teal: light-dark(#1f8087, #3f9fa3);
+  --hm-chart-neutral: light-dark(#8a7a70, #a19288);
 
   /* Typography */
   --hm-font-family: "Hemma Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --hm-font-size-page-title: 1.875rem;
-  --hm-font-size-section-title: 1.5rem;
-  --hm-font-size-card-title: 1.125rem;
+  --hm-font-family-heading: "Hemma Familjen", "Hemma Inter", system-ui, sans-serif;
+  --hm-font-size-page-title: clamp(1.75rem, 1.6rem + 0.6vw, 2.125rem);
+  --hm-font-size-summary: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --hm-font-size-section-title: 1.375rem;
+  --hm-font-size-card-title: 1.2rem;
   --hm-font-size-body: 1rem;
   --hm-font-size-small: 0.875rem;
   --hm-font-size-caption: 0.8125rem;
-  --hm-font-size-tiny: 0.75rem;
-  --hm-font-size-stat: 1.375rem;
-  --hm-font-size-figure: 2rem;
+  --hm-font-size-tiny: 0.8125rem;
+  --hm-font-size-stat: clamp(1.7rem, 1.4rem + 1vw, 2.4rem);
   --hm-line-height: 1.5;
   --hm-line-height-tight: 1.25;
   --hm-font-weight-regular: 400;
@@ -99,28 +123,32 @@
   --hm-space-8: 2rem;
   --hm-space-12: 3rem;
   --hm-space-16: 4rem;
+  --hm-page-gap: clamp(1.25rem, 3vw, 2rem);
 
-  /* Shape */
+  /* Shape. What lies in a card has a smaller radius than the card */
+  --hm-radius-small: 0.375rem;
   --hm-radius-control: 0.75rem;
-  --hm-radius-card: 1.125rem;
-  --hm-radius-tag: 0.5rem;
-  --hm-radius-pill: 999px;
-  --hm-shadow-card: 0 1px 2px light-dark(rgb(74 60 34 / 8%), rgb(0 0 0 / 25%));
-  --hm-shadow-popup: 0 8px 24px light-dark(rgb(74 60 34 / 20%), rgb(0 0 0 / 50%));
+  --hm-radius-card: 1rem;
+  --hm-radius-round: 999px;
+
+  /* Only for what lies above the page, such as an open menu */
+  --hm-shadow-overlay: 0 0.5rem 1.75rem rgb(60 40 25 / 18%), 0 0.125rem 0.375rem rgb(60 40 25 / 10%);
 
   /* Sizes */
   --hm-control-height: 3rem;
-  --hm-control-height-small: 2.75rem;
-  --hm-chip-height: 2.5rem;
-  --hm-checkbox-size: 1.25rem;
+  --hm-control-height-small: 3rem;
+  --hm-chip-height: 2.75rem;
+  --hm-checkbox-size: 1.5rem;
   --hm-control-padding: 1rem;
   --hm-row-height: 3.5rem;
   --hm-icon-size: 1.25rem;
-  --hm-tile-size: 2.5rem;
   --hm-progress-height: 0.625rem;
-  --hm-tab-bar-height: 3.5rem;
-  --hm-sidebar-width: 14rem;
-  --hm-content-width: 90rem;
+  --hm-tab-bar-height: 4rem;
+  --hm-disc-size: 11.5rem;
+  --hm-disc-size-small: 7rem;
+  --hm-sidebar-width: 14.5rem;
+  --hm-sidebar-width-collapsed: 5.75rem;
+  --hm-content-width: 72rem;
   --hm-focus-width: 3px;
   --hm-focus-offset: 3px;
   --hm-duration: 120ms;
@@ -132,6 +160,13 @@
 
 :where(:root[data-theme="dark"]) {
   color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :where(:root) {
+    --hm-color-border: light-dark(#e2d5c9, #463c38);
+    --hm-color-text-muted: var(--hm-color-text);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

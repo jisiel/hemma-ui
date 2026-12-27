@@ -3,6 +3,7 @@ import "./dialog.js";
 import "./tab-bar.js";
 import "./filter-bar.js";
 import "./form.js";
+import "./validate.js";
 import "./banner.js";
 import "./file.js";
 import "./filter-list.js";

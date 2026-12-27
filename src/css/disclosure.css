@@ -1,0 +1,28 @@
+/* More about the thing beside it, shown in place. Never one inside another. */
+.hm-disclosure > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hm-space-2);
+  min-height: var(--hm-control-height-small);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.hm-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hm-disclosure > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hm-disclosure > summary > .hm-icon {
+  transition: rotate var(--hm-duration);
+}
+
+.hm-disclosure[open] > summary > .hm-icon {
+  rotate: 180deg;
+}

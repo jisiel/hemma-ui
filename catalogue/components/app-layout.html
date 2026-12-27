@@ -1,22 +1,24 @@
 <!--
 title: App layout
-group: Page structure
+group: Layout and navigation
 summary: The frame of every page: sidebar, top app bar, content and tab bar.
 also: page layout
 parts: top app bar, app bar, grid, stack
 apple: Split view
 google: Scaffold
 naming: Neither name is common on the web.
-order: 70
 -->
-<!-- example: Overview page | frame -->
+<!-- example: Start page | frame -->
 <a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
   <aside class="hm-sidebar">
-    <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+    <div class="hm-sidebar__header">
+      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{icon sidebar}}<span class="hm-visually-hidden">Sidebar</span></button>
+    </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Overview</a></li>
+        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Home</a></li>
         <li><a class="hm-nav__link" href="#">{{icon tasks}} Tasks</a></li>
         <li><a class="hm-nav__link" href="#">{{icon cart}} Shopping</a></li>
         <li><a class="hm-nav__link" href="#">{{icon calendar}} Calendar</a></li>
@@ -31,31 +33,25 @@ order: 70
       <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <a class="hm-button hm-button--secondary hm-button--icon" href="#">{{icon user}}<span class="hm-visually-hidden">Account</span></a>
     </header>
-    <main class="hm-main hm-stack hm-stack--large" id="main" tabindex="-1">
-      <header class="hm-page-header">
-        <div class="hm-page-header__text">
-          <h1 class="hm-title">Overview</h1>
-          <p>The household this week</p>
-        </div>
-        <div class="hm-page-header__actions">
-          <a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a>
-        </div>
-      </header>
-      <section class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive" aria-labelledby="done">
-        {{icon tasks hm-icon--large}}
-        <div class="hm-key-figure__body">
-          <h2 class="hm-text hm-key-figure__label" id="done">Done this week</h2>
-          <span class="hm-key-figure__value">12 of 18 tasks</span>
-          <span class="hm-key-figure__detail">4 left to do, 2 overdue</span>
-        </div>
+    <main class="hm-main hm-stack" id="main" tabindex="-1">
+      <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Good morning</h1></div></header>
+      <section class="hm-summary" aria-label="Summary">
+        <div class="hm-summary__text"><h2 class="hm-summary__value"><span class="hm-summary__label">Monday, week 52</span> 2 tasks are overdue</h2></div>
+        <p class="hm-disc"><span class="hm-disc__fact">21</span> <span class="hm-disc__label">December</span></p>
+        <div class="hm-summary__more"><a class="hm-button hm-button--primary" href="#">Show the tasks</a></div>
       </section>
+      <ul class="hm-tool-list" aria-label="Tools">
+        <li><a href="#"><span class="hm-tool-mark hm-hue-blue">{{icon tasks}}</span> <span class="hm-tool-list__name">Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
+        <li><a href="#"><span class="hm-tool-mark hm-hue-teal">{{icon cart}}</span> <span class="hm-tool-list__name">Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
+        <li><a href="#"><span class="hm-tool-mark hm-hue-violet">{{icon calendar}}</span> <span class="hm-tool-list__name">Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
+      </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
-          <h2 class="hm-card-title" id="energy">Energy used this month</h2>
+          <h2 class="hm-section-title" id="energy">Energy used this month</h2>
           <a class="hm-link hm-link--action" href="#">View energy {{icon chevron-right hm-icon--small}}</a>
         </div>
         <ul class="hm-progress-list">
-          <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="heating">71 %</progress></div><span class="hm-status-label hm-tone-positive">260 kWh left</span></li>
+          <li class="hm-progress-row hm-hue-green"><span class="hm-progress-row__label">Heating</span>{{progress 640 900}}<span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span></li>
         </ul>
       </section>
     </main>
@@ -63,26 +59,31 @@ order: 70
 </div>
 <nav class="hm-tab-bar" aria-label="Main, small screens">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Home</span></a></li>
     <li><a class="hm-tab-bar__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
     <li><a class="hm-tab-bar__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#">{{icon more}}<span>More</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon calendar}}<span>Calendar</span></a></li>
   </ul>
 </nav>
 <!-- /example -->
 <p>Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.</p>
+<p>Every page starts with a <a class="hm-link" href="/page-header.html">page header</a>. Put the hue of the tool on the <code>body</code>, as in <code>class="hm-body hm-hue-clay"</code>. The summary, checkboxes, switches and charts then get it. The frame has the same colours in every tool, so that only the content changes.</p>
+<h2>Several apps</h2>
+<p>A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in both menus on every page. The other pages of an app are below it in the <a class="hm-link" href="/sidebar.html">sidebar</a>, and at the top of the page when there is no sidebar or it is collapsed.</p>
+<h2>From page to page</h2>
+<p>Where the browser can, the old page stays until the new one is ready and the navigation stands still. Two things in the head help: preload the two fonts, and write <code>blocking="render"</code> on the script. The guide has the whole head.</p>
 <h2>Layout classes</h2>
 <ul>
 <li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>
 <li><code>hm-inline</code> places them in a row that wraps. <code>--between</code> pushes them to the two ends.</li>
-<li><code>hm-form</code> keeps a form at a readable width, and <code>hm-form__row</code> in it places fields side by side when there is room. <code>hm-form__row--items</code> keeps short and long fields, a checkbox and a button on one line, with <code>hm-field--short</code> on the narrow fields.</li>
-<li><code>hm-grid</code> makes equal columns as long as they fit. A column is at least 16rem. <code>--compact</code> keeps pairs side by side on phones, and <code>--board</code> gives each child a column of its own on wide screens.</li>
+<li><code>hm-form</code> puts space between fields and is as wide as the page. <code>hm-form__row</code> in it places fields side by side when there is room. <code>hm-form__row--items</code> keeps short and long fields, a checkbox and a button on one line, with <code>hm-field--short</code> on the narrow fields.</li>
+<li><code>hm-grid</code> makes equal columns as long as they fit. A column is at least 16rem. <code>--compact</code> keeps pairs side by side on phones, and <code>--board</code> gives each child a column of its own on wide screens, with lines between.</li>
 <li><code>hm-no-print</code> hides an element on paper. The navigation is hidden already, and paper is always light. A button with <code>data-hm-print</code> prints the page.</li>
 <li><code>hm-only-wide</code> and <code>hm-only-narrow</code> show an element from 600 px or below it.</li>
 </ul>
 <!-- example: Board | wide -->
 <main class="hm-main hm-stack">
-  <h1 class="hm-title">Tasks</h1>
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
   <div class="hm-grid hm-grid--board">
     <section class="hm-stack hm-stack--small" aria-labelledby="board-waiting">
       <h2 class="hm-card-title" id="board-waiting">To do</h2>

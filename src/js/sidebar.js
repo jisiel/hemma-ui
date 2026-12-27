@@ -1,4 +1,5 @@
-import { findAll, once } from "./dom.js";
+import { delegate, findAll, once } from "./dom.js";
+import { SIDEBAR_KEY, readCollapsed, applyCollapsed } from "./sidebar-store.js";
 
 const KEY = "hemma-sidebar";
 
@@ -44,10 +45,14 @@ function restore(start, current) {
 
 /* Without this a long sidebar starts from the top on every new page. */
 export function initSidebar(root) {
+  applyCollapsed(readCollapsed());
+  syncToggles(root);
   for (const sidebar of findAll(root, ".hm-sidebar")) {
     if (!once(sidebar, "sidebar")) continue;
     const nav = sidebar.querySelector("nav") ?? sidebar;
-    const current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+    let current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+    // Collapsed, a page under an app is hidden, and the app is marked instead.
+    if (current && !current.getClientRects().length) current = current.closest(".hm-nav__sub")?.previousElementSibling ?? current;
     const start = current ?? nav;
     const scroller = restore(start, current);
     // Safari can run this before every stylesheet applies, when another part or nothing scrolls.
@@ -57,3 +62,25 @@ export function initSidebar(root) {
     addEventListener("pagehide", () => savePosition(scrollerOf(start)?.scrollTop ?? 0));
   }
 }
+
+function syncToggles(root, collapsed = readCollapsed()) {
+  for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) toggle.setAttribute("aria-expanded", String(!collapsed));
+}
+
+delegate("click", "[data-hm-sidebar-toggle]", () => {
+  const collapsed = document.documentElement.dataset.hmSidebar !== "collapsed";
+  try {
+    if (collapsed) localStorage.setItem(SIDEBAR_KEY, "collapsed");
+    else localStorage.removeItem(SIDEBAR_KEY);
+  } catch {
+    // Storage can be turned off. The choice then lasts until the next page.
+  }
+  applyCollapsed(collapsed);
+  syncToggles(document, collapsed);
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key !== SIDEBAR_KEY) return;
+  applyCollapsed(readCollapsed());
+  syncToggles(document);
+});

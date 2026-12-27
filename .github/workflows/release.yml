@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Publish dist/ and the notes from the changelog
+      - name: Publish the files for an app and the notes from the changelog
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -20,5 +20,6 @@ jobs:
           version="${TAG#v}"
           test "$(jq -r .version dist/manifest.json)" = "$version"
           node scripts/notes.mjs "$version" > notes.md
-          git archive --format=zip --prefix=hemma-ui/ --output="hemma-ui-$version.zip" HEAD:dist
+          node scripts/package.mjs
+          (cd release && zip -qr "../hemma-ui-$version.zip" .)
           gh release create "$TAG" "hemma-ui-$version.zip" --verify-tag --title "Hemma UI $version" --notes-file notes.md

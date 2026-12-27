@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% from "hemma/core.html" import icon, button %}
+{% from "hemma/core.html" import button %}
 {% block title %}{{ error.name }}{% endblock %}
 {% block content %}
-<div class="hm-card hm-empty-state">
-  {{ icon("warning", "hm-icon--large") }}
+<div class="hm-empty-state">
   <h1 class="hm-title">{{ error.name }}</h1>
   <p>{{ error.description }}</p>
   {{ button("Go to the start page", variant="secondary", href=home) }}

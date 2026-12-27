@@ -8,12 +8,12 @@
   gap: var(--hm-space-2);
   min-height: var(--hm-control-height);
   margin: 0;
-  padding: var(--hm-space-2) var(--hm-control-padding);
+  padding: var(--hm-space-2) 1.25rem;
   border: 1px solid var(--hm-button-border);
   border-radius: var(--hm-radius-control);
   background: var(--hm-button-bg);
   color: var(--hm-button-text);
-  font: var(--hm-font-weight-semibold) var(--hm-font-size-small) / 1.43 var(--hm-font-family);
+  font: var(--hm-font-weight-semibold) var(--hm-font-size-body) / 1.2 var(--hm-font-family);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -45,61 +45,63 @@
 }
 
 .hm-button--secondary:active {
-  --hm-button-bg: var(--hm-color-track);
+  --hm-button-bg: var(--hm-color-border);
 }
 
 .hm-button--tertiary {
-  --hm-button-text: var(--hm-color-control);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  padding-inline: var(--hm-space-3);
+  --hm-button-text: var(--hm-color-link);
 }
 
 .hm-button--tertiary:hover {
-  --hm-button-bg: var(--hm-color-selected-tint);
-  --hm-button-text: var(--hm-color-text);
+  --hm-button-bg: var(--hm-color-surface-raised);
 }
 
 .hm-button--tertiary:active {
-  --hm-button-bg: var(--hm-color-negative-tint);
-  --hm-button-text: var(--hm-color-text);
+  --hm-button-text: var(--hm-color-text-muted);
 }
 
 /* Starts a deletion. The solid variant confirms it. */
 .hm-button--danger {
-  --hm-button-bg: var(--hm-color-negative-tint);
+  --hm-button-border: var(--hm-color-negative);
   --hm-button-text: var(--hm-color-negative);
 }
 
-.hm-button--danger:hover {
-  --hm-button-border: var(--hm-color-negative);
-}
-
-.hm-button--danger:active,
+.hm-button--danger:hover,
 .hm-button--danger-solid {
+  --hm-button-border: var(--hm-color-danger);
   --hm-button-bg: var(--hm-color-danger);
   --hm-button-text: var(--hm-color-on-danger);
 }
 
-.hm-button--danger-solid:hover {
+.hm-button--danger:active,
+.hm-button--danger-solid:is(:hover, :active) {
+  --hm-button-border: var(--hm-color-danger-hover);
   --hm-button-bg: var(--hm-color-danger-hover);
+  --hm-button-text: var(--hm-color-on-danger);
+}
+
+.hm-button--danger-solid:active {
+  --hm-button-bg: color-mix(in oklab, var(--hm-color-danger-hover) 88%, var(--hm-color-text));
 }
 
 .hm-button--icon {
+  flex: none;
   width: var(--hm-control-height);
   padding: 0;
 }
 
 .hm-button:disabled,
 .hm-button[aria-disabled="true"] {
-  --hm-button-bg: var(--hm-color-disabled);
-  --hm-button-text: var(--hm-color-text-disabled);
-  --hm-button-border: transparent;
+  --hm-button-bg: transparent;
+  --hm-button-text: var(--hm-color-text-muted);
+  --hm-button-border: var(--hm-color-border);
   cursor: not-allowed;
 }
 
 .hm-button--tertiary:disabled,
 .hm-button--tertiary[aria-disabled="true"] {
-  --hm-button-bg: transparent;
+  --hm-button-border: transparent;
 }
 
 .hm-button[aria-busy="true"] {
@@ -121,25 +123,6 @@
   animation: hm-spin 0.9s linear infinite;
 }
 
-/* The main action floating above the tab bar on small screens. */
-.hm-button--floating {
-  position: fixed;
-  right: var(--hm-space-4);
-  bottom: calc(var(--hm-tab-bar-height) + 2rem + env(safe-area-inset-bottom));
-  z-index: 20;
-  width: calc(var(--hm-control-height) + 0.5rem);
-  height: calc(var(--hm-control-height) + 0.5rem);
-  padding: 0;
-  border-radius: var(--hm-radius-pill);
-  box-shadow: var(--hm-shadow-popup);
-}
-
-@media (width >= 1024px) {
-  .hm-button--floating {
-    display: none;
-  }
-}
-
 @keyframes hm-spin {
   to {
     transform: rotate(1turn);
@@ -155,5 +138,9 @@
 @media (forced-colors: active) {
   .hm-button {
     border-color: ButtonBorder;
+  }
+
+  .hm-button--secondary:is(:hover, :active) {
+    --hm-button-text: Highlight;
   }
 }

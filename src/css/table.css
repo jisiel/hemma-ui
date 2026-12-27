@@ -1,9 +1,15 @@
+/* The rows lie on a surface of their own. */
 .hm-table-wrap {
   position: relative;
-  overflow-x: auto;
   border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-control);
+  border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
+  overflow-x: auto;
+}
+
+:is(.hm-card, .hm-chart, .hm-dialog) .hm-table-wrap {
+  border-width: 0;
+  border-radius: 0;
 }
 
 /* Without script a menu is placed inside the table and would be cut off. */
@@ -19,9 +25,11 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table caption {
-  padding: var(--hm-space-4);
+  padding: var(--hm-space-4) var(--hm-space-4) var(--hm-space-2);
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-card-title);
-  font-weight: var(--hm-font-weight-semibold);
+  font-weight: var(--hm-font-weight-medium);
   text-align: left;
 }
 
@@ -34,15 +42,11 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   .hm-table :is(th, td) {
     padding-inline: var(--hm-space-2);
   }
-
-  .hm-table :is(th, td):first-child {
-    padding-left: var(--hm-space-4);
-  }
 }
 
 .hm-table thead :is(th, td) {
   height: var(--hm-control-height);
-  background: var(--hm-color-surface-raised);
+  border-bottom: 1px solid var(--hm-color-border);
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
   white-space: nowrap;
@@ -53,7 +57,11 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table tbody :is(th, td) {
-  border-top: 1px solid var(--hm-color-border);
+  border-bottom: 1px solid var(--hm-color-border);
+}
+
+.hm-table tbody:last-child > tr:last-child > * {
+  border-bottom: 0;
 }
 
 .hm-table tbody tr:hover {
@@ -61,7 +69,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table tbody tr:has(.hm-table__select :checked) {
-  background: color-mix(in srgb, var(--hm-color-control-tint) 45%, var(--hm-color-surface));
+  background: var(--hm-color-control-tint);
 }
 
 .hm-table .hm-table__number {
@@ -96,6 +104,14 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   gap: var(--hm-space-3);
 }
 
+:is(.hm-chart, .hm-dialog, .hm-card) .hm-table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+:is(.hm-chart, .hm-dialog, .hm-card) .hm-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
 /* A sortable heading is a link or a button that fills the cell. */
 .hm-table__sort {
   display: inline-flex;
@@ -105,7 +121,6 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0.25rem;
   background: none;
   color: inherit;
   font: inherit;
@@ -152,10 +167,10 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   bottom: var(--hm-space-2);
   z-index: 5;
   padding: var(--hm-space-2) var(--hm-space-3);
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-card);
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
+  box-shadow: var(--hm-shadow-overlay);
   background: var(--hm-color-surface);
-  box-shadow: var(--hm-shadow-popup);
 }
 
 .hm-js:has([data-hm-selection-actions]:not([hidden])) {
@@ -196,9 +211,9 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 
 .hm-pagination__buttons {
   display: inline-flex;
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-pill);
   background: var(--hm-color-surface);
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
 }
 
 .hm-pagination__buttons > * {
@@ -206,7 +221,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   place-items: center;
   width: var(--hm-control-height);
   height: calc(var(--hm-control-height) - 2px);
-  border-radius: var(--hm-radius-pill);
+  border-radius: var(--hm-radius-control);
   color: var(--hm-color-text);
 }
 

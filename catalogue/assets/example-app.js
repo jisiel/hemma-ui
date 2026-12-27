@@ -14,34 +14,33 @@ document.addEventListener("submit", (event) => {
 function showMessage() {
   document.querySelector("[data-app-content] > [role=status]")?.remove();
   const message = document.querySelector("[data-app-message]").content.firstElementChild.cloneNode(true);
-  document.querySelector("[data-app-content]").prepend(message);
+  document.querySelector("[data-app-content] > .hm-page-header").after(message);
   message.focus();
 }
 
-/* Ticking something moves the progress bar above it. */
-function countTicked(group) {
-  const boxes = [...group.querySelectorAll("[type=checkbox]")];
-  const ticked = boxes.filter((box) => box.checked).length;
-  group.querySelector("progress").value = ticked;
-  group.querySelector("[data-app-count]").textContent = `${ticked} of ${boxes.length}`;
-  group.querySelector("[data-app-percent]").textContent = `${Math.round((100 * ticked) / boxes.length)} %`;
+/* Ticking something changes the numbers and the progress indicator. */
+function countTicked() {
+  const boxes = [...document.querySelectorAll("main .hm-choice--task input")];
+  if (!boxes.length) return;
+  const done = boxes.filter((box) => box.checked).length;
+  for (const text of document.querySelectorAll("[data-app-done]")) text.textContent = done;
+  for (const text of document.querySelectorAll("[data-app-left]")) text.textContent = boxes.length - done;
+  for (const bar of document.querySelectorAll("[data-app-progress] progress")) bar.value = done;
 }
 
-function filterPeople(name) {
-  for (const row of document.querySelectorAll("[data-app-person]")) {
-    row.hidden = name !== "" && row.dataset.appPerson !== name;
-  }
+function filterRows(value) {
+  for (const row of document.querySelectorAll("[data-app-value]")) row.hidden = value !== "" && row.dataset.appValue !== value;
+  for (const group of document.querySelectorAll("[data-app-group]:has([data-app-value])")) group.hidden = !group.querySelector("[data-app-value]:not([hidden])");
 }
 
 document.addEventListener("change", (event) => {
-  const group = event.target.closest("[data-app-progress]");
-  if (group) countTicked(group);
-  if (event.target.closest("[data-app-filter]")) filterPeople(event.target.value);
+  countTicked();
+  if (event.target.closest("[data-app-filter]")) filterRows(event.target.value);
 });
 
 /* The browser may bring back choices when someone returns to the page. */
 addEventListener("pageshow", () => {
-  document.querySelectorAll("[data-app-progress]").forEach(countTicked);
+  countTicked();
   const chosen = document.querySelector("[data-app-filter] :checked");
-  if (chosen) filterPeople(chosen.value);
+  if (chosen) filterRows(chosen.value);
 });

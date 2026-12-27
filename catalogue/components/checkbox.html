@@ -4,7 +4,7 @@ group: Forms
 summary: Choose any number of options, or turn one on.
 apple: Checkbox, a style of toggle
 google: Checkbox
-order: 31
+parts: task list, to do
 -->
 <!-- example: Checkboxes -->
 <div class="hm-stack hm-stack--small">
@@ -14,3 +14,11 @@ order: 31
   <label class="hm-choice"><input class="hm-checkbox" type="checkbox" checked>Remind me the day before</label>
 </div>
 <!-- /example -->
+<!-- example: Things to do -->
+<ul class="hm-list" aria-label="To do">
+  <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"><span>Clean the oven<span class="hm-choice__hint">Kitchen, 45 min</span></span><span class="hm-choice__done">Done</span></label></li>
+  <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" checked><span>Water the plants<span class="hm-choice__hint">Living room, 10 min</span></span><span class="hm-choice__done">Done</span></label></li>
+  <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox"><span>Vacuum all floors<span class="hm-choice__hint">Whole home, 40 min</span></span><span class="hm-choice__done">Done</span></label></li>
+</ul>
+<!-- /example -->
+<p>With <code>hm-choice--task</code> a thing to do is crossed out, gets another background and shows the word "Done" when it is ticked. It stays where it is, so nobody loses sight of it and a tick by mistake is easy to undo. Keep the same order when the page is opened again. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.</p>

@@ -20,11 +20,6 @@ CSP = "; ".join((
 ))
 
 
-def percent(part, whole):
-    """A whole number of percent, for the progress bars."""
-    return round(100 * part / whole) if whole else 0
-
-
 def month_name(month):
     """Turns "2026-12" into "December 2026", for the month picker."""
     return f"{date.fromisoformat(month + '-01'):%B %Y}"
@@ -50,7 +45,7 @@ def init_app(app):
         return url_for("static", filename=f"vendor/hemma-ui/{name}", v=version)
 
     # Globals, since imported macros do not see the values given to a page.
-    app.jinja_env.globals.update(hemma_asset=hemma_asset, percent=percent, csrf_token=csrf_token)
+    app.jinja_env.globals.update(hemma_asset=hemma_asset, csrf_token=csrf_token)
     app.jinja_env.filters["month_name"] = month_name
 
     @app.before_request

@@ -1,50 +1,70 @@
-{% from "hemma/core.html" import icon, tile %}
+{% from "hemma/core.html" import icon %}
 
-{% macro key_figure(label, value, icon_name, tone="neutral", value_class="") %}
-<div class="hm-card hm-key-figure">
-  {{ tile(icon_name, tone) }}
-  <div class="hm-key-figure__body">
-    <span class="hm-key-figure__label">{{ label }}</span>
-    <span class="hm-key-figure__value {{ value_class }}">{{ value }}</span>
+{# Opens every page. back is the (label, address) of the page above it. #}
+{% macro page_header(title, text="", action="", back=None) %}
+<header class="hm-page-header">
+  <div class="hm-page-header__text">
+    {% if back %}<a class="hm-page-header__back" href="{{ back[1] }}">{{ icon("chevron-left") }}{{ back[0] }}</a>{% endif %}
+    <h1 class="hm-title">{{ title }}</h1>
+    {% if text %}<p>{{ text }}</p>{% endif %}
   </div>
-</div>
+  {% if action %}<div class="hm-page-header__actions">{{ action }}</div>{% endif %}
+</header>
 {% endmacro %}
 
-{% macro hero(label, value, detail, icon_name, tone="positive") %}
-<div class="hm-card hm-key-figure hm-key-figure--hero hm-tone-{{ tone }}">
-  {{ icon(icon_name, "hm-icon--large") }}
-  <div class="hm-key-figure__body">
-    <span class="hm-key-figure__label">{{ label }}</span>
-    <span class="hm-key-figure__value">{{ value }}</span>
-    <span class="hm-key-figure__detail">{{ detail }}</span>
+{# The answer of a page to understand at a glance, straight after page_header. The fact stands in the disc: at most
+   five characters, and three words below it. With a call block, what explains the answer or the next step.
+   disc_id is for a donut that is drawn in the disc. #}
+{% macro summary(value, fact, fact_label, label="", text="", disc_id=None, name="Summary") %}
+<section class="hm-summary" aria-label="{{ name }}">
+  <div class="hm-summary__text">
+    <h2 class="hm-summary__value">{% if label %}<span class="hm-summary__label">{{ label }}</span> {% endif %}{{ value }}</h2>
   </div>
-</div>
+  <p class="hm-disc {{ 'hm-disc--chart' if disc_id }}" {{ {"id": disc_id}|xmlattr }}><span class="hm-disc__fact">{{ fact }}</span> <span class="hm-disc__label">{{ fact_label }}</span></p>
+  <div class="hm-summary__more">
+    {% if text %}<p>{{ text }}</p>{% endif %}
+    {% if caller %}{{ caller() }}{% endif %}
+  </div>
+</section>
 {% endmacro %}
 
-{% macro progress(label, value, max) -%}
-<progress class="hm-progress" value="{{ [value, max]|min }}" max="{{ max }}" aria-label="{{ label }}">{{ percent(value, max) }}%</progress>
+{# Lines of (label, amount). The last one is the result. #}
+{% macro calculation(lines) %}
+<dl class="hm-description-list hm-description-list--calculation">
+  {% for label, amount in lines %}<div><dt>{{ label }}</dt><dd>{{ amount }}</dd></div>{% endfor %}
+</dl>
+{% endmacro %}
+
+{# Several figures side by side, as (label, value). #}
+{% macro key_figures(figures) %}
+<dl class="hm-key-figures">
+  {% for label, value in figures %}<div class="hm-key-figure"><dt class="hm-key-figure__label">{{ label }}</dt><dd class="hm-key-figure__value">{{ value }}</dd></div>{% endfor %}
+</dl>
+{% endmacro %}
+
+{# The bar is hidden from screen readers, so there must be text beside it. #}
+{% macro progress(value, max) -%}
+{% if max %}<progress class="hm-progress {{ 'hm-progress--over' if value > max }}" value="{{ [value, max]|min }}" max="{{ max }}" aria-hidden="true"></progress>{% endif %}
 {%- endmacro %}
 
-{# The text says how much is used, and the remark what that means. #}
-{% macro progress_row(label, icon_name, value, max, text, remark, tone="positive") %}
-<li class="hm-progress-row hm-tone-{{ tone }}">
-  {{ icon(icon_name) }}
+{# The text says the same as the bar, for example "3 of 5 done". It goes inside hm-progress-list. #}
+{% macro progress_row(label, value, max, text, detail="", hue="blue") %}
+<li class="hm-progress-row hm-hue-{{ hue }}">
   <span class="hm-progress-row__label">{{ label }}</span>
-  <div class="hm-progress-row__meter">
-    <span>{{ text }}</span>
-    {{ progress(label, value, max) }}
-  </div>
-  <span class="hm-status-label">{{ remark }}</span>
+  {{ progress(value, max) }}
+  <span class="hm-progress-row__value">
+    <span {% if value > max %}class="hm-number--negative"{% endif %}>{% if value > max %}{{ icon("warning", "hm-icon--small") }}{% endif %}{{ text }}</span>
+    {% if detail %}<span class="hm-progress-row__detail">{{ detail }}</span>{% endif %}
+  </span>
 </li>
 {% endmacro %}
 
-{% macro progress_card(label, icon_name, value, max, text, tone="positive") %}
-<div class="hm-progress-card hm-tone-{{ tone }}">
-  {{ tile(icon_name, tone) }}
-  <span class="hm-progress-card__body">
-    <span class="hm-progress-card__title">{{ label }}</span>
-    <span class="hm-progress-card__figures"><span>{{ text }}</span><span>{{ percent(value, max) }}%</span></span>
-    {{ progress(label, value, max) }}
-  </span>
-</div>
+{# One tool on the start page, with one fact about how it is going. It goes inside hm-tool-list. #}
+{% macro tool_item(name, icon_name, hue, fact, detail, href) %}
+<li><a href="{{ href }}">
+  <span class="hm-tool-mark hm-hue-{{ hue }}">{{ icon(icon_name) }}</span>
+  <span class="hm-tool-list__name">{{ name }}</span>
+  <span class="hm-tool-list__fact">{{ fact }}</span>
+  <span class="hm-tool-list__detail">{{ detail }}</span>
+</a></li>
 {% endmacro %}

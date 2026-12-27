@@ -1,8 +1,6 @@
 /* Numbered steps for a task that spans several pages. */
 .hm-step-list {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
+  display: flex;
   gap: var(--hm-space-4);
   margin: 0;
   padding: 0;
@@ -26,10 +24,25 @@
   place-items: center;
   width: 2rem;
   height: 2rem;
+  border: 1px solid var(--hm-color-control-border);
   border-radius: 50%;
-  background: var(--hm-color-neutral-tint);
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
+}
+
+/* A line to the next step. */
+@media (width >= 600px) {
+  .hm-step-list__item:not(:last-child) {
+    flex: 1 1 auto;
+  }
+
+  .hm-step-list__item:not(:last-child)::after {
+    content: "";
+    flex: 1;
+    min-width: var(--hm-space-4);
+    height: 1px;
+    background: var(--hm-color-control-border);
+  }
 }
 
 .hm-step-list__item[aria-current="step"] {
@@ -38,14 +51,16 @@
 }
 
 .hm-step-list__item[aria-current="step"]::before {
-  background: var(--hm-color-primary);
-  color: var(--hm-color-on-primary);
+  border-color: var(--hm-color-brand);
+  background: var(--hm-color-brand);
+  color: var(--hm-color-on-brand);
 }
 
 .hm-step-list__item--done::before {
   content: "\2713" / "";
-  background: var(--hm-color-brand);
-  color: var(--hm-color-on-brand);
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive);
+  color: var(--hm-color-bg);
 }
 
 .hm-step-list__item a {
@@ -54,8 +69,6 @@
 
 @media (width < 600px) {
   .hm-step-list {
-    grid-auto-columns: auto;
-    justify-content: start;
     gap: var(--hm-space-2);
   }
 
@@ -78,15 +91,15 @@
   gap: var(--hm-space-2);
   padding: var(--hm-space-6) var(--hm-space-4);
   border: 1.5px dashed var(--hm-color-control-border);
-  border-radius: var(--hm-radius-control);
+  border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
   text-align: center;
 }
 
 .hm-file-upload > .hm-icon {
-  width: 2.25rem;
-  height: 2.25rem;
-  color: var(--hm-color-control);
+  width: 2rem;
+  height: 2rem;
+  color: var(--hm-color-text-muted);
 }
 
 .hm-file-upload__label {
@@ -106,12 +119,12 @@
 }
 
 .hm-file-upload__input::file-selector-button {
-  min-height: 2.75rem;
+  min-height: var(--hm-control-height);
   margin-right: var(--hm-space-3);
   padding: 0 var(--hm-space-4);
   border: 1px solid var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface);
+  background: var(--hm-color-surface-raised);
   color: var(--hm-color-text);
   font: inherit;
   font-weight: var(--hm-font-weight-semibold);
@@ -123,6 +136,6 @@
 }
 
 .hm-file-upload[data-hm-dragging] {
-  border-color: var(--hm-color-control);
-  background: var(--hm-color-control-tint);
+  border-color: var(--hm-color-text);
+  background: var(--hm-color-surface-raised);
 }

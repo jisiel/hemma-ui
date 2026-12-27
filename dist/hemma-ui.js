@@ -1,4 +1,4 @@
-/*! hemma-ui 3.0.0 */
+/*! hemma-ui 4.0.0 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -166,7 +166,7 @@ var Hemma = (() => {
       });
     }
     const { texts, action } = originals.get(dialog);
-    for (const [slot, text] of texts) slot.textContent = text;
+    for (const [slot, text2] of texts) slot.textContent = text2;
     if (action != null) form?.setAttribute("action", action);
     else form?.removeAttribute("action");
   }
@@ -224,7 +224,7 @@ var Hemma = (() => {
   // src/js/tab-bar.js
   document.addEventListener("focusin", ({ target }) => {
     const nav = document.querySelector(".hm-tab-bar");
-    if (!nav || nav.contains(target) || target.closest("dialog, .hm-button--floating") || !target.matches(":focus-visible")) return;
+    if (!nav || nav.contains(target) || target.closest("dialog") || !target.matches(":focus-visible")) return;
     const limit = nav.getBoundingClientRect();
     if (limit.height === 0) return;
     requestAnimationFrame(() => {
@@ -291,6 +291,100 @@ var Hemma = (() => {
     sent.clear();
   });
 
+  // src/js/validate.js
+  var script = document.currentScript?.src;
+  var shown = /* @__PURE__ */ new Map();
+  var count = 0;
+  var focused = false;
+  var groupOf = (control) => control.type === "radio" && control.name ? [...control.form.elements].filter(({ type, name }) => type === "radio" && name === control.name) : [control];
+  var keyOf = (control) => groupOf(control)[0];
+  function text(control) {
+    const { hmError, hmErrorMissing } = (groupOf(control).find(({ dataset }) => dataset.hmError) ?? control).dataset;
+    if (control.validity.customError) return control.validationMessage;
+    return control.validity.valueMissing && hmErrorMissing || hmError || control.validationMessage;
+  }
+  function icon() {
+    const known = document.querySelector('use[href*="icons.svg"]')?.getAttribute("href").split("#")[0];
+    const holder = document.createElement("template");
+    holder.innerHTML = '<svg class="hm-icon" aria-hidden="true"><use></use></svg>';
+    holder.content.querySelector("use").setAttribute("href", `${known ?? (script ? new URL("icons.svg", script) : "")}#error`);
+    return holder.content.firstChild;
+  }
+  var ids = (element) => (element.getAttribute("aria-describedby") ?? "").split(" ").filter(Boolean);
+  function show(control) {
+    const key = keyOf(control);
+    let error = shown.get(key);
+    if (!error) {
+      const target = control.type === "radio" && control.closest("fieldset") || control;
+      const old = ids(target).map((id) => document.getElementById(id)).find((element) => element?.matches(".hm-field__error"));
+      const message = old ?? document.createElement("p");
+      if (!old) {
+        message.className = "hm-field__error";
+        message.id = `hm-error-${count += 1}`;
+        const field = control.closest(".hm-form__row--items") ?? control.closest(".hm-field");
+        if (field) field.append(message);
+        else (control.closest(".hm-file-upload, .hm-input-group, .hm-select-wrap, .hm-choice") ?? control).after(message);
+        target.setAttribute("aria-describedby", [...ids(target), message.id].join(" "));
+      }
+      const marked = control.closest(".hm-segmented-control") ? [target] : groupOf(control);
+      for (const element of marked) element.setAttribute("aria-invalid", "true");
+      error = { target, message, marked };
+      shown.set(key, error);
+    }
+    const words = document.createElement("span");
+    words.textContent = text(control);
+    if (error.message.textContent.trim() !== words.textContent) error.message.replaceChildren(icon(), words);
+  }
+  function clear(key) {
+    const { target, message, marked } = shown.get(key);
+    const left = ids(target).filter((id) => id !== message.id);
+    if (left.length) target.setAttribute("aria-describedby", left.join(" "));
+    else target.removeAttribute("aria-describedby");
+    for (const element of marked) element.removeAttribute("aria-invalid");
+    message.remove();
+    shown.delete(key);
+  }
+  function clearIn(root) {
+    for (const key of [...shown.keys()]) if (root.contains(key) || key.form === root || !key.isConnected) clear(key);
+  }
+  document.addEventListener(
+    "invalid",
+    (event) => {
+      const control = event.target;
+      if (event.defaultPrevented || !control.form) return;
+      event.preventDefault();
+      show(control);
+      if (focused) return;
+      focused = true;
+      setTimeout(() => focused = false);
+      control.focus();
+    },
+    true
+  );
+  function update({ target }) {
+    if (!target.form || !target.validity) return;
+    const key = keyOf(target);
+    if (!shown.has(key)) return;
+    if (target.validity.valid) clear(key);
+    else show(target);
+  }
+  var accepts = (accept, { name, type }) => !accept.trim() || accept.toLowerCase().split(",").map((part) => part.trim()).some(
+    (part) => part.startsWith(".") ? name.toLowerCase().endsWith(part) : part.endsWith("/*") ? type.startsWith(part.slice(0, -1)) : type === part
+  );
+  delegate("change", "input[type=file][data-hm-error]", (_, input) => {
+    const limit = Number(input.dataset.hmMaxSize) || Infinity;
+    const wrong = [...input.files].some((file) => !accepts(input.accept, file) || file.size > limit * 1024 * 1024);
+    input.setCustomValidity(wrong ? input.dataset.hmError : "");
+    if (wrong && input.form && !input.form.noValidate) show(input);
+  });
+  document.addEventListener("input", update);
+  document.addEventListener("change", update);
+  document.addEventListener("reset", ({ target }) => {
+    clearIn(target);
+    for (const control of target.elements) if (control.type === "file" && control.dataset.hmError) control.setCustomValidity("");
+  });
+  document.addEventListener("close", ({ target }) => clearIn(target), true);
+
   // src/js/banner.js
   delegate("click", "[data-hm-dismiss]", (event, button) => {
     const banner = button.closest(".hm-banner");
@@ -333,13 +427,13 @@ var Hemma = (() => {
     const list = document.getElementById(input.dataset.hmFilterList);
     if (!list) return;
     const query = input.value.trim().toLocaleLowerCase(pageLanguage());
-    let shown = 0;
+    let shown2 = 0;
     for (const item of list.children) {
       item.hidden = !item.textContent.toLocaleLowerCase(pageLanguage()).includes(query);
-      if (!item.hidden) shown += 1;
+      if (!item.hidden) shown2 += 1;
     }
     const empty = document.querySelector(`[data-hm-filter-empty="${CSS.escape(list.id)}"]`);
-    if (empty) empty.hidden = shown > 0;
+    if (empty) empty.hidden = shown2 > 0;
   }
   delegate("input", "input[data-hm-filter-list]", (event, input) => filter(input));
   window.addEventListener("pageshow", () => {
@@ -357,16 +451,16 @@ var Hemma = (() => {
   var ROW = "[data-hm-select-row]";
   function updateSelection(area) {
     const rows = [...area.querySelectorAll(ROW)].filter((box) => !box.disabled);
-    const count = rows.filter((box) => box.checked).length;
+    const count2 = rows.filter((box) => box.checked).length;
     for (const all of area.querySelectorAll(ALL)) {
-      all.checked = count > 0 && count === rows.length;
-      all.indeterminate = count > 0 && count < rows.length;
+      all.checked = count2 > 0 && count2 === rows.length;
+      all.indeterminate = count2 > 0 && count2 < rows.length;
     }
-    for (const text of area.querySelectorAll("[data-hm-selection-count]")) {
-      text.textContent = (text.dataset.hmSelectionCount || "{count} selected").replace("{count}", count);
+    for (const text2 of area.querySelectorAll("[data-hm-selection-count]")) {
+      text2.textContent = (text2.dataset.hmSelectionCount || "{count} selected").replace("{count}", count2);
     }
     for (const actions of area.querySelectorAll("[data-hm-selection-actions]")) {
-      actions.hidden = count === 0;
+      actions.hidden = count2 === 0;
     }
   }
   delegate("change", `${ALL}, ${ROW}`, (event, box) => {
@@ -386,8 +480,8 @@ var Hemma = (() => {
     const direction = heading.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
     const sign = direction === "ascending" ? 1 : -1;
     const type = heading.dataset.hmSort;
-    const text = new Intl.Collator(pageLanguage(), { numeric: true });
-    const compare = type === "number" ? (a, b) => a - b : (a, b) => text.compare(a, b);
+    const text2 = new Intl.Collator(pageLanguage(), { numeric: true });
+    const compare = type === "number" ? (a, b) => a - b : (a, b) => text2.compare(a, b);
     for (const body of table.tBodies) {
       const rows = [...body.rows].map((row) => [sortValue(row, heading.cellIndex, type), row]);
       rows.sort(([a], [b]) => sign * compare(a, b));
@@ -420,7 +514,7 @@ var Hemma = (() => {
       const [first, last] = [years[0], years.at(-1)].map((year) => Number(year?.querySelector(".hm-month-picker__year-header > span")?.textContent));
       if (first > last) years.reverse();
       const current = years.findIndex((year) => year.querySelector("[aria-current]"));
-      const show = (index) => {
+      const show2 = (index) => {
         years.forEach((year, position) => {
           year.hidden = position !== index;
           for (const button of year.querySelectorAll("[data-hm-year-step]")) {
@@ -433,11 +527,11 @@ var Hemma = (() => {
         if (!button) return;
         const step = button.dataset.hmYearStep;
         const index = years.indexOf(button.closest(".hm-month-picker__year")) + Number(step);
-        show(index);
+        show2(index);
         const same = years[index].querySelector(`[data-hm-year-step="${step}"]`);
         (same.disabled ? years[index].querySelector("a, button:not(:disabled)") : same)?.focus();
       });
-      show(current === -1 ? years.length - 1 : current);
+      show2(current === -1 ? years.length - 1 : current);
     }
   }
 
@@ -457,29 +551,26 @@ var Hemma = (() => {
     return element;
   }
   var localeOf = (figure) => figure.dataset.hmLocale || pageLanguage();
-  var toneClass = (element) => `hm-tone-${element.dataset.hmTone || "neutral"}`;
+  var hueClass = ({ dataset }) => dataset.hmHue ? `hm-hue-${dataset.hmHue}` : "";
+  var seriesClass = (heading, series) => series.length === 1 && !heading.dataset.hmHue ? "hm-chart__mark--page" : hueClass(heading);
   var textOf = (cell) => cell?.textContent.trim() ?? "";
   function valueOf(cell) {
     const value = cell?.dataset.hmValue ?? textOf(cell);
     return value === "" ? NaN : Number(value);
   }
-  function ticks(low, high, count = 4, zero = true) {
+  function ticks(low, high, count2 = 4, zero = true) {
     let min = zero ? Math.min(0, low) : low;
     let max = zero ? Math.max(0, high) : high;
     if (min === max && zero) return [0, 1];
     if (min === max) [min, max] = [min - 1, max + 1];
-    const rough = (max - min) / count;
+    const rough = (max - min) / count2;
     const power = 10 ** Math.floor(Math.log10(rough));
     const step = [1, 2, 5, 10].find((factor) => factor * power >= rough) * power;
     const first = Math.floor(min / step);
     const last = Math.ceil(max / step);
     return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
   }
-  function barPath(x, width, base, end) {
-    const radius = Math.min(4, width / 2, Math.abs(end - base));
-    const inner = end < base ? end + radius : end - radius;
-    return `M${x} ${base}V${inner}Q${x} ${end} ${x + radius} ${end}H${x + width - radius}Q${x + width} ${end} ${x + width} ${inner}V${base}Z`;
-  }
+  var barPath = (x, width, base, end) => `M${x} ${base}V${end}H${x + width}V${base}Z`;
   function drawPlot(table, figure, width) {
     const lines = figure.dataset.hmChart === "line";
     const [head] = table.tHead.rows;
@@ -510,6 +601,7 @@ var Hemma = (() => {
     const gap = 2;
     const bar = Math.max(2, Math.min(24, (band * 0.7 - gap * (series.length - 1)) / series.length));
     const group = bar * series.length + gap * (series.length - 1);
+    const chosen = rows.some((row) => "hmSelected" in row.dataset);
     const centreOf = (rowIndex) => left + band * (rowIndex + 0.5);
     if (lines) {
       series.forEach((heading, index) => {
@@ -522,16 +614,17 @@ var Hemma = (() => {
           path += `${joined ? "L" : "M"}${centreOf(rowIndex)} ${y(value)}${joined ? "" : "h0"}`;
           last = rowIndex;
         });
-        chart.append(svg("path", { class: `hm-chart__line ${toneClass(heading)}`, d: path }));
+        chart.append(svg("path", { class: `hm-chart__line ${seriesClass(heading, series)}`, d: path }));
       });
     }
     rows.forEach((row, rowIndex) => {
       const centre = centreOf(rowIndex);
       const label = labels[rowIndex];
+      const selected = "hmSelected" in row.dataset;
       if (labelRows > 1 || rowIndex % every === 0) {
         const half = label.length * 3.5;
         const x = labelRows > 1 ? Math.max(half, Math.min(centre, width - half)) : centre;
-        chart.append(svg("text", { x, y: HEIGHT - 8 + rowIndex % labelRows * 16, "text-anchor": "middle" }, label));
+        chart.append(svg("text", { x, y: HEIGHT - 8 + rowIndex % labelRows * 16, "text-anchor": "middle", class: selected ? "hm-chart__selected" : "" }, label));
       }
       series.forEach((heading, index) => {
         const cell = row.cells[index + 1];
@@ -543,19 +636,19 @@ var Hemma = (() => {
         }
         const x = centre - group / 2 + index * (bar + gap);
         chart.append(
-          svg("path", { class: `hm-chart__mark ${toneClass(heading)}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title)
+          svg("path", { class: `hm-chart__mark ${seriesClass(heading, series)}${chosen && !selected ? " hm-chart__mark--other" : ""}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title)
         );
       });
     });
     const legend = series.map(
-      (heading) => html("li", "", html("span", `hm-chart__swatch ${toneClass(heading)}`), textOf(heading))
+      (heading) => html("li", "", html("span", `hm-chart__swatch ${hueClass(heading)}`), textOf(heading))
     );
     return series.length > 1 ? [html("ul", "hm-chart__legend", ...legend), chart] : [chart];
   }
-  function drawDonut(table, figure) {
+  function drawDonut(table, figure, disc) {
     const size = 200;
-    const outer = 96;
-    const inner = 62;
+    const outer = disc ? 84 : 96;
+    const inner = 64;
     const rows = [...table.tBodies[0].rows].map((row) => ({
       row,
       label: textOf(row.cells[0]),
@@ -568,7 +661,7 @@ var Hemma = (() => {
     const slices = rows.filter(({ value }) => value > 0);
     const point = (radius, angle2) => `${size / 2 + radius * Math.sin(angle2)} ${size / 2 - radius * Math.cos(angle2)}`;
     let angle = 0;
-    for (const { row, label, text, value } of slices) {
+    for (const { row, label, text: text2, value } of slices) {
       const sweep = value / total * 2 * Math.PI;
       const pad = slices.length > 1 ? Math.min(1 / outer, sweep / 4) : 1e-5;
       const [from, to] = [angle + pad, angle + sweep - pad];
@@ -577,31 +670,31 @@ var Hemma = (() => {
         svg(
           "path",
           {
-            class: `hm-chart__mark ${toneClass(row)}`,
+            class: `hm-chart__mark ${hueClass(row)}`,
             d: `M${point(outer, from)}A${outer} ${outer} 0 ${large} 1 ${point(outer, to)}L${point(inner, to)}A${inner} ${inner} 0 ${large} 0 ${point(inner, from)}Z`
           },
-          svg("title", {}, `${label}: ${text}, ${percent.format(value / total)}`)
+          svg("title", {}, `${label}: ${text2}, ${percent.format(value / total)}`)
         )
       );
       angle += sweep;
     }
     const { hmTotal, hmTotalLabel } = figure.dataset;
-    if (hmTotal) {
+    if (hmTotal && !disc) {
       chart.append(
         svg("text", { class: "hm-chart__total", x: size / 2, y: size / 2 + (hmTotalLabel ? 0 : 7), "text-anchor": "middle" }, hmTotal)
       );
     }
-    if (hmTotalLabel) {
+    if (hmTotalLabel && !disc) {
       chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, hmTotalLabel));
     }
     const legend = rows.map(
-      ({ row, label, text, value }) => html(
+      ({ row, label, text: text2, value }) => html(
         "li",
         "",
-        html("span", `hm-chart__swatch ${toneClass(row)}`),
+        html("span", `hm-chart__swatch ${hueClass(row)}`),
         html("span", "hm-chart__legend-label", label),
-        html("span", "hm-text--muted", total ? percent.format(value / total) : "–"),
-        html("span", "hm-number", text)
+        html("span", "hm-number", text2),
+        html("span", "hm-chart__percent", total ? percent.format(value / total) : "–")
       )
     );
     return [chart, html("ul", "hm-chart__legend", ...legend)];
@@ -615,7 +708,15 @@ var Hemma = (() => {
       const data = figure.querySelector(".hm-chart__data");
       (data ?? table).before(graphic);
       if (figure.dataset.hmChart === "donut") {
-        graphic.append(...drawDonut(table, figure));
+        const disc = document.getElementById(figure.dataset.hmDisc);
+        const [chart, legend] = drawDonut(table, figure, disc);
+        if (disc) {
+          chart.setAttribute("aria-hidden", "true");
+          disc.append(chart);
+          graphic.append(legend);
+        } else {
+          graphic.append(chart, legend);
+        }
         if (data) data.open = false;
         continue;
       }
@@ -629,6 +730,20 @@ var Hemma = (() => {
         requestAnimationFrame(() => graphic.replaceChildren(...drawPlot(table, figure, width)));
       }).observe(graphic);
     }
+  }
+
+  // src/js/sidebar-store.js
+  var SIDEBAR_KEY = "hemma-ui-sidebar";
+  function readCollapsed() {
+    try {
+      return localStorage.getItem(SIDEBAR_KEY) === "collapsed";
+    } catch {
+      return false;
+    }
+  }
+  function applyCollapsed(collapsed) {
+    if (collapsed) document.documentElement.dataset.hmSidebar = "collapsed";
+    else delete document.documentElement.dataset.hmSidebar;
   }
 
   // src/js/sidebar.js
@@ -667,10 +782,13 @@ var Hemma = (() => {
     return scroller;
   }
   function initSidebar(root) {
+    applyCollapsed(readCollapsed());
+    syncToggles(root);
     for (const sidebar of findAll(root, ".hm-sidebar")) {
       if (!once(sidebar, "sidebar")) continue;
       const nav = sidebar.querySelector("nav") ?? sidebar;
-      const current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+      let current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+      if (current && !current.getClientRects().length) current = current.closest(".hm-nav__sub")?.previousElementSibling ?? current;
       const start = current ?? nav;
       const scroller = restore2(start, current);
       if (document.readyState !== "complete") {
@@ -679,6 +797,24 @@ var Hemma = (() => {
       addEventListener("pagehide", () => savePosition(scrollerOf(start)?.scrollTop ?? 0));
     }
   }
+  function syncToggles(root, collapsed = readCollapsed()) {
+    for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) toggle.setAttribute("aria-expanded", String(!collapsed));
+  }
+  delegate("click", "[data-hm-sidebar-toggle]", () => {
+    const collapsed = document.documentElement.dataset.hmSidebar !== "collapsed";
+    try {
+      if (collapsed) localStorage.setItem(SIDEBAR_KEY, "collapsed");
+      else localStorage.removeItem(SIDEBAR_KEY);
+    } catch {
+    }
+    applyCollapsed(collapsed);
+    syncToggles(document, collapsed);
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== SIDEBAR_KEY) return;
+    applyCollapsed(readCollapsed());
+    syncToggles(document);
+  });
 
   // src/js/theme-store.js
   var STORAGE_KEY = "hemma-ui-theme";
@@ -721,7 +857,7 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "3.0.0";
+  var version = "4.0.0";
   function init(root = document) {
     initTables(root);
     initMonthPickers(root);

@@ -1,0 +1,76 @@
+/* Every tool with one fact, in one or two columns. Each one is a surface that is pressed as a whole. */
+.hm-tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, 34%)), 1fr));
+  gap: var(--hm-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-tool-list > li {
+  min-width: 0;
+}
+
+.hm-tool-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  column-gap: var(--hm-space-4);
+  height: 100%;
+  padding: var(--hm-space-4);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
+  color: var(--hm-color-text);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.hm-tool-list a:hover {
+  border-color: var(--hm-color-control-border);
+  background: var(--hm-color-surface-hover);
+}
+
+/* The mark of a tool: a disc with a line through it, in the hue of the tool, and an icon. */
+.hm-tool-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(var(--hm-hue-field, var(--hm-hue-rose-field)) 50%, var(--hm-hue-ground, var(--hm-hue-rose-ground)) 50%);
+  color: var(--hm-color-text);
+}
+
+.hm-tool-list .hm-tool-mark {
+  grid-row: 1 / span 3;
+}
+
+.hm-tool-list :is(.hm-tool-list__name, .hm-tool-list__fact, .hm-tool-list__detail) {
+  grid-column: 2;
+}
+
+.hm-tool-list__name,
+.hm-tool-list__detail {
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+}
+
+.hm-tool-list__fact {
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
+  font-size: var(--hm-font-size-section-title);
+  font-weight: var(--hm-font-weight-medium);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+@media (forced-colors: active) {
+  .hm-tool-mark {
+    border: 1px solid CanvasText;
+  }
+}

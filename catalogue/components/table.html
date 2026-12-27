@@ -5,7 +5,6 @@ summary: Sortable rows with selection, row menus and paging.
 parts: pagination, toolbar, sorting
 apple: Table
 google: Data table
-order: 50
 -->
 <!-- example: Table with selection -->
 <form method="post" action="/tasks/bulk" data-hm-selection>
@@ -24,11 +23,11 @@ order: 50
         </tr>
       </thead>
       <tbody>
-        <tr>
+        <tr class="hm-table__row--done">
           <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="1" aria-label="Select Change the filter, 25 December" data-hm-select-row></td>
           <td class="hm-table__date">2026-12-25</td>
           <th scope="row">Change the filter</th>
-          <td><span class="hm-status-label hm-tone-positive">Done</span></td>
+          <td><span class="hm-status-label"><span class="hm-status-mark hm-status-mark--done">{{icon check}}</span>Done</span></td>
           <td><span class="hm-status-label hm-tone-accent">Kitchen</span></td>
           <td class="hm-table__number"><span class="hm-number">15 min</span></td>
           <td class="hm-table__actions">
@@ -45,7 +44,7 @@ order: 50
           <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="2" aria-label="Select Water the plants, 21 December" data-hm-select-row checked></td>
           <td class="hm-table__date">2026-12-21</td>
           <th scope="row">Water the plants</th>
-          <td><span class="hm-status-label hm-tone-info">To do</span></td>
+          <td><span class="hm-status-label"><span class="hm-status-mark"></span>To do</span></td>
           <td><span class="hm-status-label hm-tone-violet">Garden</span></td>
           <td class="hm-table__number"><span class="hm-number">20 min</span></td>
           <td class="hm-table__actions">
@@ -102,9 +101,9 @@ order: 50
       <tr><th scope="col" data-hm-sort="text">Room</th><th scope="col" class="hm-table__number" data-hm-sort="number">Tasks</th><th scope="col">Status</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-accent">{{icon food}}</span>Kitchen</span></th><td class="hm-table__number">42</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-violet">{{icon sprout}}</span>Garden</span></th><td class="hm-table__number">12</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span>Garage</span></th><td class="hm-table__number">6</td><td><span class="hm-status-label hm-tone-neutral">Inactive</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label">Kitchen</span></th><td class="hm-table__number">42</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label">Garden</span></th><td class="hm-table__number">12</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label">Garage</span></th><td class="hm-table__number">6</td><td><span class="hm-status-label hm-tone-neutral">Inactive</span></td></tr>
     </tbody>
   </table>
 </div>

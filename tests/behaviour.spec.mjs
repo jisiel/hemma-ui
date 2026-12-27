@@ -156,7 +156,7 @@ test("month picker passes months without data and stays on screen", async ({ pag
 
 test("focused controls are not covered by the tab bar", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 700 });
-  await page.goto("/frames/app-layout-overview-page.html");
+  await page.goto("/frames/app-layout-start-page.html");
   await page.evaluate(() => {
     for (let index = 0; index < 30; index += 1) {
       const button = document.createElement("button");
@@ -225,7 +225,7 @@ test("form is sent once and its button turns busy", async ({ page }) => {
 test("banner is dismissed without losing focus", async ({ page }) => {
   await page.goto("/banner.html");
   await page.getByRole("button", { name: "Dismiss" }).click();
-  await expect(page.getByRole("status")).toHaveCount(0);
+  await expect(page.locator("main .hm-banner", { hasText: "The task was saved." })).toHaveCount(0);
   expect(await focusIn(page, "main")).toBe(true);
 });
 
@@ -244,7 +244,7 @@ test("theme choice is kept on the next page", async ({ page }) => {
   await expect(page.locator('.hm-sidebar input[value="dark"]')).toBeChecked();
   await page.goto("/button.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(23, 27, 26)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(31, 27, 26)");
 });
 
 test("app overrides win whatever the stylesheet order", async ({ page }) => {
@@ -356,10 +356,10 @@ test("a long option does not make a select taller", async ({ page }) => {
 });
 
 test("four key figures fit at every width", async ({ page }) => {
-  await page.goto("/frames/app-layout-overview-page.html");
+  await page.goto("/frames/app-layout-start-page.html");
   await page.locator("main").evaluate((main) => {
-    const figure = '<div class="hm-card hm-key-figure"><span class="hm-icon-tile"></span><div class="hm-key-figure__body"><span class="hm-key-figure__label">Photographed</span><span class="hm-key-figure__value">26 of 41</span></div></div>';
-    main.innerHTML = `<div class="hm-grid hm-grid--compact">${figure.repeat(4)}</div>`;
+    const figure = '<div class="hm-key-figure"><span class="hm-key-figure__label">Photographed</span><span class="hm-key-figure__value">26 of 41</span></div>';
+    main.innerHTML = `<div class="hm-key-figures">${figure.repeat(4)}</div>`;
   });
   for (let width = 320; width <= 1100; width += 30) {
     await page.setViewportSize({ width, height: 700 });
@@ -380,11 +380,11 @@ test("actions for selected items stay in sight", async ({ page }) => {
   await expect(list.getByRole("button")).toBeInViewport({ ratio: 1 });
 });
 
-test("the main figure and a description list stay inside their cards at 320 px", async ({ page }) => {
+test("a long answer, its disc and a description list stay inside the page at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/key-figure.html");
+  await page.goto("/frames/page-header-overview.html");
   const spill = (element) => element.evaluate((node) => node.scrollWidth - node.clientWidth);
-  expect(await spill(page.locator(".hm-key-figure--hero"))).toBeLessThanOrEqual(0);
+  expect(await spill(page.locator("h1"))).toBeLessThanOrEqual(0);
   await page.goto("/description-list.html");
   for (const term of await page.locator(".hm-description-list dt").all()) expect(await spill(term)).toBeLessThanOrEqual(0);
 });
@@ -431,7 +431,7 @@ test("the arrow of a list row stays beside the text at 320 px", async ({ page })
 
 test("a wide page fills the paper when it is printed", async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 800 });
-  await page.goto("/frames/app-layout-overview-page.html");
+  await page.goto("/frames/app-layout-start-page.html");
   await page.emulateMedia({ media: "print" });
   expect((await page.locator("main").boundingBox()).width).toBeGreaterThan(900);
 });
@@ -454,4 +454,90 @@ test("paper is light in the dark theme", async ({ page }) => {
   expect(await colour()).not.toBe(light);
   await page.emulateMedia({ media: "print" });
   expect(await colour()).toBe(light);
+});
+
+test("something that is ticked is marked as done and stays where it is", async ({ page }) => {
+  await page.goto("/checkbox.html");
+  const rows = page.locator("main .hm-list > li");
+  const box = rows.first().getByLabel("Clean the oven");
+  const before = await rows.first().boundingBox();
+  const colour = () => rows.first().evaluate((row) => getComputedStyle(row).backgroundColor);
+  const plain = await colour();
+  await box.check();
+  await expect(rows.first().getByText("Done")).toBeVisible();
+  await expect(box).toBeFocused();
+  expect(await rows.first().boundingBox()).toEqual(before);
+  expect(await colour()).not.toBe(plain);
+  await box.uncheck();
+  await expect(rows.first().getByText("Done")).toBeHidden();
+});
+
+test("a donut is drawn in the disc of the page", async ({ page }) => {
+  await page.goto("/summary.html");
+  await expect(page.locator("#energy-disc svg .hm-chart__mark")).toHaveCount(4);
+  await expect(page.locator("#energy-disc .hm-disc__fact")).toHaveText("1 040");
+  await expect(page.locator("figure svg")).toHaveCount(0);
+});
+
+test.describe("errors that the browser finds", () => {
+  const errors = (page) => page.locator(".hm-field__error:visible");
+
+  test("are shown at the fields and go away when corrected", async ({ page }) => {
+    await page.goto("/app/chore.html");
+    await page.getByRole("button", { name: "Save" }).click();
+    const title = page.getByLabel("Chore", { exact: true });
+    await expect(title).toBeFocused();
+    await expect(errors(page)).toHaveText(["Write what to do", "Choose a person"]);
+    await expect(title).toHaveAccessibleDescription("Write what to do");
+    await expect(title).toHaveAttribute("aria-invalid", "true");
+    await title.fill("Water the plants");
+    await expect(errors(page)).toHaveText(["Choose a person"]);
+    await expect(title).not.toHaveAttribute("aria-invalid");
+    await page.getByLabel("Person").selectOption("Kim");
+    await page.getByLabel("Time").fill("soon");
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(errors(page)).toHaveText(["Write a whole number from 1 to 999"]);
+    await expect(page.getByLabel("Time")).toHaveAccessibleDescription("About how long it takes, in minutes. Write a whole number from 1 to 999");
+    await page.getByLabel("Time").fill("10");
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.locator("[role=status]").first()).toBeFocused();
+  });
+
+  test("have a text for an empty field and one for a wrong value", async ({ page }) => {
+    await page.goto("/text-field.html");
+    const form = page.locator("form", { has: page.getByLabel("Plant") });
+    await form.getByRole("button").click();
+    await expect(form.locator(".hm-field__error")).toHaveText(["Write the name of the plant", "Enter the number of days"]);
+    await page.getByLabel("Days between watering").fill("x");
+    await expect(form.locator(".hm-field__error").last()).toHaveText("Write a whole number from 1 to 99");
+  });
+
+  test("are one for a group of radio buttons, and are gone when the dialog opens again", async ({ page }) => {
+    await page.goto("/app/meals.html");
+    const open = page.getByRole("button", { name: /Change dinner/ }).first();
+    await open.click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Save" }).click();
+    await expect(errors(page)).toHaveText(["Choose a dish"]);
+    await expect(dialog.getByRole("radio").first()).toBeFocused();
+    await dialog.getByRole("button", { name: "Cancel" }).click();
+    await open.click();
+    await expect(errors(page)).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Save" }).click();
+    await dialog.getByText("Tacos").click();
+    await expect(errors(page)).toHaveCount(0);
+  });
+
+  test("tell at once when a file has the wrong type or size", async ({ page }) => {
+    await page.goto("/app/budget-import.html");
+    const file = page.getByLabel("File from the bank");
+    await page.getByRole("button", { name: "Next" }).click();
+    await expect(errors(page)).toHaveText(["Choose a file"]);
+    await file.setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: Buffer.from("x") });
+    await expect(errors(page)).toHaveText(["Choose a CSV file of at most 5 MB"]);
+    await file.setInputFiles({ name: "large.csv", mimeType: "text/csv", buffer: Buffer.alloc(5 * 1024 * 1024 + 1) });
+    await expect(errors(page)).toHaveText(["Choose a CSV file of at most 5 MB"]);
+    await file.setInputFiles({ name: "bank.csv", mimeType: "text/csv", buffer: Buffer.from("x") });
+    await expect(errors(page)).toHaveCount(0);
+  });
 });

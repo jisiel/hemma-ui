@@ -30,14 +30,17 @@
 .hm-card-title {
   margin: 0;
   color: var(--hm-color-heading);
-  font-weight: var(--hm-font-weight-semibold);
+  font-family: var(--hm-font-family-heading);
+  font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .hm-title {
   font-size: var(--hm-font-size-page-title);
   letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 .hm-section-title {
@@ -63,14 +66,13 @@
 .hm-link {
   color: var(--hm-color-link);
   text-underline-offset: 0.2em;
-  border-radius: 0.25rem;
 }
 
 .hm-link--action {
   display: inline-flex;
   align-items: center;
   gap: var(--hm-space-1);
-  min-height: 1.5rem;
+  min-height: var(--hm-control-height-small);
   font-weight: var(--hm-font-weight-medium);
   text-decoration: none;
 }
@@ -103,7 +105,9 @@
 }
 
 .hm-number--large {
-  font-size: var(--hm-font-size-figure);
+  font-family: var(--hm-font-family-heading);
+  font-size: var(--hm-font-size-stat);
+  font-weight: var(--hm-font-weight-regular);
   line-height: var(--hm-line-height-tight);
   letter-spacing: -0.015em;
 }
@@ -145,6 +149,7 @@ html:not(.hm-js) .hm-js-only {
   left: var(--hm-space-2);
   z-index: 100;
   padding: var(--hm-space-3) var(--hm-space-4);
+  border: 1px solid var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);
   background: var(--hm-color-surface);
   color: var(--hm-color-text);

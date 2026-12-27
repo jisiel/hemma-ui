@@ -2,6 +2,56 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 4.0.0 – Unreleased
+
+A look of its own, with warm paper, soft colours and a horizon with a disc. The frame is the same on every page and in every tool, and each tool has one colour in its content. An app has to change the HTML below.
+
+| Before | Now |
+| --- | --- |
+| A tone on `hm-progress` | A hue, and `hm-progress--over` for more than the limit, see "Progress indicator" |
+| `hm-progress-row` with an icon, `hm-progress-row__meter` and a status label | A label, the bar and `hm-progress-row__value`, with a hue instead of a tone |
+| `hm-progress-card` | `hm-progress-row` |
+| `hm-icon-tile` | Remove it, or use `hm-dot` with the hue of the area |
+| `hm-key-figure--hero` in a card | `hm-summary` with an `hm-disc`, see "Summary" |
+| A hue only on small parts | `hm-hue-…` on the `body`, for the whole page |
+| `hm-card hm-key-figure` in `hm-grid--compact`, with `hm-key-figure__body` | `hm-key-figure` in `hm-key-figures`, without a card |
+| `hm-card` around tables, charts, lists and empty states | Remove it. They have a surface of their own |
+| `hm-button--floating` | The main action has the same place at every width, see "Page header" |
+| `data-hm-tone` in the table of a chart | `data-hm-hue`, with `blue`, `clay`, `green`, `violet` or `teal`, or nothing for grey |
+| `hm-tone-…` to tell things apart | `hm-hue-…` on the part itself. Tones are for status labels and banners |
+| `hm-stack hm-stack--large` inside `hm-main` | `hm-main hm-stack`, which has the space between sections |
+| `novalidate` on a form | Remove it, and add `data-hm-error` to controls with a rule such as `required` |
+| `--hm-tile-size`, `--hm-color-…-solid` and `--hm-chart-` with the name of a tone | `--hm-hue-…` and `--hm-chart-` with the name of a hue |
+| `--hm-radius-tag`, `--hm-radius-pill`, `--hm-color-selected-tint`, `--hm-font-size-figure`, and the shadows and tints | Removed. Corners have `--hm-radius-small`, `-control`, `-card` and `-round`, and what lies above the page has `--hm-shadow-overlay` |
+| Jinja: a last item in `tab_bar` for the other pages | The start page links to every tool |
+| Jinja: `tile`, `key_figure`, `hero`, `progress_card`, `percent` | `dot`, `key_figures`, `summary`, `progress_row` |
+| Jinja: `progress(label, value, max)` and `progress_row(label, icon_name, …)` | `progress(value, max)` and `progress_row(label, value, max, text, detail, hue)` |
+
+- New: `hm-summary`, the answer of an overview, with an `hm-disc` that holds the most important fact or a donut chart with `data-hm-disc`. The guide says when to use it
+- `hm-form` is as wide as the page, so that it lines up with what is above and below it. The steps of `hm-step-list` are joined by a line
+- New: `hm-tool-mark`, the mark of a tool with its icon and hue, and `hm-nav__sub` for the other pages of an app in the sidebar. `hm-segmented-control--pages` has them at the top of the page when the sidebar is collapsed or not there
+- Going from page to page no longer moves the menu or repaints the text. The guide has a new head with two preloaded fonts, and browsers that can keep the old page until the new one is ready
+- New: `hm-tool-list` for the start page, with one fact for each tool
+- New: `hm-switch` for a setting that applies at once
+- New: a sixth hue, rose, for the start page and shared pages
+- The selected row in the sidebar and the tab bar has the same colour in every tool. A segmented control raises the chosen segment
+- Something that is done keeps its place, with a tick, a line through it and another background
+- Buttons, chips and small controls are all 48 pixels high
+- New: a button in the sidebar collapses it to a narrow strip with the first level and the names below the icons, see "Sidebar"
+- `hm-main` leaves room at the bottom only when the page has a tab bar
+- New: `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, started, left and late in the same way everywhere. Started is a half-filled circle, the new icon `circle-half`
+- Progress is a plain bar, has the colour of its tool, and is red when something is over a limit
+- New: a history row in the list, with a time, a dot and an explanation
+- New: `hm-disclosure`, `hm-description-list--calculation` and `hm-choice--task`
+- Headings and large figures are set in Familjen Grotesk, which is included
+- What is chosen has the hue of the page, or is dark on a page without one, instead of green and yellow. Badges are dark
+- `--hm-color-control` and `--hm-color-selected` follow `--hm-color-brand` until an app sets them
+- Error summaries have an icon, status labels have no tint, and the actions of a page stay beside a title that fits on one line
+- New: what the browser finds wrong in a form is shown as text at the field and no longer in the browser's bubble. `data-hm-error` has the text, see "Text field". A file field can check type and size
+- The zip file of a release has all that an app needs: `hemma-ui/` for `static/vendor/`, `flask/` with the files for a Flask app, and the licence, which is also in `dist/`
+- The guide says how a page should look
+- The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
+
 ## 3.0.0 – 2026-12-27
 
 Components decide more by themselves, so that they look the same everywhere. Some variants are gone, and an app that uses them has to change.

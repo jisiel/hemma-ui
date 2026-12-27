@@ -2,20 +2,39 @@
 
 Components in plain HTML, CSS and JavaScript for web apps that render their pages on the server, such as Flask apps with Jinja templates. There is no framework to adopt and nothing to install in the app. Pages keep working when JavaScript does not run.
 
-Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and can still look different.
+Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and the same two kinds of page, and each has a colour of its own.
 
-![Overview of the example app in the light theme](docs/overview-light.png)
+![Start page of the example app in the light theme](docs/overview-light.png)
 
 ## Use it in an app
 
-1. Download the zip file of the version you want from [Releases](https://github.com/sirenelwing/hemma-ui/releases), or check out its tag.
-2. Copy the files, which are in `dist/` in this repository, to `static/vendor/hemma-ui/` in the app, by hand or with `npm run vendor -- ../my-app/static/vendor/hemma-ui`.
-3. Load the files in the page head and set the body class:
+1. Go to [Releases](https://github.com/sirenelwing/hemma-ui/releases) and download `hemma-ui-<version>.zip` under Assets. Do not take "Source code", which GitHub adds to every release. It is for developing Hemma UI.
+2. Unpack the file. It holds:
+
+- `hemma-ui/`, the files that every app needs
+- `flask/`, templates and helpers for a Flask app, described in `FLASK.md`
+- `LICENSE`
+
+3. Copy the folder `hemma-ui` to `static/vendor/` in the app:
+
+```
+my-app/
+  static/
+    vendor/
+      hemma-ui/
+        hemma-ui.min.css
+        hemma-ui.min.js
+        GUIDE.md
+        ...
+```
+
+4. In a Flask app, go on with "Start an app" in [FLASK.md](jinja/README.md). Its base template does the next step.
+5. In another app, load the files in the page head and set the body class. "Page" in `GUIDE.md` has a whole page to start from:
 
 ```html
 <link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css">
 <script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"></script>
-<script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer></script>
+<script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer blocking="render"></script>
 
 <body class="hm-body">
 ```
@@ -31,8 +50,6 @@ changing a page, and look up the HTML in static/vendor/hemma-ui/COMPONENTS.md.
 
 Hemma UI works with a content security policy that only allows `'self'`.
 
-For a Flask app, start with [jinja/README.md](jinja/README.md) instead. [jinja/](jinja) has thin macros, a base template and the helpers that a Flask app needs.
-
 ### Adapt the look
 
 Override the CSS variables in a stylesheet of the app. Do not edit the copied files, since the next update replaces them.
@@ -43,13 +60,13 @@ Override the CSS variables in a stylesheet of the app. Do not edit the copied fi
 }
 ```
 
-Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. "Make a theme" in `GUIDE.md` lists what to change. The page "Colours and tokens" in the catalogue shows a theme with large controls and every variable.
+Colours, typefaces, text sizes, spacing and the size of controls are all variables, so a tool can have colours and sizes of its own without new components. "Make a theme" in `GUIDE.md` lists what to change. The page "Colours and tokens" in the catalogue shows a theme with large controls and every variable.
 
 A component that only one tool needs belongs in that tool. Move it to Hemma UI when a second one needs it.
 
 ## Component catalogue
 
-The catalogue shows every component live with its variants, states, HTML, attributes and keyboard use. It needs Node.js 20.12 or later but no packages and no internet access.
+The catalogue has an overview of every component by category, a page on getting started, and a page for each component with its variants, states, HTML, attributes and keyboard use. It needs Node.js 20.12 or later but no packages and no internet access.
 
 ```
 npm run catalogue
@@ -97,6 +114,7 @@ Claude, an AI model from Anthropic, wrote the code and the documentation under m
 ### Third-party files
 
 - [Inter](https://rsms.me/inter/), SIL Open Font License 1.1
+- [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), SIL Open Font License 1.1
 - [Lucide](https://lucide.dev/) icons, ISC License
 
-The licence texts are in `dist/licenses/`.
+The licence texts are in `dist/licenses/`. The versions, and how to replace a font or add an icon, are in [docs/fonts-and-icons.md](docs/fonts-and-icons.md).

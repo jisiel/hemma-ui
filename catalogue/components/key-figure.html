@@ -1,34 +1,30 @@
 <!--
 title: Key figure
-group: Content
+group: Data
 summary: One number that matters, with a label.
 also: stat
 apple: none
 google: none
-naming: Neither has this component. It is placed in a card.
-order: 41
+naming: Neither has this component.
 -->
-<!-- example: Main figure -->
-<section class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive" aria-labelledby="done-label">
-  {{icon tasks hm-icon--large}}
-  <div class="hm-key-figure__body">
-    <h2 class="hm-text hm-key-figure__label" id="done-label">Done this week</h2>
-    <span class="hm-key-figure__value">12 of 18 tasks</span>
-    <span class="hm-key-figure__detail">4 left to do, 2 overdue</span>
-  </div>
-</section>
-<!-- /example -->
-<p>The main figure is green unless it has a tone. Keep its value short.</p>
-<!-- example: Supporting figures -->
-<div class="hm-grid hm-grid--compact">
-  <div class="hm-card hm-key-figure">
-    <span class="hm-icon-tile hm-tone-positive">{{icon check}}</span>
-    <div class="hm-key-figure__body"><span class="hm-key-figure__label">Done</span><span class="hm-key-figure__value hm-number--positive">12</span></div>
-  </div>
-  <div class="hm-card hm-key-figure">
-    <span class="hm-icon-tile hm-tone-negative">{{icon warning}}</span>
-    <div class="hm-key-figure__body"><span class="hm-key-figure__label">Overdue</span><span class="hm-key-figure__value hm-number--negative">2</span></div>
-  </div>
+<!-- example: How a figure is calculated -->
+<div class="hm-stack">
+  <dl class="hm-key-figure"><dt class="hm-key-figure__label">Energy left in December</dt><dd class="hm-key-figure__value">260 kWh</dd></dl>
+  <details class="hm-disclosure">
+    <summary>How it is calculated {{icon chevron-down hm-icon--small}}</summary>
+    <dl class="hm-description-list hm-description-list--calculation">
+      <div><dt>Limit for the month</dt><dd>900 kWh</dd></div>
+      <div><dt>Used so far</dt><dd>−640 kWh</dd></div>
+      <div><dt>Left</dt><dd>260 kWh</dd></div>
+    </dl>
+  </details>
 </div>
 <!-- /example -->
-<p>The columns are narrow, so keep the labels to one or two short words.</p>
+<p>The answer of the whole page is in the <a class="hm-link" href="/summary.html">summary</a> instead.</p>
+<!-- example: Figures side by side -->
+<dl class="hm-key-figures">
+  <div class="hm-key-figure"><dt class="hm-key-figure__label">Done</dt><dd class="hm-key-figure__value">12</dd></div>
+  <div class="hm-key-figure"><dt class="hm-key-figure__label">Left</dt><dd class="hm-key-figure__value">4</dd></div>
+  <div class="hm-key-figure"><dt class="hm-key-figure__label">Overdue</dt><dd class="hm-key-figure__value hm-number--negative">2</dd></div>
+</dl>
+<!-- /example -->

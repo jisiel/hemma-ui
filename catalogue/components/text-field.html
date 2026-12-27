@@ -6,7 +6,6 @@ also: input
 parts: textarea
 apple: Text field
 google: Text field
-order: 30
 -->
 <!-- example: Text field -->
 <div class="hm-form">
@@ -34,6 +33,26 @@ order: 30
 </div>
 <!-- /example -->
 <p>The server decides what is valid and writes the error into the page. Say how to fix it.</p>
+<!-- example: Checked before it is sent -->
+<form class="hm-form" method="post" action="#">
+  <div class="hm-field">
+    <label class="hm-field__label" for="plant">Plant</label>
+    <input class="hm-input" id="plant" name="plant" autocomplete="off" required data-hm-error="Write the name of the plant">
+  </div>
+  <div class="hm-field">
+    <label class="hm-field__label" for="days">Days between watering</label>
+    <input class="hm-input hm-input--number" id="days" name="days" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]?" required data-hm-error="Write a whole number from 1 to 99" data-hm-error-missing="Enter the number of days">
+  </div>
+  <div><button class="hm-button hm-button--primary" type="submit">Save</button></div>
+</form>
+<!-- /example -->
+<p>With the rules of HTML, such as <code>required</code>, <code>type</code>, <code>pattern</code>, <code>min</code> and <code>max</code>, the person gets the answer before the form is sent. The script shows it as the same error text at the field, moves focus to the first one and takes the text away when the value is right. This works for every control in a form, also in a dialog.</p>
+<ul>
+<li><code>data-hm-error</code> is the text, and says how to correct the value. Without it the browser's own text is shown, in the language of the browser.</li>
+<li><code>data-hm-error-missing</code> is the text for an empty field, when it needs another one.</li>
+<li><code>data-hm-max-size</code> is the largest file in MB, for a file field with <code>data-hm-error</code>.</li>
+</ul>
+<p>For a rule that HTML does not have, call <code>setCustomValidity</code> on the control with the text. Without script the browser shows its own message. The server must check everything in either case.</p>
 <!-- example: Disabled and read-only -->
 <div class="hm-form">
   <div class="hm-field">

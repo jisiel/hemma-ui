@@ -1,24 +1,23 @@
 <!--
 title: Tab bar
-group: Page structure
+group: Layout and navigation
 summary: The main navigation at the bottom of screens below 1024 px.
 also: bottom navigation
 apple: Tab bar
 google: Navigation bar
 naming: The name from Apple, like the sidebar. For Apple a navigation bar is at the top.
-order: 72
 -->
 <!-- example: Tab bar | narrow -->
-<main class="hm-main">
-  <h1 class="hm-title">Overview</h1>
+<main class="hm-main hm-stack">
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Home</h1></div></header>
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Home</span></a></li>
     <li><a class="hm-tab-bar__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
     <li><a class="hm-tab-bar__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#">{{icon more}}<span>More</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon pie}}<span>Budget</span></a></li>
   </ul>
 </nav>
 <!-- /example -->
-<p>Three to five links, each with one short word. When the app has more, the last one leads to a page with the rest.</p>
+<p>Three to five links, each with an icon and one short word. They are Home and the apps used most, and the same on every page. The start page lists every app, see <a class="hm-link" href="/tool-list.html">Tool list</a>. On another page of an app, mark the app with <code>aria-current="true"</code>. The pages of an app are at the top of the page, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>. Never hide or disable a link.</p>

@@ -20,7 +20,7 @@
   margin: 0;
   padding: var(--hm-space-1) var(--hm-space-4);
   border: 1px solid var(--hm-color-control-border);
-  border-radius: var(--hm-radius-pill);
+  border-radius: var(--hm-radius-round);
   background: var(--hm-color-surface);
   color: var(--hm-color-text);
   font: var(--hm-font-weight-medium) var(--hm-font-size-small) / 1.43 var(--hm-font-family);
@@ -57,6 +57,7 @@
 }
 
 .hm-chip:has(> input:checked)::before,
+.hm-chip[aria-current]:not([aria-current="false"])::before,
 .hm-chip[aria-pressed="true"]::before {
   content: "";
   width: 1rem;
@@ -67,54 +68,89 @@
 
 .hm-chip:has(> input:disabled),
 .hm-chip:disabled {
-  border-color: transparent;
-  background: var(--hm-color-disabled);
+  border-color: var(--hm-color-border);
+  background: transparent;
   color: var(--hm-color-text-disabled);
   cursor: not-allowed;
 }
 
-/* An active filter. Activating the chip removes it. */
-.hm-chip--removable {
-  border-color: transparent;
-  background: var(--hm-color-control-tint);
-  color: var(--hm-color-text);
+/* On a phone the choices stay on one row that scrolls sideways. The space is for the focus ring. */
+@media (width < 600px) {
+  .hm-chips:not(:has(> .hm-chip--removable, > * > .hm-chip--removable)) {
+    flex-wrap: nowrap;
+    margin: -0.375rem;
+    padding: 0.375rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hm-chips > * {
+    flex: none;
+  }
 }
 
-.hm-chip--removable:hover {
-  border-color: var(--hm-color-control);
-  background: var(--hm-color-control-tint);
-}
-
+/* Without a number it is a dot. */
 .hm-badge {
   display: inline-grid;
   place-items: center;
   min-width: 1.375rem;
   height: 1.375rem;
   padding: 0 0.375rem;
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-color-danger);
-  color: var(--hm-color-on-danger);
+  border-radius: var(--hm-radius-round);
+  background: var(--hm-color-brand);
+  color: var(--hm-color-on-brand);
   font-size: var(--hm-font-size-tiny);
   font-weight: var(--hm-font-weight-semibold);
   line-height: 1;
 }
 
-/* Segmented control: a set of links or radio buttons where one is current. */
+.hm-badge:empty {
+  min-width: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  padding: 0;
+}
+
+.hm-chip:is(:has(> input:checked), [aria-pressed="true"], [aria-current]:not([aria-current="false"])) > .hm-badge {
+  background: var(--hm-color-on-brand);
+  color: var(--hm-color-brand);
+}
+
+/* Segmented control: links or radio buttons in a track, where the one that is shown is raised. */
 .hm-segmented-control {
+  position: relative;
   display: inline-flex;
   align-self: start;
+  gap: 0.125rem;
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  padding: 0;
-  border: 1px solid var(--hm-color-control-border);
+  padding: 0.25rem;
+  border: 0;
   border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface);
+  background: var(--hm-color-surface-raised);
 }
 
 .hm-segmented-control[aria-invalid="true"],
 [aria-invalid="true"] > .hm-segmented-control {
-  border-color: var(--hm-color-negative);
+  outline: 2px solid var(--hm-color-negative);
+}
+
+/* The pages of the open app, above the page header. */
+.hm-segmented-control--pages {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (width < 600px) {
+  .hm-segmented-control--pages {
+    align-self: stretch;
+  }
+
+  .hm-segmented-control--pages > .hm-segmented-control__item {
+    flex: 1 0 auto;
+    padding-inline: var(--hm-space-2);
+  }
 }
 
 /* As wide as the other fields of a form. */
@@ -123,27 +159,32 @@
   align-self: stretch;
 }
 
+.hm-field > .hm-segmented-control > .hm-segmented-control__item {
+  flex: 1 1 auto;
+}
+
 .hm-segmented-control__item {
   position: relative;
   display: flex;
-  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   gap: var(--hm-space-2);
-  min-height: calc(var(--hm-control-height) - 2px);
-  padding: var(--hm-space-2) var(--hm-space-4);
-  border-radius: calc(var(--hm-radius-control) - 1px);
+  min-width: 3rem;
+  min-height: calc(var(--hm-control-height) - 0.5rem);
+  padding: var(--hm-space-1) var(--hm-space-4);
+  border: 1px solid transparent;
+  border-radius: calc(var(--hm-radius-control) - 0.25rem);
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-medium);
-  line-height: 1.43;
+  line-height: 1.4;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .hm-segmented-control__item:hover {
-  background: var(--hm-color-surface-raised);
+  background: var(--hm-color-surface-hover);
 }
 
 .hm-segmented-control__item > input {
@@ -158,15 +199,16 @@
 
 .hm-segmented-control__item[aria-current]:not([aria-current="false"]),
 .hm-segmented-control__item:has(> input:checked) {
-  background: var(--hm-color-brand);
-  color: var(--hm-color-on-brand);
+  border-color: var(--hm-color-control-border);
+  background: var(--hm-color-surface);
+  font-weight: var(--hm-font-weight-semibold);
 }
 
 .hm-segmented-control__item:focus-visible,
 .hm-segmented-control__item:has(> input:focus-visible) {
   z-index: 1;
   outline: var(--hm-focus-width) solid var(--hm-color-focus);
-  outline-offset: var(--hm-focus-offset);
+  outline-offset: 0;
 }
 
 /* Always the same three choices with their icons, which go above the words when it is narrow. */
@@ -183,30 +225,28 @@
   align-content: center;
   gap: 0 var(--hm-space-2);
   min-width: 0;
-  padding: var(--hm-space-1);
+  padding-inline: var(--hm-space-2);
 }
 
 .hm-sidebar .hm-theme-setting > .hm-segmented-control__item {
   flex-direction: column;
   flex-wrap: nowrap;
   justify-content: center;
+  padding-bottom: var(--hm-space-3);
   font-size: var(--hm-font-size-tiny);
-}
-
-@media (width < 600px) {
-  .hm-segmented-control__item {
-    padding-inline: var(--hm-space-2);
-  }
 }
 
 @media (forced-colors: active) {
   .hm-chip:has(> input:checked),
   .hm-chip[aria-current]:not([aria-current="false"]),
-  .hm-chip[aria-pressed="true"],
-  .hm-segmented-control__item[aria-current]:not([aria-current="false"]),
-  .hm-segmented-control__item:has(> input:checked) {
+  .hm-chip[aria-pressed="true"] {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+
+  .hm-segmented-control__item[aria-current]:not([aria-current="false"]),
+  .hm-segmented-control__item:has(> input:checked) {
+    outline: 2px solid Highlight;
   }
 }
