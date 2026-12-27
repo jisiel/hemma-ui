@@ -1,13 +1,13 @@
 import "./menu.js";
 import "./dialog.js";
-import "./bottom-nav.js";
+import "./tab-bar.js";
 import "./filter-bar.js";
 import "./form.js";
-import "./notice.js";
+import "./banner.js";
 import "./file.js";
 import "./filter-list.js";
 import { initTables } from "./table.js";
-import { initPeriods } from "./period.js";
+import { initMonthPickers } from "./month-picker.js";
 import { initCharts } from "./chart.js";
 import { initSidebar } from "./sidebar.js";
 import { initTheme, setTheme, getTheme } from "./theme.js";
@@ -17,11 +17,11 @@ export const version = __VERSION__;
 
 /**
  * Prepares components inside root. Runs once for the document on load. Call it
- * again after inserting HTML that contains tables, period pickers or charts.
+ * again after inserting HTML that contains tables, month pickers or charts.
  */
 export function init(root = document) {
   initTables(root);
-  initPeriods(root);
+  initMonthPickers(root);
   initCharts(root);
   initTheme(root);
   initSidebar(root);

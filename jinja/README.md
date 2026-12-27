@@ -52,7 +52,7 @@ Add the pages of the app to `items` at the top of `base.html`.
 | `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a library file, with the version from `manifest.json` |
 | `percent(part, whole)` | `progress`, `progress_card` | Whole percent |
 | `csrf_token()` | `csrf_field`, `confirm_dialog` | The secret that protects forms |
-| `month_name` (filter) | `period_picker` | `"2026-12"` as `December 2026` |
+| `month_name` (filter) | `month_picker` | `"2026-12"` as `December 2026` |
 
 It also
 
@@ -66,16 +66,16 @@ An app that already has its own form protection or headers can leave those parts
 
 | File | Macros |
 | --- | --- |
-| `hemma/core.html` | `icon`, `button`, `badge`, `tile`, `notice` |
-| `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `segmented_radios`, `error_summary`, `confirm_dialog` |
-| `hemma/figures.html` | `stat`, `hero`, `progress`, `progress_row`, `progress_card` |
-| `hemma/navigation.html` | `brand`, `nav`, `bottom_nav`, `period_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
+| `hemma/core.html` | `icon`, `button`, `status_label`, `tile`, `banner` |
+| `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `segmented_control`, `error_summary`, `confirm_dialog` |
+| `hemma/figures.html` | `key_figure`, `hero`, `progress`, `progress_row`, `progress_card` |
+| `hemma/navigation.html` | `brand`, `nav`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
 - `attrs` takes further attributes as a dictionary, for example `attrs={"required": ""}`.
-- `nav` and `bottom_nav` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`.
-- `period_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`.
+- `nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`.
+- `month_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`.
 - `sort_heading(key, label, sort, direction, list_url)` calls `list_url(sort=…, direction=…)` for the address of the sorted list.
-- `field`, `menu` and `notice` can be used with `{% call %}` to put content inside them.
+- `field`, `menu` and `banner` can be used with `{% call %}` to put content inside them.
 - `confirm_dialog` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.
 
 The component catalogue shows the HTML they write and explains when to use what.

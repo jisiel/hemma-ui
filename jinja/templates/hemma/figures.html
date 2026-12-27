@@ -1,22 +1,22 @@
 {% from "hemma/core.html" import icon, tile %}
 
-{% macro stat(label, value, icon_name, tone="neutral", value_class="") %}
-<div class="hm-card hm-stat">
+{% macro key_figure(label, value, icon_name, tone="neutral", value_class="") %}
+<div class="hm-card hm-key-figure">
   {{ tile(icon_name, tone, "hm-icon-tile--round") }}
-  <div class="hm-stat__body">
-    <span class="hm-stat__label">{{ label }}</span>
-    <span class="hm-stat__value {{ value_class }}">{{ value }}</span>
+  <div class="hm-key-figure__body">
+    <span class="hm-key-figure__label">{{ label }}</span>
+    <span class="hm-key-figure__value {{ value_class }}">{{ value }}</span>
   </div>
 </div>
 {% endmacro %}
 
 {% macro hero(label, value, detail, icon_name, tone="positive") %}
-<div class="hm-card hm-stat hm-stat--hero hm-tone-{{ tone }}">
+<div class="hm-card hm-key-figure hm-key-figure--hero hm-tone-{{ tone }}">
   {{ icon(icon_name, "hm-icon--large") }}
-  <div class="hm-stat__body">
-    <span class="hm-stat__label">{{ label }}</span>
-    <span class="hm-stat__value">{{ value }}</span>
-    <span class="hm-stat__detail">{{ detail }}</span>
+  <div class="hm-key-figure__body">
+    <span class="hm-key-figure__label">{{ label }}</span>
+    <span class="hm-key-figure__value">{{ value }}</span>
+    <span class="hm-key-figure__detail">{{ detail }}</span>
   </div>
 </div>
 {% endmacro %}
@@ -34,7 +34,7 @@
     <span>{{ text }}</span>
     {{ progress(label, value, max) }}
   </div>
-  <span class="hm-badge">{{ remark }}</span>
+  <span class="hm-status-label">{{ remark }}</span>
 </li>
 {% endmacro %}
 

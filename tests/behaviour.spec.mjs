@@ -126,25 +126,25 @@ test("filter fields move into the sheet and back", async ({ page }) => {
 });
 
 test("month picker shows one year and moves by row", async ({ page }) => {
-  await page.goto("/period.html");
-  await page.locator("main .hm-period__trigger").focus();
+  await page.goto("/month-picker.html");
+  await page.locator("main .hm-month-picker__trigger").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByLabel("December 2026")).toBeFocused();
   await expect(page.getByLabel("December 2025")).toBeHidden();
   await page.keyboard.press("ArrowUp");
   await expect(page.getByLabel("August 2026")).toBeFocused();
-  await page.locator(".hm-period__year:visible").getByRole("button", { name: "Previous year" }).click();
+  await page.locator(".hm-month-picker__year:visible").getByRole("button", { name: "Previous year" }).click();
   await expect(page.getByLabel("December 2025")).toBeVisible();
   await expect(page.getByLabel("August 2026")).toBeHidden();
 });
 
 test("month picker passes months without data and stays on screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 256 });
-  await page.goto("/period.html");
+  await page.goto("/month-picker.html");
   await page.evaluate(() => {
     for (const name of ["August 2026", "April 2026"]) document.querySelector(`[aria-label="${name}"]`).removeAttribute("href");
   });
-  await page.locator("main .hm-period__trigger").focus();
+  await page.locator("main .hm-month-picker__trigger").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByLabel("December 2026")).toBeInViewport({ ratio: 1 });
   await page.keyboard.press("ArrowLeft");
@@ -154,9 +154,9 @@ test("month picker passes months without data and stays on screen", async ({ pag
   await expect(page.getByLabel("September 2026")).toBeFocused();
 });
 
-test("focused controls are not covered by the bottom navigation", async ({ page, browserName }) => {
+test("focused controls are not covered by the tab bar", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 700 });
-  await page.goto("/frames/shell-overview-page.html");
+  await page.goto("/frames/app-layout-overview-page.html");
   await page.evaluate(() => {
     for (let index = 0; index < 30; index += 1) {
       const button = document.createElement("button");
@@ -172,7 +172,7 @@ test("focused controls are not covered by the bottom navigation", async ({ page,
     await expect
       .poll(() =>
         page.evaluate(() => {
-          const nav = document.querySelector(".hm-bottom-nav").getBoundingClientRect();
+          const nav = document.querySelector(".hm-tab-bar").getBoundingClientRect();
           return document.activeElement.getBoundingClientRect().bottom <= nav.top;
         }),
       )
@@ -221,15 +221,15 @@ test("form is sent once and its button turns busy", async ({ page }) => {
   expect(repeated).toBe(true);
 });
 
-test("notice is dismissed without losing focus", async ({ page }) => {
-  await page.goto("/notice.html");
+test("banner is dismissed without losing focus", async ({ page }) => {
+  await page.goto("/banner.html");
   await page.getByRole("button", { name: "Dismiss" }).click();
   await expect(page.getByRole("status")).toHaveCount(0);
   expect(await focusIn(page, "main")).toBe(true);
 });
 
 test("option list is searched", async ({ page }) => {
-  await page.goto("/choice.html");
+  await page.goto("/radio-button.html");
   const search = page.getByLabel("Search room");
   await search.fill("gard");
   await expect(page.locator("#room-options li:visible")).toHaveText(["Garden"]);
@@ -277,7 +277,7 @@ test("chart leaves out cells without a number", async ({ page }) => {
 
 test("dropped file ends up in the field", async ({ page }) => {
   await page.goto("/file-upload.html");
-  const name = await page.locator(".hm-file").evaluate((area) => {
+  const name = await page.locator(".hm-file-upload").evaluate((area) => {
     const data = new DataTransfer();
     data.items.add(new File(["a;b"], "list.csv", { type: "text/csv" }));
     area.dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
@@ -306,8 +306,8 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("main .hm-menu__item").first()).toBeVisible();
     await page.goto("/chart.html");
     await expect(page.locator("table").first()).toBeVisible();
-    await page.goto("/period.html");
-    await page.locator("main .hm-period__trigger").click();
+    await page.goto("/month-picker.html");
+    await page.locator("main .hm-month-picker__trigger").click();
     await expect(page.getByLabel("December 2025")).toBeVisible();
     await page.goto("/dialog.html");
     await expect(page.locator("a[data-hm-dialog-open]")).toHaveAttribute("href", "/tasks/2/delete");

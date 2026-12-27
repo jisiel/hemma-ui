@@ -14,24 +14,24 @@
 </{{ tag }}>
 {%- endmacro %}
 
-{% macro badge(label, tone="neutral", icon_name=None) -%}
-<span class="hm-badge hm-tone-{{ tone }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
+{% macro status_label(label, tone="neutral", icon_name=None) -%}
+<span class="hm-status-label hm-tone-{{ tone }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
 {%- endmacro %}
 
 {% macro tile(icon_name, tone="neutral", class="") -%}
 <span class="hm-icon-tile hm-tone-{{ tone }} {{ class }}">{{ icon(icon_name) }}</span>
 {%- endmacro %}
 
-{% macro notice(title, text="", tone="info", icon_name="info", banner=False, dismissible=False, attrs={}) -%}
-<div class="hm-notice hm-tone-{{ tone }} {{ 'hm-notice--banner' if banner }}" {{ attrs|xmlattr }}>
+{% macro banner(title, text="", tone="info", icon_name="info", prominent=False, dismissible=False, attrs={}) -%}
+<div class="hm-banner hm-tone-{{ tone }} {{ 'hm-banner--prominent' if prominent }}" {{ attrs|xmlattr }}>
   {{ icon(icon_name) }}
-  <div class="hm-notice__body">
-    <p class="hm-notice__title">{{ title }}</p>
+  <div class="hm-banner__body">
+    <p class="hm-banner__title">{{ title }}</p>
     {% if text %}<p>{{ text }}</p>{% endif %}
   </div>
   {% if caller %}{{ caller() }}{% endif %}
   {% if dismissible %}
-  <button class="hm-notice__dismiss hm-js-only" type="button" data-hm-dismiss>{{ icon("close") }}<span class="hm-visually-hidden">Dismiss</span></button>
+  <button class="hm-banner__dismiss hm-js-only" type="button" data-hm-dismiss>{{ icon("close") }}<span class="hm-visually-hidden">Dismiss</span></button>
   {% endif %}
 </div>
 {%- endmacro %}

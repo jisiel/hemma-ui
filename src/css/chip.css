@@ -85,7 +85,7 @@
   background: var(--hm-color-positive-tint);
 }
 
-.hm-count {
+.hm-badge {
   display: inline-grid;
   place-items: center;
   min-width: 1.375rem;
@@ -100,7 +100,7 @@
 }
 
 /* Segmented control: a set of links or radio buttons where one is current. */
-.hm-segmented {
+.hm-segmented-control {
   display: inline-flex;
   align-self: start;
   min-width: 0;
@@ -112,12 +112,12 @@
   background: var(--hm-color-surface);
 }
 
-.hm-segmented--block {
+.hm-segmented-control--block {
   display: flex;
   align-self: stretch;
 }
 
-.hm-segmented__item {
+.hm-segmented-control__item {
   position: relative;
   display: flex;
   flex: 1 1 auto;
@@ -136,11 +136,11 @@
   cursor: pointer;
 }
 
-.hm-segmented__item:hover {
+.hm-segmented-control__item:hover {
   background: var(--hm-color-surface-raised);
 }
 
-.hm-segmented__item > input {
+.hm-segmented-control__item > input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -150,21 +150,21 @@
   cursor: pointer;
 }
 
-.hm-segmented__item[aria-current]:not([aria-current="false"]),
-.hm-segmented__item:has(> input:checked) {
+.hm-segmented-control__item[aria-current]:not([aria-current="false"]),
+.hm-segmented-control__item:has(> input:checked) {
   background: var(--hm-color-brand);
   color: var(--hm-color-on-brand);
 }
 
-.hm-segmented__item:focus-visible,
-.hm-segmented__item:has(> input:focus-visible) {
+.hm-segmented-control__item:focus-visible,
+.hm-segmented-control__item:has(> input:focus-visible) {
   z-index: 1;
   outline: var(--hm-focus-width) solid var(--hm-color-focus);
   outline-offset: var(--hm-focus-offset);
 }
 
 @media (width < 600px) {
-  .hm-segmented__item {
+  .hm-segmented-control__item {
     padding-inline: var(--hm-space-2);
   }
 }
@@ -173,8 +173,8 @@
   .hm-chip:has(> input:checked),
   .hm-chip[aria-current]:not([aria-current="false"]),
   .hm-chip[aria-pressed="true"],
-  .hm-segmented__item[aria-current]:not([aria-current="false"]),
-  .hm-segmented__item:has(> input:checked) {
+  .hm-segmented-control__item[aria-current]:not([aria-current="false"]),
+  .hm-segmented-control__item:has(> input:checked) {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;

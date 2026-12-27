@@ -27,7 +27,7 @@ For people and coding agents who build an app with this library. It is copied in
   <script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer></script>
 </head>
 <body class="hm-body">
-  <!-- "Page shell" in COMPONENTS.md: sidebar, content and bottom navigation -->
+  <!-- "App layout" in COMPONENTS.md: sidebar, top app bar, content and tab bar -->
 </body>
 </html>
 ```
@@ -38,18 +38,21 @@ The theme script comes without `defer`, so a saved theme applies before the page
 
 | Need | Use |
 | --- | --- |
-| Navigation and page frame | Page shell |
-| The one thing a page is about | Main figure, `hm-stat--hero`. The value is short and stays on one line |
-| A few figures | Supporting figures in `hm-grid hm-grid--compact` |
+| Frame and navigation of a page | App layout, with a sidebar and a tab bar |
+| The one thing a page is about | Key figure with `hm-key-figure--hero`. The value is short and stays on one line |
+| A few figures | Key figures in `hm-grid hm-grid--compact` |
 | Rows to compare or sort | Table in `hm-table-wrap` |
-| Rows on a small screen, or links to pages | List cards |
-| Facts about one thing | Details |
-| Tick things off, or pick from a list | Option list |
+| Rows on a small screen, or links to pages | List |
+| Facts about one thing | Description list |
+| Tick things off | Checkboxes, in an `hm-option-list` when there are many |
+| Choose one of a few | Radio buttons |
 | How much of something is done or used | Progress row or progress card |
-| Two to four choices | Segmented control. More choices: select |
-| Filter what is shown | Chips, or the filter bar for several filters |
-| Feedback after saving, or a warning | Notice |
-| Actions for one row | Row menu |
+| Choose one of two to five short options | Segmented control. More options: select |
+| Filter what is shown | Chips for one filter, or the filter bar for several filters |
+| Feedback after saving, or a warning inside the page | Banner |
+| A status in words | Status label |
+| A count on a link or button | Badge |
+| Actions for one row | Menu |
 | Confirm a deletion | Dialog, one for the whole page |
 | Nothing to show | Empty state |
 

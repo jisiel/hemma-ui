@@ -36,7 +36,7 @@ function visibleItems(menu) {
 
 /** The nearest month in steps of the given size. Months without a link are passed. */
 function monthFrom(month, step) {
-  const cells = [...month.closest(".hm-period__months").children];
+  const cells = [...month.closest(".hm-month-picker__months").children];
   let index = cells.indexOf(month.closest("li")) + step;
   while (cells[index] && !cells[index].querySelector("a[href]")) index += step;
   return cells[index]?.querySelector("a[href]") ?? month;
@@ -94,7 +94,7 @@ delegate("keydown", "details.hm-menu", (event, menu) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
 
   // Month grids have rows, so up and down move by a whole row there.
-  const inGrid = Boolean(event.target.closest(".hm-period__months"));
+  const inGrid = Boolean(event.target.closest(".hm-month-picker__months"));
   const steps = inGrid
     ? { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }
     : { ArrowDown: 1, ArrowUp: -1 };
@@ -111,7 +111,7 @@ delegate("keydown", "details.hm-menu", (event, menu) => {
   }
 
   const items = inGrid
-    ? visibleItems(menu).filter((item) => item.matches(".hm-period__month"))
+    ? visibleItems(menu).filter((item) => item.matches(".hm-month-picker__month"))
     : visibleItems(menu);
   const last = items.length - 1;
   const index = items.indexOf(document.activeElement);

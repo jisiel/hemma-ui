@@ -62,7 +62,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.hm-progress-row > .hm-badge {
+.hm-progress-row > .hm-status-label {
   justify-self: end;
 }
 
@@ -77,7 +77,7 @@
     grid-row: 1 / span 2;
   }
 
-  .hm-progress-row > .hm-badge {
+  .hm-progress-row > .hm-status-label {
     grid-column: 3;
     grid-row: 1 / span 2;
   }

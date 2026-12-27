@@ -73,7 +73,7 @@
 }
 
 /* Buttons that end a form or a dialog. */
-.hm-action-bar {
+.hm-button-group {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -81,7 +81,7 @@
 }
 
 @media (width < 600px) {
-  .hm-action-bar > * {
+  .hm-button-group > * {
     flex: 1 1 8rem;
   }
 

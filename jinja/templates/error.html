@@ -2,7 +2,7 @@
 {% from "hemma/core.html" import icon, button %}
 {% block title %}{{ error.name }}{% endblock %}
 {% block content %}
-<div class="hm-card hm-empty">
+<div class="hm-card hm-empty-state">
   {{ icon("warning", "hm-icon--large") }}
   <h1 class="hm-title">{{ error.name }}</h1>
   <p>{{ error.description }}</p>

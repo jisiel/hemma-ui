@@ -20,7 +20,7 @@
 }
 
 :where(.hm-body, [class^="hm-"], [class*=" hm-"]):focus-visible,
-:is(.hm-chart__data > summary, .hm-error-summary a, .hm-steps__item a):focus-visible {
+:is(.hm-chart__data > summary, .hm-error-summary a, .hm-step-list__item a):focus-visible {
   outline: var(--hm-focus-width) solid var(--hm-color-focus);
   outline-offset: var(--hm-focus-offset);
 }

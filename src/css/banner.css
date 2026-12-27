@@ -1,4 +1,4 @@
-.hm-notice {
+.hm-banner {
   display: flex;
   align-items: center;
   gap: var(--hm-space-3);
@@ -9,24 +9,24 @@
   color: var(--hm-color-text);
 }
 
-.hm-notice > .hm-icon {
+.hm-banner > .hm-icon {
   color: var(--hm-tone, var(--hm-color-info));
 }
 
-.hm-notice__body {
+.hm-banner__body {
   flex: 1;
   min-width: 0;
 }
 
-.hm-notice__body p {
+.hm-banner__body p {
   margin: 0;
 }
 
-.hm-notice__title {
+.hm-banner__title {
   font-weight: var(--hm-font-weight-semibold);
 }
 
-.hm-notice__dismiss {
+.hm-banner__dismiss {
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -42,34 +42,34 @@
   cursor: pointer;
 }
 
-.hm-notice__dismiss:hover {
+.hm-banner__dismiss:hover {
   background: color-mix(in srgb, currentcolor 10%, transparent);
 }
 
 /* The next step a page asks for, with one action. */
-.hm-notice--banner {
+.hm-banner--prominent {
   gap: var(--hm-space-4);
   padding: var(--hm-space-4) var(--hm-space-6);
   border-radius: var(--hm-radius-card);
 }
 
-.hm-notice--banner > .hm-icon {
+.hm-banner--prominent > .hm-icon {
   width: 2rem;
   height: 2rem;
 }
 
-.hm-notice--banner .hm-notice__title {
+.hm-banner--prominent .hm-banner__title {
   font-size: var(--hm-font-size-card-title);
 }
 
 @media (width < 600px) {
-  .hm-notice--banner {
+  .hm-banner--prominent {
     flex-wrap: wrap;
     gap: var(--hm-space-3);
     padding: var(--hm-space-4);
   }
 
-  .hm-notice--banner > .hm-button {
+  .hm-banner--prominent > .hm-button {
     flex: 1 1 100%;
   }
 }

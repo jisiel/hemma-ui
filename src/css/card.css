@@ -14,24 +14,24 @@
 }
 
 /* One value with a label and an optional icon. */
-.hm-stat {
+.hm-key-figure {
   display: flex;
   align-items: center;
   gap: var(--hm-space-4);
   padding: var(--hm-space-4) var(--hm-space-6);
 }
 
-.hm-stat__body {
+.hm-key-figure__body {
   display: grid;
   min-width: 0;
 }
 
-.hm-stat__label {
+.hm-key-figure__label {
   font-weight: var(--hm-font-weight-regular);
   font-size: var(--hm-font-size-small);
 }
 
-.hm-stat__value {
+.hm-key-figure__value {
   font-size: var(--hm-font-size-stat);
   font-variant-numeric: tabular-nums;
   font-weight: var(--hm-font-weight-semibold);
@@ -39,13 +39,13 @@
   white-space: nowrap;
 }
 
-.hm-stat__detail {
+.hm-key-figure__detail {
   color: var(--hm-color-text-muted);
   font-size: var(--hm-font-size-small);
 }
 
 /* The one figure a page is about. */
-.hm-stat--hero {
+.hm-key-figure--hero {
   align-items: flex-start;
   padding: var(--hm-space-6);
   border-color: transparent;
@@ -53,20 +53,20 @@
   box-shadow: none;
 }
 
-.hm-stat--hero > .hm-icon {
+.hm-key-figure--hero > .hm-icon {
   color: var(--hm-tone, var(--hm-color-positive));
 }
 
-.hm-stat--hero .hm-stat__label {
+.hm-key-figure--hero .hm-key-figure__label {
   font-size: var(--hm-font-size-body);
 }
 
-.hm-stat--hero .hm-stat__value {
+.hm-key-figure--hero .hm-key-figure__value {
   color: var(--hm-tone, var(--hm-color-positive));
   font-size: calc(var(--hm-font-size-figure) * 1.125);
 }
 
-.hm-stat--hero .hm-stat__detail {
+.hm-key-figure--hero .hm-key-figure__detail {
   color: var(--hm-color-text);
 }
 
@@ -79,31 +79,31 @@
     --hm-card-padding: 0;
   }
 
-  .hm-stat {
+  .hm-key-figure {
     gap: var(--hm-space-2);
     padding: var(--hm-space-3);
   }
 
-  .hm-stat__value {
+  .hm-key-figure__value {
     font-size: 1.125rem;
   }
 
-  .hm-stat > .hm-icon-tile:not(.hm-icon-tile--large) {
+  .hm-key-figure > .hm-icon-tile:not(.hm-icon-tile--large) {
     width: 2rem;
     height: 2rem;
   }
 
-  .hm-stat--hero {
+  .hm-key-figure--hero {
     gap: var(--hm-space-4);
     padding: var(--hm-space-4);
   }
 
-  .hm-stat--hero .hm-stat__value {
+  .hm-key-figure--hero .hm-key-figure__value {
     font-size: var(--hm-font-size-figure);
   }
 }
 
-.hm-empty {
+.hm-empty-state {
   display: grid;
   justify-items: center;
   gap: var(--hm-space-3);
@@ -111,7 +111,7 @@
   text-align: center;
 }
 
-.hm-empty p {
+.hm-empty-state p {
   max-width: 28rem;
   margin: 0;
   color: var(--hm-color-text-muted);

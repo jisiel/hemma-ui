@@ -1,5 +1,5 @@
 /* Numbered steps for a task that spans several pages. */
-.hm-steps {
+.hm-step-list {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
@@ -10,7 +10,7 @@
   counter-reset: hm-step;
 }
 
-.hm-steps__item {
+.hm-step-list__item {
   display: flex;
   align-items: center;
   gap: var(--hm-space-3);
@@ -19,7 +19,7 @@
   counter-increment: hm-step;
 }
 
-.hm-steps__item::before {
+.hm-step-list__item::before {
   content: counter(hm-step);
   display: grid;
   flex: none;
@@ -32,34 +32,34 @@
   font-weight: var(--hm-font-weight-semibold);
 }
 
-.hm-steps__item[aria-current="step"] {
+.hm-step-list__item[aria-current="step"] {
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
 }
 
-.hm-steps__item[aria-current="step"]::before {
+.hm-step-list__item[aria-current="step"]::before {
   background: var(--hm-color-primary);
   color: var(--hm-color-on-primary);
 }
 
-.hm-steps__item--done::before {
+.hm-step-list__item--done::before {
   content: "\2713" / "";
   background: var(--hm-color-brand);
   color: var(--hm-color-on-brand);
 }
 
-.hm-steps__item a {
+.hm-step-list__item a {
   color: inherit;
 }
 
 @media (width < 600px) {
-  .hm-steps {
+  .hm-step-list {
     grid-auto-columns: auto;
     justify-content: start;
     gap: var(--hm-space-2);
   }
 
-  .hm-steps__item:not([aria-current="step"]) > :not(:focus, :focus-within) {
+  .hm-step-list__item:not([aria-current="step"]) > :not(:focus, :focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -70,7 +70,7 @@
 }
 
 /* A native file input, which shows the name of the chosen file itself. */
-.hm-file {
+.hm-file-upload {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -83,29 +83,29 @@
   text-align: center;
 }
 
-.hm-file > .hm-icon {
+.hm-file-upload > .hm-icon {
   width: 2.25rem;
   height: 2.25rem;
   color: var(--hm-color-positive);
 }
 
-.hm-file__label {
+.hm-file-upload__label {
   font-weight: var(--hm-font-weight-semibold);
 }
 
-.hm-file__hint {
+.hm-file-upload__hint {
   margin: 0;
   color: var(--hm-color-text-muted);
   font-size: var(--hm-font-size-small);
 }
 
-.hm-file__input {
+.hm-file-upload__input {
   max-width: 100%;
   color: var(--hm-color-text);
   font: var(--hm-font-size-small) / 1.5 var(--hm-font-family);
 }
 
-.hm-file__input::file-selector-button {
+.hm-file-upload__input::file-selector-button {
   min-height: 2.75rem;
   margin-right: var(--hm-space-3);
   padding: 0 var(--hm-space-4);
@@ -118,11 +118,11 @@
   cursor: pointer;
 }
 
-.hm-file:has([aria-invalid="true"]) {
+.hm-file-upload:has([aria-invalid="true"]) {
   border-color: var(--hm-color-negative);
 }
 
-.hm-file[data-hm-dragging] {
+.hm-file-upload[data-hm-dragging] {
   border-color: var(--hm-color-positive);
   background: var(--hm-color-positive-tint);
 }

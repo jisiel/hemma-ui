@@ -2,7 +2,7 @@
  * The pages of the example app: a home app for a family with invented data.
  * Every page belongs to the same day, so they always look the same.
  */
-import { button, badge, icon, input, link, listCard, menu, notice, options, pageHeader, progressCard, progressRow, section, select, stat, tile } from "./parts.mjs";
+import { button, statusLabel, icon, input, link, listItem, menu, banner, options, pageHeader, progressCard, progressRow, section, select, keyFigure, tile } from "./parts.mjs";
 
 const PEOPLE = ["Kim", "Robin", "Maja", "Leo"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -15,7 +15,7 @@ const STATUS = {
   todo: ["To do", "info", "flag"],
   done: ["Done", "positive", "check"],
 };
-const status = (key) => badge(...STATUS[key]);
+const status = (key) => statusLabel(...STATUS[key]);
 
 /* Cleaning */
 
@@ -78,7 +78,7 @@ ${chores
 ${chores
   .map(
     (chore) =>
-      `<li data-app-person="${chore.person}">${listCard({ icon: ROOMS[chore.room], title: chore.title, meta: `${STATUS[chore.state][0]} • ${chore.on} • ${chore.person}`, end: choreMenu(chore) })}</li>`,
+      `<li data-app-person="${chore.person}">${listItem({ icon: ROOMS[chore.room], title: chore.title, meta: `${STATUS[chore.state][0]} • ${chore.on} • ${chore.person}`, end: choreMenu(chore) })}</li>`,
   )
   .join("\n")}
 </ul>
@@ -95,7 +95,7 @@ const choreDialogs = `
 <button class="hm-dialog__close" type="button" data-hm-dialog-close>${icon("close")}<span class="hm-visually-hidden">Close</span></button>
 </div>
 ${select("change-day", "New day", dayOptions)}
-<div class="hm-action-bar">
+<div class="hm-button-group">
 ${button("Cancel", { variant: "secondary", attributes: 'type="button" data-hm-dialog-close' })}
 ${button("Save", { icon: "check" })}
 </div>
@@ -105,7 +105,7 @@ ${button("Save", { icon: "check" })}
 <form class="hm-dialog__content" method="get" action="/app/cleaning.html">
 <h2 class="hm-card-title" id="delete-chore-title">Delete the chore?</h2>
 <p id="delete-chore-text"><strong data-hm-slot="name"></strong> will be removed from every week.</p>
-<div class="hm-action-bar">
+<div class="hm-button-group">
 ${button("Cancel", { variant: "secondary", attributes: 'type="button" data-hm-dialog-close autofocus' })}
 ${button("Delete", { icon: "trash", variant: "danger-solid" })}
 </div>
@@ -125,8 +125,8 @@ ${select("who", "Person", personOptions, "required")}
 </div>
 <fieldset class="hm-field">
 <legend class="hm-field__label">Repeat</legend>
-<div class="hm-segmented hm-segmented--block">
-${["Once", "Weekly", "Monthly"].map((name) => `<label class="hm-segmented__item"><input type="radio" name="repeat" value="${name.toLowerCase()}"${name === "Weekly" ? " checked" : ""}>${name}</label>`).join("\n")}
+<div class="hm-segmented-control hm-segmented-control--block">
+${["Once", "Weekly", "Monthly"].map((name) => `<label class="hm-segmented-control__item"><input type="radio" name="repeat" value="${name.toLowerCase()}"${name === "Weekly" ? " checked" : ""}>${name}</label>`).join("\n")}
 </div>
 </fieldset>
 <div class="hm-form__row">
@@ -137,7 +137,7 @@ ${input("minutes", "Time", { value: "15", suffix: "min", hint: "About how long i
 <label class="hm-field__label" for="note">Note <span class="hm-field__optional">(optional)</span></label>
 <textarea class="hm-textarea" id="note" name="note" rows="3" maxlength="200"></textarea>
 </div>
-<div class="hm-action-bar">
+<div class="hm-button-group">
 ${button("Cancel", { variant: "secondary", href: "/app/cleaning.html" })}
 ${button("Save", { icon: "check" })}
 </div>
@@ -185,7 +185,7 @@ ${section("Later this week", [...new Set(week.map(([on]) => on))]
 <ul class="hm-list">
 ${week
   .filter(([other]) => other === on)
-  .map(([, title, who, time, symbol, tone]) => `<li>${listCard({ icon: [symbol, tone], title, meta: who, end: badge(time, "neutral", "clock") })}</li>`)
+  .map(([, title, who, time, symbol, tone]) => `<li>${listItem({ icon: [symbol, tone], title, meta: who, end: statusLabel(time, "neutral", "clock") })}</li>`)
   .join("\n")}
 </ul>`,
   )
@@ -209,7 +209,7 @@ ${Object.keys(activities).map((name) => `<label class="hm-choice"><input class="
 ${select("activity-day", "Day", dayOptions)}
 ${input("activity-time", "Time", { value: "16:00", attributes: 'type="time" required' })}
 </div>
-<div class="hm-action-bar">
+<div class="hm-button-group">
 ${button("Cancel", { variant: "secondary", attributes: 'type="button" data-hm-dialog-close' })}
 ${button("Save", { icon: "check" })}
 </div>
@@ -235,9 +235,9 @@ ${pageHeader("Meals", "Dinner for the whole week.", button("Shopping list", { ic
 <section class="hm-card hm-stack" aria-labelledby="today-heading">
 <div class="hm-section-header">
 <h2 class="hm-card-title" id="today-heading">${dinner.dish}</h2>
-${badge("Today", "positive", "calendar")}
+${statusLabel("Today", "positive", "calendar")}
 </div>
-<dl class="hm-details">
+<dl class="hm-description-list">
 <div><dt>${icon("user")} Cook</dt><dd>${dinner.cook}</dd></div>
 <div><dt>${icon("clock")} Time</dt><dd>${dinner.minutes} min</dd></div>
 <div><dt>${icon("users")} Portions</dt><dd>4</dd></div>
@@ -249,7 +249,7 @@ ${meals
   .slice(today + 1)
   .map(({ on, dish, cook, minutes }) => {
     const change = `<button class="hm-button hm-button--secondary hm-button--icon hm-js-only" type="button" data-hm-dialog-open="change-meal" data-hm-slot-day="${day(on)}">${icon("edit")}<span class="hm-visually-hidden">Change dinner on ${on}</span></button>`;
-    return `<li>${listCard({ icon: ["food", "accent"], title: dish, meta: `${day(on)} • ${cook} • ${minutes} min`, end: change })}</li>`;
+    return `<li>${listItem({ icon: ["food", "accent"], title: dish, meta: `${day(on)} • ${cook} • ${minutes} min`, end: change })}</li>`;
   })
   .join("\n")}
 </ul>`)}`;
@@ -269,7 +269,7 @@ ${["Lentil stew", "Meatballs", "Omelette", "Tacos", "Vegetable curry"].map((dish
 </ul>
 <p class="hm-option-list__empty" data-hm-filter-empty="dishes" role="status" hidden>No dish matches.</p>
 </fieldset>
-<div class="hm-action-bar">
+<div class="hm-button-group">
 ${button("Cancel", { variant: "secondary", attributes: 'type="button" data-hm-dialog-close' })}
 ${button("Save", { icon: "check" })}
 </div>
@@ -308,21 +308,21 @@ const limit = CATEGORIES.reduce((sum, [, , , most]) => sum + most, 0);
 const spentIn = (index) => CATEGORIES.reduce((sum, category) => sum + category[4][index], 0);
 const budgetName = (index) => (index === MONTHS.length - 1 ? "budget" : `budget-${MONTHS[index].toLowerCase()}`);
 
-function period(index) {
+function monthPicker(index) {
   const step = (to, label, symbol) =>
-    `<a class="hm-period__step" ${MONTHS[to] ? `href="/app/${budgetName(to)}.html"` : 'role="link" aria-disabled="true"'}>${icon(symbol)}<span class="hm-visually-hidden">${label}</span></a>`;
-  return `<nav class="hm-period" aria-label="Month">
+    `<a class="hm-month-picker__step" ${MONTHS[to] ? `href="/app/${budgetName(to)}.html"` : 'role="link" aria-disabled="true"'}>${icon(symbol)}<span class="hm-visually-hidden">${label}</span></a>`;
+  return `<nav class="hm-month-picker" aria-label="Month">
 ${step(index - 1, "Previous month", "chevron-left")}
 <details class="hm-menu">
-<summary class="hm-period__trigger">${icon("calendar")}${MONTHS[index]} 2026${icon("chevron-down", "hm-icon--small")}</summary>
-<div class="hm-menu__panel hm-menu__panel--start hm-period__panel">
-<div class="hm-period__year">
-<div class="hm-period__year-header"><span>2026</span></div>
-<ul class="hm-period__months">
+<summary class="hm-month-picker__trigger">${icon("calendar")}${MONTHS[index]} 2026${icon("chevron-down", "hm-icon--small")}</summary>
+<div class="hm-menu__panel hm-menu__panel--start hm-month-picker__panel">
+<div class="hm-month-picker__year">
+<div class="hm-month-picker__year-header"><span>2026</span></div>
+<ul class="hm-month-picker__months">
 ${ALL_MONTHS.map((name) => {
   const to = MONTHS.indexOf(name);
   const target = to < 0 ? 'role="link" aria-disabled="true"' : `href="/app/${budgetName(to)}.html"${to === index ? ' aria-current="true"' : ""}`;
-  return `<li><a class="hm-period__month" ${target} aria-label="${name} 2026">${name.slice(0, 3)}</a></li>`;
+  return `<li><a class="hm-month-picker__month" ${target} aria-label="${name} 2026">${name.slice(0, 3)}</a></li>`;
 }).join("\n")}
 </ul>
 </div>
@@ -356,10 +356,10 @@ function budget(index) {
   const left = limit - spent;
   const over = CATEGORIES.filter(([, , , most, sums]) => sums[index] > most).map(([name]) => name);
   return `
-${pageHeader("Budget", "Follow what is spent in each category.", period(index))}
+${pageHeader("Budget", "Follow what is spent in each category.", monthPicker(index))}
 <div class="hm-grid hm-grid--compact">
-${stat("Spent", money(spent), "wallet", "info")}
-${stat("Left", money(left), "flag", left < 0 ? "negative" : "positive")}
+${keyFigure("Spent", money(spent), "wallet", "info")}
+${keyFigure("Left", money(left), "flag", left < 0 ? "negative" : "positive")}
 </div>
 ${section("Categories", `<ul class="hm-progress-list">
 ${CATEGORIES.map(([name, symbol, , most, sums]) => {
@@ -368,7 +368,7 @@ ${CATEGORIES.map(([name, symbol, , most, sums]) => {
   return progressRow(name, symbol, sums[index], most, `${money(sums[index])} of ${money(most)}`, `${money(Math.abs(rest))} ${rest < 0 ? "over" : "left"}`, tone);
 }).join("\n")}
 </ul>
-${over.length ? notice(`${count(over.length, "category is", "categories are")} over the limit`, over.join(", "), "negative", "warning") : ""}`)}
+${over.length ? banner(`${count(over.length, "category is", "categories are")} over the limit`, over.join(", "), "negative", "warning") : ""}`)}
 ${chart(
   "bar",
   "Spent and limit",
@@ -395,21 +395,21 @@ const TOOLS = [
 ];
 const SETTINGS = { key: "settings", name: "Settings", icon: "settings", tone: "neutral", now: "Family and appearance" };
 const toolCards = (tools) => `<ul class="hm-list">
-${tools.map((tool) => `<li>${listCard({ icon: [tool.icon, tool.tone], title: tool.name, meta: tool.now, href: `/app/${tool.key}.html` })}</li>`).join("\n")}
+${tools.map((tool) => `<li>${listItem({ icon: [tool.icon, tool.tone], title: tool.name, meta: tool.now, href: `/app/${tool.key}.html` })}</li>`).join("\n")}
 </ul>`;
 
 const overview = `
 ${pageHeader("Overview", `The family on ${day(TODAY)}`, button("Add chore", { icon: "plus", href: "/app/chore.html" }))}
 <div class="hm-stack">
-<div class="hm-card hm-stat hm-stat--hero hm-tone-positive">
+<div class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive">
 ${icon("food", "hm-icon--large")}
-<div class="hm-stat__body">
-<span class="hm-stat__label">Dinner today</span>
-<span class="hm-stat__value">${dinner.dish}</span>
-<span class="hm-stat__detail">${dinner.cook} cooks, ${dinner.minutes} min</span>
+<div class="hm-key-figure__body">
+<span class="hm-key-figure__label">Dinner today</span>
+<span class="hm-key-figure__value">${dinner.dish}</span>
+<span class="hm-key-figure__detail">${dinner.cook} cooks, ${dinner.minutes} min</span>
 </div>
 </div>
-${notice(`${count(overdueChores.length, "chore is", "chores are")} overdue`, overdueChores.map(({ title }) => title).join(", "), "accent", "bell", button("Show cleaning", { variant: "secondary", href: "/app/cleaning.html", iconAfter: "chevron-right" }))}
+${banner(`${count(overdueChores.length, "chore is", "chores are")} overdue`, overdueChores.map(({ title }) => title).join(", "), "accent", "bell", button("Show cleaning", { variant: "secondary", href: "/app/cleaning.html", iconAfter: "chevron-right" }))}
 </div>
 ${section("Tools", toolCards(TOOLS))}
 ${section(
@@ -418,7 +418,7 @@ ${section(
 ${Object.entries(activities)
   .map(([name, { icon: symbol, tone, today }]) => {
     const [title, time] = today.find(([, , done]) => !done);
-    return `<li>${listCard({ icon: [symbol, tone], title, meta: `${name} • ${time}`, href: "/app/activities.html" })}</li>`;
+    return `<li>${listItem({ icon: [symbol, tone], title, meta: `${name} • ${time}`, href: "/app/activities.html" })}</li>`;
   })
   .join("\n")}
 </ul>`,
@@ -438,8 +438,8 @@ ${PEOPLE.map((name) => `<tr><th scope="row"><span class="hm-table__label">${tile
 ${section("Appearance", `<div class="hm-form">
 <fieldset class="hm-field hm-js-only">
 <legend class="hm-field__label">Theme</legend>
-<div class="hm-segmented hm-segmented--block">
-${["System", "Light", "Dark"].map((name) => `<label class="hm-segmented__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
+<div class="hm-segmented-control hm-segmented-control--block">
+${["System", "Light", "Dark"].map((name) => `<label class="hm-segmented-control__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
 </div>
 </fieldset>
 <p class="hm-text hm-text--small hm-text--muted">The app follows the theme of the device unless you choose another. The choice is saved in this browser.</p>
@@ -455,7 +455,7 @@ function layout({ section: current, content, dialogs = "" }, library) {
   const mark = (key) => (key === current ? ' aria-current="page"' : key === "more" && !inBottom ? ' aria-current="true"' : "");
   return `<a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
-<header class="hm-topbar">
+<header class="hm-top-app-bar">
 ${brand(library)}
 <a class="hm-button hm-button--secondary hm-button--icon hm-button--round" href="/app/settings.html">${icon("settings")}<span class="hm-visually-hidden">Settings</span></a>
 </header>
@@ -469,22 +469,22 @@ ${NAV.map((item) => `${item === SETTINGS ? '<li class="hm-nav__separator" aria-h
 </header>
 <main class="hm-main" id="main" tabindex="-1">
 <div class="hm-stack hm-stack--large" data-app-content>
-${notice("This is a demo", "The family is invented, and nothing you enter is saved.", "info", "info", button("Back to the catalogue", { variant: "secondary", href: "/" }))}
+${banner("This is a demo", "The family is invented, and nothing you enter is saved.", "info", "info", button("Back to the catalogue", { variant: "secondary", href: "/" }))}
 ${content}
 </div>
 </main>
-<nav class="hm-bottom-nav" aria-label="Main">
+<nav class="hm-tab-bar" aria-label="Main">
 <ul>
-${BOTTOM.map((item) => `<li><a class="hm-bottom-nav__link" href="${address(item)}"${mark(item.key)}>${icon(item.icon)}<span>${item.name}</span></a></li>`).join("\n")}
+${BOTTOM.map((item) => `<li><a class="hm-tab-bar__link" href="${address(item)}"${mark(item.key)}>${icon(item.icon)}<span>${item.name}</span></a></li>`).join("\n")}
 </ul>
 </nav>
 </div>
 ${dialogs}
 <template data-app-message>
-<div class="hm-notice hm-tone-info" role="status" tabindex="-1">
+<div class="hm-banner hm-tone-info" role="status" tabindex="-1">
 ${icon("info")}
-<div class="hm-notice__body"><p class="hm-notice__title">Nothing is saved in the demo</p><p>In a real app this is where the change would be stored.</p></div>
-<button class="hm-notice__dismiss" type="button" data-hm-dismiss>${icon("close")}<span class="hm-visually-hidden">Dismiss</span></button>
+<div class="hm-banner__body"><p class="hm-banner__title">Nothing is saved in the demo</p><p>In a real app this is where the change would be stored.</p></div>
+<button class="hm-banner__dismiss" type="button" data-hm-dismiss>${icon("close")}<span class="hm-visually-hidden">Dismiss</span></button>
 </div>
 </template>`;
 }

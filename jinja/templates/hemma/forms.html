@@ -61,12 +61,12 @@
 {% endmacro %}
 
 {# Radio buttons drawn as one segmented control. #}
-{% macro segmented_radios(name, label, options, value=None, error=None, class="", attrs={}) %}
+{% macro segmented_control(name, label, options, value=None, error=None, class="", attrs={}) %}
 <fieldset class="hm-field {{ class }}" id="{{ name }}" {{ described(name, None, error) }}>
   <legend class="hm-field__label">{{ label }}</legend>
-  <div class="hm-segmented hm-segmented--block">
+  <div class="hm-segmented-control hm-segmented-control--block">
     {% for key, text in options %}
-    <label class="hm-segmented__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ "checked" if key == value }} {{ attrs|xmlattr }}>{{ text }}</label>
+    <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ "checked" if key == value }} {{ attrs|xmlattr }}>{{ text }}</label>
     {% endfor %}
   </div>
   {{ messages(name, None, error) }}
@@ -89,7 +89,7 @@
     {{ csrf_field() }}
     <h2 class="hm-card-title" id="{{ id }}-title">{{ title }}</h2>
     <p id="{{ id }}-text"><strong data-hm-slot="name"></strong> {{ text }}</p>
-    <div class="hm-action-bar">
+    <div class="hm-button-group">
       {{ button("Cancel", variant="secondary", type="button", attrs={"data-hm-dialog-close": "", "autofocus": ""}) }}
       {{ button(confirm, "trash", "danger-solid") }}
     </div>

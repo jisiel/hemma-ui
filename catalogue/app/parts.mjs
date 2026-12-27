@@ -4,7 +4,7 @@
  */
 export const icon = (name, extra = "") => `{{icon ${name}${extra && ` ${extra}`}}}`;
 export const tile = (name, tone) => `<span class="hm-icon-tile hm-tone-${tone}">${icon(name)}</span>`;
-export const badge = (label, tone, name) => `<span class="hm-badge hm-tone-${tone}">${name ? icon(name) : ""}${label}</span>`;
+export const statusLabel = (label, tone, name) => `<span class="hm-status-label hm-tone-${tone}">${name ? icon(name) : ""}${label}</span>`;
 
 export function button(label, { icon: name, iconAfter, variant = "primary", href, className = "", attributes = 'type="submit"' } = {}) {
   const classes = `hm-button hm-button--${variant}${className && ` ${className}`}`;
@@ -34,19 +34,19 @@ ${content}
 </section>`;
 }
 
-export const notice = (title, text, tone, name, action = "") => `<div class="hm-notice hm-notice--banner hm-tone-${tone}">
+export const banner = (title, text, tone, name, action = "") => `<div class="hm-banner hm-banner--prominent hm-tone-${tone}">
 ${icon(name)}
-<div class="hm-notice__body"><p class="hm-notice__title">${title}</p><p>${text}</p></div>
+<div class="hm-banner__body"><p class="hm-banner__title">${title}</p><p>${text}</p></div>
 ${action}
 </div>`;
 
-export function listCard({ icon: [name, tone], title, meta, end = "", href }) {
-  const row = `<span class="hm-list-card__row">
+export function listItem({ icon: [name, tone], title, meta, end = "", href }) {
+  const row = `<span class="hm-list-item__row">
 ${tile(name, tone)}
-<span class="hm-list-card__text"><span class="hm-list-card__title">${title}</span><span class="hm-list-card__meta">${meta}</span></span>
+<span class="hm-list-item__text"><span class="hm-list-item__title">${title}</span><span class="hm-list-item__meta">${meta}</span></span>
 ${end}${href ? icon("chevron-right", "hm-icon--small") : ""}
 </span>`;
-  return href ? `<a class="hm-list-card" href="${href}">${row}</a>` : `<div class="hm-list-card">${row.replace(/^<span/, "<div").replace(/<\/span>$/, "</div>")}</div>`;
+  return href ? `<a class="hm-list-item" href="${href}">${row}</a>` : `<div class="hm-list-item">${row.replace(/^<span/, "<div").replace(/<\/span>$/, "</div>")}</div>`;
 }
 
 /* A shared dialog does the work, so the menu is only there with script. */
@@ -60,9 +60,9 @@ ${items.map((item) => `<li><button class="hm-menu__item${item.danger ? " hm-menu
 const percent = (value, max) => Math.round((100 * value) / max);
 const progress = (label, value, max) => `<progress class="hm-progress" value="${Math.min(value, max)}" max="${max}" aria-label="${label}">${percent(value, max)} %</progress>`;
 
-export const stat = (label, value, name, tone) => `<div class="hm-card hm-stat">
+export const keyFigure = (label, value, name, tone) => `<div class="hm-card hm-key-figure">
 <span class="hm-icon-tile hm-icon-tile--round hm-tone-${tone}">${icon(name)}</span>
-<div class="hm-stat__body"><span class="hm-stat__label">${label}</span><span class="hm-stat__value">${value}</span></div>
+<div class="hm-key-figure__body"><span class="hm-key-figure__label">${label}</span><span class="hm-key-figure__value">${value}</span></div>
 </div>`;
 
 export const progressCard = (label, name, value, max, tone = "positive", heading = "span") => `<div class="hm-progress-card hm-tone-${tone}">
@@ -78,7 +78,7 @@ export const progressRow = (label, name, value, max, text, remark, tone) => `<li
 ${icon(name)}
 <span class="hm-progress-row__label">${label}</span>
 <div class="hm-progress-row__meter"><span>${text}</span>${progress(label, value, max)}</div>
-<span class="hm-badge">${remark}</span>
+<span class="hm-status-label">${remark}</span>
 </li>`;
 
 export const options = (legend, items, visible = false) => `<fieldset class="hm-field">
@@ -86,7 +86,7 @@ export const options = (legend, items, visible = false) => `<fieldset class="hm-
 <ul class="hm-option-list">
 ${items
   .map(({ title, meta, checked }) => {
-    const text = meta ? `<span class="hm-list-card__text"><span>${title}</span><span class="hm-list-card__meta">${meta}</span></span>` : title;
+    const text = meta ? `<span class="hm-list-item__text"><span>${title}</span><span class="hm-list-item__meta">${meta}</span></span>` : title;
     return `<li><label class="hm-option"><span class="hm-option__label">${text}</span><input class="hm-checkbox" type="checkbox"${checked ? " checked" : ""}></label></li>`;
   })
   .join("\n")}

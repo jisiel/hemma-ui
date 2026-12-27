@@ -64,6 +64,6 @@
   }
 }
 
-.hm-dialog__content .hm-action-bar > * {
+.hm-dialog__content .hm-button-group > * {
   flex: 1 1 8rem;
 }

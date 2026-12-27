@@ -129,11 +129,11 @@
   animation: hm-spin 0.9s linear infinite;
 }
 
-/* The main action floating above the bottom navigation on small screens. */
+/* The main action floating above the tab bar on small screens. */
 .hm-button--floating {
   position: fixed;
   right: var(--hm-space-4);
-  bottom: calc(var(--hm-bottom-nav-height) + 2rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--hm-tab-bar-height) + 2rem + env(safe-area-inset-bottom));
   z-index: 20;
   width: calc(var(--hm-control-height) + 0.5rem);
   height: calc(var(--hm-control-height) + 0.5rem);

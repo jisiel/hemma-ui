@@ -19,10 +19,10 @@ import hemma_ui  # noqa: E402
 IMPORTS = "".join(
     f'{{% from "hemma/{file}.html" import {names} %}}'
     for file, names in {
-        "core": "icon, button, badge, tile, notice",
-        "forms": "csrf_field, field, input, textarea, select, segmented_radios, error_summary, confirm_dialog",
-        "figures": "stat, hero, progress, progress_row, progress_card",
-        "navigation": "brand, nav, bottom_nav, period_picker, menu, menu_link, pagination, sort_heading",
+        "core": "icon, button, status_label, tile, banner",
+        "forms": "csrf_field, field, input, textarea, select, segmented_control, error_summary, confirm_dialog",
+        "figures": "key_figure, hero, progress, progress_row, progress_card",
+        "navigation": "brand, nav, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
     }.items()
 )
 
@@ -32,12 +32,12 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 {% block content %}
 <h1>{{ name }}</h1>
 {{ button("Go", "plus", href="/", icon_after="chevron-right") }}
-{{ badge("Done", "positive", "check") }}{{ tile("home", "info") }}
-{{ notice("Saved", "All is well.", dismissible=True) }}
-{% call notice("Next", banner=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
-{{ stat("Left", 5, "flag") }}{{ hero("Done", 3, "2 left", "tasks") }}
+{{ status_label("Done", "positive", "check") }}{{ tile("home", "info") }}
+{{ banner("Saved", "All is well.", dismissible=True) }}
+{% call banner("Next", prominent=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
+{{ key_figure("Left", 5, "flag") }}{{ hero("Done", 3, "2 left", "tasks") }}
 {{ progress_row("Heating", "flame", 3, 4, "3 of 4", "1 left") }}{{ progress_card("Bought", "cart", 1, 3, "1 of 3") }}
-{{ period_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
+{{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
 {% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
 {{ pagination(1, 10, 21, next="/?page=2") }}
 <table><tr>{{ sort_heading("due", "Due", "due", "asc", list_url) }}</tr></table>
@@ -47,7 +47,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
   {{ input("title", "Title", name, hint="Short", error="Enter a title.", suffix="min") }}
   {{ textarea("note", "Note", optional=True) }}
   {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", [("c", "C")])]) }}
-  {{ segmented_radios("status", "Status", [("x", "X"), ("y", "Y")], "x") }}
+  {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}
 </form>
 {% endblock %}
 {% block dialogs %}{{ confirm_dialog("confirm", "Delete?", "will be deleted.", "Delete") }}{% endblock %}
@@ -89,7 +89,7 @@ class MacroTest(unittest.TestCase):
         defined = set()
         for path in (HERE / "templates" / "hemma").glob("*.html"):
             defined |= set(re.findall(r"{% macro (\w+)", path.read_text("utf-8")))
-        internal = {"described", "label_text", "messages", "period_step", "page_step"}
+        internal = {"described", "label_text", "messages", "month_step", "page_step"}
         self.assertEqual(defined - internal, set(re.findall(r"\w+", IMPORTS)) & defined)
         self.assertEqual(self.client.get("/").status_code, 200)
 

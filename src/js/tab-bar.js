@@ -3,7 +3,7 @@
  * focused control behind the fixed navigation.
  */
 document.addEventListener("focusin", ({ target }) => {
-  const nav = document.querySelector(".hm-bottom-nav");
+  const nav = document.querySelector(".hm-tab-bar");
   if (!nav || nav.contains(target) || target.closest("dialog, .hm-button--floating") || !target.matches(":focus-visible")) return;
   const limit = nav.getBoundingClientRect();
   if (limit.height === 0) return;

@@ -147,14 +147,14 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 /* Actions for the selected rows. */
-.hm-bulk-bar {
+.hm-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--hm-space-2);
 }
 
-.hm-bulk-bar__count {
+.hm-toolbar__count {
   margin-right: var(--hm-space-2);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-medium);

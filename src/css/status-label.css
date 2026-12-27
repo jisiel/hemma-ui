@@ -1,4 +1,4 @@
-/* Tones set two variables that badges, icon tiles, notices and bars share. */
+/* Tones set two variables that status labels, icon tiles, banners and bars share. */
 .hm-tone-positive {
   --hm-tone: var(--hm-color-positive);
   --hm-tone-tint: var(--hm-color-positive-tint);
@@ -41,7 +41,7 @@
   --hm-tone-chart: var(--hm-chart-neutral);
 }
 
-.hm-badge {
+.hm-status-label {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -56,12 +56,12 @@
   white-space: nowrap;
 }
 
-.hm-badge .hm-icon {
+.hm-status-label .hm-icon {
   width: 1rem;
   height: 1rem;
 }
 
-.hm-badge--dot::before {
+.hm-status-label--dot::before {
   content: "";
   width: 0.5rem;
   height: 0.5rem;
@@ -108,7 +108,7 @@
 }
 
 @media (forced-colors: active) {
-  .hm-badge {
+  .hm-status-label {
     border: 1px solid CanvasText;
   }
 }

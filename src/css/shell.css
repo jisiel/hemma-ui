@@ -1,4 +1,4 @@
-/* Page frame: sidebar on wide screens, bottom navigation on the others. */
+/* Page frame: sidebar on wide screens, tab bar on the others. */
 .hm-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -12,7 +12,7 @@
   min-width: 0;
   margin-inline: auto;
   padding: var(--hm-space-4);
-  padding-bottom: calc(var(--hm-bottom-nav-height) + 2.5rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--hm-tab-bar-height) + 2.5rem + env(safe-area-inset-bottom));
 }
 
 .hm-main:focus {
@@ -35,7 +35,7 @@
   height: 2rem;
 }
 
-.hm-topbar {
+.hm-top-app-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -82,7 +82,7 @@
   font-weight: var(--hm-font-weight-semibold);
 }
 
-.hm-bottom-nav {
+.hm-tab-bar {
   position: fixed;
   inset: auto 0 0;
   z-index: 30;
@@ -92,7 +92,7 @@
   background: var(--hm-color-surface);
 }
 
-.hm-bottom-nav ul {
+.hm-tab-bar ul {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
@@ -103,12 +103,12 @@
   list-style: none;
 }
 
-.hm-bottom-nav__link {
+.hm-tab-bar__link {
   display: grid;
   justify-items: center;
   align-content: center;
   gap: 0.125rem;
-  min-height: var(--hm-bottom-nav-height);
+  min-height: var(--hm-tab-bar-height);
   border-radius: var(--hm-radius-control);
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-tiny);
@@ -116,17 +116,17 @@
   text-decoration: none;
 }
 
-.hm-bottom-nav__link > span {
+.hm-tab-bar__link > span {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.hm-bottom-nav__link:hover {
+.hm-tab-bar__link:hover {
   background: var(--hm-color-surface-raised);
 }
 
-.hm-bottom-nav__link[aria-current]:not([aria-current="false"]) {
+.hm-tab-bar__link[aria-current]:not([aria-current="false"]) {
   background: var(--hm-color-accent-tint);
   color: var(--hm-color-accent);
   font-weight: var(--hm-font-weight-semibold);
@@ -134,18 +134,18 @@
 
 /* Scrolling to a focused control stops above the fixed navigation. */
 @media (width < 1024px) {
-  html:has(.hm-bottom-nav) {
-    scroll-padding-bottom: calc(var(--hm-bottom-nav-height) + 2.5rem + env(safe-area-inset-bottom));
+  html:has(.hm-tab-bar) {
+    scroll-padding-bottom: calc(var(--hm-tab-bar-height) + 2.5rem + env(safe-area-inset-bottom));
   }
 }
 
 @media (width >= 600px) {
   .hm-main {
     padding: var(--hm-space-6);
-    padding-bottom: calc(var(--hm-bottom-nav-height) + 3rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--hm-tab-bar-height) + 3rem + env(safe-area-inset-bottom));
   }
 
-  .hm-topbar {
+  .hm-top-app-bar {
     padding-inline: var(--hm-space-6);
   }
 }
@@ -179,23 +179,23 @@
     margin-top: auto;
   }
 
-  .hm-topbar,
-  .hm-bottom-nav {
+  .hm-top-app-bar,
+  .hm-tab-bar {
     display: none;
   }
 }
 
 @media print {
   .hm-sidebar,
-  .hm-topbar,
-  .hm-bottom-nav {
+  .hm-top-app-bar,
+  .hm-tab-bar {
     display: none;
   }
 }
 
 @media (forced-colors: active) {
   .hm-nav__link[aria-current]:not([aria-current="false"]),
-  .hm-bottom-nav__link[aria-current]:not([aria-current="false"]) {
+  .hm-tab-bar__link[aria-current]:not([aria-current="false"]) {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }

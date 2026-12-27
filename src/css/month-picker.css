@@ -1,4 +1,4 @@
-.hm-period {
+.hm-month-picker {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
@@ -8,8 +8,8 @@
   box-shadow: var(--hm-shadow-card);
 }
 
-.hm-period__step,
-.hm-period__trigger {
+.hm-month-picker__step,
+.hm-month-picker__trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,39 +25,39 @@
   cursor: pointer;
 }
 
-.hm-period__step {
+.hm-month-picker__step {
   flex: none;
 }
 
-.hm-period > .hm-menu {
+.hm-month-picker > .hm-menu {
   min-width: 0;
 }
 
-.hm-period__trigger {
+.hm-month-picker__trigger {
   padding-inline: var(--hm-space-2);
 }
 
-.hm-period__step:hover,
-.hm-period__trigger:hover {
+.hm-month-picker__step:hover,
+.hm-month-picker__trigger:hover {
   background: var(--hm-color-surface-raised);
 }
 
-.hm-period__step[aria-disabled="true"] {
+.hm-month-picker__step[aria-disabled="true"] {
   color: var(--hm-color-text-disabled);
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.hm-period__panel {
+.hm-month-picker__panel {
   width: calc(4 * var(--hm-control-height-small) + 7rem);
   padding: var(--hm-space-3);
 }
 
-.hm-period__year + .hm-period__year {
+.hm-month-picker__year + .hm-month-picker__year {
   margin-top: var(--hm-space-3);
 }
 
-.hm-period__year-header {
+.hm-month-picker__year-header {
   display: grid;
   grid-template-columns: var(--hm-control-height-small) 1fr var(--hm-control-height-small);
   align-items: center;
@@ -66,11 +66,11 @@
   text-align: center;
 }
 
-.hm-period__year-header > span {
+.hm-month-picker__year-header > span {
   grid-column: 2;
 }
 
-.hm-period__year-header > button {
+.hm-month-picker__year-header > button {
   display: grid;
   grid-row: 1;
   place-items: center;
@@ -84,20 +84,20 @@
   cursor: pointer;
 }
 
-.hm-period__year-header > button:hover:not(:disabled) {
+.hm-month-picker__year-header > button:hover:not(:disabled) {
   background: var(--hm-color-surface-raised);
 }
 
-.hm-period__year-header > button:disabled {
+.hm-month-picker__year-header > button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-.hm-period__year-header > button:last-child {
+.hm-month-picker__year-header > button:last-child {
   grid-column: 3;
 }
 
-.hm-period__months {
+.hm-month-picker__months {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--hm-space-1);
@@ -106,7 +106,7 @@
   list-style: none;
 }
 
-.hm-period__month {
+.hm-month-picker__month {
   display: grid;
   place-items: center;
   min-height: var(--hm-control-height-small);
@@ -116,16 +116,16 @@
   text-decoration: none;
 }
 
-a.hm-period__month:hover {
+a.hm-month-picker__month:hover {
   background: var(--hm-color-surface-raised);
 }
 
-.hm-period__month[aria-current]:not([aria-current="false"]) {
+.hm-month-picker__month[aria-current]:not([aria-current="false"]) {
   background: var(--hm-color-primary);
   color: var(--hm-color-on-primary);
   font-weight: var(--hm-font-weight-semibold);
 }
 
-.hm-period__month[aria-disabled="true"] {
+.hm-month-picker__month[aria-disabled="true"] {
   color: var(--hm-color-text-disabled);
 }
