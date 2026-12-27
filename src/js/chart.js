@@ -179,7 +179,8 @@ export function initCharts(root) {
       continue;
     }
     if (data) data.open = false;
-    let drawn = 0;
+    let drawn = Math.round(graphic.getBoundingClientRect().width);
+    if (drawn > 0) graphic.replaceChildren(...drawBars(table, figure, drawn));
     new ResizeObserver(([entry]) => {
       const width = Math.round(entry.contentRect.width);
       if (width === 0 || width === drawn) return;
