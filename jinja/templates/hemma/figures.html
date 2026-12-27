@@ -1,31 +1,31 @@
-{% from "hemma/core.html" import icon, dot %}
+{% from "hemma/core.html" import icon %}
 
-{# Opens a page to understand at a glance. The fact stands in the disc: at most five characters, and three words
-   below it. With a call block, what explains the answer. disc_id is for a donut that is drawn in the disc. #}
-{% macro overview_header(title, fact, fact_label, label="", text="", action="", disc_id=None) %}
-<header class="hm-page-header hm-page-header--overview">
-  <div class="hm-page-header__text">
-    <h1 class="hm-title">{% if label %}<span class="hm-title__label">{{ label }}</span> {% endif %}{{ title }}</h1>
-    {% if text %}<p>{{ text }}</p>{% endif %}
-  </div>
-  <p class="hm-disc {{ 'hm-disc--chart' if disc_id }}" {{ {"id": disc_id}|xmlattr }}><span class="hm-disc__fact">{{ fact }}</span> <span class="hm-disc__label">{{ fact_label }}</span></p>
-  <div class="hm-page-header__lead">
-    {% if action %}<div class="hm-page-header__actions">{{ action }}</div>{% endif %}
-    {% if caller %}{{ caller() }}{% endif %}
-  </div>
-</header>
-{% endmacro %}
-
-{# Opens a page to get something done on. back is the (label, address) of the page above it. #}
-{% macro page_header(title, label="", text="", action="", back=None) %}
+{# Opens every page. back is the (label, address) of the page above it. #}
+{% macro page_header(title, text="", action="", back=None) %}
 <header class="hm-page-header">
   <div class="hm-page-header__text">
     {% if back %}<a class="hm-page-header__back" href="{{ back[1] }}">{{ icon("chevron-left") }}{{ back[0] }}</a>{% endif %}
-    <h1 class="hm-title">{% if label %}<span class="hm-title__label">{{ label }}</span> {% endif %}{{ title }}</h1>
+    <h1 class="hm-title">{{ title }}</h1>
     {% if text %}<p>{{ text }}</p>{% endif %}
   </div>
   {% if action %}<div class="hm-page-header__actions">{{ action }}</div>{% endif %}
 </header>
+{% endmacro %}
+
+{# The answer of a page to understand at a glance, straight after page_header. The fact stands in the disc: at most
+   five characters, and three words below it. With a call block, what explains the answer or the next step.
+   disc_id is for a donut that is drawn in the disc. #}
+{% macro summary(value, fact, fact_label, label="", text="", disc_id=None, name="Summary") %}
+<section class="hm-summary" aria-label="{{ name }}">
+  <div class="hm-summary__text">
+    <h2 class="hm-summary__value">{% if label %}<span class="hm-summary__label">{{ label }}</span> {% endif %}{{ value }}</h2>
+  </div>
+  <p class="hm-disc {{ 'hm-disc--chart' if disc_id }}" {{ {"id": disc_id}|xmlattr }}><span class="hm-disc__fact">{{ fact }}</span> <span class="hm-disc__label">{{ fact_label }}</span></p>
+  <div class="hm-summary__more">
+    {% if text %}<p>{{ text }}</p>{% endif %}
+    {% if caller %}{{ caller() }}{% endif %}
+  </div>
+</section>
 {% endmacro %}
 
 {# Lines of (label, amount). The last one is the result. #}
@@ -62,9 +62,10 @@
 {% endmacro %}
 
 {# One tool on the start page, with one fact about how it is going. It goes inside hm-tool-list. #}
-{% macro tool_item(name, hue, fact, detail, href) %}
+{% macro tool_item(name, icon_name, hue, fact, detail, href) %}
 <li><a href="{{ href }}">
-  <span class="hm-tool-list__name">{{ dot(hue) }}{{ name }}</span>
+  <span class="hm-tool-mark hm-hue-{{ hue }}">{{ icon(icon_name) }}</span>
+  <span class="hm-tool-list__name">{{ name }}</span>
   <span class="hm-tool-list__fact">{{ fact }}</span>
   <span class="hm-tool-list__detail">{{ detail }}</span>
 </a></li>

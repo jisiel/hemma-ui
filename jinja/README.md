@@ -44,7 +44,7 @@ def overview():
 {% endblock %}
 ```
 
-5. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items` and `tab_items`. Pages must not use these names for values of their own, nor `home`, `section`, `hue` or `start`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`.
+5. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items` and `tab_items`. Pages must not use these names for values of their own, nor `home`, `section` or `hue`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`.
 
 With `novalidate` the errors from the server are shown, and not the ones of the browser. After saving, call `flash("The plant was saved.", "positive")` and redirect. The second value is a tone.
 
@@ -71,22 +71,22 @@ An app that already has its own form protection or headers can leave those parts
 | --- | --- |
 | `hemma/core.html` | `icon`, `button`, `status_label`, `status_mark`, `dot`, `banner` |
 | `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `switch`, `task`, `segmented_control`, `theme_setting`, `file_upload`, `error_summary`, `confirm_dialog` |
-| `hemma/figures.html` | `overview_header`, `page_header`, `calculation`, `key_figures`, `progress`, `progress_row`, `tool_item` |
+| `hemma/figures.html` | `page_header`, `summary`, `calculation`, `key_figures`, `progress`, `progress_row`, `tool_item` |
 | `hemma/navigation.html` | `brand`, `nav`, `sidebar_toggle`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
 - `attrs` takes further attributes as a dictionary, for example `attrs={"required": ""}`.
-- `nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`. A page whose key is not in the items marks none.
+- `nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`, and `("Cleaning", "tasks", "blue")` names the open app. A page whose key is not in the items marks none.
 - `month_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`. For several years, write the HTML from `COMPONENTS.md` instead.
 - `checkbox(name, label, checked, hint=…)` suits a setting that is on or off. The browser sends nothing for a box that is not ticked.
 - `sort_heading(key, label, sort, list_url)` takes the current order as one value, such as `"due-desc"`, and calls `list_url(sort="due-asc")` for the address of the sorted list.
 - `theme_setting()` keeps the choice in the browser. To keep it on the server, remove `hemma-ui-theme.min.js` from `base.html`, write `data-theme` on the html element there and put `theme_setting(current)` in a form.
-- A page starts with `overview_header` or `page_header` in `{% block header %}`, so that messages come after it. "Two kinds of page" in `GUIDE.md` says which one.
-- `overview_header("2 595 kr left", "17 905", "kr spent", label="Budget, December", action=button("Add expense", "plus", href=…))` has the fact of the disc as its second and third argument. Put `calculation([("Limit", …), ("Spent", …), ("Left", …)])` in a `{% call %}` to show how the answer was worked out.
-- `page_header("42 purchases to sort", text="136 of 178 were sorted by themselves", back=("Budget", url_for("budget")))` is for all other pages.
-- `{% set hue = "clay" %}` in a page gives it the colour of its tool, and `{% set start = True %}` gives the start page its dark area. Write them outside the blocks, like `section`.
+- A page starts with `page_header` in `{% block header %}`, so that messages come after it. An overview has `summary` first in `{% block content %}`, see "Two kinds of page" in `GUIDE.md`.
+- `page_header("Budget", action=button("Add expense", "plus", href=…))`, or `page_header("42 purchases to sort", text="136 of 178 were sorted by themselves", back=("Budget", url_for("budget")))` on a page under another one.
+- `summary("2 595 kr left", "17 905", "kr spent", label="December")` has the fact of the disc as its second and third argument. Put `calculation([("Limit", …), ("Spent", …), ("Left", …)])` in a `{% call %}` to show how the answer was worked out.
+- `{% set hue = "clay" %}` in a page gives it the colour of its tool. Write it outside the blocks, like `section`.
 - `progress_row(label, value, max, text, detail="", hue="blue")` goes in a `<ul class="hm-progress-list">`. The text is required and says the same as the steps, for example "3 of 5 done". A lone `progress(value, max)` needs such a text beside it, and an element around it with a class such as `hm-hue-blue`.
-- `tool_item(name, hue, fact, detail, href)` goes in a `<ul class="hm-tool-list">` on the start page.
-- `task(name, value, label, checked, hint=…)` goes in a `<li>` of an `hm-list`. "Things to do" under Checkbox in `COMPONENTS.md` has the lists around it.
+- `tool_item(name, icon_name, hue, fact, detail, href)` goes in a `<ul class="hm-tool-list">` on the start page.
+- `task(name, value, label, checked, hint=…)` goes in a `<li>` of an `hm-list`. See "Things to do" under Checkbox in `COMPONENTS.md`.
 - `switch(name, label, checked)` is for a setting that applies at once. The app needs a script of its own that sends it.
 - `field`, `menu` and `banner` can be used with `{% call %}` to put content inside them.
 - `confirm_dialog(id, title, text, confirm, dismiss="Cancel", icon_name="trash")` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.

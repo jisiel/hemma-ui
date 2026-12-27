@@ -21,10 +21,12 @@ For people and coding agents who build an app with Hemma UI. It is copied into t
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cleaning – Hemma</title>
+  <link rel="preload" href="/static/vendor/hemma-ui/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/vendor/hemma-ui/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css">
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"></script>
-  <script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer></script>
+  <script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer blocking="render"></script>
 </head>
 <body class="hm-body hm-hue-blue">
   <!-- "App layout" in COMPONENTS.md: sidebar, top app bar, content and tab bar -->
@@ -34,7 +36,9 @@ For people and coding agents who build an app with Hemma UI. It is copied into t
 
 The hue is the colour of the tool that the page belongs to. The start page and shared pages such as settings have none.
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md. Add the version to the addresses, as in `hemma-ui.min.css?v={{version}}`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme and the parts that need script are in place before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md.
+
+Nothing should move when someone goes from page to page. The two fonts are preloaded, `blocking="render"` lets the script place everything before the first paint, and browsers that can keep the old page until the new one is ready. Let the server allow the files in this folder to be cached, for example for a year, and add the version to the addresses, as in `hemma-ui.min.css?v={{version}}`, so that browsers fetch the new files after an update. Do not add it to the two fonts, since the stylesheet asks for them without it.
 
 ## Three layers
 
@@ -42,45 +46,54 @@ Every app in the home is built from the same three layers, and only the last two
 
 - **Components** are the same everywhere: buttons, menus, fields, lists and charts.
 - **The kind of page** follows from what the page is for, see below. It is not a theme or a setting.
-- **The colour** is one hue for each tool. People choose only light or dark. A theme changes colours and sizes, never shapes or where things are.
+- **The colour** is one hue for each tool, in its summary, its mark and its ticks. The frame, the buttons and the selected row in the menu have the same colours in every tool. People choose only light or dark. A theme changes colours and sizes, never where things are.
 
 ## Two kinds of page
 
-Can you say in one number, or in one or two words, what the page is about? Then it is an **overview**. Otherwise it is a **working page**. When in doubt, choose a working page.
+Can you say in one number, or in one or two words, how things are going? Then the page is an **overview**. Otherwise it is a **working page**. When in doubt, choose a working page.
 
 | | Overview | Working page |
 | --- | --- | --- |
 | For | Seeing how things are going | Getting something done |
 | Such as | The start page, spending this month, the weather today, homework today | Uploading a file, sorting purchases, a form, a long list, settings |
-| Opens with | A tall field with the answer, and a disc with the most important fact | A low field with the heading, and nothing round |
-| Main action | Just below the field, in `hm-page-header__lead` | In the field, in `hm-page-header__actions`, or last in the form |
+| After the page header | An `hm-summary` with the answer, and a disc with the most important fact | The work itself |
+| Main action | Beside the heading, in `hm-page-header__actions` | The same place, or last in the form |
 
-- A page under another page is always a working page, with a link back above its heading.
-- At most one disc on a page, always with a fact: at most five characters, and three words below.
-- The start page is an overview without a hue, with `hm-main--dark` and a tool list that has every tool with one fact. Its button leads to the one thing that is most in turn.
-- What is done lies last on a page, in an `hm-dark-area`.
+- Every page starts with the same `hm-page-header`: the heading and the main action. Nothing else goes above it, so they are in the same place on all pages.
+- At most one summary on a page, always with a fact in the disc: at most five characters, and three words below.
+- The start page has a summary without a hue and a tool list that has every tool with one fact. The button in the summary leads to the one thing that is most in turn.
+- A page under another page has a link back above its heading.
 
-See "Page header", "Disc" and "Tool list" in COMPONENTS.md.
+See "Page header", "Summary" and "Tool list" in COMPONENTS.md.
+
+## Several apps in one home
+
+A start page often leads to several apps. They feel like one home when the frame stays the same:
+
+- The menu has Home first, then the name of the open app in an `hm-nav__heading` with its mark, then its pages, then settings.
+- Each app keeps its one hue on all its pages.
+- The tab bar has Home and the pages of the open app, at most five in all.
 
 ## How a page looks
 
 These rules are what makes apps with Hemma UI look and feel the same.
 
-1. **Open with the answer.** The first thing on a page is what people came for, large and in a few words: "2 595 kr left", "1 chore is overdue". Not a description of the page. A page without an answer, such as settings, has its name.
+1. **Open with the answer.** An overview says what people came for, large and in a few words: "2 595 kr left", "1 chore is overdue". Not a description of the page.
 2. **Details on demand.** Hide what few need in a `details` element: how an amount was calculated, what a row counts towards. One level only, never one inside another.
-3. **Space and lines, not boxes.** A section is a heading with rows below it. Use a card only for a thing that is opened, moved or chosen as a whole, such as a dish with a photo.
+3. **One surface for what belongs together.** A list, a table, a chart and a form in a card each lie on one surface, with lines between rows. No surface inside another one, and no card around a list or a table.
 4. **One primary button in each view**, for the main action, in its place on the kind of page. An open dialog is a view of its own. Everything else is secondary or tertiary. A page without a main action has none.
-5. **Hues say where, tones say how.** Each tool has one hue in the whole app, on the field of its pages, its dot and its progress indicators. Tones are for status labels and banners. Red is only for errors, deletion and what is over a limit.
+5. **Hues say where, tones say how.** Each tool has one hue in the whole app, on its summary, its mark, its dot and its progress indicators. Tones are for status labels and banners. Red is only for errors, deletion and what is over a limit.
 6. **Never colour alone.** The same fact is always in text.
-7. **The same on a phone.** The same order, actions and ways to open details. Only the number of columns changes.
+7. **What is done stays where it is.** It is ticked in its place, and keeps that place when the page is opened again. Nothing moves away from the one who pressed it.
+8. **The same on a phone.** The same order, actions and ways to open details. Only the number of columns changes.
 
 ## Choose a component
 
 | Need | Use |
 | --- | --- |
 | Frame and navigation of a page | App layout, with a sidebar that can be collapsed and a tab bar |
-| The start page of an app with several tools | Page header as an overview, and the tool list |
-| The answer that a page opens with | The `h1` in the page header, with what it is about in `hm-title__label`. The number that matters most goes in the disc |
+| The start page of a home with several tools | Page header, summary and the tool list |
+| The answer of an overview | Summary. The number that matters most goes in the disc |
 | How an amount was worked out | `hm-disclosure` with `hm-description-list--calculation`, see "Key figure" |
 | A few figures | Key figures in `hm-key-figures` |
 | Rows to compare or sort | Table in `hm-table-wrap`. With more than three columns, show the same rows as a list below 600 px, see "Table" |
@@ -88,7 +101,7 @@ These rules are what makes apps with Hemma UI look and feel the same.
 | What has happened, day by day | List with the history row, and chips that filter it |
 | Facts about one thing | Description list |
 | A setting that is on or off | Checkbox in a form that is saved. Switch when it applies at once |
-| Tick things off | Checkboxes with `hm-choice--task`. What is ticked moves to the dark area, see "Checkbox" |
+| Tick things off | Checkboxes with `hm-choice--task` in an `hm-list`, see "Checkbox" |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
 | How far a task or a case has come | Step list |
@@ -100,7 +113,7 @@ These rules are what makes apps with Hemma UI look and feel the same.
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
 | Feedback after saving, or a warning inside the page | Banner |
 | A status in words | Status label |
-| Whether something is done | `hm-status-mark` with its word: filled with a tick, half filled when it is started, an empty ring, or red when it is late. What is left comes first and what is done last in an `hm-dark-area`, with `hm-list-item--done` or `hm-table__row--done`. See "Status label" and "List" |
+| Whether something is done | `hm-status-mark` with its word: filled with a tick, half filled when it is started, an empty ring, or red when it is late. A row that is done keeps its place and has `hm-list-item--done` or `hm-table__row--done`. See "Status label" and "List" |
 | A count on a link or button | Badge |
 | Who did or owns something | Avatar with initials, `<span class="hm-avatar" aria-hidden="true">KA</span>`, beside the name |
 | Things with a picture | Cards that open a page, in an `hm-grid` |
@@ -119,7 +132,7 @@ Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-
 
 Space between the header and the sections of a page comes from `hm-main hm-stack`. Each section is an `hm-stack` with an `hm-section-title`.
 
-A tone, on status labels and banners, says what something means: `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` or `-neutral`. A hue says which tool something belongs to: `hm-hue-clay`, `-violet`, `-blue`, `-teal` or `-green`. On the `body` it colours the field, the disc, the current page in the navigation, ticks and progress indicators. A dot, or a row about another tool, has its own. Icons belong in navigation, buttons, status labels and banners, not as decoration in rows.
+A tone, on status labels and banners, says what something means: `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` or `-neutral`. A hue says which tool something belongs to: `hm-hue-clay`, `-violet`, `-blue`, `-teal` or `-green`. On the `body` it colours the summary, ticks and progress indicators. A dot, or a row about another tool, has its own. Icons belong in navigation, buttons, status labels and banners, not as decoration in rows.
 
 Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg>`. The names are at the end of COMPONENTS.md.
 
@@ -185,8 +198,9 @@ Most behaviour works at once. Call `Hemma.init(element)` when the added HTML has
 ## Before you are done
 
 1. Read only the largest text on each page. It should say how things are going.
-2. Count the primary buttons and the discs. There is one of each, or none.
-3. Go through the page with only the keyboard.
-4. Look at it at 320, 700, 1000 and 1440 pixels, in the light and the dark theme.
-5. Turn JavaScript off and try the forms.
-6. Check that the console shows no errors, except the browser's note about a page with status 422, and that nothing is loaded from another server.
+2. Go back and forth between two pages. The menu, the heading and the main action should stand still.
+3. Count the primary buttons and the summaries. There is one of each, or none.
+4. Go through the page with only the keyboard.
+5. Look at it at 320, 700, 1000 and 1440 pixels, in the light and the dark theme.
+6. Turn JavaScript off and try the forms.
+7. Check that the console shows no errors, except the browser's note about a page with status 422, and that nothing is loaded from another server.

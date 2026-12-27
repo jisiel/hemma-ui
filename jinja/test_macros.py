@@ -21,7 +21,7 @@ IMPORTS = "".join(
     for file, names in {
         "core": "icon, button, status_label, status_mark, dot, banner",
         "forms": "csrf_field, field, input, textarea, select, checkbox, switch, task, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
-        "figures": "overview_header, page_header, calculation, key_figures, progress, progress_row, tool_item",
+        "figures": "page_header, summary, calculation, key_figures, progress, progress_row, tool_item",
         "navigation": "brand, nav, sidebar_toggle, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
     }.items()
 )
@@ -29,21 +29,20 @@ IMPORTS = "".join(
 PAGE = '{% extends "base.html" %}' + IMPORTS + """
 {% set section = "other" %}{% set hue = "clay" %}
 {% block title %}Everything{% endblock %}
-{% block header %}{% call overview_header("5 left", 2, "overdue", name, "2 overdue", button("Add", "plus", href="/"), "disc") %}{{ calculation([("Limit", 7), ("Left", 5)]) }}{% endcall %}{% endblock %}
+{% block header %}{{ page_header("Sort", text=name, action=button("Add", "plus", href="/"), back=("Home", "/")) }}{% call summary("5 left", 2, "overdue", name, "2 overdue", "disc") %}{{ calculation([("Limit", 7), ("Left", 5)]) }}{% endcall %}{% endblock %}
 {% block content %}
-{{ page_header("Sort", text=name, back=("Home", "/")) }}
 {{ button("Go", "plus", href="/", icon_after="chevron-right") }}
 {{ status_label("Done", "positive", "check") }}{{ dot("blue") }}{{ status_mark("done") }}{{ status_mark() }}{{ status_mark("late") }}{{ status_mark("started") }}{{ status_label("Imported", None) }}
 {{ banner("Saved", "All is well.", dismissible=True) }}
 {% call banner("Next", prominent=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
 {{ key_figures([("Left", 5)]) }}
 <ul>{{ progress_row("Heating", 5, 4, "1 over", "5 of 4", "green") }}{{ progress_row("Empty", 0, 0, "Nothing yet") }}</ul>
-<ul class="hm-tool-list">{{ tool_item("Meals", "clay", "Pasta", "Robin cooks", "/") }}</ul>
+<ul class="hm-tool-list">{{ tool_item("Meals", "food", "clay", "Pasta", "Robin cooks", "/") }}</ul>
 {{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
 {% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
 {{ pagination(1, 10, 21, next="/?page=2") }}
 <table><tr>{{ sort_heading("due", "Due", "due-asc", list_url) }}</tr></table>
-{{ nav([("a", "A", "home", "/"), None], "a") }}
+{{ nav([("a", "A", "home", "/"), None, ("Meals", "food", "green"), ("Others",)], "a") }}
 <form method="post">
   {{ csrf_field() }}{{ error_summary({"title": "Enter a title."}) }}
   {{ input("title", "Title", name, hint="Short", error="Enter a title.", suffix="min") }}

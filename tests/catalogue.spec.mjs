@@ -68,9 +68,9 @@ for (const selector of [".cat-sidebar", ".hm-sidebar"]) {
   test(`${selector} stays where it was on the next page`, async ({ page }) => {
     const library = selector === ".hm-sidebar";
     await page.setViewportSize({ width: 1280, height: library ? 300 : 600 });
-    await page.goto(library ? "/app/" : "/");
+    await page.goto(library ? "/app/budget.html" : "/");
     const top = () => page.locator(library ? ".hm-sidebar" : ".cat-sidebar .cat-nav").evaluate((element) => element.scrollTop);
-    const link = page.locator(`${selector} nav a`).filter({ hasText: library ? "Budget" : "Dialog" });
+    const link = page.locator(`${selector} nav a`).filter({ hasText: library ? "Import" : "Dialog" });
     await link.scrollIntoViewIfNeeded();
     const before = await top();
     expect(before).toBeGreaterThan(0);

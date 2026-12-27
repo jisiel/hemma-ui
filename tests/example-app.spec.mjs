@@ -48,26 +48,33 @@ test("chores are filtered by person and ticks move the progress indicator", asyn
   await expect(page.getByRole("heading", { name: "5 to buy" })).toBeVisible();
 });
 
-test("what is done is marked and last in the dark area at every width", async ({ page }) => {
+test("what is done is marked and keeps its place at every width", async ({ page }) => {
   for (const [width, row] of [[390, ".hm-list-item"], [1280, "tbody tr"]]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/app/cleaning.html");
-    const rows = page.locator(`${row}:visible`);
-    await expect(rows).toHaveCount(10);
-    const states = await rows.evaluateAll((all) => all.map((one) => [one.innerText.includes("Done"), Boolean(one.querySelector(".hm-status-mark--done")), Boolean(one.closest(".hm-dark-area"))]));
-    expect(states.map((state) => state.join()), String(width)).toEqual([...Array(5).fill("false,false,false"), ...Array(5).fill("true,true,true")]);
+    const states = await page.locator(`${row}:visible`).evaluateAll((all) => all.map((one) => [one.innerText.includes("Done"), Boolean(one.querySelector(".hm-status-mark--done")), one.matches(".hm-list-item--done, .hm-table__row--done")]));
+    expect(states.map(([word]) => word), String(width)).toEqual([true, true, false, true, true, true, false, false, false, false]);
+    for (const state of states) expect(new Set(state).size).toBe(1);
   }
 });
 
-test("the start page leads to every tool", async ({ page }) => {
+test("the start page leads to every app, and the frame stands still", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/app/");
-  await expect(page.locator(".hm-tool-list a")).toHaveCount(5);
-  await page.locator(".hm-tool-list a", { hasText: "Shopping" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("6 to buy");
+  await expect(page.locator(".hm-tool-list a")).toHaveCount(4);
+  const place = () => page.locator("h1").evaluate((element) => element.getBoundingClientRect().y);
+  const before = await place();
+  for (const name of ["Cleaning", "Activities", "Meals", "Budget"]) {
+    await page.goto("/app/");
+    await page.locator(".hm-tool-list a", { hasText: name }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+    expect(await place()).toBe(before);
+    await expect(page.locator(".hm-nav [aria-current]")).toHaveCount(1);
+  }
 });
 
 test("the history of the budget is filtered and explains an amount", async ({ page }) => {
-  await page.goto("/app/budget.html");
+  await page.goto("/app/budget-expenses.html");
   await page.getByText("Food", { exact: true }).and(page.locator("label")).click();
   await expect(page.getByRole("heading", { name: "Yesterday" })).toBeHidden();
   await page.locator("summary", { hasText: "Groceries" }).click();

@@ -244,7 +244,7 @@ test("theme choice is kept on the next page", async ({ page }) => {
   await expect(page.locator('.hm-sidebar input[value="dark"]')).toBeChecked();
   await page.goto("/button.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(38, 33, 32)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(31, 27, 26)");
 });
 
 test("app overrides win whatever the stylesheet order", async ({ page }) => {
@@ -456,25 +456,25 @@ test("paper is light in the dark theme", async ({ page }) => {
   expect(await colour()).toBe(light);
 });
 
-test("a ticked task moves to what is done and back, and keeps focus", async ({ page }) => {
+test("something that is ticked is marked as done and stays where it is", async ({ page }) => {
   await page.goto("/checkbox.html");
-  const example = page.locator("main [data-hm-tasks]").first();
-  const box = example.getByLabel("Clean the oven");
-  const done = example.locator("[data-hm-tasks-done]");
-  await box.focus();
-  await page.keyboard.press("Space");
-  await expect(done.getByLabel("Clean the oven")).toBeFocused();
-  await expect(done.getByLabel("Clean the oven")).toBeChecked();
-  await page.keyboard.press("Space");
-  await expect(example.locator("#tasks-left").getByLabel("Clean the oven")).toBeFocused();
-  await example.getByLabel("Water the plants").uncheck();
-  await expect(example.locator("#tasks-left").getByLabel("Water the plants")).toBeVisible();
-  await expect(done).toBeHidden();
+  const rows = page.locator("main .hm-list > li");
+  const box = rows.first().getByLabel("Clean the oven");
+  const before = await rows.first().boundingBox();
+  const colour = () => rows.first().evaluate((row) => getComputedStyle(row).backgroundColor);
+  const plain = await colour();
+  await box.check();
+  await expect(rows.first().getByText("Done")).toBeVisible();
+  await expect(box).toBeFocused();
+  expect(await rows.first().boundingBox()).toEqual(before);
+  expect(await colour()).not.toBe(plain);
+  await box.uncheck();
+  await expect(rows.first().getByText("Done")).toBeHidden();
 });
 
 test("a donut is drawn in the disc of the page", async ({ page }) => {
-  await page.goto("/frames/disc-disc-with-a-donut.html");
-  await expect(page.locator(".hm-disc svg .hm-chart__mark")).toHaveCount(4);
-  await expect(page.locator(".hm-disc__fact")).toHaveText("1 040");
+  await page.goto("/summary.html");
+  await expect(page.locator("#energy-disc svg .hm-chart__mark")).toHaveCount(4);
+  await expect(page.locator("#energy-disc .hm-disc__fact")).toHaveText("1 040");
   await expect(page.locator("figure svg")).toHaveCount(0);
 });

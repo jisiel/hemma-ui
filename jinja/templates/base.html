@@ -2,20 +2,19 @@
 {% from "hemma/navigation.html" import brand, nav, sidebar_toggle, tab_bar %}
 {# Start here: the name and logo of the app, and its pages as (key, label, icon, address).
    A page says where it belongs by setting "section" to a key, and gets the colour of its tool by setting
-   "hue" to clay, violet, blue, teal or green. The start page sets "start" to true instead. #}
+   "hue" to clay, violet, blue, teal or green. The start page sets none. #}
 {% set app_name = "Hemma" %}
 {% set logo = hemma_asset("images/logo-mark.svg") %}
 {% set home = url_for("overview") %}
-{# Every page, for the sidebar. None draws a separator. #}
+{# Every page, for the sidebar. None draws a separator, and ("Cleaning", "tasks", "blue") names the open app. #}
 {% set nav_items = [
   ("overview", "Home", "home", home),
 ] %}
 {# At most five, for the tab bar, with labels of about seven letters. Longer ones are cut off on a phone.
-   With more pages, take the four or five most used. The start page has links to them all. #}
-{% set tab_items = nav_items|select|list %}
+   With more pages, take the four or five most used. #}
+{% set tab_items = nav_items|select|selectattr(3, "defined")|list %}
 {% set section = section|default("") %}
 {% set hue = hue|default("") %}
-{% set start = start|default(False) %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -24,9 +23,12 @@
   <title>{% block title %}{% endblock %} – {{ app_name }}</title>
   <link rel="icon" href="{{ logo }}">
   <script src="{{ hemma_asset('hemma-ui-theme.min.js') }}"></script>
+  {% for font in ("inter-latin", "familjen-grotesk-latin") %}
+  <link rel="preload" href="{{ url_for('static', filename='vendor/hemma-ui/fonts/' ~ font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>
+  {% endfor %}
   <link rel="stylesheet" href="{{ hemma_asset('hemma-ui.min.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
-  <script src="{{ hemma_asset('hemma-ui.min.js') }}" defer></script>
+  <script src="{{ hemma_asset('hemma-ui.min.js') }}" defer blocking="render"></script>
 </head>
 <body class="hm-body {{ 'hm-hue-' ~ hue if hue }}">
   <a class="hm-skip-link" href="#main">Skip to content</a>
@@ -40,7 +42,7 @@
     </aside>
     <div>
     <header class="hm-top-app-bar">{{ brand(home, app_name, logo) }}</header>
-    <main class="hm-main hm-stack {{ 'hm-main--dark' if start }}" id="main" tabindex="-1">
+    <main class="hm-main hm-stack" id="main" tabindex="-1">
       {% block header %}{% endblock %}
       {% for tone, message in get_flashed_messages(with_categories=True) %}
       {{ banner(message, tone="info" if tone == "message" else tone, icon_name="success" if tone == "positive" else "info", dismissible=True, attrs={"role": "status"}) }}

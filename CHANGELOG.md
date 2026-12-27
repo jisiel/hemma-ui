@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## 4.0.0 – Unreleased
 
-A look of its own, built from colour fields, one line and a disc. Every page is an overview or a working page, each tool has one colour, and space and thin lines replace cards, shadows and tints. An app has to change the HTML below.
+A look of its own, with warm paper, soft colours and a horizon with a disc. The frame is the same on every page and in every tool, and each tool has one colour in its content. An app has to change the HTML below.
 
 | Before | Now |
 | --- | --- |
@@ -12,28 +12,28 @@ A look of its own, built from colour fields, one line and a disc. Every page is 
 | `hm-progress-row` with an icon, `hm-progress-row__meter` and a status label | A label, the steps and `hm-progress-row__value`, with a hue instead of a tone |
 | `hm-progress-card` | `hm-progress-row` |
 | `hm-icon-tile` | Remove it, or use `hm-dot` with the hue of the area |
-| `hm-key-figure--hero` in a card | The heading of the page, or the disc, see "Page header" |
-| `hm-page-header` anywhere on the page | First in `hm-main`, where it is a coloured field. An overview also has `hm-page-header--overview` and an `hm-disc` |
+| `hm-key-figure--hero` in a card | `hm-summary` with an `hm-disc`, see "Summary" |
 | A hue only on small parts | `hm-hue-…` on the `body`, for the whole page |
 | `hm-card hm-key-figure` in `hm-grid--compact`, with `hm-key-figure__body` | `hm-key-figure` in `hm-key-figures`, without a card |
-| `hm-card` around sections, tables, charts, lists and empty states | A heading, without a card |
+| `hm-card` around tables, charts, lists and empty states | Remove it. They have a surface of their own |
 | `hm-button--floating` | The main action has the same place at every width, see "Page header" |
 | `data-hm-tone` in the table of a chart | `data-hm-hue`, with `blue`, `clay`, `green`, `violet` or `teal`, or nothing for grey |
 | `hm-tone-…` to tell things apart | `hm-hue-…` on the part itself. Tones are for status labels and banners |
 | `hm-stack hm-stack--large` inside `hm-main` | `hm-main hm-stack`, which has the space between sections |
 | `--hm-tile-size`, `--hm-color-…-solid` and `--hm-chart-` with the name of a tone | `--hm-hue-…` and `--hm-chart-` with the name of a hue |
-| `--hm-radius-tag`, `--hm-radius-pill`, `--hm-color-selected-tint`, `--hm-font-size-figure`, and the shadows and tints | Removed. Buttons have `--hm-radius-button`, and a theme no longer changes shapes |
+| `--hm-radius-tag`, `--hm-radius-pill`, `--hm-color-selected-tint`, `--hm-font-size-figure`, and the shadows and tints | Removed. Corners have `--hm-radius-small`, `-control`, `-card` and `-round`, and what lies above the page has `--hm-shadow-overlay` |
 | Jinja: a last item in `tab_bar` for the other pages | The start page links to every tool |
-| Jinja: `tile`, `key_figure`, `hero`, `progress_card`, `percent` | `dot`, `key_figures`, `overview_header` or `page_header`, `progress_row`, `progress_steps` |
+| Jinja: `tile`, `key_figure`, `hero`, `progress_card`, `percent` | `dot`, `key_figures`, `summary`, `progress_row`, `progress_steps` |
 | Jinja: `progress(label, value, max)` and `progress_row(label, icon_name, …)` | `progress(value, max)` and `progress_row(label, value, max, text, detail, hue)` |
 
-- New: two kinds of page, an overview with a tall field and a disc, and a working page with a low field and a link back. The guide says when to use which
-- New: `hm-disc`, which can also hold a donut chart with `data-hm-disc`
+- New: `hm-summary`, the answer of an overview, with an `hm-disc` that holds the most important fact or a donut chart with `data-hm-disc`. The guide says when to use it
+- New: `hm-tool-mark`, the mark of a tool with its icon and hue, and `hm-nav__heading` for the name of the open app in the sidebar
+- Going from page to page no longer moves the menu or repaints the text. The guide has a new head with two preloaded fonts, and browsers that can keep the old page until the new one is ready
 - New: `hm-tool-list` for the start page, with one fact for each tool
 - New: `hm-switch` for a setting that applies at once
-- New: `hm-dark-area` for what is done. With `data-hm-tasks` a ticked task moves there and keeps focus
 - New: a sixth hue, rose, for the start page and shared pages
-- Buttons are round, and fields, chips and tables are straight. A disc on a line shows the current page and the chosen segment
+- The selected row in the sidebar and the tab bar has the same colour in every tool. A segmented control raises the chosen segment
+- Something that is done keeps its place, with a tick, a line through it and another background
 - Buttons, chips and small controls are all 48 pixels high
 - New: a button in the sidebar collapses it to its icons, see "Sidebar"
 - `hm-main` leaves room at the bottom only when the page has a tab bar
@@ -44,7 +44,7 @@ A look of its own, built from colour fields, one line and a disc. Every page is 
 - Headings and large figures are set in Familjen Grotesk, which is included
 - What is chosen has the hue of the page, or is dark on a page without one, instead of green and yellow. Badges are dark
 - `--hm-color-control` and `--hm-color-selected` follow `--hm-color-brand` until an app sets them
-- Error summaries have an icon, status labels and banners have no tint, and the actions of a page stay beside a title that fits on one line
+- Error summaries have an icon, status labels have no tint, and the actions of a page stay beside a title that fits on one line
 - The guide says how a page should look
 
 ## 3.0.0 – 2026-12-27

@@ -15,7 +15,7 @@ Hemma UI is made for a home app with many tools, such as cleaning, meals and a b
 ```html
 <link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css">
 <script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"></script>
-<script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer></script>
+<script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer blocking="render"></script>
 
 <body class="hm-body">
 ```

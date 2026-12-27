@@ -9,12 +9,15 @@
 <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{ icon("sidebar") }}<span class="hm-visually-hidden">{{ label }}</span></button>
 {%- endmacro %}
 
-{# Items are (key, label, icon, address). None draws a separator. #}
+{# Items are (key, label, icon, address). None draws a separator. (label, icon, hue) names the open app, or a group
+   when the last two are left out as (label,). #}
 {% macro nav(items, current) %}
 <nav aria-label="Main">
   <ul class="hm-nav">
     {% for item in items %}
-    {% if item %}
+    {% if item and item|length < 4 %}
+    <li class="hm-nav__heading">{% if item|length == 3 %}<span class="hm-tool-mark hm-tool-mark--small hm-hue-{{ item[2] }}">{{ icon(item[1]) }}</span>{% endif %}<span>{{ item[0] }}</span></li>
+    {% elif item %}
     <li><a class="hm-nav__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% endif %}>{{ icon(item[2]) }}{{ item[1] }}</a></li>
     {% else %}
     <li class="hm-nav__separator" aria-hidden="true"></li>
