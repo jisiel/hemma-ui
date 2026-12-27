@@ -112,10 +112,50 @@
   outline-offset: -3px;
 }
 
-.cat-mobile-nav {
+.cat-bar {
   position: sticky;
   top: 0;
   z-index: 40;
+}
+
+.cat-bar > .cat-github {
+  position: absolute;
+  top: var(--hm-space-2);
+  right: var(--hm-space-3);
+  z-index: 1;
+}
+
+.cat-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--hm-space-3);
+}
+
+.cat-github {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: light-dark(#000000, #ffffff);
+}
+
+.cat-github:hover {
+  background: var(--hm-color-surface-raised);
+}
+
+.cat-github:focus-visible {
+  outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  outline-offset: -2px;
+}
+
+.cat-github svg {
+  fill: currentcolor;
+}
+
+.cat-mobile-nav {
   max-height: 100dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -133,8 +173,24 @@
   align-items: center;
   gap: var(--hm-space-2);
   min-height: 2.75rem;
+  padding-right: 3.25rem;
   font-weight: var(--hm-font-weight-semibold);
   cursor: pointer;
+}
+
+.cat-mobile-nav > summary {
+  white-space: nowrap;
+}
+
+@media (width < 360px) {
+  .cat-mobile-nav > summary {
+    gap: var(--hm-space-1);
+    font-size: var(--hm-font-size-small);
+  }
+
+  .cat-mobile-nav .cat-version {
+    font-size: var(--hm-font-size-tiny);
+  }
 }
 
 .cat-version {
@@ -283,7 +339,7 @@
 }
 
 @media (width >= 1024px) {
-  .cat-mobile-nav {
+  .cat-bar {
     display: none;
   }
 

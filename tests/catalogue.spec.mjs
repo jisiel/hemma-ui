@@ -133,3 +133,15 @@ test("the menu on a phone opens where it was left", async ({ page }) => {
   await summary.click();
   await expect.poll(() => menu.evaluate((element) => element.scrollTop)).toBe(place);
 });
+
+for (const width of [320, 1280]) {
+  test(`the link to GitHub is in reach at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto("/table.html");
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    const link = page.getByRole("link", { name: "Hemma UI on GitHub" });
+    await expect(link).toHaveCount(1);
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await expect(link).toHaveAttribute("href", "https://github.com/sirenelwing/hemma-ui");
+  });
+}
