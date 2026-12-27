@@ -683,7 +683,7 @@ Apple: none. Google: none. Neither has this component. The name comes from the G
 </div>
 ```
 
-Place the summary first in the form when it has several fields.
+Place the summary first in the form when it has several fields. It is for errors from the server. What the browser finds is shown at the fields only, see <a class="hm-link" href="/text-field.html">Text field</a>.
 
 ## File upload
 
@@ -694,12 +694,17 @@ Apple: none. Google: none. Neither has this component. It is the file input of H
 ### File upload
 
 ```html
-<div class="hm-file-upload">
-  <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#upload"/></svg>
-  <label class="hm-file-upload__label" for="import-file">List to import</label>
-  <p class="hm-file-upload__hint" id="import-file-hint">Choose a CSV file<span class="hm-js-only"> or drop it here</span>. At most 5 MB.</p>
-  <input class="hm-file-upload__input" id="import-file" name="import-file" type="file" accept=".csv,text/csv" aria-describedby="import-file-hint">
-</div>
+<form class="hm-form" method="post" action="#" enctype="multipart/form-data">
+  <div class="hm-field">
+    <div class="hm-file-upload">
+      <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#upload"/></svg>
+      <label class="hm-file-upload__label" for="import-file">List to import</label>
+      <p class="hm-file-upload__hint" id="import-file-hint">Choose a CSV file<span class="hm-js-only"> or drop it here</span>. At most 5 MB.</p>
+      <input class="hm-file-upload__input" id="import-file" name="import-file" type="file" accept=".csv,text/csv" aria-describedby="import-file-hint" required data-hm-max-size="5" data-hm-error="Choose a CSV file of at most 5 MB" data-hm-error-missing="Choose a file">
+    </div>
+  </div>
+  <div><button class="hm-button hm-button--primary" type="submit">Next</button></div>
+</form>
 ```
 
 ### File upload with an error
@@ -716,7 +721,7 @@ Apple: none. Google: none. Neither has this component. It is the file input of H
 </div>
 ```
 
-The file field is the browser's own, so choosing a file works without script. A dropped file is not limited by `accept`. The server must check type and size in either case.
+The file field is the browser's own, so choosing a file works without script. The browser does not check the size, nor the type of a dropped file. With `data-hm-error` the script checks both, with `data-hm-max-size` in MB. The server must check type and size in either case.
 
 ## Filter bar
 
@@ -975,6 +980,30 @@ Apple: Text field. Google: Text field.
 ```
 
 The server decides what is valid and writes the error into the page. Say how to fix it.
+
+### Checked before it is sent
+
+```html
+<form class="hm-form" method="post" action="#">
+  <div class="hm-field">
+    <label class="hm-field__label" for="plant">Plant</label>
+    <input class="hm-input" id="plant" name="plant" autocomplete="off" required data-hm-error="Write the name of the plant">
+  </div>
+  <div class="hm-field">
+    <label class="hm-field__label" for="days">Days between watering</label>
+    <input class="hm-input hm-input--number" id="days" name="days" inputmode="numeric" autocomplete="off" pattern="[1-9][0-9]?" required data-hm-error="Write a whole number from 1 to 99" data-hm-error-missing="Enter the number of days">
+  </div>
+  <div><button class="hm-button hm-button--primary" type="submit">Save</button></div>
+</form>
+```
+
+With the rules of HTML, such as `required`, `type`, `pattern`, `min` and `max`, the person gets the answer before the form is sent. The script shows it as the same error text at the field, moves focus to the first one and takes the text away when the value is right. This works for every control in a form, also in a dialog.
+
+- `data-hm-error` is the text, and says how to correct the value. Without it the browser's own text is shown, in the language of the browser.
+- `data-hm-error-missing` is the text for an empty field, when it needs another one.
+- `data-hm-max-size` is the largest file in MB, for a file field with `data-hm-error`.
+
+For a rule that HTML does not have, call `setCustomValidity` on the control with the text. Without script the browser shows its own message. The server must check everything in either case.
 
 ### Disabled and read-only
 
@@ -1659,7 +1688,7 @@ One dialog on the page serves every row. The link that opens it carries the text
     </div>
     <div class="hm-field">
       <label class="hm-field__label" for="room-name">Name</label>
-      <input class="hm-input" id="room-name" name="name" required autofocus>
+      <input class="hm-input" id="room-name" name="name" required data-hm-error="Write the name of the room" autofocus>
     </div>
     <div class="hm-button-group">
       <button class="hm-button hm-button--secondary" type="button" data-hm-dialog-close>Cancel</button>

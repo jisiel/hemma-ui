@@ -143,7 +143,8 @@ Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-
 
 ## Forms
 
-- Put `novalidate` on a form that the server validates, so that its errors are shown and not the ones of the browser.
+- An error is always shown in one way: a red text with an icon at the field, that says how to correct it. Never in the browser's bubble, a banner or an `alert`.
+- The server checks everything. Add the rules of HTML too, such as `required` and `pattern`, so that the answer comes before the form is sent. The script shows it in the same way, with the text from `data-hm-error`, see "Text field". Write that text in the language of the app, for every control with a rule. Do not use `novalidate`.
 - When something is wrong, show the page again with status 422, the values that were sent, an error at each field and, when the form has several fields, an error summary first.
 - The links in the error summary go to the `id` of the control. For radio buttons that is the first one.
 - After saving, redirect to a page that shows a banner with `role="status"`.
