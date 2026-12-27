@@ -1,18 +1,19 @@
 {% from "hemma/core.html" import banner %}
-{% from "hemma/navigation.html" import brand, nav, sidebar_toggle, tab_bar %}
+{% from "hemma/navigation.html" import brand, nav, page_nav, sidebar_toggle, tab_bar %}
 {# Start here: the name and logo of the app, and its pages as (key, label, icon, address).
    A page says where it belongs by setting "section" to a key, and gets the colour of its tool by setting
    "hue" to clay, violet, blue, teal or green. The start page sets none. #}
 {% set app_name = "Hemma" %}
 {% set logo = hemma_asset("images/logo-mark.svg") %}
 {% set home = url_for("overview") %}
-{# Every page, for the sidebar. None draws a separator, and ("Cleaning", "tasks", "blue") names the open app. #}
+{# Every page, for the sidebar. None draws a separator. An app with several pages has a list of the others last,
+   written like these. #}
 {% set nav_items = [
   ("overview", "Home", "home", home),
 ] %}
 {# At most five, for the tab bar, with labels of about seven letters. Longer ones are cut off on a phone.
    With more pages, take the four or five most used. #}
-{% set tab_items = nav_items|select|selectattr(3, "defined")|list %}
+{% set tab_items = nav_items|select|list %}
 {% set section = section|default("") %}
 {% set hue = hue|default("") %}
 <!doctype html>
@@ -44,6 +45,7 @@
     <header class="hm-top-app-bar">{{ brand(home, app_name, logo) }}</header>
     <main class="hm-main hm-stack" id="main" tabindex="-1">
       {% block header %}{% endblock %}
+      {{ page_nav(nav_items, section) }}
       {% for tone, message in get_flashed_messages(with_categories=True) %}
       {{ banner(message, tone="info" if tone == "message" else tone, icon_name="success" if tone == "positive" else "info", dismissible=True, attrs={"role": "status"}) }}
       {% endfor %}

@@ -38,7 +38,7 @@ ${more}
 </div>
 </section>`;
 
-export const toolMark = (hue, name, small = false) => `<span class="hm-tool-mark${small ? " hm-tool-mark--small" : ""} hm-hue-${hue}">${icon(name)}</span>`;
+export const toolMark = (hue, name) => `<span class="hm-tool-mark hm-hue-${hue}">${icon(name)}</span>`;
 
 export function section(title, content, action = "") {
   const id = `${title.toLowerCase().replaceAll(" ", "-")}-heading`;

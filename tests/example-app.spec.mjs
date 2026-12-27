@@ -73,6 +73,21 @@ test("the start page leads to every app, and the frame stands still", async ({ p
   }
 });
 
+test("the menu has the same apps on every page, and the open one shows its pages", async ({ page }) => {
+  for (const [width, menu] of [[1280, ".hm-nav"], [390, ".hm-tab-bar"]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const apps = () => page.locator(`${menu} > li > a, ${menu} > ul > li > a`).allInnerTexts();
+    await page.goto("/app/");
+    const before = await apps();
+    await page.locator(`${menu} a`, { hasText: "Budget" }).click();
+    expect(await apps()).toEqual(before);
+    await page.locator("a:visible", { hasText: /^\s*Import\s*$/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Import from the bank");
+    expect(await apps()).toEqual(before);
+    await expect(page.locator(`${menu} [aria-current]`)).toHaveText(width === 1280 ? "Import" : "Budget");
+  }
+});
+
 test("the history of the budget is filtered and explains an amount", async ({ page }) => {
   await page.goto("/app/budget-expenses.html");
   await page.getByText("Food", { exact: true }).and(page.locator("label")).click();

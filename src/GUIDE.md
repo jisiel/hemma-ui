@@ -70,9 +70,9 @@ See "Page header", "Summary" and "Tool list" in COMPONENTS.md.
 
 A start page often leads to several apps. They feel like one home when the frame stays the same:
 
-- The menu has Home first, then the name of the open app in an `hm-nav__heading` with its mark, then its pages, then settings.
+- The sidebar has the same rows on every page: Home, the apps, then settings. The open app shows its other pages in an `hm-nav__sub` below it.
 - Each app keeps its one hue on all its pages.
-- The tab bar has Home and the pages of the open app, at most five in all.
+- The tab bar has Home and up to four apps. The open app has `aria-current="page"` on its first page and `aria-current="true"` on the others. Its pages are in an `hm-segmented-control--pages` after the page header.
 
 ## How a page looks
 

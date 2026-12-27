@@ -17,7 +17,8 @@ export const test = base.extend({
     page.on("console", (message) => {
       if (message.type() === "error") problems.push(message.text());
     });
-    page.on("pageerror", (error) => problems.push(error.message));
+    // A page that is left at once stops the transition to it, which Chromium reports as an error.
+    page.on("pageerror", (error) => /^Transition was (aborted|skipped)/.test(error.message) || problems.push(error.message));
     await use(page);
     expect(problems).toEqual([]);
   },

@@ -46,16 +46,6 @@
   color: var(--hm-color-text);
 }
 
-.hm-tool-mark--small {
-  width: 2rem;
-  height: 2rem;
-
-  & > .hm-icon {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-}
-
 .hm-tool-list .hm-tool-mark {
   grid-row: 1 / span 3;
 }

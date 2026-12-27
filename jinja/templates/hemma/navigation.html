@@ -9,16 +9,23 @@
 <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{ icon("sidebar") }}<span class="hm-visually-hidden">{{ label }}</span></button>
 {%- endmacro %}
 
-{# Items are (key, label, icon, address). None draws a separator. (label, icon, hue) names the open app, or a group
-   when the last two are left out as (label,). #}
+{# Items are (key, label, icon, address), or (key, label, icon, address, pages) for an app with more pages, which are
+   items too and show while the app is open. None draws a separator. #}
 {% macro nav(items, current) %}
 <nav aria-label="Main">
   <ul class="hm-nav">
     {% for item in items %}
-    {% if item and item|length < 4 %}
-    <li class="hm-nav__heading">{% if item|length == 3 %}<span class="hm-tool-mark hm-tool-mark--small hm-hue-{{ item[2] }}">{{ icon(item[1]) }}</span>{% endif %}<span>{{ item[0] }}</span></li>
-    {% elif item %}
-    <li><a class="hm-nav__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% endif %}>{{ icon(item[2]) }}{{ item[1] }}</a></li>
+    {% if item %}
+    {% set pages = item[4]|default([]) %}
+    <li>{{ nav_link(item, current) }}
+      {% if pages and current in [item[0]] + pages|map(attribute=0)|list %}
+      <ul class="hm-nav__sub">
+        {% for page in pages %}
+        <li>{{ nav_link(page, current) }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
     {% else %}
     <li class="hm-nav__separator" aria-hidden="true"></li>
     {% endif %}
@@ -27,12 +34,27 @@
 </nav>
 {% endmacro %}
 
+{% macro nav_link(item, current) -%}
+<a class="hm-nav__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% endif %}>{{ icon(item[2]) }}{{ item[1] }}</a>
+{%- endmacro %}
+
+{# The pages of the open app on small screens, where there is no sidebar. first names the first page. #}
+{% macro page_nav(items, current, first="Overview") %}
+{% for item in items if item and item[4]|default([]) and current in [item[0]] + item[4]|map(attribute=0)|list %}
+<nav class="hm-segmented-control hm-segmented-control--pages" aria-label="{{ item[1] }}">
+  {% for page in [(item[0], first, item[2], item[3])] + item[4] %}
+  <a class="hm-segmented-control__item" href="{{ page[3] }}" {% if page[0] == current %}aria-current="page"{% endif %}>{{ page[1] }}</a>
+  {% endfor %}
+</nav>
+{% endfor %}
+{% endmacro %}
+
 {# A page that is not in the items marks none. #}
 {% macro tab_bar(items, current) %}
 <nav class="hm-tab-bar" aria-label="Main">
   <ul>
-    {% for key, label, icon_name, href in items %}
-    <li><a class="hm-tab-bar__link" href="{{ href }}" {% if key == current %}aria-current="page"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span></a></li>
+    {% for item in items %}
+    <li><a class="hm-tab-bar__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% elif current in item[4]|default([])|map(attribute=0) %}aria-current="true"{% endif %}>{{ icon(item[2]) }}<span>{{ item[1] }}</span></a></li>
     {% endfor %}
   </ul>
 </nav>

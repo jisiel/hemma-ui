@@ -16,21 +16,26 @@ order: 71
     <nav aria-label="Main">
       <ul class="hm-nav">
         <li><a class="hm-nav__link" href="#">{{icon home}} Home</a></li>
-        <li class="hm-nav__heading"><span class="hm-tool-mark hm-tool-mark--small hm-hue-blue">{{icon tasks}}</span><span>Cleaning</span></li>
-        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon calendar}} This week</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon bed}} Rooms</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon food}} Meals</a></li>
+        <li>
+          <a class="hm-nav__link" href="#" aria-current="page">{{icon pie}} Budget</a>
+          <ul class="hm-nav__sub">
+            <li><a class="hm-nav__link" href="#">{{icon list}} Expenses</a></li>
+            <li><a class="hm-nav__link" href="#">{{icon upload}} Import</a></li>
+          </ul>
+        </li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
         <li><a class="hm-nav__link" href="#">{{icon settings}} Settings</a></li>
       </ul>
     </nav>
   </aside>
   <main class="hm-main hm-stack">
-    <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Cleaning</h1></div></header>
+    <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Budget</h1></div></header>
   </main>
 </div>
 <!-- /example -->
 <p>Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.</p>
-<p>The current page is a filled row, in the same colour in every tool. <code>hm-nav__heading</code> names the open app, or a group of links.</p>
+<p>The current page is a filled row, in the same colour in every tool. The rows are the same on every page. Only the open app has an <code>hm-nav__sub</code>, with its other pages, and its own row leads to its first page. On small screens these pages are at the top of the page instead, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>.</p>
 <p>The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.</p>
 <h2>Attributes</h2>
 <ul>
