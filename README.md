@@ -57,7 +57,7 @@ npm run catalogue
 
 Open http://localhost:4173. It also has an example app for a family, with invented data. The catalogue is not part of `dist/`.
 
-It is published at https://hemma-component-library.sirenelwing.se.
+It is published at https://hemma-ui.sirenelwing.se.
 
 ## Develop
 

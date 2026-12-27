@@ -13,7 +13,7 @@
     "flask",
     "jinja"
   ],
-  "homepage": "https://hemma-component-library.sirenelwing.se",
+  "homepage": "https://hemma-ui.sirenelwing.se",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sirenelwing/hemma-ui.git"

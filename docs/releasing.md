@@ -26,7 +26,7 @@ git push --follow-tags
 
 ## Publish the catalogue
 
-A push to `main` publishes the catalogue at https://hemma-component-library.sirenelwing.se with GitHub Pages. The workflow is in `.github/workflows/catalogue.yml`. It uses the committed `dist/`, so changes in `src/` show after the next build is committed.
+A push to `main` publishes the catalogue at https://hemma-ui.sirenelwing.se with GitHub Pages. The workflow is in `.github/workflows/catalogue.yml`. It uses the committed `dist/`, so changes in `src/` show after the next build is committed.
 
 ## Update an app
 
