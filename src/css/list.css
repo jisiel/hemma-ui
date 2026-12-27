@@ -142,6 +142,10 @@ a.hm-goal:hover {
   font-weight: var(--hm-font-weight-semibold);
 }
 
+.hm-goal__figures > :last-child {
+  white-space: nowrap;
+}
+
 .hm-goal__figures {
   display: flex;
   justify-content: space-between;
