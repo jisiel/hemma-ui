@@ -1,0 +1,126 @@
+/* A table that script draws as a chart. Without script the table is shown. */
+.hm-chart {
+  display: grid;
+  gap: var(--hm-space-4);
+  min-width: 0;
+  margin: 0;
+}
+
+.hm-chart__graphic {
+  display: grid;
+  gap: var(--hm-space-3);
+}
+
+.hm-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hm-chart text {
+  fill: var(--hm-color-text-muted);
+  font-family: var(--hm-font-family);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-chart .hm-chart__total {
+  fill: var(--hm-color-text);
+  font-size: 20px;
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-chart__grid {
+  stroke: var(--hm-color-border);
+  stroke-width: 1;
+}
+
+.hm-chart__axis {
+  stroke: var(--hm-color-control-border);
+  stroke-width: 1;
+}
+
+.hm-chart__mark {
+  fill: var(--hm-tone-chart, var(--hm-chart-neutral));
+}
+
+.hm-chart--donut .hm-chart__graphic {
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--hm-space-6);
+}
+
+.hm-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hm-space-2) var(--hm-space-4);
+  margin: 0;
+  padding: 0;
+  font-size: var(--hm-font-size-small);
+  list-style: none;
+}
+
+.hm-chart__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-2);
+}
+
+.hm-chart__swatch {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.25rem;
+  background: var(--hm-tone-chart, var(--hm-chart-neutral));
+}
+
+.hm-chart--donut .hm-chart__legend {
+  display: grid;
+  gap: 0;
+}
+
+.hm-chart--donut .hm-chart__legend li {
+  min-height: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-chart--donut .hm-chart__legend li + li {
+  border-top: 1px solid var(--hm-color-border);
+}
+
+.hm-chart__legend-label {
+  flex: 1;
+}
+
+.hm-chart__data > summary {
+  width: fit-content;
+  min-height: 1.5rem;
+  border-radius: 0.25rem;
+  color: var(--hm-color-link);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-medium);
+  cursor: pointer;
+}
+
+.hm-chart__data[open] > summary {
+  margin-bottom: var(--hm-space-3);
+}
+
+@media (width < 480px) {
+  .hm-chart--donut .hm-chart__graphic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-chart--donut svg {
+    max-width: 13rem;
+    margin-inline: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .hm-chart__mark,
+  .hm-chart__swatch {
+    forced-color-adjust: none;
+  }
+}

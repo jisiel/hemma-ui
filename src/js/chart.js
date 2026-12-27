@@ -1,0 +1,182 @@
+import { findAll, once, pageLanguage } from "./dom.js";
+
+const HEIGHT = 240;
+const SVG = "http://www.w3.org/2000/svg";
+
+function svg(name, attributes = {}, ...children) {
+  const element = document.createElementNS(SVG, name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  element.append(...children);
+  return element;
+}
+
+function html(name, className, ...children) {
+  const element = document.createElement(name);
+  if (className) element.className = className;
+  element.append(...children);
+  return element;
+}
+
+const toneClass = (element) => `hm-tone-${element.dataset.hmTone || "neutral"}`;
+const valueOf = (cell) => Number(cell.dataset.hmValue ?? cell.textContent);
+const textOf = (cell) => cell.textContent.trim();
+
+/** Round axis steps that cover the values, always including zero. */
+export function ticks(low, high, count = 4) {
+  const min = Math.min(0, low);
+  const max = Math.max(0, high);
+  if (min === max) return [0, 1];
+  const rough = (max - min) / count;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 5, 10].find((factor) => factor * power >= rough) * power;
+  const first = Math.floor(min / step);
+  const last = Math.ceil(max / step);
+  return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
+}
+
+/** A bar with its data end rounded and its other end flat on the baseline. */
+function barPath(x, width, base, end) {
+  const radius = Math.min(4, width / 2, Math.abs(end - base));
+  const inner = end < base ? end + radius : end - radius;
+  return `M${x} ${base}V${inner}Q${x} ${end} ${x + radius} ${end}H${x + width - radius}Q${x + width} ${end} ${x + width} ${inner}V${base}Z`;
+}
+
+function drawBars(table, width) {
+  const [head] = table.tHead.rows;
+  const series = [...head.cells].slice(1);
+  const rows = [...table.tBodies[0].rows];
+  const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf));
+  const steps = ticks(Math.min(...values), Math.max(...values));
+  const format = new Intl.NumberFormat(pageLanguage());
+
+  const longest = Math.max(...steps.map((step) => format.format(step).length));
+  const left = longest * 7 + 12;
+  const top = 8;
+  const bottom = HEIGHT - 28;
+  const low = steps[0];
+  const high = steps.at(-1);
+  const y = (value) => bottom - ((value - low) / (high - low)) * (bottom - top);
+  const chart = svg("svg", { viewBox: `0 0 ${width} ${HEIGHT}` });
+
+  for (const step of steps) {
+    chart.append(
+      svg("line", { class: step === 0 ? "hm-chart__axis" : "hm-chart__grid", x1: left, x2: width, y1: y(step), y2: y(step) }),
+      svg("text", { x: left - 8, y: y(step) + 4, "text-anchor": "end" }, format.format(step)),
+    );
+  }
+
+  const band = (width - left) / rows.length;
+  const gap = 2;
+  const bar = Math.max(2, Math.min(24, (band * 0.7 - gap * (series.length - 1)) / series.length));
+  const group = bar * series.length + gap * (series.length - 1);
+  // Leaves out labels that would run into each other.
+  const labelWidth = Math.max(...rows.map((row) => textOf(row.cells[0]).length)) * 7 + 8;
+  const every = Math.ceil(labelWidth / band);
+
+  rows.forEach((row, rowIndex) => {
+    const centre = left + band * (rowIndex + 0.5);
+    const label = textOf(row.cells[0]);
+    if (rowIndex % every === 0) {
+      chart.append(svg("text", { x: centre, y: HEIGHT - 8, "text-anchor": "middle" }, label));
+    }
+    series.forEach((heading, index) => {
+      const cell = row.cells[index + 1];
+      const x = centre - group / 2 + index * (bar + gap);
+      const title = svg("title", {}, `${label}, ${textOf(heading)}: ${textOf(cell)}`);
+      chart.append(
+        svg("path", { class: `hm-chart__mark ${toneClass(heading)}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title),
+      );
+    });
+  });
+
+  const legend = series.map((heading) =>
+    html("li", "", html("span", `hm-chart__swatch ${toneClass(heading)}`), textOf(heading)),
+  );
+  return series.length > 1 ? [html("ul", "hm-chart__legend", ...legend), chart] : [chart];
+}
+
+function drawDonut(table, figure) {
+  const size = 200;
+  const outer = 96;
+  const inner = 62;
+  const rows = [...table.tBodies[0].rows].map((row) => ({
+    row,
+    label: textOf(row.cells[0]),
+    text: textOf(row.cells[1]),
+    value: Math.max(0, valueOf(row.cells[1])),
+  }));
+  const total = rows.reduce((sum, { value }) => sum + value, 0);
+  const percent = new Intl.NumberFormat(pageLanguage(), { style: "percent", maximumFractionDigits: 0 });
+  const chart = svg("svg", { viewBox: `0 0 ${size} ${size}` });
+  const slices = rows.filter(({ value }) => value > 0);
+  const point = (radius, angle) =>
+    `${size / 2 + radius * Math.sin(angle)} ${size / 2 - radius * Math.cos(angle)}`;
+
+  let angle = 0;
+  for (const { row, label, text, value } of slices) {
+    const sweep = (value / total) * 2 * Math.PI;
+    // Half of a two pixel gap at each end of the slice.
+    const pad = slices.length > 1 ? Math.min(1 / outer, sweep / 4) : 0.00001;
+    const [from, to] = [angle + pad, angle + sweep - pad];
+    const large = to - from > Math.PI ? 1 : 0;
+    chart.append(
+      svg(
+        "path",
+        {
+          class: `hm-chart__mark ${toneClass(row)}`,
+          d: `M${point(outer, from)}A${outer} ${outer} 0 ${large} 1 ${point(outer, to)}L${point(inner, to)}A${inner} ${inner} 0 ${large} 0 ${point(inner, from)}Z`,
+        },
+        svg("title", {}, `${label}: ${text}, ${percent.format(value / total)}`),
+      ),
+    );
+    angle += sweep;
+  }
+
+  const { hmTotal, hmTotalLabel } = figure.dataset;
+  if (hmTotal) {
+    chart.append(
+      svg("text", { class: "hm-chart__total", x: size / 2, y: size / 2 + (hmTotalLabel ? 0 : 7), "text-anchor": "middle" }, hmTotal),
+    );
+  }
+  if (hmTotalLabel) {
+    chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, hmTotalLabel));
+  }
+
+  const legend = rows.map(({ row, label, text, value }) =>
+    html(
+      "li",
+      "",
+      html("span", `hm-chart__swatch ${toneClass(row)}`),
+      html("span", "hm-chart__legend-label", label),
+      html("span", "hm-text--muted", total ? percent.format(value / total) : "–"),
+      html("span", "hm-amount", text),
+    ),
+  );
+  return [chart, html("ul", "hm-chart__legend", ...legend)];
+}
+
+export function initCharts(root) {
+  for (const figure of findAll(root, "figure[data-hm-chart]")) {
+    const table = figure.querySelector("table");
+    if (!table?.tHead || !table.tBodies[0]?.rows.length || !once(figure, "chart")) continue;
+
+    // The table below carries the same information for assistive technology.
+    const graphic = html("div", "hm-chart__graphic");
+    graphic.setAttribute("aria-hidden", "true");
+    const data = figure.querySelector(".hm-chart__data");
+    (data ?? table).before(graphic);
+    if (data) data.open = false;
+
+    if (figure.dataset.hmChart === "donut") {
+      graphic.append(...drawDonut(table, figure));
+      continue;
+    }
+    let drawn = 0;
+    new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width);
+      if (width === 0 || width === drawn) return;
+      drawn = width;
+      graphic.replaceChildren(...drawBars(table, width));
+    }).observe(graphic);
+  }
+}
