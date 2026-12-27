@@ -2,7 +2,7 @@
 
 {% macro key_figure(label, value, icon_name, tone="neutral", value_class="") %}
 <div class="hm-card hm-key-figure">
-  {{ tile(icon_name, tone, "hm-icon-tile--round") }}
+  {{ tile(icon_name, tone) }}
   <div class="hm-key-figure__body">
     <span class="hm-key-figure__label">{{ label }}</span>
     <span class="hm-key-figure__value {{ value_class }}">{{ value }}</span>
@@ -40,7 +40,7 @@
 
 {% macro progress_card(label, icon_name, value, max, text, tone="positive") %}
 <div class="hm-progress-card hm-tone-{{ tone }}">
-  {{ tile(icon_name, tone, "hm-icon-tile--large") }}
+  {{ tile(icon_name, tone) }}
   <span class="hm-progress-card__body">
     <span class="hm-progress-card__title">{{ label }}</span>
     <span class="hm-progress-card__figures"><span>{{ text }}</span><span>{{ percent(value, max) }}%</span></span>

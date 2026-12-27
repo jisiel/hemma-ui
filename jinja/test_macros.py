@@ -20,7 +20,7 @@ IMPORTS = "".join(
     f'{{% from "hemma/{file}.html" import {names} %}}'
     for file, names in {
         "core": "icon, button, status_label, tile, banner",
-        "forms": "csrf_field, field, input, textarea, select, checkbox, segmented_control, theme_setting, error_summary, confirm_dialog",
+        "forms": "csrf_field, field, input, textarea, select, checkbox, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
         "figures": "key_figure, hero, progress, progress_row, progress_card",
         "navigation": "brand, nav, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
     }.items()
@@ -48,7 +48,8 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
   {{ textarea("note", "Note", optional=True) }}
   {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", [("c", "C")])]) }}
   {{ checkbox("insured", "Insured", True, hint="Against theft") }}
-  {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}
+  {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}{{ theme_setting("dark", "saved_theme") }}
+  {{ file_upload("photo", "Photo", hint="At most 5 MB", accept="image/*", error="Too big") }}
 </form>
 {% endblock %}
 {% block dialogs %}{{ confirm_dialog("confirm", "Delete?", "will be deleted.", "Delete") }}{% endblock %}

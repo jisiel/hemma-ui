@@ -125,7 +125,7 @@ ${select("who", "Person", personOptions, "required")}
 </div>
 <fieldset class="hm-field">
 <legend class="hm-field__label">Repeat</legend>
-<div class="hm-segmented-control hm-segmented-control--block">
+<div class="hm-segmented-control">
 ${["Once", "Weekly", "Monthly"].map((name) => `<label class="hm-segmented-control__item"><input type="radio" name="repeat" value="${name.toLowerCase()}"${name === "Weekly" ? " checked" : ""}>${name}</label>`).join("\n")}
 </div>
 </fieldset>
@@ -436,11 +436,11 @@ ${PEOPLE.map((name) => `<tr><th scope="row"><span class="hm-table__label">${tile
 </table>
 </div>`)}
 ${section("Appearance", `<div class="hm-form">
-<fieldset class="hm-field hm-js-only">
-<legend class="hm-field__label">Theme</legend>
-<div class="hm-segmented-control hm-segmented-control--block">
-${["System", "Light", "Dark"].map((name) => `<label class="hm-segmented-control__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
-</div>
+<fieldset class="hm-segmented-control hm-theme-setting hm-js-only">
+  <legend class="hm-visually-hidden">Theme</legend>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme" value="system" data-hm-theme>${icon("monitor")} System</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme" value="light" data-hm-theme>${icon("sun")} Light</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="theme" value="dark" data-hm-theme>${icon("moon")} Dark</label>
 </fieldset>
 <p class="hm-text hm-text--small hm-text--muted">The app follows the theme of the device unless you choose another. The choice is saved in this browser.</p>
 </div>`)}`;
@@ -457,7 +457,7 @@ function layout({ section: current, content, dialogs = "" }, library) {
 <div class="hm-shell">
 <header class="hm-top-app-bar">
 ${brand(library)}
-<a class="hm-button hm-button--secondary hm-button--icon hm-button--round" href="/app/settings.html">${icon("settings")}<span class="hm-visually-hidden">Settings</span></a>
+<a class="hm-button hm-button--secondary hm-button--icon" href="/app/settings.html">${icon("settings")}<span class="hm-visually-hidden">Settings</span></a>
 </header>
 <header class="hm-sidebar">
 ${brand(library)}

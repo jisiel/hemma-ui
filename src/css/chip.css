@@ -117,7 +117,8 @@
   border-color: var(--hm-color-negative);
 }
 
-.hm-segmented-control--block {
+/* As wide as the other fields of a form. */
+.hm-field > .hm-segmented-control {
   display: flex;
   align-self: stretch;
 }
@@ -166,6 +167,30 @@
   z-index: 1;
   outline: var(--hm-focus-width) solid var(--hm-color-focus);
   outline-offset: var(--hm-focus-offset);
+}
+
+/* Always the same three choices with their icons, which go above the words when it is narrow. */
+.hm-theme-setting {
+  display: flex;
+  align-self: stretch;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.hm-theme-setting > .hm-segmented-control__item {
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0 var(--hm-space-2);
+  min-width: 0;
+  padding: var(--hm-space-1);
+}
+
+.hm-sidebar .hm-theme-setting > .hm-segmented-control__item {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  font-size: var(--hm-font-size-tiny);
 }
 
 @media (width < 600px) {

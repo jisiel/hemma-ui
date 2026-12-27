@@ -72,7 +72,7 @@
 {% macro segmented_control(name, label, options, value=None, error=None, class="", attrs={}) %}
 <fieldset class="hm-field {{ class }}" {{ described(name, None, error) }}>
   <legend class="hm-field__label">{{ label }}</legend>
-  <div class="hm-segmented-control hm-segmented-control--block">
+  <div class="hm-segmented-control">
     {% for key, text in options %}
     <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ {"id": name if loop.first else None}|xmlattr }} {{ "checked" if key == value }} {{ attrs|xmlattr }}>{{ text }}</label>
     {% endfor %}
@@ -81,16 +81,28 @@
 </fieldset>
 {% endmacro %}
 
-{# Light, dark or the theme of the device. Kept in the browser and needs script. #}
-{% macro theme_setting(label="Theme") %}
-<fieldset class="hm-field hm-js-only">
-  <legend class="hm-field__label">{{ label }}</legend>
-  <div class="hm-segmented-control">
-    {% for key, text in [("system", "System"), ("light", "Light"), ("dark", "Dark")] %}
-    <label class="hm-segmented-control__item"><input type="radio" name="theme" value="{{ key }}" data-hm-theme>{{ text }}</label>
-    {% endfor %}
-  </div>
+{# The theme of the device, light or dark. Kept in the browser with script. With "current" it is an
+   ordinary field of a form, for an app that keeps the theme on the server. #}
+{% macro theme_setting(current=None, name="theme", label="Theme") %}
+<fieldset class="hm-segmented-control hm-theme-setting {{ "hm-js-only" if current is none }}">
+  <legend class="hm-visually-hidden">{{ label }}</legend>
+  {% for key, text, icon_name in [("system", "System", "monitor"), ("light", "Light", "sun"), ("dark", "Dark", "moon")] %}
+  <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ "data-hm-theme" if current is none }} {{ "checked" if key == current }}>{{ icon(icon_name) }} {{ text }}</label>
+  {% endfor %}
 </fieldset>
+{% endmacro %}
+
+{# The form needs enctype="multipart/form-data". #}
+{% macro file_upload(name, label, hint=None, accept=None, error=None, attrs={}) %}
+<div class="hm-field">
+  <div class="hm-file-upload">
+    {{ icon("upload") }}
+    <label class="hm-file-upload__label" for="{{ name }}">{{ label }}</label>
+    {% if hint %}<p class="hm-file-upload__hint" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+    <input class="hm-file-upload__input" id="{{ name }}" name="{{ name }}" type="file" {{ {"accept": accept}|xmlattr }} {{ described(name, hint, error) }} {{ attrs|xmlattr }}>
+  </div>
+  {{ messages(name, None, error) }}
+</div>
 {% endmacro %}
 
 {% macro error_summary(errors) %}

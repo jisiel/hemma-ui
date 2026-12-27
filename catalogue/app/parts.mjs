@@ -61,12 +61,12 @@ const percent = (value, max) => Math.round((100 * value) / max);
 const progress = (label, value, max) => `<progress class="hm-progress" value="${Math.min(value, max)}" max="${max}" aria-label="${label}">${percent(value, max)} %</progress>`;
 
 export const keyFigure = (label, value, name, tone) => `<div class="hm-card hm-key-figure">
-<span class="hm-icon-tile hm-icon-tile--round hm-tone-${tone}">${icon(name)}</span>
+<span class="hm-icon-tile hm-tone-${tone}">${icon(name)}</span>
 <div class="hm-key-figure__body"><span class="hm-key-figure__label">${label}</span><span class="hm-key-figure__value">${value}</span></div>
 </div>`;
 
 export const progressCard = (label, name, value, max, tone = "positive", heading = "span") => `<div class="hm-progress-card hm-tone-${tone}">
-<span class="hm-icon-tile hm-icon-tile--large hm-tone-${tone}">${icon(name)}</span>
+<span class="hm-icon-tile hm-tone-${tone}">${icon(name)}</span>
 <div class="hm-progress-card__body">
 <${heading} class="${heading === "span" ? "" : "hm-card-title "}hm-progress-card__title">${label}</${heading}>
 <span class="hm-progress-card__figures"><span data-app-count>${value} of ${max}</span><span data-app-percent>${percent(value, max)} %</span></span>

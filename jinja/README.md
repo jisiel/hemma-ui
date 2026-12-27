@@ -69,7 +69,7 @@ An app that already has its own form protection or headers can leave those parts
 | File | Macros |
 | --- | --- |
 | `hemma/core.html` | `icon`, `button`, `status_label`, `tile`, `banner` |
-| `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `segmented_control`, `theme_setting`, `error_summary`, `confirm_dialog` |
+| `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `segmented_control`, `theme_setting`, `file_upload`, `error_summary`, `confirm_dialog` |
 | `hemma/figures.html` | `key_figure`, `hero`, `progress`, `progress_row`, `progress_card` |
 | `hemma/navigation.html` | `brand`, `nav`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
@@ -78,7 +78,7 @@ An app that already has its own form protection or headers can leave those parts
 - `month_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`. For several years, write the HTML from `COMPONENTS.md` instead.
 - `checkbox(name, label, checked, hint=…)` suits a setting that is on or off. The browser sends nothing for a box that is not ticked.
 - `sort_heading(key, label, sort, direction, list_url)` calls `list_url(sort=…, direction=…)` for the address of the sorted list.
-- `theme_setting` keeps the choice in the browser. To keep it on the server, remove `hemma-ui-theme.min.js` from `base.html`, write `data-theme` on the html element there and use `segmented_control` in a form.
+- `theme_setting()` keeps the choice in the browser. To keep it on the server, remove `hemma-ui-theme.min.js` from `base.html`, write `data-theme` on the html element there and put `theme_setting(current)` in a form.
 - `field`, `menu` and `banner` can be used with `{% call %}` to put content inside them.
 - `confirm_dialog` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.
 
