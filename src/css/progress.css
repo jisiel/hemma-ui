@@ -1,76 +1,33 @@
-/*
- * Steps from pale to deep. The server writes the level of each filled step, so there is
- * neither script nor inline style. The text beside the steps says the same thing.
- */
+/* A native progress element, so the value needs neither script nor inline style. The text beside it says the same thing. */
 .hm-progress {
-  display: flex;
-  gap: 2px;
-  border-radius: calc(var(--hm-progress-height) / 2);
-  overflow: clip;
-  min-width: 0;
-}
-
-.hm-progress__step {
-  flex: 1;
+  appearance: none;
+  display: block;
+  width: 100%;
   height: var(--hm-progress-height);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--hm-radius-round);
   background: var(--hm-color-track);
+  color: var(--hm-hue, var(--hm-color-control));
 }
 
-.hm-progress__step[data-level] {
-  --hm-progress-from: var(--hm-hue-start, var(--hm-color-border));
-  --hm-progress-to: var(--hm-hue, var(--hm-color-text-muted));
-  background: color-mix(in oklab, var(--hm-progress-to) var(--hm-progress-level), var(--hm-progress-from));
+.hm-progress::-webkit-progress-bar {
+  background: none;
 }
 
-.hm-progress__step:is([data-level="6"], [data-level="7"], [data-level="8"], [data-level="9"], [data-level="10"]) {
-  --hm-progress-from: var(--hm-hue, var(--hm-color-text-muted));
-  --hm-progress-to: var(--hm-hue-end, var(--hm-color-text));
+.hm-progress::-webkit-progress-value {
+  border-radius: var(--hm-radius-round);
+  background: currentcolor;
 }
 
-.hm-progress__step[data-level="1"] {
-  --hm-progress-level: 0%;
+.hm-progress::-moz-progress-bar {
+  border-radius: var(--hm-radius-round);
+  background: currentcolor;
 }
 
-.hm-progress__step[data-level="2"] {
-  --hm-progress-level: 25%;
-}
-
-.hm-progress__step[data-level="3"] {
-  --hm-progress-level: 50%;
-}
-
-.hm-progress__step[data-level="4"] {
-  --hm-progress-level: 75%;
-}
-
-.hm-progress__step[data-level="5"] {
-  --hm-progress-level: 100%;
-}
-
-.hm-progress__step[data-level="6"] {
-  --hm-progress-level: 20%;
-}
-
-.hm-progress__step[data-level="7"] {
-  --hm-progress-level: 40%;
-}
-
-.hm-progress__step[data-level="8"] {
-  --hm-progress-level: 60%;
-}
-
-.hm-progress__step[data-level="9"] {
-  --hm-progress-level: 80%;
-}
-
-.hm-progress__step[data-level="10"] {
-  --hm-progress-level: 100%;
-}
-
-/* More than the limit. */
-.hm-progress__step--over {
-  margin-left: 0.125rem;
-  background: var(--hm-color-negative);
+/* More than the limit. The text says by how much. */
+.hm-progress--over {
+  color: var(--hm-color-negative);
 }
 
 .hm-progress-list {
@@ -112,7 +69,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Too much, with a warning icon since the bar of a red tool looks much the same. */
 .hm-progress-row__value > .hm-number--negative {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hm-space-1);
   font-weight: var(--hm-font-weight-semibold);
 }
 
@@ -121,6 +82,10 @@
 }
 
 @container (width < 38rem) {
+  .hm-progress-row__value > .hm-number--negative {
+    justify-self: end;
+  }
+
   .hm-progress-row {
     grid-template-columns: minmax(0, 1fr) auto;
     min-height: 0;
@@ -138,18 +103,10 @@
 }
 
 @media (forced-colors: active) {
-  .hm-progress__step {
+  .hm-progress {
     border: 1px solid CanvasText;
-  }
-
-  .hm-progress__step[data-level] {
+    color: Highlight;
     forced-color-adjust: none;
-    background: Highlight;
-  }
-
-  .hm-progress__step--over {
-    forced-color-adjust: none;
-    border: 4px double CanvasText;
     background: Canvas;
   }
 }

@@ -303,7 +303,7 @@
   }
 
   .hm-step-list__item::before,
-  :is(.hm-checkbox, .hm-radio, .hm-switch, .hm-status-mark, .hm-progress__step, .hm-dot, .hm-chart__swatch) {
+  :is(.hm-checkbox, .hm-radio, .hm-switch, .hm-status-mark, .hm-progress, .hm-dot, .hm-chart__swatch) {
     print-color-adjust: exact;
   }
 

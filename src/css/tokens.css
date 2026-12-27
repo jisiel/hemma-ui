@@ -67,38 +67,26 @@
   --hm-hue-rose-field: light-dark(#f1dcdc, #46373b);
   --hm-hue-rose-ground: light-dark(#dfc3b6, #33292a);
   --hm-hue-rose-lower: #a04a24;
-  --hm-hue-rose-start: light-dark(#dccdc1, #4d433e);
-  --hm-hue-rose-end: var(--hm-color-text);
   --hm-hue-clay: light-dark(#a04a24, #e08a5a);
   --hm-hue-clay-field: light-dark(#f4dac9, #5a3324);
   --hm-hue-clay-ground: light-dark(#e5b99c, #41261b);
   --hm-hue-clay-lower: #a04a24;
-  --hm-hue-clay-start: light-dark(#e9c4ad, #54301f);
-  --hm-hue-clay-end: light-dark(#5c2610, #f8d6c0);
   --hm-hue-violet: light-dark(#6a5592, #b5a3d6);
   --hm-hue-violet-field: light-dark(#e4ddef, #43385a);
   --hm-hue-violet-ground: light-dark(#cbbfde, #302843);
   --hm-hue-violet-lower: #6a5592;
-  --hm-hue-violet-start: light-dark(#d3c9e4, #41355a);
-  --hm-hue-violet-end: light-dark(#352850, #e9e1f8);
   --hm-hue-blue: light-dark(#3f6da8, #82aade);
   --hm-hue-blue-field: light-dark(#d7e3f0, #2b415a);
   --hm-hue-blue-ground: light-dark(#b5cae2, #1f3045);
   --hm-hue-blue-lower: #3a659c;
-  --hm-hue-blue-start: light-dark(#c2d3e8, #263c56);
-  --hm-hue-blue-end: light-dark(#1c365d, #d5e4f8);
   --hm-hue-teal: light-dark(#1f5c5a, #6fb5ae);
   --hm-hue-teal-field: light-dark(#d2e5e1, #224b49);
   --hm-hue-teal-ground: light-dark(#a9cbc5, #193836);
   --hm-hue-teal-lower: #1f5c5a;
-  --hm-hue-teal-start: light-dark(#b9d3cf, #234644);
-  --hm-hue-teal-end: light-dark(#0d2d2c, #d3ece9);
   --hm-hue-green: light-dark(#4a6d3c, #98bd80);
   --hm-hue-green-field: light-dark(#dde8d3, #36492e);
   --hm-hue-green-ground: light-dark(#bdd2ad, #283622);
   --hm-hue-green-lower: #4a6d3c;
-  --hm-hue-green-start: light-dark(#cad8bf, #30472a);
-  --hm-hue-green-end: light-dark(#223719, #dcedd0);
 
   /* Charts with several categories, in this order, which can be told apart with common colour vision deficiencies */
   --hm-chart-blue: light-dark(#3a6fc0, #4f86d6);
@@ -154,7 +142,7 @@
   --hm-control-padding: 1rem;
   --hm-row-height: 3.5rem;
   --hm-icon-size: 1.25rem;
-  --hm-progress-height: 1rem;
+  --hm-progress-height: 0.625rem;
   --hm-tab-bar-height: 4rem;
   --hm-disc-size: 11.5rem;
   --hm-disc-size-small: 7rem;

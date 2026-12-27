@@ -53,7 +53,6 @@ With `novalidate` the errors from the server are shown, and not the ones of the 
 | Name | Used by | Purpose |
 | --- | --- | --- |
 | `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a Hemma UI file, with the version from `manifest.json` |
-| `progress_steps(value, max)` | `progress` | Which steps to fill, and how deep |
 | `csrf_token()` | `csrf_field`, `confirm_dialog` | The secret that protects forms |
 | `month_name` (filter) | `month_picker` | `"2026-12"` as `December 2026` |
 
@@ -63,7 +62,7 @@ It also
 - sends a content security policy that only allows files from the app itself
 - shows errors with `error.html`
 
-An app that already has its own form protection or headers can leave those parts out, as long as the four names above exist. `csrf_token()` from Flask-WTF works too.
+An app that already has its own form protection or headers can leave those parts out, as long as the three names above exist. `csrf_token()` from Flask-WTF works too.
 
 ## Macros
 
@@ -84,7 +83,7 @@ An app that already has its own form protection or headers can leave those parts
 - `page_header("Budget", action=button("Add expense", "plus", href=…))`, or `page_header("42 purchases to sort", text="136 of 178 were sorted by themselves", back=("Budget", url_for("budget")))` on a page under another one.
 - `summary("2 595 kr left", "17 905", "kr spent", label="December")` has the fact of the disc as its second and third argument. Put `calculation([("Limit", …), ("Spent", …), ("Left", …)])` in a `{% call %}` to show how the answer was worked out.
 - `{% set hue = "clay" %}` in a page gives it the colour of its tool. Write it outside the blocks, like `section`.
-- `progress_row(label, value, max, text, detail="", hue="blue")` goes in a `<ul class="hm-progress-list">`. The text is required and says the same as the steps, for example "3 of 5 done". A lone `progress(value, max)` needs such a text beside it, and an element around it with a class such as `hm-hue-blue`.
+- `progress_row(label, value, max, text, detail="", hue="blue")` goes in a `<ul class="hm-progress-list">`. The text is required and says the same as the bar, for example "3 of 5 done". A lone `progress(value, max)` needs such a text beside it, and an element around it with a class such as `hm-hue-blue`.
 - `tool_item(name, icon_name, hue, fact, detail, href)` goes in a `<ul class="hm-tool-list">` on the start page.
 - `task(name, value, label, checked, hint=…)` goes in a `<li>` of an `hm-list`. See "Things to do" under Checkbox in `COMPONENTS.md`.
 - `switch(name, label, checked)` is for a setting that applies at once. The app needs a script of its own that sends it.

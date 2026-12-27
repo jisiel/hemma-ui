@@ -115,14 +115,13 @@ class MacroTest(unittest.TestCase):
         self.assertNotIn("<b>", html)
         self.assertNotRegex(html, r"https?:|[\"'(]//")
 
-    def test_steps_of_a_progress_indicator(self):
-        steps = hemma_ui.progress_steps
-        self.assertEqual(steps(3, 5), [1, 6, 10, 0, 0])
-        self.assertEqual(steps(1, 300), [10] + [0] * 9)
-        self.assertEqual(steps(299, 300)[-2:], [10, 0])
-        self.assertEqual(steps(0, 4), [0] * 4)
-        self.assertEqual(steps(9140, 9000), list(range(1, 11)) + ["over"])
-        self.assertEqual(steps(1, 0), [])
+    def test_progress_over_the_limit(self):
+        source = '{% from "hemma/figures.html" import progress %}{{ progress(9140, 9000) }}{{ progress(1, 0) }}'
+        with self.app.test_request_context():
+            html = render_template_string(source)
+        self.assertEqual(html.count("<progress"), 1)
+        self.assertIn("hm-progress--over", html)
+        self.assertIn('value="9000"', html)
 
     def test_the_open_app_shows_its_pages(self):
         base = (HERE / "templates" / "base.html").read_text("utf-8")

@@ -8,7 +8,7 @@
 | Text | `--hm-color-text`, `--hm-color-text-muted`, `--hm-color-heading`, `--hm-color-link` | |
 | Lines and focus | `--hm-color-border`, `--hm-color-control-border`, `--hm-color-focus` | |
 | Disabled parts | `--hm-color-disabled`, `--hm-color-text-disabled`, `--hm-color-track` | |
-| The colour of a tool | `--hm-hue-blue` with `-field`, `-ground`, `-lower`, `-start` and `-end`, and the same for `clay`, `violet`, `teal`, `green` and `rose` | The hue is for dots, ticks and bars. In a summary and a tool mark the field is above the line and the ground below it, and `-lower` is the lower half of the disc. Progress goes from start to end. `rose` is for pages without a hue |
+| The colour of a tool | `--hm-hue-blue` with `-field`, `-ground`, and `-lower`, and the same for `clay`, `violet`, `teal`, `green` and `rose` | The hue is for dots, ticks and bars. In a summary and a tool mark the field is above the line and the ground below it, and `-lower` is the lower half of the disc. `rose` is for pages without a hue |
 | The disc | `--hm-color-disc`, `--hm-color-on-disc`, `--hm-color-on-disc-lower` | The upper half with its text, and the text in the lower half |
 | Charts | `--hm-chart-clay` and one for each other hue, and `--hm-chart-neutral` | Shades of the hues that can be told apart beside each other. They do not follow the hues |
 | Tones | `--hm-color-positive`, `--hm-color-accent`, `--hm-color-info`, `--hm-color-violet`, `--hm-color-neutral` | The icon of status labels and banners |

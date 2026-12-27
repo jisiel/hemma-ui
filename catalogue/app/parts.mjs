@@ -83,23 +83,12 @@ ${items.map((item) => `<li><button class="hm-menu__item${item.danger ? " hm-menu
 </ul>
 </details>`;
 
-/* The same calculation as in the guide. */
-export function steps(value, max) {
-  const count = max >= 2 && max <= 12 ? max : 10;
-  let filled = Math.round((value / max) * count);
-  if (value > 0) filled = Math.max(filled, 1);
-  if (value < max) filled = Math.min(filled, count - 1);
-  else filled = count;
-  const level = (index) => (filled === 1 ? 10 : 1 + Math.round((9 * index) / (filled - 1)));
-  const all = Array.from({ length: count }, (_, index) => `<span class="hm-progress__step"${index < filled ? ` data-level="${level(index)}"` : ""}></span>`);
-  if (value > max) all.push('<span class="hm-progress__step hm-progress__step--over"></span>');
-  return `<span class="hm-progress" aria-hidden="true">${all.join("")}</span>`;
-}
+export const progress = (value, max) => `<progress class="hm-progress${value > max ? " hm-progress--over" : ""}" value="${Math.min(value, max)}" max="${max}" aria-hidden="true"></progress>`;
 
 export const progressRow = (label, hue, value, max, text, detail = "", heading = "span") => `<div class="hm-progress-row hm-hue-${hue}">
 <${heading} class="hm-progress-row__label">${label}</${heading}>
-${steps(value, max)}
-<span class="hm-progress-row__value"><span${value > max ? ' class="hm-number--negative"' : ""}>${text}</span>${detail && `<span class="hm-progress-row__detail">${detail}</span>`}</span>
+${progress(value, max)}
+<span class="hm-progress-row__value"><span${value > max ? ' class="hm-number--negative"' : ""}>${value > max ? icon("warning", "hm-icon--small") : ""}${text}</span>${detail && `<span class="hm-progress-row__detail">${detail}</span>`}</span>
 </div>`;
 
 /* Things to tick off. A row stays where it is when it is done. */

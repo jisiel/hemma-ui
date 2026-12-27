@@ -43,7 +43,7 @@ test("chores are filtered by person and ticks move the progress indicator", asyn
   await expect(page.locator("tbody tr:visible")).toHaveCount(2);
   await page.goto("/app/shopping.html");
   await page.getByLabel("Potatoes").check();
-  await expect(page.locator(".hm-progress__step[data-level]")).toHaveCount(4);
+  await expect(page.locator("main progress")).toHaveJSProperty("value", 4);
   await expect(page.getByText("4 of 9")).toBeVisible();
   await expect(page.getByRole("heading", { name: "5 to buy" })).toBeVisible();
 });

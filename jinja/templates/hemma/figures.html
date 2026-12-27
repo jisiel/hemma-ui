@@ -42,20 +42,18 @@
 </dl>
 {% endmacro %}
 
-{# The steps are hidden from screen readers, so there must be text beside them. #}
+{# The bar is hidden from screen readers, so there must be text beside it. #}
 {% macro progress(value, max) -%}
-{% if max %}<span class="hm-progress" aria-hidden="true">
-  {%- for level in progress_steps(value, max) %}<span class="hm-progress__step {{ 'hm-progress__step--over' if level == 'over' }}" {% if level is number and level %}data-level="{{ level }}"{% endif %}></span>{% endfor -%}
-</span>{% endif %}
+{% if max %}<progress class="hm-progress {{ 'hm-progress--over' if value > max }}" value="{{ [value, max]|min }}" max="{{ max }}" aria-hidden="true"></progress>{% endif %}
 {%- endmacro %}
 
-{# The text says the same as the steps, for example "3 of 5 done". It goes inside hm-progress-list. #}
+{# The text says the same as the bar, for example "3 of 5 done". It goes inside hm-progress-list. #}
 {% macro progress_row(label, value, max, text, detail="", hue="blue") %}
 <li class="hm-progress-row hm-hue-{{ hue }}">
   <span class="hm-progress-row__label">{{ label }}</span>
   {{ progress(value, max) }}
   <span class="hm-progress-row__value">
-    <span {% if value > max %}class="hm-number--negative"{% endif %}>{{ text }}</span>
+    <span {% if value > max %}class="hm-number--negative"{% endif %}>{% if value > max %}{{ icon("warning", "hm-icon--small") }}{% endif %}{{ text }}</span>
     {% if detail %}<span class="hm-progress-row__detail">{{ detail }}</span>{% endif %}
   </span>
 </li>

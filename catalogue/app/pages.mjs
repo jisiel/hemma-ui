@@ -3,7 +3,7 @@
  * its own menu and one colour. The frame is the same in all of them.
  * Every page belongs to the same day, so they always look the same.
  */
-import { banner, button, group, icon, input, listItem, mark, menu, pageHeader, progressRow, section, select, steps, summary, taskList, toolMark } from "./parts.mjs";
+import { banner, button, group, icon, input, listItem, mark, menu, pageHeader, progress, progressRow, section, select, summary, taskList, toolMark } from "./parts.mjs";
 
 const PEOPLE = ["Kim", "Robin", "Maja", "Leo"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -67,7 +67,7 @@ ${summary({
   value: `${count(overdueChores.length, "chore is", "chores are")} overdue`,
   text: `${overdueChores[0].title}, ${overdueChores[0].person}.`,
   disc: { fact: chores.length - doneChores, label: "chores left" },
-  more: `${steps(doneChores, chores.length)}<p class="hm-text--small">${doneChores} of ${chores.length} done</p>`,
+  more: `${progress(doneChores, chores.length)}<p class="hm-text--small">${doneChores} of ${chores.length} done</p>`,
 })}
 <fieldset class="hm-chips hm-js-only" data-app-filter>
 <legend class="hm-visually-hidden">Person</legend>
@@ -288,7 +288,7 @@ ${button("Add", { icon: "plus" })}
 </div>
 </form>
 <div class="hm-stack">
-<div data-app-steps>${steps(bought, groceries.length)}</div>
+<div data-app-progress>${progress(bought, groceries.length)}</div>
 ${taskList(groceries.map(([title, checked]) => ({ title, checked })), "To buy")}
 </div>`;
 

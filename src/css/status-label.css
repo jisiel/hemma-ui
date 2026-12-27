@@ -29,8 +29,6 @@
   --hm-hue-field: var(--hm-hue-rose-field);
   --hm-hue-ground: var(--hm-hue-rose-ground);
   --hm-hue-lower: var(--hm-hue-rose-lower);
-  --hm-hue-start: var(--hm-hue-rose-start);
-  --hm-hue-end: var(--hm-hue-rose-end);
   --hm-hue-chart: var(--hm-chart-neutral);
 }
 
@@ -39,8 +37,6 @@
   --hm-hue-field: var(--hm-hue-clay-field);
   --hm-hue-ground: var(--hm-hue-clay-ground);
   --hm-hue-lower: var(--hm-hue-clay-lower);
-  --hm-hue-start: var(--hm-hue-clay-start);
-  --hm-hue-end: var(--hm-hue-clay-end);
   --hm-hue-chart: var(--hm-chart-clay);
 }
 
@@ -49,8 +45,6 @@
   --hm-hue-field: var(--hm-hue-violet-field);
   --hm-hue-ground: var(--hm-hue-violet-ground);
   --hm-hue-lower: var(--hm-hue-violet-lower);
-  --hm-hue-start: var(--hm-hue-violet-start);
-  --hm-hue-end: var(--hm-hue-violet-end);
   --hm-hue-chart: var(--hm-chart-violet);
 }
 
@@ -59,8 +53,6 @@
   --hm-hue-field: var(--hm-hue-blue-field);
   --hm-hue-ground: var(--hm-hue-blue-ground);
   --hm-hue-lower: var(--hm-hue-blue-lower);
-  --hm-hue-start: var(--hm-hue-blue-start);
-  --hm-hue-end: var(--hm-hue-blue-end);
   --hm-hue-chart: var(--hm-chart-blue);
 }
 
@@ -69,8 +61,6 @@
   --hm-hue-field: var(--hm-hue-teal-field);
   --hm-hue-ground: var(--hm-hue-teal-ground);
   --hm-hue-lower: var(--hm-hue-teal-lower);
-  --hm-hue-start: var(--hm-hue-teal-start);
-  --hm-hue-end: var(--hm-hue-teal-end);
   --hm-hue-chart: var(--hm-chart-teal);
 }
 
@@ -79,8 +69,6 @@
   --hm-hue-field: var(--hm-hue-green-field);
   --hm-hue-ground: var(--hm-hue-green-ground);
   --hm-hue-lower: var(--hm-hue-green-lower);
-  --hm-hue-start: var(--hm-hue-green-start);
-  --hm-hue-end: var(--hm-hue-green-end);
   --hm-hue-chart: var(--hm-chart-green);
 }
 

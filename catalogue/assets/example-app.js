@@ -18,17 +18,14 @@ function showMessage() {
   message.focus();
 }
 
-/* Ticking something changes the numbers and draws the steps again. The guide has the calculation. */
+/* Ticking something changes the numbers and the progress indicator. */
 function countTicked() {
   const boxes = [...document.querySelectorAll("main .hm-choice--task input")];
   if (!boxes.length) return;
   const done = boxes.filter((box) => box.checked).length;
   for (const text of document.querySelectorAll("[data-app-done]")) text.textContent = done;
   for (const text of document.querySelectorAll("[data-app-left]")) text.textContent = boxes.length - done;
-  document.querySelectorAll("[data-app-steps] .hm-progress__step").forEach((step, index) => {
-    if (index < done) step.dataset.level = done === 1 ? 10 : 1 + Math.round((9 * index) / (done - 1));
-    else delete step.dataset.level;
-  });
+  for (const bar of document.querySelectorAll("[data-app-progress] progress")) bar.value = done;
 }
 
 function filterRows(value) {

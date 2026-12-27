@@ -136,20 +136,9 @@ A tone, on status labels and banners, says what something means: `hm-tone-positi
 
 Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg>`. The names are at the end of COMPONENTS.md.
 
-## Steps of a progress indicator
+## Progress
 
-The server writes the steps, so there is neither script nor inline style. Use one step for each thing when there are 2 to 12, otherwise 10 steps:
-
-```text
-filled = round(value / max * steps)
-if value > 0:    filled = max(filled, 1)
-if value < max:  filled = min(filled, steps - 1)
-if value >= max: filled = steps
-if value > max:  add one step with hm-progress__step--over
-data-level of filled step i, from 0 = 10 if filled is 1, else 1 + round(9 * i / (filled - 1))
-```
-
-Leave `data-level` out on the empty steps. When `max` is 0, show only the text. There is always a text beside the steps, such as "3 of 5 done" or "140 kr over", since the steps are hidden from screen readers. The Jinja macro `progress_row` does all of this.
+`<progress class="hm-progress" value="3" max="5" aria-hidden="true"></progress>` with a text beside it that says the same, such as "3 of 5 done" or "140 kr over". Over the limit the bar is full and has `hm-progress--over`. When `max` is 0, show only the text. The Jinja macro `progress_row` does all of this.
 
 ## Forms
 

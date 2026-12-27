@@ -1,7 +1,7 @@
 <!--
 title: Progress indicator
 group: Data
-summary: How far something has come, or how much of a limit is used, in steps from pale to deep.
+summary: How far something has come, or how much of a limit is used.
 also: progress bar
 parts: gauge
 apple: Progress indicator, or gauge for a limit
@@ -37,7 +37,7 @@ order: 53
   <li class="hm-progress-row hm-hue-green">
     <span class="hm-progress-row__label">Hot water</span>
     {{progress 205 190}}
-    <span class="hm-progress-row__value"><span class="hm-number--negative">15 kWh over</span><span class="hm-progress-row__detail">205 of 190 kWh</span></span>
+    <span class="hm-progress-row__value"><span class="hm-number--negative">{{icon warning hm-icon--small}}15 kWh over</span><span class="hm-progress-row__detail">205 of 190 kWh</span></span>
   </li>
   <li class="hm-progress-row hm-hue-green">
     <span class="hm-progress-row__label">Appliances</span>
@@ -46,13 +46,5 @@ order: 53
   </li>
 </ul>
 <!-- /example -->
-<p>The text beside the steps is required, and it says the same thing. The steps are hidden from screen readers, so do not add <code>role="progressbar"</code>. The hue is the one of the area. Over the limit adds one red step, and the others keep their hue.</p>
-<h2>Which steps to fill</h2>
-<p>Use one step for each thing when there are 2 to 12 of them, otherwise 10 steps. The server works out the steps:</p>
-<pre tabindex="0" aria-label="How the steps are worked out"><code>filled = round(value / max * steps)
-if value &gt; 0:    filled = max(filled, 1)          started is never shown as empty
-if value &lt; max:  filled = min(filled, steps - 1)  not done is never shown as full
-if value &gt;= max: filled = steps
-over   = value &gt; max                              one more step, hm-progress__step--over
-level  = 10 if filled is 1, else 1 + round(9 * i / (filled - 1))   for step i, from 0</code></pre>
-<p>Write the level in <code>data-level</code> on each filled step, and leave it out on the others. The last filled step always has the full hue. When <code>max</code> is 0, leave the steps out and show only the text. For something that takes an unknown time, use the busy state of the button.</p>
+<p>A <code>progress</code> element holds the value, so neither script nor inline style is needed. The text beside it is required, since it says the same thing in words. That is why the bar has <code>aria-hidden="true"</code>.</p>
+<p>The hue is the one of the area. Over the limit the bar is full and has <code>hm-progress--over</code>, and the text says by how much, after a warning icon. When <code>max</code> is 0, leave the bar out and show only the text. For something that takes an unknown time, use the busy state of the button.</p>

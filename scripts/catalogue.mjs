@@ -6,7 +6,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { appPages } from "../catalogue/app/pages.mjs";
-import { steps } from "../catalogue/app/parts.mjs";
+import { progress } from "../catalogue/app/parts.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const source = join(root, "catalogue");
@@ -26,7 +26,7 @@ export const expandIcons = (html) =>
       (_, name, extra) =>
         `<svg class="hm-icon${extra ? ` ${extra}` : ""}" aria-hidden="true"><use href="${LIBRARY}/icons.svg#${name}"/></svg>`,
     )
-    .replace(/\{\{progress (\d+) (\d+)\}\}/g, (_, value, max) => steps(Number(value), Number(max)));
+    .replace(/\{\{progress (\d+) (\d+)\}\}/g, (_, value, max) => progress(Number(value), Number(max)));
 
 export function parse(file, text) {
   const [, header, body] = text.match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/) ?? [];

@@ -8,8 +8,8 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 
 | Before | Now |
 | --- | --- |
-| `<progress class="hm-progress">` | `hm-progress` with an `hm-progress__step` for each step, see "Progress indicator". The Jinja function `progress_steps` works them out |
-| `hm-progress-row` with an icon, `hm-progress-row__meter` and a status label | A label, the steps and `hm-progress-row__value`, with a hue instead of a tone |
+| A tone on `hm-progress` | A hue, and `hm-progress--over` for more than the limit, see "Progress indicator" |
+| `hm-progress-row` with an icon, `hm-progress-row__meter` and a status label | A label, the bar and `hm-progress-row__value`, with a hue instead of a tone |
 | `hm-progress-card` | `hm-progress-row` |
 | `hm-icon-tile` | Remove it, or use `hm-dot` with the hue of the area |
 | `hm-key-figure--hero` in a card | `hm-summary` with an `hm-disc`, see "Summary" |
@@ -23,7 +23,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 | `--hm-tile-size`, `--hm-color-…-solid` and `--hm-chart-` with the name of a tone | `--hm-hue-…` and `--hm-chart-` with the name of a hue |
 | `--hm-radius-tag`, `--hm-radius-pill`, `--hm-color-selected-tint`, `--hm-font-size-figure`, and the shadows and tints | Removed. Corners have `--hm-radius-small`, `-control`, `-card` and `-round`, and what lies above the page has `--hm-shadow-overlay` |
 | Jinja: a last item in `tab_bar` for the other pages | The start page links to every tool |
-| Jinja: `tile`, `key_figure`, `hero`, `progress_card`, `percent` | `dot`, `key_figures`, `summary`, `progress_row`, `progress_steps` |
+| Jinja: `tile`, `key_figure`, `hero`, `progress_card`, `percent` | `dot`, `key_figures`, `summary`, `progress_row` |
 | Jinja: `progress(label, value, max)` and `progress_row(label, icon_name, …)` | `progress(value, max)` and `progress_row(label, value, max, text, detail, hue)` |
 
 - New: `hm-summary`, the answer of an overview, with an `hm-disc` that holds the most important fact or a donut chart with `data-hm-disc`. The guide says when to use it
@@ -39,7 +39,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - New: a button in the sidebar collapses it to its icons, see "Sidebar"
 - `hm-main` leaves room at the bottom only when the page has a tab bar
 - New: `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, started, left and late in the same way everywhere
-- New: progress in steps from pale to deep, with one red step when something is over a limit
+- Progress has the colour of its tool, and is red when something is over a limit
 - New: a history row in the list, with a time, a dot and an explanation
 - New: `hm-disclosure`, `hm-description-list--calculation` and `hm-choice--task`
 - Headings and large figures are set in Familjen Grotesk, which is included
