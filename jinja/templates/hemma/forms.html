@@ -60,6 +60,14 @@
 {% endcall %}
 {% endmacro %}
 
+{# One checkbox with its label, for a yes or no. It is only sent when it is ticked. #}
+{% macro checkbox(name, label, checked=False, value="1", error=None, attrs={}) %}
+<div class="hm-field">
+  <label class="hm-choice"><input class="hm-checkbox" type="checkbox" id="{{ name }}" name="{{ name }}" value="{{ value }}" {{ "checked" if checked }} {{ described(name, None, error) }} {{ attrs|xmlattr }}>{{ label }}</label>
+  {{ messages(name, None, error) }}
+</div>
+{% endmacro %}
+
 {# Radio buttons drawn as one segmented control. #}
 {% macro segmented_control(name, label, options, value=None, error=None, class="", attrs={}) %}
 <fieldset class="hm-field {{ class }}" {{ described(name, None, error) }}>

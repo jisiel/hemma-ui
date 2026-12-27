@@ -1,7 +1,7 @@
 {% from "hemma/core.html" import icon %}
 
-{% macro brand(href, name="Hemma") -%}
-<a class="hm-brand" href="{{ href }}"><img src="{{ hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">{{ name }}</a>
+{% macro brand(href, name="Hemma", logo=None) -%}
+<a class="hm-brand" href="{{ href }}"><img src="{{ logo or hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">{{ name }}</a>
 {%- endmacro %}
 
 {# Items are (key, label, icon, address). None draws a separator. #}
@@ -49,9 +49,9 @@
           {% set name = month|month_name %}
           <li>
             {% if month in months %}
-            <a class="hm-month-picker__month" href="{{ url_for(endpoint, month=month) }}" aria-label="{{ name }}" {% if month == current %}aria-current="true"{% endif %}>{{ name[:3] }}</a>
+            <a class="hm-month-picker__month" href="{{ url_for(endpoint, month=month) }}" aria-label="{{ name }}" {% if month == current %}aria-current="date"{% endif %}>{{ name[:3] }}</a>
             {% else %}
-            <a class="hm-month-picker__month" role="link" aria-disabled="true" aria-label="{{ name }}">{{ name[:3] }}</a>
+            <span class="hm-month-picker__month" aria-disabled="true">{{ name[:3] }}</span>
             {% endif %}
           </li>
           {% endfor %}
@@ -64,7 +64,8 @@
 {% endmacro %}
 
 {% macro month_step(month, endpoint, label, icon_name) -%}
-<a class="hm-month-picker__step" {% if month %}href="{{ url_for(endpoint, month=month) }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></a>
+{% set tag = "a" if month else "span" %}
+<{{ tag }} class="hm-month-picker__step" {% if month %}href="{{ url_for(endpoint, month=month) }}"{% else %}aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></{{ tag }}>
 {%- endmacro %}
 
 {# Call it with the items as the content. #}
@@ -90,7 +91,8 @@
 {% endmacro %}
 
 {% macro page_step(href, label, icon_name) -%}
-<a {% if href %}href="{{ href }}"{% else %}role="link" aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></a>
+{% set tag = "a" if href else "span" %}
+<{{ tag }} {% if href %}href="{{ href }}"{% else %}aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></{{ tag }}>
 {%- endmacro %}
 
 {# A heading that the server sorts by. #}

@@ -1,7 +1,18 @@
 {% from "hemma/core.html" import banner %}
 {% from "hemma/navigation.html" import brand, nav, tab_bar %}
-{# Start here: the name of the app, and one line for each page in the navigation, as (key, label, icon, address).
+{# Start here: the name and logo of the app, and its pages as (key, label, icon, address).
    A page says where it belongs with {% set section = "overview" %}. #}
+{% set app_name = "Hemma" %}
+{% set logo = hemma_asset("images/logo-mark.svg") %}
+{% set home = url_for("overview") %}
+{# Every page, for the sidebar. None draws a separator. #}
+{% set items = [
+  ("overview", "Overview", "home", home),
+] %}
+{# At most five, for the tab bar. With more pages, let the last one be a page that links to the rest:
+   {% set tabs = items[:4] + [("more", "More", "more", url_for("more"))] %} #}
+{% set tabs = items %}
+{% set section = "overview" %}. #}
 {% set app_name = "Hemma" %}
 {% set home = url_for("overview") %}
 {% set items = [
@@ -14,7 +25,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}{% endblock %} – {{ app_name }}</title>
-  <link rel="icon" href="{{ hemma_asset('images/logo-mark.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ logo }}">
   <script src="{{ hemma_asset('hemma-ui-theme.min.js') }}"></script>
   <link rel="stylesheet" href="{{ hemma_asset('hemma-ui.min.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
@@ -24,11 +35,11 @@
   <a class="hm-skip-link" href="#main">Skip to content</a>
   <div class="hm-shell">
     <aside class="hm-sidebar">
-      {{ brand(home, app_name) }}
+      {{ brand(home, app_name, logo) }}
       {{ nav(items, section) }}
     </aside>
     <div>
-    <header class="hm-top-app-bar">{{ brand(home, app_name) }}</header>
+    <header class="hm-top-app-bar">{{ brand(home, app_name, logo) }}</header>
     <main class="hm-main" id="main" tabindex="-1">
       <div class="hm-stack hm-stack--large">
         {% for tone, message in get_flashed_messages(with_categories=True) %}
@@ -39,7 +50,7 @@
     </main>
     </div>
   </div>
-  {{ tab_bar(items[:5], section) }}
+  {{ tab_bar(tabs, section) }}
   {% block dialogs %}{% endblock %}
 </body>
 </html>
