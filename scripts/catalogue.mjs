@@ -11,21 +11,21 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const source = join(root, "catalogue");
 export const site = join(source, "site");
 const LIBRARY = "/static/vendor/hemma-ui";
-const GROUPS = ["Start", "Foundations", "Actions", "Forms", "Content", "Data", "Overlays", "Page structure"];
+export const GROUPS = ["Start", "Foundations", "Actions", "Forms", "Content", "Data", "Overlays", "Page structure"];
 
 const escape = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /* {{icon name}} and {{icon name class}} keep the sources readable. */
-const expandIcons = (html) =>
+export const expandIcons = (html) =>
   html.replace(
     /\{\{icon ([\w-]+)(?: ([\w -]+))?\}\}/g,
     (_, name, extra) =>
       `<svg class="hm-icon${extra ? ` ${extra}` : ""}" aria-hidden="true"><use href="${LIBRARY}/icons.svg#${name}"/></svg>`,
   );
 
-function parse(file, text) {
+export function parse(file, text) {
   const [, header, body] = text.match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/) ?? [];
   if (!header) throw new Error(`${file} has no header`);
   const page = Object.fromEntries(header.split("\n").map((line) => line.split(/:\s*(.*)/).slice(0, 2)));
@@ -69,6 +69,16 @@ ${preview}
 </section>`;
     }),
   );
+}
+
+/* The same table is in the guide that comes with the library. */
+async function readThemeTable() {
+  const lines = (await readFile(join(root, "src/theme-table.md"), "utf8")).trim().split(/\r?\n/);
+  const cells = (line) => line.slice(1, -1).split("|").map((cell) => escape(cell.trim()).replace(/`(.+?)`/g, "<code>$1</code>"));
+  const [head, , ...rows] = lines.map(cells);
+  return `<thead><tr>${head.map((cell) => `<th scope="col">${cell}</th>`).join("")}</tr></thead><tbody>
+${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("\n")}
+</tbody>`;
 }
 
 /* Reads the tokens from the stylesheet, so the reference is always complete. */
@@ -176,6 +186,7 @@ export async function buildCatalogue() {
     "{{colours}}": tokens.colours,
     "{{spaces}}": tokens.spaces,
     "{{tokens}}": tokens.table,
+    "{{theme-table}}": await readThemeTable(),
     "{{theme-example}}": escape(await readFile(join(source, "assets/theme-example.css"), "utf8")),
   };
   await writeFile(join(site, "tokens.css"), tokens.css);
