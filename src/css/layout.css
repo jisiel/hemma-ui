@@ -38,6 +38,12 @@
   gap: var(--hm-space-3);
 }
 
+@media (width >= 600px) {
+  .hm-grid--compact {
+    --hm-grid-min: calc(var(--hm-tile-size) + 8.25rem);
+  }
+}
+
 .hm-page-header {
   display: flex;
   flex-wrap: wrap;

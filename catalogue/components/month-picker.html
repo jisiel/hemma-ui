@@ -16,17 +16,6 @@ order: 36
       <div class="hm-month-picker__year">
         <div class="hm-month-picker__year-header">
           <button class="hm-js-only" type="button" data-hm-year-step="-1">{{icon chevron-left}}<span class="hm-visually-hidden">Previous year</span></button>
-          <span>2025</span>
-          <button class="hm-js-only" type="button" data-hm-year-step="1">{{icon chevron-right}}<span class="hm-visually-hidden">Next year</span></button>
-        </div>
-        <ul class="hm-month-picker__months">
-          <li><a class="hm-month-picker__month" href="#" aria-label="November 2025">Nov</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="December 2025">Dec</a></li>
-        </ul>
-      </div>
-      <div class="hm-month-picker__year">
-        <div class="hm-month-picker__year-header">
-          <button class="hm-js-only" type="button" data-hm-year-step="-1">{{icon chevron-left}}<span class="hm-visually-hidden">Previous year</span></button>
           <span>2026</span>
           <button class="hm-js-only" type="button" data-hm-year-step="1">{{icon chevron-right}}<span class="hm-visually-hidden">Next year</span></button>
         </div>
@@ -45,11 +34,22 @@ order: 36
           <li><a class="hm-month-picker__month" href="#" aria-label="December 2026" aria-current="date">Dec</a></li>
         </ul>
       </div>
+      <div class="hm-month-picker__year">
+        <div class="hm-month-picker__year-header">
+          <button class="hm-js-only" type="button" data-hm-year-step="-1">{{icon chevron-left}}<span class="hm-visually-hidden">Previous year</span></button>
+          <span>2025</span>
+          <button class="hm-js-only" type="button" data-hm-year-step="1">{{icon chevron-right}}<span class="hm-visually-hidden">Next year</span></button>
+        </div>
+        <ul class="hm-month-picker__months">
+          <li><a class="hm-month-picker__month" href="#" aria-label="November 2025">Nov</a></li>
+          <li><a class="hm-month-picker__month" href="#" aria-label="December 2025">Dec</a></li>
+        </ul>
+      </div>
     </div>
   </details>
   <span class="hm-month-picker__step" aria-disabled="true">{{icon chevron-right}}<span class="hm-visually-hidden">No later month</span></span>
 </nav>
 <!-- /example -->
-<p>With script one year is shown at a time. Without it every year is listed. The current month has <code>aria-current="date"</code>. A month without data is a <code>span</code> with <code>aria-disabled="true"</code>.</p>
+<p>With script one year is shown at a time. Without it every year is listed, so put the newest first. The current month has <code>aria-current="date"</code>. A month without data is a <code>span</code> with <code>aria-disabled="true"</code>.</p>
 <p>In the grid the arrow keys move by month and by row, and Home and End go to the first and last month.</p>
 <p>To choose a whole year, use a segmented control with links, or a select when there are more than five.</p>

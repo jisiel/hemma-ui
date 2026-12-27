@@ -44,6 +44,20 @@
   font-size: var(--hm-font-size-small);
 }
 
+/* Narrow columns: less space around, and a long value may take two lines. */
+.hm-grid--compact > .hm-key-figure {
+  gap: var(--hm-space-3);
+  padding-inline: var(--hm-space-4);
+}
+
+.hm-grid--compact .hm-key-figure__value {
+  white-space: normal;
+}
+
+.hm-grid--compact .hm-key-figure__label {
+  overflow-wrap: anywhere;
+}
+
 /* The one figure a page is about. */
 .hm-key-figure--hero {
   align-items: flex-start;

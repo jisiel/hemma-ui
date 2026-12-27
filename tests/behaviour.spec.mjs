@@ -182,9 +182,10 @@ test("focused controls are not covered by the tab bar", async ({ page, browserNa
 
 test("table selection updates the count and the actions", async ({ page }) => {
   await page.goto("/table.html");
-  const all = page.getByLabel("Select all");
-  const count = page.locator("[data-hm-selection-count]");
-  const actions = page.locator("[data-hm-selection-actions]");
+  const form = page.locator("form[data-hm-selection]").first();
+  const all = form.getByLabel("Select all");
+  const count = form.locator("[data-hm-selection-count]");
+  const actions = form.locator("[data-hm-selection-actions]");
   await expect(count).toHaveText("1 selected");
   expect(await all.evaluate((box) => box.indeterminate)).toBe(true);
   await all.check();
@@ -277,7 +278,7 @@ test("chart leaves out cells without a number", async ({ page }) => {
 
 test("dropped file ends up in the field", async ({ page }) => {
   await page.goto("/file-upload.html");
-  const name = await page.locator(".hm-file-upload").evaluate((area) => {
+  const name = await page.locator(".hm-file-upload").first().evaluate((area) => {
     const data = new DataTransfer();
     data.items.add(new File(["a;b"], "list.csv", { type: "text/csv" }));
     area.dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
@@ -328,4 +329,29 @@ test("a long option does not make a select taller", async ({ page }) => {
   const before = await height();
   await select.evaluate((element) => element.add(new Option("The room behind the kitchen", "x", true, true)));
   expect(await height()).toBe(before);
+});
+
+test("four key figures fit at every width", async ({ page }) => {
+  await page.goto("/frames/app-layout-overview-page.html");
+  await page.locator("main").evaluate((main) => {
+    const figure = '<div class="hm-card hm-key-figure"><span class="hm-icon-tile"></span><div class="hm-key-figure__body"><span class="hm-key-figure__label">Photographed</span><span class="hm-key-figure__value">26 of 41</span></div></div>';
+    main.innerHTML = `<div class="hm-grid hm-grid--compact">${figure.repeat(4)}</div>`;
+  });
+  for (let width = 320; width <= 1100; width += 30) {
+    await page.setViewportSize({ width, height: 700 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), String(width)).toBeLessThanOrEqual(0);
+  }
+});
+
+test("actions for selected items stay in sight", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 500 });
+  await page.goto("/table.html");
+  const list = page.locator("form[data-hm-selection]").nth(1);
+  await list.evaluate((form) => {
+    const item = form.querySelector("li");
+    for (let count = 0; count < 20; count++) item.after(item.cloneNode(true));
+  });
+  await expect(list.getByRole("button")).toBeHidden();
+  await list.getByRole("checkbox").nth(1).check();
+  await expect(list.getByRole("button")).toBeInViewport({ ratio: 1 });
 });

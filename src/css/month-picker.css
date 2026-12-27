@@ -1,4 +1,6 @@
+/* The panel hangs from the whole picker, so that it fits a small screen without script. */
 .hm-month-picker {
+  position: relative;
   display: inline-flex;
   align-items: center;
   max-width: 100%;
@@ -30,6 +32,7 @@
 }
 
 .hm-month-picker > .hm-menu {
+  position: static;
   min-width: 0;
 }
 

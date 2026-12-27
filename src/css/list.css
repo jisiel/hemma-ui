@@ -24,12 +24,10 @@
 }
 
 .hm-list-item__row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-auto-columns: auto;
-  grid-auto-flow: column;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--hm-space-3);
+  gap: var(--hm-space-2) var(--hm-space-3);
   min-height: 4rem;
   padding: var(--hm-space-3);
   border-radius: calc(var(--hm-radius-card) - 1px);
@@ -49,9 +47,15 @@ summary.hm-list-item__row:hover {
   background: var(--hm-color-surface-hover);
 }
 
+/* Takes the free space, wherever it stands in the row. */
 .hm-list-item__text {
   display: grid;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: 40%;
+}
+
+.hm-list-item__row > :is(.hm-icon, .hm-icon-tile, .hm-checkbox, .hm-radio) {
+  flex: none;
 }
 
 .hm-list-item__title {

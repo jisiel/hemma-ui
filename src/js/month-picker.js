@@ -5,6 +5,9 @@ export function initMonthPickers(root) {
   for (const panel of findAll(root, ".hm-month-picker__panel")) {
     if (!once(panel, "month-picker")) continue;
     const years = [...panel.querySelectorAll(".hm-month-picker__year")];
+    // Listed with the newest first, which suits a page without script.
+    const [first, last] = [years[0], years.at(-1)].map((year) => Number(year?.querySelector(".hm-month-picker__year-header > span")?.textContent));
+    if (first > last) years.reverse();
     const current = years.findIndex((year) => year.querySelector("[aria-current]"));
 
     const show = (index) => {
