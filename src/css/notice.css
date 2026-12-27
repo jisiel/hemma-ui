@@ -1,0 +1,75 @@
+.hm-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-3);
+  padding: var(--hm-space-3) var(--hm-space-4);
+  border: 1px solid color-mix(in srgb, var(--hm-tone, var(--hm-color-info)) 25%, transparent);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-tone-tint, var(--hm-color-info-tint));
+  color: var(--hm-color-text);
+}
+
+.hm-notice > .hm-icon {
+  color: var(--hm-tone, var(--hm-color-info));
+}
+
+.hm-notice__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.hm-notice__body p {
+  margin: 0;
+}
+
+.hm-notice__title {
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-notice__dismiss {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: calc(var(--hm-space-2) * -1);
+  margin-left: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hm-radius-control);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hm-notice__dismiss:hover {
+  background: color-mix(in srgb, currentcolor 10%, transparent);
+}
+
+/* The next step a page asks for, with one action. */
+.hm-notice--banner {
+  gap: var(--hm-space-4);
+  padding: var(--hm-space-4) var(--hm-space-6);
+  border-radius: var(--hm-radius-card);
+}
+
+.hm-notice--banner > .hm-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.hm-notice--banner .hm-notice__title {
+  font-size: var(--hm-font-size-card-title);
+}
+
+@media (width < 600px) {
+  .hm-notice--banner {
+    flex-wrap: wrap;
+    gap: var(--hm-space-3);
+    padding: var(--hm-space-4);
+  }
+
+  .hm-notice--banner > .hm-button {
+    flex: 1 1 100%;
+  }
+}
