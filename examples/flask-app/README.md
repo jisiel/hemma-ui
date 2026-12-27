@@ -1,7 +1,8 @@
 # Flask example
 
-A small household budget built with Flask and Hemma UI. The data is invented and
-kept in memory, so a restart brings it back.
+A small home app built with Flask and Hemma UI. It has three tools, tasks, shopping and a
+budget, that share the same shell and components. The data is invented and kept in memory, so
+a restart brings it back.
 
 ## Run
 
@@ -22,6 +23,15 @@ Open http://127.0.0.1:5057. Run the tests with `python -m unittest discover -s t
   fetch the new files after an update.
 - `templates/hemma/` holds Jinja macros that write the component markup. Copy the ones you need.
 - The app sends a strict Content Security Policy and works without JavaScript.
+
+## Add a tool
+
+1. Write a module with a blueprint in `tools/`. Its first page is called `index`.
+2. Put its templates in a folder of their own in `templates/`.
+3. Register the blueprint and add a line to `TOOLS` in `app.py`. The navigation and the overview
+   read that list.
+
+A tool that should look different gets a stylesheet of its own with other CSS variables.
 
 ## Update the library
 
