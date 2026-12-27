@@ -1,0 +1,52 @@
+/* Dark red, square and compact. Every variable that a new hue needs is here. */
+:root {
+  /* Main colour */
+  --hm-color-primary: light-dark(#7c1d2c, #a83244);
+  --hm-color-primary-hover: light-dark(#671624, #b93d50);
+  --hm-color-primary-active: light-dark(#4f0f1a, #8f2736);
+  --hm-color-on-primary: #ffffff;
+  --hm-color-on-primary-active: #ffffff;
+  --hm-color-brand: light-dark(#7c1d2c, #bd4555);
+  --hm-color-selected: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
+  --hm-color-control: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-control-tint: light-dark(#f7dfe2, #49252b);
+
+  /* Backgrounds, text and lines, which are warm and green by default */
+  --hm-color-bg: light-dark(#f7f4f4, #1a1718);
+  --hm-color-sidebar: light-dark(#f1ebeb, #1f1b1c);
+  --hm-color-surface: light-dark(#fffdfd, #262122);
+  --hm-color-surface-raised: light-dark(#efe8e8, #312a2c);
+  --hm-color-surface-hover: light-dark(#f6eeef, #2d2628);
+  --hm-color-text: light-dark(#2b2425, #f4eeee);
+  --hm-color-text-muted: light-dark(#5f5557, #c4babb);
+  --hm-color-heading: light-dark(#4a1119, #f6eeee);
+  --hm-color-link: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-border: light-dark(#dcd3d4, #433a3c);
+  --hm-color-control-border: light-dark(#8a7d7f, #8d8082);
+  --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
+  --hm-color-disabled: light-dark(#e8e0e0, #352e30);
+  --hm-color-text-disabled: light-dark(#7e7476, #948a8c);
+  --hm-color-track: light-dark(#ddd5d6, #493f42);
+  --hm-color-neutral: light-dark(#5f5557, #c4babb);
+  --hm-color-neutral-tint: light-dark(#ebe4e4, #3a3234);
+
+  /* Shape */
+  --hm-radius-control: 0.25rem;
+  --hm-radius-card: 0.375rem;
+  --hm-radius-tag: 0.125rem;
+  --hm-radius-pill: 0.25rem;
+
+  /* Compact. For large controls, raise the same variables */
+  --hm-control-height: 2.5rem;
+  --hm-control-height-small: 2.25rem;
+  --hm-chip-height: 2rem;
+  --hm-row-height: 2.75rem;
+  --hm-tile-size: 2rem;
+  --hm-space-4: 0.75rem;
+  --hm-space-6: 1rem;
+  --hm-space-8: 1.5rem;
+  --hm-font-size-page-title: 1.5rem;
+  --hm-font-size-section-title: 1.25rem;
+  --hm-font-size-figure: 1.75rem;
+}

@@ -57,6 +57,7 @@ export async function writeGuides(root, version) {
 
   const guide = (await read("src/GUIDE.md"))
     .replaceAll("{{version}}", version)
+    .replace("{{theme-compact}}", (await read("catalogue/assets/theme-compact.css")).trim())
     .replace("{{theme-table}}", (await read("src/theme-table.md")).trim());
   await writeFile(join(root, "dist/GUIDE.md"), guide);
 }

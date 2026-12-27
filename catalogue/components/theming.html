@@ -37,6 +37,21 @@ order: 10
 <!-- /example -->
 <details class="cat-code"><summary>CSS of the theme</summary>
 <pre tabindex="0" aria-label="CSS of the theme"><code>{{theme-example}}</code></pre></details>
+<p>This one is dark red, square and compact. It sets everything that a new main colour needs, so it is a good start for a theme of your own. It is in <code>GUIDE.md</code> too.</p>
+<!-- example: Compact theme | frame -->
+<link rel="stylesheet" href="/theme-compact.css">
+<main class="hm-main hm-stack">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text"><h1 class="hm-title">Bookings</h1><p>Shared rooms</p></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Book</a></div>
+  </header>
+  <nav class="hm-segmented-control" aria-label="Show"><a class="hm-segmented-control__item" href="#" aria-current="page">Coming</a><a class="hm-segmented-control__item" href="#">Earlier</a></nav>
+  <ul class="hm-list">
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-icon-tile hm-tone-info">{{icon washing-machine}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Laundry room</span><span class="hm-list-item__meta">Monday 08.00–11.00</span></span><span class="hm-status-label hm-tone-positive">Booked</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-icon-tile hm-tone-neutral">{{icon bike}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Cargo bike</span><span class="hm-list-item__meta">Saturday 10.00–14.00</span></span><span class="hm-status-label hm-tone-accent">Waiting</span></div></li>
+  </ul>
+</main>
+<!-- /example -->
 <p>Check the contrast after changing a colour: 4.5:1 for text and 3:1 for control borders and focus marks.</p>
 <h2>What to change for a new theme</h2>
 <p>Several parts share a colour, and some that look related have a variable of their own. Start from this list so that no old colour is left behind.</p>

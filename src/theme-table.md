@@ -10,6 +10,7 @@
 | Disabled parts and the empty part of a bar | `--hm-color-disabled`, `--hm-color-text-disabled`, `--hm-color-track` | |
 | Tones | `--hm-color-positive`, `--hm-color-accent`, `--hm-color-info`, `--hm-color-violet`, `--hm-color-neutral`, each also with `-tint` and `-solid` | Status labels, icon tiles, banners, key figures and progress. Positive is green for what is good and accent is amber for a warning, so keep them unless they clash. Neutral should match the backgrounds |
 | Charts | `--hm-chart-positive` and one for each other tone | They do not follow the tones |
-| Shape | `--hm-radius-control`, `--hm-radius-card`, `--hm-radius-tag` | |
-| Larger controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-tile-size`, `--hm-row-height`, `--hm-tab-bar-height` | |
-| Text sizes | `--hm-font-size-body`, `--hm-font-size-small`, `--hm-font-size-caption`, `--hm-font-size-tiny`, `--hm-font-size-card-title` | |
+| Shape | `--hm-radius-control`, `--hm-radius-card`, `--hm-radius-tag`, `--hm-radius-pill` | |
+| Larger or more compact controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-tile-size`, `--hm-row-height`, `--hm-tab-bar-height` | |
+| Space between things | `--hm-space-1` to `--hm-space-16` | |
+| Text sizes | `--hm-font-size-page-title`, `--hm-font-size-section-title`, `--hm-font-size-figure`, `--hm-font-size-body`, `--hm-font-size-small`, `--hm-font-size-caption`, `--hm-font-size-tiny`, `--hm-font-size-card-title` | |
