@@ -1,4 +1,4 @@
-# Hemma UI 2.1.0: components
+# Hemma UI 2.2.0: components
 
 The HTML of every component. Addresses assume that the library is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 
@@ -232,6 +232,8 @@ Apple: Segmented control. Google: Segmented button.
 </nav>
 ```
 
+`hm-segmented-control--block` fills the width.
+
 Arrow keys move between radio buttons. Links are reached with Tab.
 
 ## Menu
@@ -366,6 +368,31 @@ Apple: Radio button, a style of toggle. Google: Radio button.
 </fieldset>
 ```
 
+### Options with more text
+
+```html
+<fieldset class="hm-field">
+  <legend class="hm-field__label">Time</legend>
+  <ul class="hm-option-list">
+    <li><label class="hm-option"><input class="hm-radio" type="radio" name="time" value="8" checked><span class="hm-option__label">08.00–11.00<span class="hm-option__hint">Before lunch</span></span></label></li>
+    <li><label class="hm-option"><input class="hm-radio" type="radio" name="time" value="11" disabled><span class="hm-option__label">11.00–14.00<span class="hm-option__hint">Booked by a neighbour</span></span><span class="hm-status-label hm-tone-neutral">Taken</span></label></li>
+  </ul>
+</fieldset>
+```
+
+An option that cannot be chosen is `disabled` and says why. For a radio button or checkbox outside a list, put the text in a `span` with `hm-choice__hint` inside it.
+
+### Error
+
+```html
+<fieldset class="hm-field" aria-describedby="colour-error">
+  <legend class="hm-field__label">Colour</legend>
+  <label class="hm-choice"><input class="hm-radio" type="radio" id="colour" name="colour" value="red" aria-invalid="true">Red</label>
+  <label class="hm-choice"><input class="hm-radio" type="radio" name="colour" value="blue" aria-invalid="true">Blue</label>
+  <p class="hm-field__error" id="colour-error"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> Choose a colour.</p>
+</fieldset>
+```
+
 ### Searchable option list
 
 ```html
@@ -467,17 +494,6 @@ Apple: none. Google: none. Neither has a picker for whole months. Not called a d
       <div class="hm-month-picker__year">
         <div class="hm-month-picker__year-header">
           <button class="hm-js-only" type="button" data-hm-year-step="-1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous year</span></button>
-          <span>2025</span>
-          <button class="hm-js-only" type="button" data-hm-year-step="1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next year</span></button>
-        </div>
-        <ul class="hm-month-picker__months">
-          <li><a class="hm-month-picker__month" href="#" aria-label="November 2025">Nov</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="December 2025">Dec</a></li>
-        </ul>
-      </div>
-      <div class="hm-month-picker__year">
-        <div class="hm-month-picker__year-header">
-          <button class="hm-js-only" type="button" data-hm-year-step="-1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous year</span></button>
           <span>2026</span>
           <button class="hm-js-only" type="button" data-hm-year-step="1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next year</span></button>
         </div>
@@ -496,13 +512,24 @@ Apple: none. Google: none. Neither has a picker for whole months. Not called a d
           <li><a class="hm-month-picker__month" href="#" aria-label="December 2026" aria-current="date">Dec</a></li>
         </ul>
       </div>
+      <div class="hm-month-picker__year">
+        <div class="hm-month-picker__year-header">
+          <button class="hm-js-only" type="button" data-hm-year-step="-1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous year</span></button>
+          <span>2025</span>
+          <button class="hm-js-only" type="button" data-hm-year-step="1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next year</span></button>
+        </div>
+        <ul class="hm-month-picker__months">
+          <li><a class="hm-month-picker__month" href="#" aria-label="November 2025">Nov</a></li>
+          <li><a class="hm-month-picker__month" href="#" aria-label="December 2025">Dec</a></li>
+        </ul>
+      </div>
     </div>
   </details>
   <span class="hm-month-picker__step" aria-disabled="true"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">No later month</span></span>
 </nav>
 ```
 
-With script one year is shown at a time. Without it every year is listed. The current month has `aria-current="date"`. A month without data is a `span` with `aria-disabled="true"`.
+With script one year is shown at a time. Without it every year is listed, so put the newest first. The current month has `aria-current="date"`. A month without data is a `span` with `aria-disabled="true"`.
 
 In the grid the arrow keys move by month and by row, and Home and End go to the first and last month.
 
@@ -545,6 +572,8 @@ The page shows the filter in its address, so a filtered list can be bookmarked a
 </form>
 ```
 
+The number in "Filter (0)" is how many of the fields in the sheet that have a value. The search is not counted.
+
 ### On a small screen
 
 ```html
@@ -577,7 +606,7 @@ The fields are moved, not copied, so there is one set of controls. Without scrip
 
 ## Step list
 
-Shows where in a task of several pages the reader is.
+Shows how far a task or a case has come.
 
 Apple: none. Google: none. Not called a stepper. In the guidelines from Apple a stepper changes a number up and down.
 
@@ -592,7 +621,7 @@ Apple: none. Google: none. Not called a stepper. In the guidelines from Apple a 
 </ol>
 ```
 
-Each step is a page of its own. On small screens only the current step shows its name.
+In a task of several pages, each step is a page of its own. It also suits a case, such as received, planned and done. On small screens only the current step shows its name, so do not let the list be the only place where the others are named.
 
 ## Error summary
 
@@ -630,6 +659,20 @@ Apple: none. Google: none. Neither has this component. It is the file input of H
 </div>
 ```
 
+### File upload with an error
+
+```html
+<div class="hm-field">
+  <div class="hm-file-upload">
+    <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#upload"/></svg>
+    <label class="hm-file-upload__label" for="wrong-file">List to import</label>
+    <p class="hm-file-upload__hint" id="wrong-file-hint">Choose a CSV file. At most 5 MB.</p>
+    <input class="hm-file-upload__input" id="wrong-file" name="wrong-file" type="file" accept=".csv,text/csv" aria-invalid="true" aria-describedby="wrong-file-hint wrong-file-error">
+  </div>
+  <p class="hm-field__error" id="wrong-file-error"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> The file has no column called Name.</p>
+</div>
+```
+
 The file field is the browser's own, so choosing a file works without script. A dropped file is not limited by `accept`. The server must check type and size in either case.
 
 ## Theme setting
@@ -653,6 +696,22 @@ Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`.
 
 ### Kept on the server
 
+### Form for the server
+
+```html
+<form class="hm-form" method="post" action="/settings/theme">
+  <fieldset class="hm-field">
+    <legend class="hm-field__label">Theme</legend>
+    <div class="hm-segmented-control">
+      <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="system" checked>System</label>
+      <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="light">Light</label>
+      <label class="hm-segmented-control__item"><input type="radio" name="server-theme" value="dark">Dark</label>
+    </div>
+  </fieldset>
+  <div><button class="hm-button hm-button--primary" type="submit">Save</button></div>
+</form>
+```
+
 To let the setting work without script, or follow a person to other devices, use an ordinary form without `data-hm-theme`. Save the choice on the server and write `data-theme="light"` or `data-theme="dark"` on the html element, or nothing for the theme of the device. Leave out `hemma-ui-theme.min.js` then, since a choice kept in the browser would win over the one from the server.
 
 ## Card
@@ -673,6 +732,10 @@ Apple: Box. Google: Card. Card is the common name on the web.
 </section>
 ```
 
+A photo has `hm-image`, so that it is never wider than its card.
+
+For news and other short texts, place one card for each in an `hm-stack`. Use a banner for the one that matters most.
+
 ## Key figure
 
 One number that matters, with a label.
@@ -692,6 +755,8 @@ Apple: none. Google: none. Neither has this component. It is placed in a card.
 </section>
 ```
 
+The main figure is green unless it has a tone. Keep its value short.
+
 ### Supporting figures
 
 ```html
@@ -706,6 +771,8 @@ Apple: none. Google: none. Neither has this component. It is placed in a card.
   </div>
 </div>
 ```
+
+The columns are narrow, so keep the labels to one or two short words.
 
 ## Status label
 
@@ -902,7 +969,25 @@ Apple: Table. Google: Data table.
 </form>
 ```
 
-Headings that sort are links, and the server returns the sorted page. Set `aria-sort` on the heading in use. The actions for selected rows are hidden while nothing is selected.
+Headings that sort are links, and the server returns the sorted page. Set `aria-sort` on the heading in use. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. Let the server answer Delete with a page that lists the rows and asks, with a solid red button.
+
+### Selection on a small screen
+
+```html
+<form class="hm-stack hm-stack--small" method="post" action="/tasks/bulk" data-hm-selection>
+  <label class="hm-choice hm-js-only"><input class="hm-checkbox" type="checkbox" data-hm-select-all>Select all on this page</label>
+  <ul class="hm-list">
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="1" aria-label="Select Clean the oven" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Clean the oven</a><span class="hm-list-item__meta">Kitchen</span></span><span class="hm-number">45 min</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="2" aria-label="Select Water the plants" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Water the plants</a><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span></div></li>
+  </ul>
+  <div class="hm-toolbar">
+    <span class="hm-toolbar__count hm-js-only" role="status" data-hm-selection-count="{count} selected"></span>
+    <div class="hm-inline" data-hm-selection-actions><button class="hm-button hm-button--secondary" name="action" value="done"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg> Mark as done</button></div>
+  </div>
+</form>
+```
+
+To show a table on wide screens and a list on small ones, make two forms, one with `hm-only-wide` and one with `hm-only-narrow`. Do not put both in one form, since hidden checkboxes would be counted and sent. Place the paging after the forms.
 
 ### Sorted in the browser
 
@@ -926,13 +1011,15 @@ For a table that is complete on one page, `data-hm-sort="text"` or `"number"` on
 
 A wide table scrolls sideways inside `hm-table-wrap`. If nothing in the table can take focus, add `tabindex="0"`, `role="region"` and `aria-label` to the wrapper, so that it can be scrolled with the keyboard.
 
-On small screens, show the same rows as list cards. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar. It is sent on wide screens too, so the order is kept when the filter changes.
+On small screens, show the same rows as a list. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar. It is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as `sort=due-desc`, in both the select and the headings.
 
 ## List
 
 Items in rows that open a page or expand.
 
 Apple: List, with a disclosure control to expand. Google: List.
+
+The text takes the free space in the row. An icon, a checkbox, a number or a status label can stand on either side of it.
 
 ### Items that open a page
 
@@ -1089,11 +1176,10 @@ Apple: Chart. Google: none.
 - `data-hm-chart` on the figure is `bar` or `donut`.
 - `data-hm-tone` sets the colour of a series on its heading, or of a slice on its row.
 - `data-hm-value` holds the number behind a formatted cell. Write it with a decimal point.
+- The legend of a donut works out the percent of each slice, so do not write it in the cells.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
 
 The table is the accessible version of the chart and the drawing is hidden from screen readers. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ. Use at most five slices and collect the rest as "Other".
-
-The chart is drawn just after the page is shown. A test or a screenshot should wait for `.hm-chart svg`.
 
 ## Dialog
 
@@ -1315,4 +1401,4 @@ Apple: Title in a toolbar. Google: Top app bar. A header inside the page. The ba
 
 ## Icons
 
-`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bell`, `box`, `calendar`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `edit`, `education`, `energy`, `error`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `heart`, `home`, `info`, `light`, `list`, `lock`, `logout`, `menu`, `minus`, `moon`, `more`, `note`, `pie`, `plug`, `plus`, `search`, `settings`, `shield`, `sprout`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trend-down`, `trend-up`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `water`, `wrench`
+`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sprout`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wrench`

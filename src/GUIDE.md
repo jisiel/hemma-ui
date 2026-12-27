@@ -32,7 +32,7 @@ For people and coding agents who build an app with this library. It is copied in
 </html>
 ```
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v={{version}}`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md. Add the version to the addresses, as in `hemma-ui.min.css?v={{version}}`, so that browsers fetch the new files after an update.
 
 ## Choose a component
 
@@ -46,6 +46,9 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Facts about one thing | Description list |
 | Tick things off | Checkboxes, in an `hm-option-list` when there are many |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
+| Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
+| How far a task or a case has come | Step list |
+| News and other short texts | Cards in an `hm-stack` |
 | How much of something is done or used | Progress row or progress card |
 | Choose one of two to five short options | Segmented control. More options: select |
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
@@ -83,6 +86,14 @@ Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-
 Set the variables on `:root` in the app's stylesheet. Colours take a value for each theme: `light-dark(light, dark)`.
 
 {{theme-table}}
+
+A new main colour also needs the backgrounds, text and lines, since the default ones are warm and slightly green. This theme has it all, with the contrast checked in both themes. Start from it and change the hue:
+
+```css
+{{theme-compact}}
+```
+
+With a red main colour a button that deletes looks like any other. Let the icon and the word say what it does.
 
 Text on a changed colour has a variable of its own, such as `--hm-color-on-primary`. `--hm-color-negative` and `--hm-color-danger` mean errors and deletion, so keep them red. All variables and their defaults are at the top of `hemma-ui.css`.
 

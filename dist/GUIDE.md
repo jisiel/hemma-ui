@@ -1,4 +1,4 @@
-# Hemma UI 2.1.0: guide for building pages
+# Hemma UI 2.2.0: guide for building pages
 
 For people and coding agents who build an app with this library. It is copied into the app together with the library, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
@@ -7,7 +7,7 @@ For people and coding agents who build an app with this library. It is copied in
 1. Write the HTML with the app's own templates. There is no framework and no build step.
 2. Copy the structure and classes from COMPONENTS.md. Do not invent `hm-` classes or `data-hm-` attributes.
 3. Never edit the files in this folder. The next update replaces them. Put changes in the app's own stylesheet.
-4. Change the look with CSS variables, not by overriding `hm-` classes.
+4. Change the look with CSS variables, not by overriding `hm-` classes. A variable can be set on `:root`, or on one part of a page.
 5. No inline styles, inline scripts or files from other servers. The app may use a content security policy of `'self'`.
 6. Every page has to work without JavaScript. Forms post to the server, and a link that opens a dialog leads to a page that does the same job.
 7. Before writing CSS of your own, check that no component or layout class does it already.
@@ -32,7 +32,7 @@ For people and coding agents who build an app with this library. It is copied in
 </html>
 ```
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v=2.1.0`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md. Add the version to the addresses, as in `hemma-ui.min.css?v=2.2.0`, so that browsers fetch the new files after an update.
 
 ## Choose a component
 
@@ -46,6 +46,9 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Facts about one thing | Description list |
 | Tick things off | Checkboxes, in an `hm-option-list` when there are many |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
+| Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
+| How far a task or a case has come | Step list |
+| News and other short texts | Cards in an `hm-stack` |
 | How much of something is done or used | Progress row or progress card |
 | Choose one of two to five short options | Segmented control. More options: select |
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
@@ -76,7 +79,7 @@ Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-
 - A visible label for every field. `aria-describedby` points to its hint and error, and a field with an error has `aria-invalid="true"`
 - A button with only an icon has text in `hm-visually-hidden` that names the item, as in "Delete Water the plants"
 - `aria-current="page"` on the current link in the navigation
-- Text contrast of at least 4.5:1, and 3:1 for borders and focus marks, after a colour is changed
+- After a colour is changed, check the contrast in both themes. 4.5:1 for text: each `on-` colour on its colour, each tone on its tint, and muted text on the page and on raised surfaces. 3:1 for control borders, focus marks, chosen segments and progress bars against what is behind them
 
 ## Make a theme
 
@@ -85,16 +88,78 @@ Set the variables on `:root` in the app's stylesheet. Colours take a value for e
 | To change | Set | Where it shows |
 | --- | --- | --- |
 | Main buttons and the current page in the sidebar | `--hm-color-primary`, `--hm-color-primary-hover`, `--hm-color-primary-active`, `--hm-color-on-primary`, `--hm-color-on-primary-active` | Also the chosen month and the current step |
-| The current page in the bottom navigation | `--hm-color-accent`, `--hm-color-accent-tint` | Also ticked rows in option lists and the accent tone. They do not follow the primary colour |
+| The current page in the tab bar | `--hm-color-selected`, `--hm-color-selected-tint` | Also ticked rows in option lists. Amber until you set them, and they do not follow the primary colour |
 | Chosen chips and segments | `--hm-color-brand`, `--hm-color-on-brand` | Also finished steps |
-| Ticked checkboxes and radio buttons | `--hm-color-positive`, `--hm-color-positive-tint`, `--hm-color-positive-solid` | Also text buttons, progress bars, the main figure and the positive tone |
+| Ticked checkboxes and radio buttons | `--hm-color-control`, `--hm-color-control-tint` | Also text buttons, selected table rows and the file field. Green until you set them |
 | Backgrounds | `--hm-color-bg`, `--hm-color-sidebar`, `--hm-color-surface`, `--hm-color-surface-raised`, `--hm-color-surface-hover` | Page, sidebar, cards, table headings and rows under the pointer |
 | Text | `--hm-color-text`, `--hm-color-text-muted`, `--hm-color-heading`, `--hm-color-link` | |
 | Lines and focus | `--hm-color-border`, `--hm-color-control-border`, `--hm-color-focus` | |
+| Disabled parts and the empty part of a bar | `--hm-color-disabled`, `--hm-color-text-disabled`, `--hm-color-track` | |
+| Tones | `--hm-color-positive`, `--hm-color-accent`, `--hm-color-info`, `--hm-color-violet`, `--hm-color-neutral`, each also with `-tint` and `-solid` | Status labels, icon tiles, banners, key figures and progress. Positive is green for what is good and accent is amber for a warning, so keep them unless they clash. Neutral should match the backgrounds |
 | Charts | `--hm-chart-positive` and one for each other tone | They do not follow the tones |
-| Shape | `--hm-radius-control`, `--hm-radius-card`, `--hm-radius-tag` | |
-| Larger controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-tile-size`, `--hm-row-height`, `--hm-tab-bar-height` | |
-| Text sizes | `--hm-font-size-body`, `--hm-font-size-small`, `--hm-font-size-caption`, `--hm-font-size-tiny`, `--hm-font-size-card-title` | |
+| Shape | `--hm-radius-control`, `--hm-radius-card`, `--hm-radius-tag`, `--hm-radius-pill` | |
+| Larger or more compact controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-tile-size`, `--hm-row-height`, `--hm-tab-bar-height` | |
+| Space between things | `--hm-space-1` to `--hm-space-16` | |
+| Text sizes | `--hm-font-size-page-title`, `--hm-font-size-section-title`, `--hm-font-size-figure`, `--hm-font-size-body`, `--hm-font-size-small`, `--hm-font-size-caption`, `--hm-font-size-tiny`, `--hm-font-size-card-title` | |
+
+A new main colour also needs the backgrounds, text and lines, since the default ones are warm and slightly green. This theme has it all, with the contrast checked in both themes. Start from it and change the hue:
+
+```css
+/* Dark red, square and compact. Every variable that a new hue needs is here. */
+:root {
+  /* Main colour */
+  --hm-color-primary: light-dark(#7c1d2c, #a83244);
+  --hm-color-primary-hover: light-dark(#671624, #b93d50);
+  --hm-color-primary-active: light-dark(#4f0f1a, #8f2736);
+  --hm-color-on-primary: #ffffff;
+  --hm-color-on-primary-active: #ffffff;
+  --hm-color-brand: light-dark(#7c1d2c, #bd4555);
+  --hm-color-selected: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-selected-tint: light-dark(#f7dfe2, #49252b);
+  --hm-color-control: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-control-tint: light-dark(#f7dfe2, #49252b);
+
+  /* Backgrounds, text and lines, which are warm and green by default */
+  --hm-color-bg: light-dark(#f7f4f4, #1a1718);
+  --hm-color-sidebar: light-dark(#f1ebeb, #1f1b1c);
+  --hm-color-surface: light-dark(#fffdfd, #262122);
+  --hm-color-surface-raised: light-dark(#efe8e8, #312a2c);
+  --hm-color-surface-hover: light-dark(#f6eeef, #2d2628);
+  --hm-color-text: light-dark(#2b2425, #f4eeee);
+  --hm-color-text-muted: light-dark(#5f5557, #c4babb);
+  --hm-color-heading: light-dark(#4a1119, #f6eeee);
+  --hm-color-link: light-dark(#7c1d2c, #f2a7b0);
+  --hm-color-border: light-dark(#dcd3d4, #433a3c);
+  --hm-color-control-border: light-dark(#8a7d7f, #8d8082);
+  --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
+  --hm-color-disabled: light-dark(#e8e0e0, #352e30);
+  --hm-color-text-disabled: light-dark(#7e7476, #948a8c);
+  --hm-color-track: light-dark(#ddd5d6, #493f42);
+  --hm-color-neutral: light-dark(#5f5557, #c4babb);
+  --hm-color-neutral-tint: light-dark(#ebe4e4, #3a3234);
+
+  /* Shape */
+  --hm-radius-control: 0.25rem;
+  --hm-radius-card: 0.375rem;
+  --hm-radius-tag: 0.125rem;
+  --hm-radius-pill: 0.25rem;
+
+  /* Compact. For large controls, raise the same variables */
+  --hm-control-height: 2.5rem;
+  --hm-control-height-small: 2.25rem;
+  --hm-chip-height: 2rem;
+  --hm-row-height: 2.75rem;
+  --hm-tile-size: 2rem;
+  --hm-space-4: 0.75rem;
+  --hm-space-6: 1rem;
+  --hm-space-8: 1.5rem;
+  --hm-font-size-page-title: 1.5rem;
+  --hm-font-size-section-title: 1.25rem;
+  --hm-font-size-figure: 1.75rem;
+}
+```
+
+With a red main colour a button that deletes looks like any other. Let the icon and the word say what it does.
 
 Text on a changed colour has a variable of its own, such as `--hm-color-on-primary`. `--hm-color-negative` and `--hm-color-danger` mean errors and deletion, so keep them red. All variables and their defaults are at the top of `hemma-ui.css`.
 
@@ -105,6 +170,6 @@ Most behaviour works at once. Call `Hemma.init(element)` when the added HTML has
 ## Before you are done
 
 1. Go through the page with only the keyboard.
-2. Look at it at 320 and 1440 pixels, in the light and the dark theme.
+2. Look at it at 320, 700, 1000 and 1440 pixels, in the light and the dark theme.
 3. Turn JavaScript off and try the forms.
-4. Check that the console shows no errors and that nothing is loaded from another server.
+4. Check that the console shows no errors, except the browser's note about a page with status 422, and that nothing is loaded from another server.

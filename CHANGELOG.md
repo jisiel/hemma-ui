@@ -12,6 +12,12 @@ Nothing has to change in an app that uses 2.1.0.
 - The text in a list item takes the free space wherever it stands, and a row that is too narrow wraps
 - Four key figures in a compact grid fit at every width, and so does an open month picker without script
 - The month picker can list the newest year first
+- A complete compact theme in the guide to start from, with its contrast checked in both themes
+- `hm-option__hint` and `hm-choice__hint` for a second line, and `hm-image` for a photo in a card
+- An option that cannot be chosen is muted in an option list too
+- The labels of a description list no longer run into the values on small screens, and the main figure stays inside its card
+- Charts are drawn at once instead of just after the page is shown
+- Twenty more icons for the home
 - Jinja: a `checkbox` macro, and `base.html` has the logo, the sidebar and the tab bar at the top
 
 ## 2.1.0 – 2026-12-27

@@ -1,4 +1,4 @@
-/*! hemma-ui 2.1.0 */
+/*! hemma-ui 2.2.0 */
 /* src/css/tokens.css */
 :where(:root) {
   color-scheme: light dark;
@@ -26,6 +26,10 @@
   --hm-color-on-danger: #ffffff;
   --hm-color-disabled: light-dark(#e9e1d3, #2f3735);
   --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
+  --hm-color-control: var(--hm-color-positive);
+  --hm-color-control-tint: var(--hm-color-positive-tint);
+  --hm-color-selected: var(--hm-color-accent);
+  --hm-color-selected-tint: var(--hm-color-accent-tint);
   --hm-color-positive: light-dark(#276548, #8fcbab);
   --hm-color-positive-tint: light-dark(#dde8d3, #23402f);
   --hm-color-positive-solid: light-dark(#3f8a4c, #7cc58d);
@@ -325,6 +329,11 @@ html:not(.hm-js) .hm-js-only {
   --hm-grid-min: 8.5rem;
   gap: var(--hm-space-3);
 }
+@media (width >= 600px) {
+  .hm-grid--compact {
+    --hm-grid-min: calc(var(--hm-tile-size) + 8.25rem);
+  }
+}
 .hm-page-header {
   display: flex;
   flex-wrap: wrap;
@@ -422,12 +431,12 @@ html:not(.hm-js) .hm-js-only {
   --hm-button-bg: var(--hm-color-track);
 }
 .hm-button--tertiary {
-  --hm-button-text: var(--hm-color-positive);
+  --hm-button-text: var(--hm-color-control);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 .hm-button--tertiary:hover {
-  --hm-button-bg: var(--hm-color-accent-tint);
+  --hm-button-bg: var(--hm-color-selected-tint);
   --hm-button-text: var(--hm-color-text);
 }
 .hm-button--tertiary:active {
@@ -768,8 +777,8 @@ legend.hm-field__label {
 }
 .hm-checkbox:checked,
 .hm-checkbox:indeterminate {
-  border-color: var(--hm-color-positive);
-  background: var(--hm-color-positive);
+  border-color: var(--hm-color-control);
+  background: var(--hm-color-control);
 }
 .hm-checkbox:checked::after,
 .hm-checkbox:indeterminate::after {
@@ -779,7 +788,7 @@ legend.hm-field__label {
   mask-image: url(./images/mask-minus.svg);
 }
 .hm-radio:checked {
-  border: 0.375rem solid var(--hm-color-positive);
+  border: 0.375rem solid var(--hm-color-control);
 }
 .hm-checkbox:disabled,
 .hm-radio:disabled {
@@ -827,11 +836,26 @@ legend.hm-field__label {
   flex: 1;
   min-width: 0;
 }
-.hm-option:hover {
+.hm-option:has(:disabled) {
+  color: var(--hm-color-text-disabled);
+  cursor: not-allowed;
+}
+.hm-choice__hint,
+.hm-option__hint {
+  display: block;
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-regular);
+}
+.hm-choice:has(:disabled) .hm-choice__hint,
+.hm-option:has(:disabled) .hm-option__hint {
+  color: inherit;
+}
+.hm-option:not(:has(:disabled)):hover {
   background: var(--hm-color-surface-hover);
 }
 .hm-option:has(:checked) {
-  background: var(--hm-color-accent-tint);
+  background: var(--hm-color-selected-tint);
   font-weight: var(--hm-font-weight-semibold);
 }
 .hm-option-list__empty {
@@ -925,12 +949,12 @@ legend.hm-field__label {
 }
 .hm-chip--removable {
   border-color: transparent;
-  background: var(--hm-color-positive-tint);
+  background: var(--hm-color-control-tint);
   color: var(--hm-color-text);
 }
 .hm-chip--removable:hover {
-  border-color: var(--hm-color-positive);
-  background: var(--hm-color-positive-tint);
+  border-color: var(--hm-color-control);
+  background: var(--hm-color-control-tint);
 }
 .hm-badge {
   display: inline-grid;
@@ -1162,6 +1186,22 @@ legend.hm-field__label {
   color: var(--hm-color-text-muted);
   font-size: var(--hm-font-size-small);
 }
+.hm-grid--compact > .hm-key-figure {
+  flex-wrap: wrap;
+  gap: var(--hm-space-2) var(--hm-space-3);
+  padding-inline: var(--hm-space-4);
+}
+.hm-key-figure--hero .hm-key-figure__value,
+.hm-grid--compact .hm-key-figure__value {
+  white-space: normal;
+}
+.hm-grid--compact .hm-key-figure__body {
+  flex: 1 1 4.75rem;
+}
+.hm-grid--compact .hm-key-figure__label {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
 .hm-key-figure--hero {
   align-items: flex-start;
   padding: var(--hm-space-6);
@@ -1219,6 +1259,12 @@ legend.hm-field__label {
   max-width: 28rem;
   margin: 0;
   color: var(--hm-color-text-muted);
+}
+.hm-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--hm-radius-control);
 }
 
 /* src/css/banner.css */
@@ -1398,12 +1444,10 @@ legend.hm-field__label {
   text-decoration: none;
 }
 .hm-list-item__row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-auto-columns: auto;
-  grid-auto-flow: column;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--hm-space-3);
+  gap: var(--hm-space-2) var(--hm-space-3);
   min-height: 4rem;
   padding: var(--hm-space-3);
   border-radius: calc(var(--hm-radius-card) - 1px);
@@ -1421,7 +1465,11 @@ summary.hm-list-item__row:hover {
 }
 .hm-list-item__text {
   display: grid;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: 40%;
+}
+.hm-list-item__row > :is(.hm-icon, .hm-icon-tile, .hm-checkbox, .hm-radio) {
+  flex: none;
 }
 .hm-list-item__title {
   font-weight: var(--hm-font-weight-semibold);
@@ -1446,13 +1494,16 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
   flex: 0 0 auto;
 }
 .hm-description-list {
+  display: grid;
+  grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr);
+  column-gap: var(--hm-space-3);
   margin: 0;
 }
 .hm-description-list > div {
   display: grid;
-  grid-template-columns: minmax(6rem, 2fr) 3fr;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: var(--hm-space-3);
   min-height: 2.75rem;
   padding: var(--hm-space-2) 0;
 }
@@ -1560,7 +1611,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   background: var(--hm-color-surface-hover);
 }
 .hm-table tbody tr:has(.hm-table__select :checked) {
-  background: color-mix(in srgb, var(--hm-color-positive-tint) 45%, var(--hm-color-surface));
+  background: color-mix(in srgb, var(--hm-color-control-tint) 45%, var(--hm-color-surface));
 }
 .hm-table .hm-table__number {
   font-variant-numeric: tabular-nums;
@@ -1630,6 +1681,27 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   justify-content: space-between;
   gap: var(--hm-space-3) var(--hm-space-4);
   padding-block: var(--hm-space-3);
+}
+.hm-js [data-hm-selection] > :is(.hm-toolbar, .hm-table__footer):has([data-hm-selection-actions]:not([hidden])) {
+  position: sticky;
+  bottom: var(--hm-space-2);
+  z-index: 5;
+  padding: var(--hm-space-2) var(--hm-space-3);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-popup);
+}
+.hm-js:has([data-hm-selection-actions]:not([hidden])) {
+  scroll-padding-bottom: 6rem;
+}
+@media (width < 1024px) {
+  .hm-js:has(.hm-tab-bar) [data-hm-selection] > :is(.hm-toolbar, .hm-table__footer):has([data-hm-selection-actions]:not([hidden])) {
+    bottom: calc(var(--hm-tab-bar-height) + env(safe-area-inset-bottom) + var(--hm-space-6));
+  }
+  .hm-js:has(.hm-tab-bar):has([data-hm-selection-actions]:not([hidden])) {
+    scroll-padding-bottom: calc(var(--hm-tab-bar-height) + 9rem + env(safe-area-inset-bottom));
+  }
 }
 .hm-toolbar {
   display: flex;
@@ -1877,6 +1949,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 
 /* src/css/month-picker.css */
 .hm-month-picker {
+  position: relative;
   display: inline-flex;
   align-items: center;
   max-width: 100%;
@@ -1905,6 +1978,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   flex: none;
 }
 .hm-month-picker > .hm-menu {
+  position: static;
   min-width: 0;
 }
 .hm-month-picker__trigger {
@@ -2101,8 +2175,8 @@ a.hm-month-picker__month:hover {
   background: var(--hm-color-surface-raised);
 }
 .hm-tab-bar__link[aria-current]:not([aria-current=false]) {
-  background: var(--hm-color-accent-tint);
-  color: var(--hm-color-accent);
+  background: var(--hm-color-selected-tint);
+  color: var(--hm-color-selected);
   font-weight: var(--hm-font-weight-semibold);
 }
 @media (width < 1024px) {
@@ -2240,7 +2314,7 @@ a.hm-month-picker__month:hover {
 .hm-file-upload > .hm-icon {
   width: 2.25rem;
   height: 2.25rem;
-  color: var(--hm-color-positive);
+  color: var(--hm-color-control);
 }
 .hm-file-upload__label {
   font-weight: var(--hm-font-weight-semibold);
@@ -2271,8 +2345,8 @@ a.hm-month-picker__month:hover {
   border-color: var(--hm-color-negative);
 }
 .hm-file-upload[data-hm-dragging] {
-  border-color: var(--hm-color-positive);
-  background: var(--hm-color-positive-tint);
+  border-color: var(--hm-color-control);
+  background: var(--hm-color-control-tint);
 }
 
 /* src/css/chart.css */

@@ -1,4 +1,4 @@
-/*! hemma-ui 2.1.0 */
+/*! hemma-ui 2.2.0 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -414,6 +414,8 @@ var Hemma = (() => {
     for (const panel of findAll(root, ".hm-month-picker__panel")) {
       if (!once(panel, "month-picker")) continue;
       const years = [...panel.querySelectorAll(".hm-month-picker__year")];
+      const [first, last] = [years[0], years.at(-1)].map((year) => Number(year?.querySelector(".hm-month-picker__year-header > span")?.textContent));
+      if (first > last) years.reverse();
       const current = years.findIndex((year) => year.querySelector("[aria-current]"));
       const show = (index) => {
         years.forEach((year, position) => {
@@ -590,7 +592,8 @@ var Hemma = (() => {
         continue;
       }
       if (data) data.open = false;
-      let drawn = 0;
+      let drawn = Math.round(graphic.getBoundingClientRect().width);
+      if (drawn > 0) graphic.replaceChildren(...drawBars(table, figure, drawn));
       new ResizeObserver(([entry]) => {
         const width = Math.round(entry.contentRect.width);
         if (width === 0 || width === drawn) return;
@@ -690,7 +693,7 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "2.1.0";
+  var version = "2.2.0";
   function init(root = document) {
     initTables(root);
     initMonthPickers(root);

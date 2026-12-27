@@ -12,7 +12,7 @@ const SEARCHES = {
   alert: ["Dialog"],
   date: ["Date picker"],
   calendar: [],
-  error: ["Error summary", "Error"],
+  error: ["Error summary", "Error", "Error"],
   button: ["Button", "Radio button", "Button group"],
   menu: ["Menu"],
   checkboxes: ["Checkbox"],
