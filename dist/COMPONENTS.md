@@ -591,6 +591,8 @@ The page shows the filter in its address, so a filtered list can be bookmarked a
 </form>
 ```
 
+The search field can be left out.
+
 The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted.
 
 ### On a small screen
@@ -1039,7 +1041,7 @@ For a table that is complete on one page, `data-hm-sort="text"` or `"number"` on
 
 A wide table scrolls sideways inside `hm-table-wrap`. If nothing in the table can take focus, add `tabindex="0"`, `role="region"` and `aria-label` to the wrapper, so that it can be scrolled with the keyboard.
 
-On small screens, show the same rows as a list. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar. It is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as `sort=due-desc`, in both the select and the headings.
+On small screens, show the same rows as a list. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar, or a form of its own when there is no filter bar. It is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as `sort=due-desc`, in both the select and the headings.
 
 ## List
 

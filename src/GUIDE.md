@@ -41,7 +41,7 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Frame and navigation of a page | App layout, with a sidebar and a tab bar |
 | The one thing a page is about | Key figure with `hm-key-figure--hero`. The value is short and stays on one line |
 | A few figures | Key figures in `hm-grid hm-grid--compact` |
-| Rows to compare or sort | Table in `hm-table-wrap` |
+| Rows to compare or sort | Table in `hm-table-wrap`. With more than three columns, show the same rows as a list below 600 px, see "Table" |
 | Rows on a small screen, or links to pages | List |
 | Facts about one thing | Description list |
 | A setting that is on or off | Checkbox. There is no switch |
@@ -64,6 +64,8 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Actions for one row | Menu. One action: a list item with a button |
 | Let people choose the light or dark theme | Theme setting |
 | Confirm a deletion | Dialog, one for the whole page |
+| Confirm something else, such as an approval | The same dialog with `hm-button--primary` |
+| A form with a row for each person or thing | `hm-form__row--items` in a `fieldset` for each row, see "Text field" |
 | Nothing to show | Empty state |
 
 Text: `hm-text` on paragraphs and plain lists takes away the margins of the browser, which `hm-stack` replaces. A `fieldset` always has `hm-field`. `hm-no-print` hides something on paper.

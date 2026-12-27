@@ -54,6 +54,10 @@ summary.hm-list-item__row:hover {
   min-width: 5.5rem;
 }
 
+.hm-list-item__text > .hm-status-label {
+  justify-self: start;
+}
+
 /* On the smallest screens a value or status goes below the text, and the arrow stays beside it. */
 @media (width < 360px) {
   .hm-list-item__row:has(> .hm-list-item__text + :not(:last-child)):has(> .hm-icon:last-child) > .hm-list-item__text {

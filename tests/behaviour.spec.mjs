@@ -276,6 +276,30 @@ test("chart leaves out cells without a number", async ({ page }) => {
   await expect(page.locator('[data-hm-chart="donut"] .hm-chart__mark')).toHaveCount(4);
 });
 
+test("a bar chart shows every label where it is narrow", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.route("**/chart.html", async (route) => {
+    const response = await route.fetch();
+    const names = ["Northern Harriers", "Riverside", "Old Town Runners", "Lakeside"];
+    const body = (await response.text()).replace(/(data-hm-chart="bar"[\s\S]*?<tbody>)([\s\S]*?)(<\/tbody>)/, (_, start, rows, end) => {
+      const first = rows.match(/<tr>[\s\S]*?<\/tr>/)[0];
+      return start + names.map((name) => first.replace(/(<th[^>]*>)[^<]*/, `$1${name}`)).join("") + end;
+    });
+    await route.fulfill({ response, body });
+  });
+  await page.goto("/chart.html");
+  const chart = page.locator('[data-hm-chart="bar"]').first().locator("svg");
+  await expect(chart.locator("text", { hasText: /Northern|Riverside|Old Town|Lakeside/ })).toHaveCount(4);
+  const outside = await chart.evaluate((svg) => {
+    const frame = svg.getBoundingClientRect();
+    const boxes = [...svg.querySelectorAll("text")].map((text) => text.getBoundingClientRect());
+    const cut = boxes.some((box) => box.left < frame.left - 1 || box.right > frame.right + 1 || box.bottom > frame.bottom + 1);
+    const hit = boxes.some((a, i) => boxes.some((b, j) => i < j && a.left < b.right && b.left < a.right && a.top + 2 < b.bottom - 2 && b.top + 2 < a.bottom - 2));
+    return { cut, hit };
+  });
+  expect(outside).toEqual({ cut: false, hit: false });
+});
+
 test("dropped file ends up in the field", async ({ page }) => {
   await page.goto("/file-upload.html");
   const name = await page.locator(".hm-file-upload").first().evaluate((area) => {

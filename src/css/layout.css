@@ -100,6 +100,10 @@ ol:is(.hm-grid, .hm-stack) {
   gap: var(--hm-space-2) var(--hm-space-4);
 }
 
+.hm-section-header:has(> .hm-status-label) {
+  align-items: center;
+}
+
 /* Buttons that end a form or a dialog. */
 .hm-button-group {
   display: flex;

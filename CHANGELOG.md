@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## 3.0.0 – Unreleased
+## 3.0.0 – 2026-12-27
 
 Components decide more by themselves, so that they look the same everywhere. Some variants are gone, and an app that uses them has to change.
 
@@ -15,6 +15,8 @@ Components decide more by themselves, so that they look the same everywhere. Som
 - Paper is always light, ticks and bars are printed, and `data-hm-print` prints the page
 - A long option list with a search field scrolls by itself
 - Jinja: `sort_heading` takes the order as one value such as `"due-desc"`, `confirm_dialog` has `dismiss` and `icon_name`, and `select` takes plain texts, `optional` and `attrs`
+- A bar chart with up to eight bars shows every label, on more than one line when they do not fit beside each other
+- A status label below the title in a list item keeps its own width
 - A long app name breaks into two lines beside the logo
 - `--hm-color-control` and `--hm-color-selected`, each with a tint, colour controls and what is chosen apart from the positive and accent tones. They look as before until an app sets them
 - The actions for selected rows stay in sight while something is selected

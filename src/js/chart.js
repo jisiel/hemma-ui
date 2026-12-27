@@ -58,14 +58,21 @@ function drawPlot(table, figure, width) {
   const steps = values.length ? ticks(Math.min(...values), Math.max(...values), 4, !lines) : [0, 1];
   const format = new Intl.NumberFormat(localeOf(figure));
 
+  const labels = rows.map((row) => textOf(row.cells[0]));
   const longest = Math.max(...steps.map((step) => format.format(step).length));
   const left = longest * 7 + 12;
   const top = 8;
+  const band = (width - left) / rows.length;
+  // Labels that would run into each other take turns on lines below each other. With many
+  // values, such as the days of a month, some are left out instead.
+  const every = Math.ceil((Math.max(...labels.map((label) => label.length)) * 7 + 8) / band);
+  const labelRows = !lines && rows.length <= 8 ? Math.min(every, rows.length) : 1;
+  const height = HEIGHT + (labelRows - 1) * 16;
   const bottom = HEIGHT - 28;
   const low = steps[0];
   const high = steps.at(-1);
   const y = (value) => bottom - ((value - low) / (high - low)) * (bottom - top);
-  const chart = svg("svg", { viewBox: `0 0 ${width} ${HEIGHT}` });
+  const chart = svg("svg", { viewBox: `0 0 ${width} ${height}` });
 
   for (const step of steps) {
     chart.append(
@@ -74,13 +81,9 @@ function drawPlot(table, figure, width) {
     );
   }
 
-  const band = (width - left) / rows.length;
   const gap = 2;
   const bar = Math.max(2, Math.min(24, (band * 0.7 - gap * (series.length - 1)) / series.length));
   const group = bar * series.length + gap * (series.length - 1);
-  // Leaves out labels that would run into each other.
-  const labelWidth = Math.max(...rows.map((row) => textOf(row.cells[0]).length)) * 7 + 8;
-  const every = Math.ceil(labelWidth / band);
 
   const centreOf = (rowIndex) => left + band * (rowIndex + 0.5);
   if (lines) {
@@ -101,9 +104,11 @@ function drawPlot(table, figure, width) {
 
   rows.forEach((row, rowIndex) => {
     const centre = centreOf(rowIndex);
-    const label = textOf(row.cells[0]);
-    if (rowIndex % every === 0) {
-      chart.append(svg("text", { x: centre, y: HEIGHT - 8, "text-anchor": "middle" }, label));
+    const label = labels[rowIndex];
+    if (labelRows > 1 || rowIndex % every === 0) {
+      const half = label.length * 3.5;
+      const x = labelRows > 1 ? Math.max(half, Math.min(centre, width - half)) : centre;
+      chart.append(svg("text", { x, y: HEIGHT - 8 + (rowIndex % labelRows) * 16, "text-anchor": "middle" }, label));
     }
     series.forEach((heading, index) => {
       const cell = row.cells[index + 1];

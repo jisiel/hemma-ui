@@ -381,6 +381,9 @@ ol:is(.hm-grid, .hm-stack) {
   justify-content: space-between;
   gap: var(--hm-space-2) var(--hm-space-4);
 }
+.hm-section-header:has(> .hm-status-label) {
+  align-items: center;
+}
 .hm-button-group {
   display: flex;
   flex-wrap: wrap;
@@ -1531,6 +1534,9 @@ summary.hm-list-item__row:hover {
   display: grid;
   flex: 1 1 0;
   min-width: 5.5rem;
+}
+.hm-list-item__text > .hm-status-label {
+  justify-self: start;
 }
 @media (width < 360px) {
   .hm-list-item__row:has(> .hm-list-item__text + :not(:last-child)):has(> .hm-icon:last-child) > .hm-list-item__text {
