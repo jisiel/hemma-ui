@@ -9,6 +9,32 @@ order: 10
   --hm-color-primary: light-dark(#9ec5e8, #7fb0da);
   --hm-radius-control: 0.5rem;
 }</code></pre>
+<p>Tools that share the library can look alike or quite different. The page below uses the same HTML and only changes variables.</p>
+<!-- example: Theme with large controls | frame -->
+<link rel="stylesheet" href="/theme-example.css">
+<main class="hm-main hm-stack">
+  <header class="hm-page-header">
+    <div class="hm-page-header__text"><h1 class="hm-title">Today</h1><p>Three things to do</p></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a></div>
+  </header>
+  <fieldset class="hm-chips">
+    <legend class="hm-visually-hidden">Part of the day</legend>
+    <label class="hm-chip"><input type="radio" name="part" value="morning" checked>{{icon sun}} Morning</label>
+    <label class="hm-chip"><input type="radio" name="part" value="evening">{{icon moon}} Evening</label>
+  </fieldset>
+  <ul class="hm-option-list">
+    <li><label class="hm-option"><span class="hm-icon-tile hm-tone-accent">{{icon food}}</span><span class="hm-option__label">Eat breakfast</span><input class="hm-checkbox" type="checkbox" checked></label></li>
+    <li><label class="hm-option"><span class="hm-icon-tile hm-tone-info">{{icon water}}</span><span class="hm-option__label">Brush teeth</span><input class="hm-checkbox" type="checkbox"></label></li>
+    <li><label class="hm-option"><span class="hm-icon-tile hm-tone-violet">{{icon box}}</span><span class="hm-option__label">Pack the bag</span><input class="hm-checkbox" type="checkbox"></label></li>
+  </ul>
+  <div class="hm-card hm-stack hm-tone-positive">
+    <p class="hm-card-title" id="today-progress">1 of 3 done</p>
+    <progress class="hm-progress" value="1" max="3" aria-labelledby="today-progress">33 %</progress>
+  </div>
+</main>
+<!-- /example -->
+<details class="cat-code"><summary>CSS of the theme</summary>
+<pre tabindex="0" aria-label="CSS of the theme"><code>{{theme-example}}</code></pre></details>
 <p>Check the contrast after changing a colour: 4.5:1 for text and 3:1 for control borders and focus marks.</p>
 <h2>Themes</h2>
 <p>The theme follows the operating system. Set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on the html element to fix it, or let people choose with the control below. The choice is saved in the browser.</p>

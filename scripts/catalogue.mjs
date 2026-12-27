@@ -173,6 +173,7 @@ export async function buildCatalogue() {
     "{{colours}}": tokens.colours,
     "{{spaces}}": tokens.spaces,
     "{{tokens}}": tokens.table,
+    "{{theme-example}}": escape(await readFile(join(source, "assets/theme-example.css"), "utf8")),
   };
   await writeFile(join(site, "tokens.css"), tokens.css);
 

@@ -1,0 +1,27 @@
+/* A tool with larger controls, rounder shapes and colours of its own. */
+:root {
+  --hm-color-bg: light-dark(#edf5fa, #13202a);
+  --hm-color-heading: light-dark(#1b3a57, #eaf3fa);
+  --hm-color-primary: light-dark(#8ed6c6, #6cc3b1);
+  --hm-color-primary-hover: light-dark(#76c8b6, #83d0c0);
+
+  --hm-font-size-body: 1.25rem;
+  --hm-font-size-small: 1.125rem;
+  --hm-font-size-caption: 1rem;
+  --hm-font-size-tiny: 0.875rem;
+  --hm-font-size-card-title: 1.5rem;
+
+  --hm-control-height: 4rem;
+  --hm-control-height-small: 3.5rem;
+  --hm-chip-height: 3.25rem;
+  --hm-checkbox-size: 2rem;
+  --hm-icon-size: 1.75rem;
+  --hm-tile-size: 3.5rem;
+  --hm-row-height: 4.5rem;
+  --hm-progress-height: 1rem;
+  --hm-bottom-nav-height: 4.5rem;
+
+  --hm-radius-control: 1.5rem;
+  --hm-radius-card: 2rem;
+  --hm-radius-tag: 1rem;
+}

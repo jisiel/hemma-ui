@@ -1,19 +1,22 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, pages as names } from "./helpers.mjs";
 
-const pages = [...names, "frames/filter-bar-on-a-small-screen", "frames/shell-overview-page"];
+const pages = [...names, "frames/filter-bar-on-a-small-screen", "frames/shell-overview-page", "frames/theming-theme-with-large-controls"];
 
 const WIDTHS = [320, 390, 768, 1024, 1440];
 
 for (const name of pages) {
-  test(`${name} fits every width`, async ({ page }) => {
-    await page.goto(`/${name}.html`);
-    for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 800 });
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow, `${width} px`).toBeLessThanOrEqual(0);
-    }
-  });
+  for (const theme of ["default", "large"]) {
+    test(`${name} fits every width with the ${theme} theme`, async ({ page }) => {
+      await page.goto(`/${name}.html`);
+      if (theme === "large") await page.addStyleTag({ url: "/theme-example.css" });
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 800 });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow, `${width} px`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
 
   for (const colorScheme of ["light", "dark"]) {
     test(`${name} passes the accessibility rules in the ${colorScheme} theme`, async ({ page }) => {
