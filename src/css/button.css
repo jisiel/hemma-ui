@@ -1,0 +1,167 @@
+.hm-button {
+  --hm-button-bg: transparent;
+  --hm-button-text: var(--hm-color-text);
+  --hm-button-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hm-space-2);
+  min-height: var(--hm-control-height);
+  margin: 0;
+  padding: var(--hm-space-2) var(--hm-control-padding);
+  border: 1px solid var(--hm-button-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-button-bg);
+  color: var(--hm-button-text);
+  font: var(--hm-font-weight-semibold) var(--hm-font-size-small) / 1.25rem var(--hm-font-family);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--hm-duration), color var(--hm-duration), border-color var(--hm-duration);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hm-button--primary {
+  --hm-button-bg: var(--hm-color-primary);
+  --hm-button-text: var(--hm-color-on-primary);
+}
+
+.hm-button--primary:hover {
+  --hm-button-bg: var(--hm-color-primary-hover);
+}
+
+.hm-button--primary:active {
+  --hm-button-bg: var(--hm-color-primary-active);
+  --hm-button-text: var(--hm-color-on-primary-active);
+}
+
+.hm-button--secondary {
+  --hm-button-bg: var(--hm-color-surface);
+  --hm-button-border: var(--hm-color-control-border);
+}
+
+.hm-button--secondary:hover {
+  --hm-button-bg: var(--hm-color-surface-raised);
+}
+
+.hm-button--secondary:active {
+  --hm-button-bg: var(--hm-color-track);
+}
+
+.hm-button--tertiary {
+  --hm-button-text: var(--hm-color-positive);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hm-button--tertiary:hover {
+  --hm-button-bg: var(--hm-color-accent-tint);
+  --hm-button-text: var(--hm-color-text);
+}
+
+.hm-button--tertiary:active {
+  --hm-button-bg: var(--hm-color-negative-tint);
+  --hm-button-text: var(--hm-color-text);
+}
+
+/* Starts a deletion. The solid variant confirms it. */
+.hm-button--danger {
+  --hm-button-bg: var(--hm-color-negative-tint);
+  --hm-button-text: var(--hm-color-negative);
+}
+
+.hm-button--danger:hover {
+  --hm-button-border: var(--hm-color-negative);
+}
+
+.hm-button--danger:active,
+.hm-button--danger-solid {
+  --hm-button-bg: var(--hm-color-danger);
+  --hm-button-text: var(--hm-color-on-danger);
+}
+
+.hm-button--danger-solid:hover {
+  --hm-button-bg: var(--hm-color-danger-hover);
+}
+
+.hm-button--icon {
+  width: var(--hm-control-height);
+  padding: 0;
+}
+
+.hm-button--round {
+  border-radius: var(--hm-radius-pill);
+}
+
+.hm-button--block {
+  width: 100%;
+}
+
+.hm-button:disabled,
+.hm-button[aria-disabled="true"] {
+  --hm-button-bg: var(--hm-color-disabled);
+  --hm-button-text: var(--hm-color-text-disabled);
+  --hm-button-border: transparent;
+  cursor: not-allowed;
+}
+
+.hm-button--tertiary:disabled,
+.hm-button--tertiary[aria-disabled="true"] {
+  --hm-button-bg: transparent;
+}
+
+.hm-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.hm-button[aria-busy="true"] > .hm-icon {
+  display: none;
+}
+
+.hm-button[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentcolor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: hm-spin 0.9s linear infinite;
+}
+
+/* The main action floating above the bottom navigation on small screens. */
+.hm-button--floating {
+  position: fixed;
+  right: var(--hm-space-4);
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  z-index: 20;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border-radius: var(--hm-radius-pill);
+  box-shadow: var(--hm-shadow-popup);
+}
+
+@media (width >= 1024px) {
+  .hm-button--floating {
+    display: none;
+  }
+}
+
+@keyframes hm-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-button[aria-busy="true"]::before {
+    animation-duration: 3s;
+  }
+}
+
+@media (forced-colors: active) {
+  .hm-button {
+    border-color: ButtonBorder;
+  }
+}
