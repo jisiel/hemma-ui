@@ -116,6 +116,12 @@ class MacroTest(unittest.TestCase):
         sidebar = self.client.get("/").text.split("</aside>")[0]
         self.assertNotIn("aria-current", sidebar)
 
+    def test_a_separator_is_left_out_of_the_tab_bar(self):
+        base = (HERE / "templates" / "base.html").read_text("utf-8")
+        with self.app.test_request_context():
+            page = self.app.jinja_env.from_string(base.replace('"home", home),\n]', '"home", home),\n  None,\n]')).render()
+        self.assertEqual(page.count('class="hm-tab-bar__link"'), 1)
+
     def test_library_files_are_found(self):
         for tag, attrs in Elements(self.client.get("/").text).found:
             address = attrs.get("src") or (attrs.get("href") if tag == "link" else None)

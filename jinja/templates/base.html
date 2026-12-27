@@ -10,8 +10,8 @@
   ("overview", "Overview", "home", home),
 ] %}
 {# At most five, for the tab bar. With more pages, let the last one be a page that links to the rest:
-   nav_items[:4] + [("more", "More", "more", url_for("more"))] #}
-{% set tab_items = nav_items %}
+   (nav_items|select|list)[:4] + [("more", "More", "more", url_for("more"))] #}
+{% set tab_items = nav_items|select|list %}
 {% set section = section|default("") %}
 <!doctype html>
 <html lang="en">
