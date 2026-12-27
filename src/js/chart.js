@@ -19,8 +19,13 @@ function html(name, className, ...children) {
 
 const localeOf = (figure) => figure.dataset.hmLocale || pageLanguage();
 const toneClass = (element) => `hm-tone-${element.dataset.hmTone || "neutral"}`;
-const valueOf = (cell) => Number(cell.dataset.hmValue ?? cell.textContent);
-const textOf = (cell) => cell.textContent.trim();
+const textOf = (cell) => cell?.textContent.trim() ?? "";
+
+/** NaN for a cell that is missing, empty or not a number. */
+function valueOf(cell) {
+  const value = cell?.dataset.hmValue ?? textOf(cell);
+  return value === "" ? NaN : Number(value);
+}
 
 /** Round axis steps that cover the values, always including zero. */
 export function ticks(low, high, count = 4) {
@@ -46,8 +51,8 @@ function drawBars(table, figure, width) {
   const [head] = table.tHead.rows;
   const series = [...head.cells].slice(1);
   const rows = [...table.tBodies[0].rows];
-  const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf));
-  const steps = ticks(Math.min(...values), Math.max(...values));
+  const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf)).filter(Number.isFinite);
+  const steps = ticks(Math.min(0, ...values), Math.max(0, ...values));
   const format = new Intl.NumberFormat(localeOf(figure));
 
   const longest = Math.max(...steps.map((step) => format.format(step).length));
@@ -82,6 +87,7 @@ function drawBars(table, figure, width) {
     }
     series.forEach((heading, index) => {
       const cell = row.cells[index + 1];
+      if (!Number.isFinite(valueOf(cell))) return;
       const x = centre - group / 2 + index * (bar + gap);
       const title = svg("title", {}, `${label}, ${textOf(heading)}: ${textOf(cell)}`);
       chart.append(
@@ -104,7 +110,7 @@ function drawDonut(table, figure) {
     row,
     label: textOf(row.cells[0]),
     text: textOf(row.cells[1]),
-    value: Math.max(0, valueOf(row.cells[1])),
+    value: Math.max(0, valueOf(row.cells[1]) || 0),
   }));
   const total = rows.reduce((sum, { value }) => sum + value, 0);
   const percent = new Intl.NumberFormat(localeOf(figure), { style: "percent", maximumFractionDigits: 0 });
@@ -166,12 +172,13 @@ export function initCharts(root) {
     graphic.setAttribute("aria-hidden", "true");
     const data = figure.querySelector(".hm-chart__data");
     (data ?? table).before(graphic);
-    if (data) data.open = false;
 
     if (figure.dataset.hmChart === "donut") {
       graphic.append(...drawDonut(table, figure));
+      if (data) data.open = false;
       continue;
     }
+    if (data) data.open = false;
     let drawn = 0;
     new ResizeObserver(([entry]) => {
       const width = Math.round(entry.contentRect.width);
