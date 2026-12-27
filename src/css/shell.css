@@ -194,7 +194,17 @@
   }
 }
 
+/* Paper is always light, and marks that carry a meaning are printed without the setting for backgrounds. */
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
+  :is(.hm-checkbox, .hm-radio, .hm-progress, .hm-status-label, .hm-chart__swatch, .hm-step-list__item)::before,
+  :is(.hm-checkbox, .hm-radio, .hm-progress, .hm-status-label, .hm-chart__swatch) {
+    print-color-adjust: exact;
+  }
+
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
