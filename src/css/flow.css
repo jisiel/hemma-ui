@@ -73,6 +73,7 @@
 .hm-file {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--hm-space-2);
   padding: var(--hm-space-6) var(--hm-space-4);
