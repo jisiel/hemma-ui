@@ -102,6 +102,7 @@
 /* Segmented control: a set of links or radio buttons where one is current. */
 .hm-segmented {
   display: inline-flex;
+  align-self: start;
   min-width: 0;
   max-width: 100%;
   margin: 0;
@@ -113,6 +114,7 @@
 
 .hm-segmented--block {
   display: flex;
+  align-self: stretch;
 }
 
 .hm-segmented__item {
