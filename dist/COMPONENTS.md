@@ -234,32 +234,6 @@ Apple: Segmented control. Google: Segmented button.
 </nav>
 ```
 
-### Pages of an app on a small screen
-
-```html
-<main class="hm-main hm-stack">
-  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Budget</h1></div></header>
-  <nav class="hm-segmented-control hm-segmented-control--pages" aria-label="Budget">
-    <a class="hm-segmented-control__item" href="#" aria-current="page">Overview</a>
-    <a class="hm-segmented-control__item" href="#">Expenses</a>
-    <a class="hm-segmented-control__item" href="#">Import</a>
-  </nav>
-  <ul class="hm-list">
-    <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Food</span><span class="hm-list-item__meta">5 250 kr</span></span></div></div></li>
-    <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Transport</span><span class="hm-list-item__meta">890 kr</span></span></div></div></li>
-  </ul>
-</main>
-<nav class="hm-tab-bar" aria-label="Main">
-  <ul>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg><span>Meals</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg><span>Budget</span></a></li>
-  </ul>
-</nav>
-```
-
-With `hm-segmented-control--pages` it is only shown below 1024 px, where there is no sidebar with the pages of the open app. Place it after the page header. Four short names fit on a phone.
-
 Arrow keys move between radio buttons. Links are reached with Tab.
 
 ## Menu
@@ -800,7 +774,7 @@ The answer of an overview, with the most important fact in a disc on the line.
 
 Apple: none. Google: none. Neither has this component. It is what makes a page of Hemma easy to recognise.
 
-### Summary
+### Answer of a page
 
 ```html
 <section class="hm-summary hm-hue-teal" aria-label="Summary">
@@ -819,7 +793,7 @@ Apple: none. Google: none. Neither has this component. It is what makes a page o
 
 ```html
 <div class="hm-stack hm-hue-clay">
-  <section class="hm-summary" aria-label="Summary">
+  <section class="hm-summary" aria-label="Energy">
     <div class="hm-summary__text">
       <h2 class="hm-summary__value"><span class="hm-summary__label">December 2026</span> 40 kWh over</h2>
     </div>
@@ -1722,7 +1696,7 @@ Where the browser can, the old page stays until the new one is ready and the nav
 
 - `hm-stack` places children below each other with 16 px between, or 8 and 24 px with `--small` and `--large`.
 - `hm-inline` places them in a row that wraps. `--between` pushes them to the two ends.
-- `hm-form` keeps a form at a readable width, and `hm-form__row` in it places fields side by side when there is room. `hm-form__row--items` keeps short and long fields, a checkbox and a button on one line, with `hm-field--short` on the narrow fields.
+- `hm-form` puts space between fields and is as wide as the page. `hm-form__row` in it places fields side by side when there is room. `hm-form__row--items` keeps short and long fields, a checkbox and a button on one line, with `hm-field--short` on the narrow fields.
 - `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens, with lines between.
 - `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
@@ -1796,7 +1770,7 @@ Apple: Sidebar. Google: Navigation drawer.
 
 Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.
 
-The current page is a filled row, in the same colour in every tool. The rows are the same on every page. Only the open app has an `hm-nav__sub`, with its other pages, and its own row leads to its first page. On small screens these pages are at the top of the page instead, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>.
+The current page is a filled row, in the same colour in every tool. The rows are the same on every page. Only the open app has an `hm-nav__sub`, with its other pages, and its own row leads to its first page. On small screens the <a class="hm-link" href="/tab-bar.html">tab bar</a> shows the pages of the open app.
 
 The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
 

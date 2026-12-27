@@ -806,7 +806,6 @@ legend.hm-field__label {
 .hm-form {
   display: grid;
   gap: var(--hm-space-4);
-  max-width: 36rem;
 }
 .hm-form__row {
   display: grid;
@@ -1193,11 +1192,6 @@ legend.hm-field__label {
 .hm-segmented-control[aria-invalid=true],
 [aria-invalid=true] > .hm-segmented-control {
   outline: 2px solid var(--hm-color-negative);
-}
-@media (width >= 1024px) {
-  .hm-segmented-control--pages {
-    display: none;
-  }
 }
 .hm-field > .hm-segmented-control {
   display: flex;
@@ -3026,7 +3020,6 @@ a.hm-month-picker__month:hover {
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
-  .hm-segmented-control--pages,
   .hm-no-print {
     display: none;
   }
@@ -3047,9 +3040,7 @@ a.hm-month-picker__month:hover {
 
 /* src/css/flow.css */
 .hm-step-list {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
+  display: flex;
   gap: var(--hm-space-4);
   margin: 0;
   padding: 0;
@@ -3076,6 +3067,18 @@ a.hm-month-picker__month:hover {
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
 }
+@media (width >= 600px) {
+  .hm-step-list__item:not(:last-child) {
+    flex: 1 1 auto;
+  }
+  .hm-step-list__item:not(:last-child)::after {
+    content: "";
+    flex: 1;
+    min-width: var(--hm-space-4);
+    height: 1px;
+    background: var(--hm-color-control-border);
+  }
+}
 .hm-step-list__item[aria-current=step] {
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
@@ -3096,8 +3099,6 @@ a.hm-month-picker__month:hover {
 }
 @media (width < 600px) {
   .hm-step-list {
-    grid-auto-columns: auto;
-    justify-content: start;
     gap: var(--hm-space-2);
   }
   .hm-step-list__item:not([aria-current=step]) > :not(:focus, :focus-within) {
@@ -3122,13 +3123,9 @@ a.hm-month-picker__month:hover {
   text-align: center;
 }
 .hm-file-upload > .hm-icon {
-  width: 3.25rem;
-  height: 3.25rem;
-  padding: 0.25rem 0.9375rem 1.625rem;
-  border: 1px solid var(--hm-color-control-border);
-  border-radius: 50%;
-  background: linear-gradient(var(--hm-color-disc) 50%, var(--hm-hue-lower, var(--hm-hue-rose-lower)) 50%);
-  color: var(--hm-color-on-disc);
+  width: 2rem;
+  height: 2rem;
+  color: var(--hm-color-text-muted);
 }
 .hm-file-upload__label {
   font-weight: var(--hm-font-weight-semibold);

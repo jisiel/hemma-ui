@@ -72,11 +72,11 @@ A start page often leads to several apps. They feel like one home when the frame
 
 - The sidebar has the same rows on every page: Home, the apps, then settings. The open app shows its other pages in an `hm-nav__sub` below it.
 - Each app keeps its one hue on all its pages.
-- The tab bar has Home and up to four apps. The open app has `aria-current="page"` on its first page and `aria-current="true"` on the others. Its pages are in an `hm-segmented-control--pages` after the page header.
+- The tab bar has Home and the apps on the start page, and Home and the pages of the open app inside it. At most five in all.
 
 ## How a page looks
 
-These rules are what makes apps with Hemma UI look and feel the same.
+These rules are what makes apps with Hemma UI look and feel the same. Use what is here before making something of your own: the components in COMPONENTS.md, and the icons in `icons.svg` as they are, without drawings or shapes in CSS.
 
 1. **Open with the answer.** An overview says what people came for, large and in a few words: "2 595 kr left", "1 chore is overdue". Not a description of the page.
 2. **Details on demand.** Hide what few need in a `details` element: how an amount was calculated, what a row counts towards. One level only, never one inside another.
@@ -128,7 +128,7 @@ These rules are what makes apps with Hemma UI look and feel the same.
 
 Text: `hm-text` on paragraphs and plain lists takes away the margins of the browser, which `hm-stack` replaces. A `fieldset` always has `hm-field`. `hm-no-print` hides something on paper.
 
-Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, with `hm-inline--between` to push them apart, `hm-grid` in columns, and `hm-form` keeps a form at a readable width, with `hm-form__row` for fields side by side. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
+Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, with `hm-inline--between` to push them apart, `hm-grid` in columns, and `hm-form` puts space between fields, with `hm-form__row` for fields side by side. A form is as wide as the page, so give it rows. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
 
 Space between the header and the sections of a page comes from `hm-main hm-stack`. Each section is an `hm-stack` with an `hm-section-title`.
 
