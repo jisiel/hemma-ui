@@ -93,6 +93,11 @@
   flex: 1;
 }
 
+.hm-chart__legend .hm-amount {
+  min-width: 5.5rem;
+  text-align: right;
+}
+
 .hm-chart__data > summary {
   width: fit-content;
   min-height: 1.5rem;

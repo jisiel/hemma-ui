@@ -176,7 +176,8 @@ export function initCharts(root) {
       const width = Math.round(entry.contentRect.width);
       if (width === 0 || width === drawn) return;
       drawn = width;
-      graphic.replaceChildren(...drawBars(table, width));
+      // Drawing changes the height, which must wait until the observer is done.
+      requestAnimationFrame(() => graphic.replaceChildren(...drawBars(table, width)));
     }).observe(graphic);
   }
 }
