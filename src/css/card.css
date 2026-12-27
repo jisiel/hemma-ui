@@ -146,3 +146,31 @@
   height: auto;
   border-radius: var(--hm-radius-control);
 }
+
+/* Fills its width in one shape, whatever the shape of the photo. */
+.hm-image--cover {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* The link in the heading covers the whole card. */
+.hm-card--link {
+  position: relative;
+}
+
+.hm-card--link:hover {
+  background: var(--hm-color-surface-hover);
+}
+
+.hm-card--link .hm-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hm-card--link .hm-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}

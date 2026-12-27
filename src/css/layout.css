@@ -32,6 +32,13 @@
   gap: var(--hm-space-4);
 }
 
+ul:is(.hm-grid, .hm-stack),
+ol:is(.hm-grid, .hm-stack) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* Keeps its columns on small screens, for pairs of short values. */
 .hm-grid--compact {
   --hm-grid-min: 8.5rem;
