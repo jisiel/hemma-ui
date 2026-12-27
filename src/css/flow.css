@@ -1,0 +1,127 @@
+/* Numbered steps for a task that spans several pages. */
+.hm-steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--hm-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: hm-step;
+}
+
+.hm-steps__item {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-3);
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+  counter-increment: hm-step;
+}
+
+.hm-steps__item::before {
+  content: counter(hm-step);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--hm-color-neutral-tint);
+  color: var(--hm-color-text);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-steps__item[aria-current="step"] {
+  color: var(--hm-color-text);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-steps__item[aria-current="step"]::before {
+  background: var(--hm-color-primary);
+  color: var(--hm-color-on-primary);
+}
+
+.hm-steps__item--done::before {
+  content: "\2713" / "";
+  background: var(--hm-color-brand);
+  color: var(--hm-color-on-brand);
+}
+
+.hm-steps__item a {
+  color: inherit;
+}
+
+@media (width < 600px) {
+  .hm-steps {
+    grid-auto-columns: auto;
+    justify-content: start;
+    gap: var(--hm-space-2);
+  }
+
+  .hm-steps__item:not([aria-current="step"]) > * {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* A native file input inside its label. Script adds the file name. */
+.hm-file {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--hm-space-2);
+  padding: var(--hm-space-6) var(--hm-space-4);
+  border: 1.5px dashed var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
+  text-align: center;
+}
+
+.hm-file > .hm-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--hm-color-positive);
+}
+
+.hm-file__label {
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-file__hint {
+  margin: 0;
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+}
+
+.hm-file__input {
+  max-width: 100%;
+  color: var(--hm-color-text);
+  font: var(--hm-font-size-small) / 1.5 var(--hm-font-family);
+}
+
+.hm-file__input::file-selector-button {
+  min-height: 2.75rem;
+  margin-right: var(--hm-space-3);
+  padding: 0 var(--hm-space-4);
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
+  color: var(--hm-color-text);
+  font: inherit;
+  font-weight: var(--hm-font-weight-semibold);
+  cursor: pointer;
+}
+
+.hm-file:has([aria-invalid="true"]) {
+  border-color: var(--hm-color-negative);
+}
+
+.hm-file[data-hm-dragging] {
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive-tint);
+}
