@@ -97,6 +97,7 @@ Claude, an AI model from Anthropic, wrote the code and the documentation under m
 ### Third-party files
 
 - [Inter](https://rsms.me/inter/), SIL Open Font License 1.1
+- [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), SIL Open Font License 1.1
 - [Lucide](https://lucide.dev/) icons, ISC License
 
 The licence texts are in `dist/licenses/`.
