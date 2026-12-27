@@ -1,4 +1,4 @@
-/*! hemma-ui 1.0.0 */
+/*! hemma-ui 1.1.0 */
 /* src/css/tokens.css */
 :where(:root) {
   color-scheme: light dark;
@@ -1391,7 +1391,9 @@ legend.hm-field__label {
 }
 .hm-list-card__row {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
   align-items: center;
   gap: var(--hm-space-3);
   min-height: 4rem;
@@ -1464,7 +1466,9 @@ details.hm-list-card[open] .hm-list-card__row > .hm-icon:last-child {
 }
 .hm-progress-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
   align-items: center;
   gap: var(--hm-space-4);
   padding: var(--hm-space-4);

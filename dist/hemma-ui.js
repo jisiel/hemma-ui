@@ -1,4 +1,4 @@
-/*! hemma-ui 1.0.0 */
+/*! hemma-ui 1.1.0 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -641,7 +641,7 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "1.0.0";
+  var version = "1.1.0";
   function init(root = document) {
     initTables(root);
     initPeriods(root);

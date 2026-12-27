@@ -2,6 +2,16 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 – 2026-12-27
+
+Nothing has to change in an app that uses 1.0.0.
+
+- `GUIDE.md` and `COMPONENTS.md` in `dist/`, with the rules and the HTML of every component for people and coding agents
+- A list of the variables a new theme needs to change
+- Example app for a family in the catalogue. It replaces the example app in Flask
+- Jinja macros in `jinja/`, now with the helpers they need, a base template and a guide
+- List cards and progress cards no longer have empty space after their last part
+
 ## 1.0.0 – 2026-12-27
 
 First version.
