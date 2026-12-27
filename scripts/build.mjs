@@ -57,6 +57,7 @@ await Promise.all([
   ...["fonts", "images", "licenses"].map((folder) =>
     cp(join(src, folder), join(dist, folder), { recursive: true }),
   ),
+  cp(join(root, "LICENSE"), join(dist, "LICENSE")),
 ]);
 
 /* One file with every icon, used as <use href="icons.svg#name">. */

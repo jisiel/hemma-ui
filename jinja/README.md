@@ -1,17 +1,17 @@
 # Jinja macros for Flask
 
-Thin macros that write the HTML of the components, a base template and the few helpers they need. They are copied into an app and belong to it from then on. They are not part of `dist/`.
+Thin macros that write the HTML of the components, a base template and the few helpers they need. They are copied into an app and belong to it from then on. In the zip file of a release they are in `flask/`, and this text is `FLASK.md`. In the source code they are in `jinja/`.
 
 ## Start an app
 
-1. Copy `dist/` to the app's `static/vendor/hemma-ui/`, by hand or with `npm run vendor -- ../my-app/static/vendor/hemma-ui`
-2. Copy `templates/` to the app's `templates/`, `static/app.css` to its `static/` and `hemma_ui.py` next to `app.py`.
-3. Connect them. The base template links to a page called `overview`:
+1. Copy the folder `hemma-ui` from the zip file to `static/vendor/` in the app.
+2. Copy what is in the folder `flask` to the folder of the app. If the app already has a `base.html`, an `error.html` or an `app.css`, keep them and move over what you need.
+3. Write `app.py`. The base template links to a page called `overview`:
 
 ```python
 import os
 
-from flask import Flask, render_template
+from flask import Flask, flash, redirect, render_template, request, url_for
 
 import hemma_ui
 
@@ -20,9 +20,15 @@ app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 hemma_ui.init_app(app)
 
 
-@app.get("/")
+@app.route("/", methods=["GET", "POST"])
 def overview():
-    return render_template("overview.html")
+    error = None
+    if request.method == "POST":
+        if request.form.get("name", "").strip():
+            flash("The plant was saved.", "positive")
+            return redirect(url_for("overview"))
+        error = "Write the name of the plant"
+    return render_template("overview.html", error=error), 422 if error else 200
 ```
 
 4. Write `templates/overview.html`:
@@ -38,15 +44,49 @@ def overview():
 {% block content %}
 <form class="hm-form" method="post">
   {{ csrf_field() }}
-  {{ input("name", "Name", attrs={"required": True, "data-hm-error": "Write the name of the plant"}) }}
+  {{ input("name", "Plant", error=error, attrs={"required": True, "data-hm-error": "Write the name of the plant"}) }}
   <div>{{ button("Save", "check") }}</div>
 </form>
 {% endblock %}
 ```
 
-5. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items`. Pages must not use these names for values of their own, nor `home`, `section` or `hue`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`.
+The app now has these files:
 
-What is missing is shown at the field before the form is sent. The server has to check it too, and gives its errors to the macros with `error`, where they look the same. After saving, call `flash("The plant was saved.", "positive")` and redirect. The second value is a tone.
+```
+my-app/
+  app.py
+  hemma_ui.py
+  static/
+    app.css
+    vendor/
+      hemma-ui/
+  templates/
+    base.html
+    error.html
+    overview.html
+    hemma/
+```
+
+5. Start it in the folder of the app. `SECRET_KEY` protects the forms. Make one for each app and keep it out of the code. In PowerShell on Windows:
+
+```powershell
+pip install flask
+$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex())"
+python -m flask run
+```
+
+On macOS and Linux:
+
+```sh
+pip install flask
+export SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_hex())")
+python3 -m flask run
+```
+
+6. Open http://127.0.0.1:5000.
+7. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items`. Pages must not use these names for values of their own, nor `home`, `section` or `hue`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`.
+
+What is missing is shown at the field before the form is sent. The server checks it too, and gives its errors to the macros with `error`, where they look the same. After saving, call `flash` with a text and a tone, and redirect.
 
 ## What `hemma_ui.init_app` adds
 

@@ -1,5 +1,7 @@
 """Renders every macro in a small app, with the files that an app would copy."""
 
+import importlib.util
+import os
 import re
 import shutil
 import sys
@@ -7,6 +9,7 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest import mock
 
 from flask import Flask, render_template_string
 
@@ -66,6 +69,33 @@ class Elements(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.found.append((tag, dict(attrs)))
+
+
+class StartTest(unittest.TestCase):
+    """Follows "Start an app" in the README."""
+
+    def test_the_steps_give_an_app_that_works(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        shutil.copytree(DIST, root / "static" / "vendor" / "hemma-ui")
+        for name in ("static", "templates"):
+            shutil.copytree(HERE / name, root / name, dirs_exist_ok=True)
+        readme = (HERE / "README.md").read_text("utf-8")
+        for name, language in (("app.py", "python"), ("templates/overview.html", "html")):
+            (root / name).write_text(re.search(rf"```{language}\n(.*?)```", readme, re.S)[1], "utf-8")
+
+        spec = importlib.util.spec_from_file_location("started_app", root / "app.py")
+        module = importlib.util.module_from_spec(spec)
+        with mock.patch.dict(sys.modules, started_app=module), mock.patch.dict(os.environ, SECRET_KEY="test"):
+            spec.loader.exec_module(module)
+        client = module.app.test_client()
+        token = re.search(r'name="csrf_token" value="([^"]+)"', client.get("/").text)[1]
+        empty = client.post("/", data={"csrf_token": token, "name": " "})
+        self.assertEqual(empty.status_code, 422)
+        self.assertIn('id="name-error"', empty.text)
+        saved = client.post("/", data={"csrf_token": token, "name": "Fern"}, follow_redirects=True)
+        self.assertIn("The plant was saved.", saved.text)
 
 
 class MacroTest(unittest.TestCase):

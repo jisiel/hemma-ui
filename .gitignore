@@ -1,5 +1,6 @@
 node_modules/
 catalogue/site/
+release/
 test-results/
 playwright-report/
 .venv/

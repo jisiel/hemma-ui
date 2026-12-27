@@ -5,7 +5,7 @@ summary: How to put Hemma UI into an app and build the first page.
 also: install, introduction, setup
 -->
 <p>The app writes the HTML with its own templates. Hemma UI adds the look, and script only where a behaviour needs it. There is nothing to install, and nothing is loaded from another server.</p>
-<h2>Add it to an app</h2>
+<h2>Download and add the files</h2>
 {{markdown README.md | Use it in an app}}
 <h2>Start a Flask app</h2>
 <p>For Flask there are thin Jinja macros and a base template with the whole frame. In another kind of app, copy the HTML from the pages here instead, and begin with <a class="hm-link" href="/app-layout.html">App layout</a>.</p>
@@ -20,6 +20,8 @@ also: install, introduction, setup
 {{markdown README.md | Adapt the look}}
 <h2>Update to a new version</h2>
 {{markdown docs/releasing.md | Update an app}}
+<h2>Copy from the source code</h2>
+{{markdown docs/releasing.md | Copy from the source code}}
 <h2>Conventions</h2>
 <ul>
 <li>Classes start with <code>hm-</code>. Elements without such a class are left alone, so Hemma UI can be added to an existing page step by step.</li>

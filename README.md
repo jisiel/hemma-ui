@@ -8,9 +8,28 @@ Hemma UI is made for a home app with many tools, such as cleaning, meals and a b
 
 ## Use it in an app
 
-1. Download the zip file of the version you want from [Releases](https://github.com/sirenelwing/hemma-ui/releases), or check out its tag.
-2. Copy the files, which are in `dist/` in this repository, to `static/vendor/hemma-ui/` in the app, by hand or with `npm run vendor -- ../my-app/static/vendor/hemma-ui`.
-3. Load the files in the page head and set the body class:
+1. Go to [Releases](https://github.com/sirenelwing/hemma-ui/releases) and download `hemma-ui-<version>.zip` under Assets. Do not take "Source code", which GitHub adds to every release. It is for developing Hemma UI.
+2. Unpack the file. It holds:
+
+- `hemma-ui/`, the files that every app needs
+- `flask/`, templates and helpers for a Flask app, described in `FLASK.md`
+- `LICENSE`
+
+3. Copy the folder `hemma-ui` to `static/vendor/` in the app:
+
+```
+my-app/
+  static/
+    vendor/
+      hemma-ui/
+        hemma-ui.min.css
+        hemma-ui.min.js
+        GUIDE.md
+        ...
+```
+
+4. In a Flask app, go on with "Start an app" in [FLASK.md](jinja/README.md). Its base template does the next step.
+5. In another app, load the files in the page head and set the body class. "Page" in `GUIDE.md` has a whole page to start from:
 
 ```html
 <link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css">
@@ -30,8 +49,6 @@ changing a page, and look up the HTML in static/vendor/hemma-ui/COMPONENTS.md.
 ```
 
 Hemma UI works with a content security policy that only allows `'self'`.
-
-For a Flask app, start with [jinja/README.md](jinja/README.md) instead. [jinja/](jinja) has thin macros, a base template and the helpers that a Flask app needs.
 
 ### Adapt the look
 
