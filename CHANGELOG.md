@@ -28,7 +28,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 
 - New: `hm-summary`, the answer of an overview, with an `hm-disc` that holds the most important fact or a donut chart with `data-hm-disc`. The guide says when to use it
 - `hm-form` is as wide as the page, so that it lines up with what is above and below it. The steps of `hm-step-list` are joined by a line
-- New: `hm-tool-mark`, the mark of a tool with its icon and hue, and `hm-nav__sub` for the other pages of an app in the sidebar
+- New: `hm-tool-mark`, the mark of a tool with its icon and hue, and `hm-nav__sub` for the other pages of an app in the sidebar. `hm-segmented-control--pages` has them at the top of the page when the sidebar is collapsed or not there
 - Going from page to page no longer moves the menu or repaints the text. The guide has a new head with two preloaded fonts, and browsers that can keep the old page until the new one is ready
 - New: `hm-tool-list` for the start page, with one fact for each tool
 - New: `hm-switch` for a setting that applies at once
@@ -36,7 +36,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - The selected row in the sidebar and the tab bar has the same colour in every tool. A segmented control raises the chosen segment
 - Something that is done keeps its place, with a tick, a line through it and another background
 - Buttons, chips and small controls are all 48 pixels high
-- New: a button in the sidebar collapses it to its icons, see "Sidebar"
+- New: a button in the sidebar collapses it to a narrow strip with the first level, see "Sidebar"
 - `hm-main` leaves room at the bottom only when the page has a tab bar
 - New: `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, started, left and late in the same way everywhere
 - Progress has the colour of its tool, and is red when something is over a limit

@@ -50,7 +50,9 @@ export function initSidebar(root) {
   for (const sidebar of findAll(root, ".hm-sidebar")) {
     if (!once(sidebar, "sidebar")) continue;
     const nav = sidebar.querySelector("nav") ?? sidebar;
-    const current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+    let current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+    // Collapsed, a page under an app is hidden, and the app is marked instead.
+    if (current && !current.getClientRects().length) current = current.closest(".hm-nav__sub")?.previousElementSibling ?? current;
     const start = current ?? nav;
     const scroller = restore(start, current);
     // Safari can run this before every stylesheet applies, when another part or nothing scrolls.
@@ -61,15 +63,8 @@ export function initSidebar(root) {
   }
 }
 
-/* Collapsed, the links show only their icons, so the name comes as a tooltip. */
 function syncToggles(root, collapsed = readCollapsed()) {
-  for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) {
-    toggle.setAttribute("aria-expanded", String(!collapsed));
-    for (const link of toggle.closest(".hm-sidebar")?.querySelectorAll(".hm-nav__link") ?? []) {
-      if (collapsed) link.title = link.textContent.trim();
-      else link.removeAttribute("title");
-    }
-  }
+  for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) toggle.setAttribute("aria-expanded", String(!collapsed));
 }
 
 delegate("click", "[data-hm-sidebar-toggle]", () => {

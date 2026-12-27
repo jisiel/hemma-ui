@@ -117,3 +117,22 @@ test.describe("without script", () => {
     }
   });
 });
+
+test("the pages of an app are at the top when the sidebar does not show them", async ({ page }) => {
+  const pages = page.locator(".hm-segmented-control--pages");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/app/budget.html");
+  await expect(pages).toBeHidden();
+  await page.getByRole("button", { name: "Sidebar" }).click();
+  await pages.getByRole("link", { name: "Import" }).click();
+  await expect(pages.locator("[aria-current]")).toHaveText("Import");
+  const colour = (name) => page.locator(".hm-nav > li > a", { hasText: name }).evaluate((link) => getComputedStyle(link).backgroundColor);
+  expect(await colour("Budget")).not.toBe(await colour("Meals"));
+  await page.setViewportSize({ width: 320, height: 700 });
+  const tabs = page.locator(".hm-tab-bar a");
+  for (const name of ["index", "budget", "budget-import", "chore", "settings"]) {
+    await page.goto(`/app/${name}.html`);
+    await expect(tabs).toHaveText(["Home", "Cleaning", "Activities", "Meals", "Budget"]);
+    await expect(pages).toHaveCount(name.startsWith("budget") ? 1 : 0);
+  }
+});

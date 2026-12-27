@@ -22,7 +22,7 @@ IMPORTS = "".join(
         "core": "icon, button, status_label, status_mark, dot, banner",
         "forms": "csrf_field, field, input, textarea, select, checkbox, switch, task, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
         "figures": "page_header, summary, calculation, key_figures, progress, progress_row, tool_item",
-        "navigation": "brand, nav, sidebar_toggle, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
+        "navigation": "brand, nav, page_nav, sidebar_toggle, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
     }.items()
 )
 
@@ -42,7 +42,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 {% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
 {{ pagination(1, 10, 21, next="/?page=2") }}
 <table><tr>{{ sort_heading("due", "Due", "due-asc", list_url) }}</tr></table>
-{% set items = [("a", "A", "home", "/"), None, ("m", "Meals", "food", "/m", [("s", "Shopping", "cart", "/s")])] %}{{ nav(items, "s") }}
+{% set items = [("a", "A", "home", "/"), None, ("m", "Meals", "food", "/m", [("m", "This week", "/m"), ("s", "Shopping", "/s")])] %}{{ nav(items, "s") }}{{ page_nav(items, "s") }}
 <form method="post">
   {{ csrf_field() }}{{ error_summary({"title": "Enter a title."}) }}
   {{ input("title", "Title", name, hint="Short", error="Enter a title.", suffix="min") }}
@@ -123,19 +123,21 @@ class MacroTest(unittest.TestCase):
         self.assertIn("hm-progress--over", html)
         self.assertIn('value="9000"', html)
 
-    def test_the_open_app_shows_its_pages(self):
+    def test_the_menus_are_the_same_and_the_open_app_shows_its_pages(self):
         base = (HERE / "templates" / "base.html").read_text("utf-8")
-        apps = '"home", home),\n  ("meals", "Meals", "food", "/m", [("shopping", "Shopping", "cart", "/s")]),\n  ("budget", "Budget", "pie", "/b"),\n]'
+        apps = '"home", home),\n  ("meals", "Meals", "food", "/m", [("meals", "This week", "/m"), ("shopping", "Shopping", "/s")]),\n  ("budget", "Budget", "pie", "/b"),\n]'
         with self.app.test_request_context():
             page = self.app.jinja_env.from_string(base.replace('"home", home),\n]', apps))
             inside, outside = page.render(section="shopping"), page.render(section="budget")
         sidebar, tabs = inside.split("</aside>")[0], inside.split('class="hm-tab-bar"')[1]
         self.assertEqual([sidebar.count("aria-current"), tabs.count("aria-current")], [1, 1])
-        self.assertIn("Budget", sidebar)
-        self.assertIn("Shopping", tabs)
-        self.assertNotIn("Budget", tabs)
-        self.assertIn("Shopping", outside.split("</aside>")[0])
-        self.assertNotIn("Shopping", outside.split('class="hm-tab-bar"')[1])
+        self.assertIn("Shopping", sidebar)
+        self.assertNotIn("This week", sidebar)
+        for name in ("Home", "Meals", "Budget"):
+            self.assertIn(name, tabs)
+        self.assertNotIn("Shopping", tabs)
+        self.assertIn('href="/s" aria-current="page">Shopping', inside.split("<main")[1].split("</main>")[0])
+        self.assertNotIn("hm-segmented-control--pages", outside)
 
     def test_a_page_outside_the_navigation_marks_no_page(self):
         html = self.client.get("/").text

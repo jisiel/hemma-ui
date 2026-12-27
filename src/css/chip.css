@@ -136,6 +136,23 @@
   outline: 2px solid var(--hm-color-negative);
 }
 
+/* The pages of the open app, above the page header. */
+.hm-segmented-control--pages {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (width < 600px) {
+  .hm-segmented-control--pages {
+    align-self: stretch;
+  }
+
+  .hm-segmented-control--pages > .hm-segmented-control__item {
+    flex: 1 0 auto;
+    padding-inline: var(--hm-space-2);
+  }
+}
+
 /* As wide as the other fields of a form. */
 .hm-field > .hm-segmented-control {
   display: flex;

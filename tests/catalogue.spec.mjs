@@ -161,14 +161,8 @@ test("the sidebar collapses, stays so on the next page and opens again", async (
     await expect(toggle).toBeFocused();
     expect(await width()).toBeLessThan(wide / 2);
     if (address === "/app/") {
-      await expect(sidebar.getByRole("link", { name: "Budget" })).toHaveAttribute("title", "Budget");
-      await expect(sidebar.locator(".hm-nav__link .hm-icon").first()).toBeInViewport({ ratio: 1 });
-      const cut = await sidebar.locator(".hm-nav__link").first().evaluate((link) => {
-        const name = document.createRange();
-        name.selectNodeContents(link.lastChild);
-        return name.getBoundingClientRect().left >= link.getBoundingClientRect().right;
-      });
-      expect(cut, "nothing of the name is left beside the icon").toBe(true);
+      await expect(sidebar.locator(".hm-nav__link:visible")).toHaveText(["Home", "Cleaning", "Activities", "Meals", "Budget", "Settings"]);
+      for (const link of await sidebar.locator(".hm-nav__link:visible").all()) expect(await link.evaluate((one) => one.scrollWidth - one.clientWidth)).toBeLessThanOrEqual(0);
     }
     await page.goto(next);
     expect(await width()).toBeLessThan(wide / 2);

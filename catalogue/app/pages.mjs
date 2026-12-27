@@ -454,10 +454,10 @@ ${button("Save", { icon: "check" })}
 /* The apps, the start page and settings */
 
 const APPS = [
-  { key: "cleaning", name: "Cleaning", icon: "tasks", hue: "blue", fact: `${chores.length - doneChores} left`, detail: `${count(overdueChores.length, "is", "are")} overdue`, pages: [["cleaning", "This week", "tasks"], ["cleaning-rooms", "Rooms", "bed"]] },
-  { key: "activities", name: "Activities", icon: "users", hue: "violet", fact: `${activityLeft.length} left today`, detail: `${nextActivity.title} is next`, pages: [["activities", "Today", "sun"], ["activities-later", "Later", "calendar"]] },
-  { key: "meals", name: "Meals", icon: "food", hue: "green", fact: dinner.dish, detail: `${dinner.cook} cooks at 18:00`, pages: [["meals", "This week", "food"], ["shopping", "Shopping", "cart"]] },
-  { key: "budget", name: "Budget", icon: "pie", hue: "clay", fact: `${money(limit - spentIn(MONTHS.length - 1))} left`, detail: `Housing is ${money(140)} over`, pages: [["budget", "Overview", "pie"], ["budget-expenses", "Expenses", "list"], ["budget-import", "Import", "upload"]] },
+  { key: "cleaning", name: "Cleaning", icon: "tasks", hue: "blue", fact: `${chores.length - doneChores} left`, detail: `${count(overdueChores.length, "is", "are")} overdue`, pages: [["cleaning", "This week"], ["cleaning-rooms", "Rooms"]] },
+  { key: "activities", name: "Activities", icon: "users", hue: "violet", fact: `${activityLeft.length} left today`, detail: `${nextActivity.title} is next`, pages: [["activities", "Today"], ["activities-later", "Later"]] },
+  { key: "meals", name: "Meals", icon: "food", hue: "green", fact: dinner.dish, detail: `${dinner.cook} cooks at 18:00`, pages: [["meals", "This week"], ["shopping", "Shopping"]] },
+  { key: "budget", name: "Budget", icon: "pie", hue: "clay", fact: `${money(limit - spentIn(MONTHS.length - 1))} left`, detail: `Housing is ${money(140)} over`, pages: [["budget", "Overview"], ["budget-expenses", "Expenses"], ["budget-import", "Import"]] },
 ];
 const HOME = ["index", "Home", "home"];
 const SETTINGS = ["settings", "Settings", "settings"];
@@ -509,15 +509,20 @@ ${section("Appearance", `<div class="hm-card hm-form">
 const brand = (library) => `<a class="hm-brand" href="/app/"><img src="${library}/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>`;
 const separator = '<li class="hm-nav__separator" aria-hidden="true"></li>';
 
-/* The menu has the same apps on every page. Each one has its other pages below it in the sidebar. On a small screen the
-   tab bar has the pages of the open app. */
+/* Both menus have the same apps on every page. The other pages of an app are below it in the sidebar, and at the top of
+   the page when there is no sidebar or it is collapsed. A page with a way back has only that. */
 function layout({ name, app: key, content, dialogs = "", under = name }, library) {
   const app = APPS.find((one) => one.key === key);
-  const link = (kind) => ([to, label, symbol]) => `<li><a class="${kind}" href="${address(to)}"${to === under ? ' aria-current="page"' : ""}>${icon(symbol)}${kind === "hm-nav__link" ? label : `<span>${label}</span>`}</a></li>`;
-  const row = link("hm-nav__link");
-  const apps = APPS.map((one) => [one.key, one.name, one.icon]);
-  const appRow = (one, index) => row(one).replace("</li>", `\n<ul class="hm-nav__sub">\n${APPS[index].pages.slice(1).map(row).join("\n")}\n</ul></li>`);
-  const tabs = app ? app.pages : apps;
+  const link = (kind, to, text, current = to === under && "page") => `<a class="${kind}" href="${address(to)}"${current ? ` aria-current="${current}"` : ""}>${text}</a>`;
+  const row = ([to, label, symbol]) => `<li>${link("hm-nav__link", to, `${icon(symbol)} ${label}`)}</li>`;
+  const appRow = (one) => `<li>${link("hm-nav__link", one.key, `${icon(one.icon)} ${one.name}`)}
+<ul class="hm-nav__sub">
+${one.pages.slice(1).map(([to, label]) => `<li>${link("hm-nav__link", to, label)}</li>`).join("\n")}
+</ul></li>`;
+  const tab = ([to, label, symbol]) => `<li>${link("hm-tab-bar__link", to, `${icon(symbol)}<span>${label}</span>`, to === under ? "page" : to === key && "true")}</li>`;
+  const pages = app && !content.includes("hm-page-header__back") ? `<nav class="hm-segmented-control hm-segmented-control--pages" aria-label="${app.name}">
+${app.pages.map(([to, label]) => link("hm-segmented-control__item", to, label)).join("\n")}
+</nav>` : "";
   return `<a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
 <header class="hm-top-app-bar">
@@ -532,19 +537,20 @@ ${brand(library)}
 <nav aria-label="Main">
 <ul class="hm-nav">
 ${row(HOME)}
-${apps.map(appRow).join("\n")}
+${APPS.map(appRow).join("\n")}
 ${separator}
 ${row(SETTINGS)}
 </ul>
 </nav>
 </header>
 <main class="hm-main hm-stack" id="main" tabindex="-1" data-app-content>
+${pages}
 ${content}
 ${banner("This is a demo", "The family is invented, and nothing you enter is saved.", "info", "info", button("Back to the catalogue", { variant: "secondary", href: "/" }))}
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
 <ul>
-${[HOME, ...tabs].map(link("hm-tab-bar__link")).join("\n")}
+${[HOME, ...APPS.map((one) => [one.key, one.name, one.icon])].map(tab).join("\n")}
 </ul>
 </nav>
 </div>

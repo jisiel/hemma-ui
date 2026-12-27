@@ -71,10 +71,10 @@ An app that already has its own form protection or headers can leave those parts
 | `hemma/core.html` | `icon`, `button`, `status_label`, `status_mark`, `dot`, `banner` |
 | `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `switch`, `task`, `segmented_control`, `theme_setting`, `file_upload`, `error_summary`, `confirm_dialog` |
 | `hemma/figures.html` | `page_header`, `summary`, `calculation`, `key_figures`, `progress`, `progress_row`, `tool_item` |
-| `hemma/navigation.html` | `brand`, `nav`, `sidebar_toggle`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
+| `hemma/navigation.html` | `brand`, `nav`, `page_nav`, `sidebar_toggle`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
 - `attrs` takes further attributes as a dictionary, for example `attrs={"required": ""}`.
-- `nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`. An app with several pages has a list of the others last, as in `("budget", "Budget", "pie", "/budget", [("import", "Import", "upload", "/budget/import")])`. They stand below the app in the sidebar, and in the tab bar while the app is open. A page whose key is not in the items marks none.
+- `nav`, `page_nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`. An app with several pages has them last, first itself, as in `("budget", "Budget", "pie", "/budget", [("budget", "Overview", "/budget"), ("import", "Import", "/budget/import")])`. `nav` shows the others below the app, and `page_nav` shows them all at the top of the page on small screens and when the sidebar is collapsed. A page whose key is not in the items marks none.
 - `month_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`. For several years, write the HTML from `COMPONENTS.md` instead.
 - `checkbox(name, label, checked, hint=…)` suits a setting that is on or off. The browser sends nothing for a box that is not ticked.
 - `sort_heading(key, label, sort, list_url)` takes the current order as one value, such as `"due-desc"`, and calls `list_url(sort="due-asc")` for the address of the sorted list.
