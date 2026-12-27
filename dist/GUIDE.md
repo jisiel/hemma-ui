@@ -113,7 +113,7 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
 | Feedback after saving, or a warning inside the page | Banner |
 | A status in words | Status label |
-| Whether something is done | `hm-status-mark` with its word: filled with a tick, a clock when it is started, an empty ring, or red when it is late. A row that is done keeps its place and has `hm-list-item--done` or `hm-table__row--done`. See "Status label" and "List" |
+| Whether something is done | `hm-status-mark` with its word: filled with a tick, a half-filled circle when it is started, an empty ring, or red when it is late. A row that is done keeps its place and has `hm-list-item--done` or `hm-table__row--done`. See "Status label" and "List" |
 | A count on a link or button | Badge |
 | Who did or owns something | Avatar with initials, `<span class="hm-avatar" aria-hidden="true">KA</span>`, beside the name |
 | Things with a picture | Cards that open a page, in an `hm-grid` |
