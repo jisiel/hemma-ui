@@ -6,6 +6,11 @@
   background: var(--hm-color-surface);
 }
 
+/* Without script a menu is placed inside the table and would be cut off. */
+html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
+  overflow: visible;
+}
+
 .hm-table {
   width: 100%;
   border-collapse: collapse;
@@ -23,6 +28,16 @@
 .hm-table :is(th, td) {
   height: var(--hm-row-height);
   padding: var(--hm-space-1) var(--hm-space-4);
+}
+
+@media (width < 1024px) {
+  .hm-table :is(th, td) {
+    padding-inline: var(--hm-space-2);
+  }
+
+  .hm-table :is(th, td):first-child {
+    padding-left: var(--hm-space-4);
+  }
 }
 
 .hm-table thead :is(th, td) {
@@ -46,7 +61,7 @@
 }
 
 .hm-table tbody tr:has(.hm-table__select :checked) {
-  background: var(--hm-color-positive-tint);
+  background: color-mix(in srgb, var(--hm-color-positive-tint) 45%, var(--hm-color-surface));
 }
 
 .hm-table .hm-table__number {
