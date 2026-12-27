@@ -2,10 +2,8 @@
   display: flex;
   align-items: center;
   gap: var(--hm-space-3);
-  padding: var(--hm-space-3) var(--hm-space-4);
-  border: 1px solid color-mix(in srgb, var(--hm-tone, var(--hm-color-info)) 25%, transparent);
-  border-radius: var(--hm-radius-control);
-  background: var(--hm-tone-tint, var(--hm-color-info-tint));
+  padding-block: var(--hm-space-4);
+  border-block: 1px solid var(--hm-color-border);
   color: var(--hm-color-text);
 }
 
@@ -43,14 +41,13 @@
 }
 
 .hm-banner__dismiss:hover {
-  background: color-mix(in srgb, currentcolor 10%, transparent);
+  background: var(--hm-color-surface-raised);
 }
 
 /* The next step a page asks for, with one action. */
 .hm-banner--prominent {
   gap: var(--hm-space-4);
-  padding: var(--hm-space-4) var(--hm-space-6);
-  border-radius: var(--hm-radius-card);
+  padding-block: var(--hm-space-6);
 }
 
 .hm-banner--prominent > .hm-icon {
@@ -59,6 +56,7 @@
 }
 
 .hm-banner--prominent .hm-banner__title {
+  font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-card-title);
 }
 
@@ -66,10 +64,14 @@
   .hm-banner--prominent {
     flex-wrap: wrap;
     gap: var(--hm-space-3);
-    padding: var(--hm-space-4);
+    padding-block: var(--hm-space-4);
   }
 
   .hm-banner--prominent > .hm-button {
     flex: 1 1 100%;
   }
+}
+
+.hm-banner + .hm-banner {
+  margin-top: calc(-1px - var(--hm-stack-gap, 0px));
 }

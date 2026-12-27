@@ -7,12 +7,18 @@
 }
 
 .hm-main {
+  --hm-main-padding: var(--hm-space-4);
   width: 100%;
   max-width: var(--hm-content-width);
   min-width: 0;
   margin-inline: auto;
-  padding: var(--hm-space-4);
+  padding: var(--hm-main-padding);
   padding-bottom: calc(var(--hm-tab-bar-height) + 2.5rem + env(safe-area-inset-bottom));
+}
+
+/* The header and the sections of a page. */
+.hm-main.hm-stack {
+  --hm-stack-gap: var(--hm-page-gap);
 }
 
 .hm-main:focus {
@@ -47,10 +53,6 @@
   padding: var(--hm-space-3) var(--hm-space-4) 0;
 }
 
-.hm-top-app-bar > .hm-button--icon {
-  border-radius: var(--hm-radius-pill);
-}
-
 .hm-sidebar {
   display: none;
 }
@@ -70,6 +72,7 @@
 }
 
 .hm-nav__link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--hm-space-3);
@@ -85,9 +88,25 @@
 }
 
 .hm-nav__link[aria-current]:not([aria-current="false"]) {
-  background: var(--hm-color-primary);
-  color: var(--hm-color-on-primary);
-  font-weight: var(--hm-font-weight-semibold);
+  font-weight: 700;
+}
+
+/* A line beside the current page, and above the current tab. */
+.hm-nav__link[aria-current]:not([aria-current="false"])::before,
+.hm-tab-bar__link[aria-current]:not([aria-current="false"])::before {
+  content: "";
+  position: absolute;
+  background: var(--hm-color-selected);
+}
+
+.hm-nav__link[aria-current]:not([aria-current="false"])::before {
+  inset: var(--hm-space-2) auto var(--hm-space-2) 0;
+  width: 3px;
+}
+
+.hm-tab-bar__link[aria-current]:not([aria-current="false"])::before {
+  inset: calc(-1 * var(--hm-space-2) - 1px) 12% auto;
+  height: 3px;
 }
 
 .hm-tab-bar {
@@ -112,6 +131,7 @@
 }
 
 .hm-tab-bar__link {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -136,9 +156,7 @@
 }
 
 .hm-tab-bar__link[aria-current]:not([aria-current="false"]) {
-  background: var(--hm-color-selected-tint);
-  color: var(--hm-color-selected);
-  font-weight: var(--hm-font-weight-semibold);
+  font-weight: 700;
 }
 
 /* Scrolling to a focused control stops above the fixed navigation. */
@@ -150,7 +168,7 @@
 
 @media (width >= 600px) {
   .hm-main {
-    padding: var(--hm-space-6);
+    --hm-main-padding: var(--hm-space-6);
     padding-bottom: calc(var(--hm-tab-bar-height) + 3rem + env(safe-area-inset-bottom));
   }
 
@@ -165,7 +183,8 @@
   }
 
   .hm-main {
-    padding: var(--hm-space-8);
+    --hm-main-padding: 2.25rem;
+    padding-bottom: var(--hm-space-12);
   }
 
   .hm-sidebar {
@@ -177,6 +196,7 @@
     height: 100dvh;
     padding: var(--hm-space-6) var(--hm-space-3);
     overflow-y: auto;
+    border-right: 1px solid var(--hm-color-border);
     background: var(--hm-color-sidebar);
   }
 
@@ -200,8 +220,8 @@
     color-scheme: light;
   }
 
-  :is(.hm-checkbox, .hm-radio, .hm-progress, .hm-status-label, .hm-chart__swatch, .hm-step-list__item)::before,
-  :is(.hm-checkbox, .hm-radio, .hm-progress, .hm-status-label, .hm-chart__swatch) {
+  .hm-step-list__item::before,
+  :is(.hm-checkbox, .hm-radio, .hm-progress__step, .hm-dot, .hm-chart__swatch) {
     print-color-adjust: exact;
   }
 

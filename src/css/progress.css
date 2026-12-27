@@ -1,105 +1,142 @@
-/* A native progress element, so the value needs neither script nor inline style. */
+/*
+ * Steps from pale to deep. The server writes the level of each filled step, so there is
+ * neither script nor inline style. The text beside the steps says the same thing.
+ */
 .hm-progress {
-  appearance: none;
-  display: block;
-  width: 100%;
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hm-progress__step {
+  flex: 1;
   height: var(--hm-progress-height);
-  overflow: hidden;
+  border: 1px solid var(--hm-color-border);
+}
+
+.hm-progress__step[data-level] {
   border: 0;
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-color-track);
-  color: var(--hm-tone-solid, var(--hm-color-positive-solid));
+  background: color-mix(in oklab, var(--hm-hue, var(--hm-color-text)) var(--hm-progress-level), var(--hm-color-bg));
 }
 
-.hm-progress::-webkit-progress-bar {
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-color-track);
+.hm-progress__step[data-level="1"] {
+  --hm-progress-level: 22%;
 }
 
-.hm-progress::-webkit-progress-value {
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-tone-solid, var(--hm-color-positive-solid));
+.hm-progress__step[data-level="2"] {
+  --hm-progress-level: 31%;
 }
 
-.hm-progress::-moz-progress-bar {
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-tone-solid, var(--hm-color-positive-solid));
+.hm-progress__step[data-level="3"] {
+  --hm-progress-level: 39%;
+}
+
+.hm-progress__step[data-level="4"] {
+  --hm-progress-level: 48%;
+}
+
+.hm-progress__step[data-level="5"] {
+  --hm-progress-level: 57%;
+}
+
+.hm-progress__step[data-level="6"] {
+  --hm-progress-level: 65%;
+}
+
+.hm-progress__step[data-level="7"] {
+  --hm-progress-level: 74%;
+}
+
+.hm-progress__step[data-level="8"] {
+  --hm-progress-level: 83%;
+}
+
+.hm-progress__step[data-level="9"] {
+  --hm-progress-level: 91%;
+}
+
+.hm-progress__step[data-level="10"] {
+  --hm-progress-level: 100%;
+}
+
+/* More than the limit. */
+.hm-progress__step--over {
+  margin-left: 0.25rem;
+  border: 0;
+  background: var(--hm-color-negative);
 }
 
 .hm-progress-list {
-  display: grid;
-  gap: var(--hm-space-2);
+  container-type: inline-size;
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--hm-color-border);
   list-style: none;
 }
 
 .hm-progress-row {
   display: grid;
-  grid-template-columns: auto minmax(7rem, 1fr) minmax(0, 2.5fr) minmax(7.5rem, auto);
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 6fr) minmax(0, 2.6fr);
   align-items: center;
-  gap: var(--hm-space-1) var(--hm-space-4);
-  padding: var(--hm-space-3) var(--hm-space-4);
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-card);
-  background: var(--hm-color-surface);
+  gap: var(--hm-space-2) 1.75rem;
+  min-height: 5rem;
+  padding-block: var(--hm-space-3);
 }
 
-.hm-progress-row > .hm-icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--hm-tone, var(--hm-color-positive));
+.hm-progress-list .hm-progress-row {
+  border-top: 1px solid var(--hm-color-border);
 }
 
 .hm-progress-row__label {
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
+  font-size: var(--hm-font-size-card-title);
   font-weight: var(--hm-font-weight-semibold);
+  line-height: var(--hm-line-height-tight);
+  overflow-wrap: break-word;
 }
 
-.hm-progress-row__meter {
+.hm-progress-row__value {
   display: grid;
-  gap: var(--hm-space-1);
   font-size: var(--hm-font-size-small);
   font-variant-numeric: tabular-nums;
 }
 
-.hm-progress-row > .hm-status-label {
-  justify-self: end;
+.hm-progress-row__detail {
+  color: var(--hm-color-text-muted);
 }
 
-@media (width < 600px) {
+@container (width < 38rem) {
   .hm-progress-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: var(--hm-space-3);
-    padding: var(--hm-space-3);
+    --hm-progress-height: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+    padding-block: var(--hm-space-4);
   }
 
-  .hm-progress-row > .hm-icon {
-    grid-row: 1 / span 2;
-  }
-
-  .hm-progress-row > .hm-status-label {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-  }
-
-  .hm-progress-row__meter {
-    grid-column: 2;
+  .hm-progress-row > .hm-progress {
+    grid-column: 1 / -1;
     grid-row: 2;
+  }
+
+  .hm-progress-row__value {
+    text-align: right;
   }
 }
 
 @media (forced-colors: active) {
-  .hm-progress {
-    border: 1px solid CanvasText;
+  .hm-progress__step {
+    border-color: CanvasText;
   }
 
-  .hm-progress::-webkit-progress-value {
+  .hm-progress__step[data-level] {
     forced-color-adjust: none;
     background: Highlight;
   }
 
-  .hm-progress::-moz-progress-bar {
+  .hm-progress__step--over {
     forced-color-adjust: none;
-    background: Highlight;
+    border: 4px double CanvasText;
+    background: Canvas;
   }
 }

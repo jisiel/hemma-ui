@@ -1,9 +1,9 @@
+/* The first and last column line up with the page. The space at the sides is for focus rings. */
 .hm-table-wrap {
   position: relative;
+  margin-inline: -0.375rem;
+  padding-inline: 0.375rem;
   overflow-x: auto;
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface);
 }
 
 /* Without script a menu is placed inside the table and would be cut off. */
@@ -19,7 +19,9 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table caption {
-  padding: var(--hm-space-4);
+  padding: 0 0 var(--hm-space-2);
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-card-title);
   font-weight: var(--hm-font-weight-semibold);
   text-align: left;
@@ -34,15 +36,11 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   .hm-table :is(th, td) {
     padding-inline: var(--hm-space-2);
   }
-
-  .hm-table :is(th, td):first-child {
-    padding-left: var(--hm-space-4);
-  }
 }
 
 .hm-table thead :is(th, td) {
   height: var(--hm-control-height);
-  background: var(--hm-color-surface-raised);
+  border-bottom: 1px solid var(--hm-color-text);
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
   white-space: nowrap;
@@ -53,7 +51,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table tbody :is(th, td) {
-  border-top: 1px solid var(--hm-color-border);
+  border-bottom: 1px solid var(--hm-color-border);
 }
 
 .hm-table tbody tr:hover {
@@ -61,7 +59,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table tbody tr:has(.hm-table__select :checked) {
-  background: color-mix(in srgb, var(--hm-color-control-tint) 45%, var(--hm-color-surface));
+  background: var(--hm-color-control-tint);
 }
 
 .hm-table .hm-table__number {
@@ -94,6 +92,14 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   display: flex;
   align-items: center;
   gap: var(--hm-space-3);
+}
+
+.hm-table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.hm-table :is(th, td):last-child {
+  padding-right: 0;
 }
 
 /* A sortable heading is a link or a button that fills the cell. */
@@ -196,9 +202,8 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 
 .hm-pagination__buttons {
   display: inline-flex;
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-color-surface);
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
 }
 
 .hm-pagination__buttons > * {
@@ -206,7 +211,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   place-items: center;
   width: var(--hm-control-height);
   height: calc(var(--hm-control-height) - 2px);
-  border-radius: var(--hm-radius-pill);
+  border-radius: calc(var(--hm-radius-control) - 1px);
   color: var(--hm-color-text);
 }
 

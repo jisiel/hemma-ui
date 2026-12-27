@@ -44,7 +44,7 @@
 
 .hm-checkbox:checked::after,
 .hm-checkbox:indeterminate::after {
-  background: var(--hm-color-surface);
+  background: var(--hm-color-bg);
 }
 
 .hm-checkbox:indeterminate::after {
@@ -77,6 +77,12 @@
 .hm-choice:has(:disabled) {
   color: var(--hm-color-text-disabled);
   cursor: not-allowed;
+}
+
+/* Something to do is crossed out when it is done. A setting is not. */
+.hm-choice--task:has(:checked) {
+  color: var(--hm-color-text-muted);
+  text-decoration: line-through;
 }
 
 /* A long list with a search field scrolls by itself, so that the rest of the form stays near. */
@@ -135,7 +141,6 @@
 }
 
 .hm-option:has(:checked) {
-  background: var(--hm-color-selected-tint);
   font-weight: var(--hm-font-weight-semibold);
 }
 

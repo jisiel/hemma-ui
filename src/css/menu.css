@@ -30,7 +30,6 @@
 
 .hm-menu__trigger--outlined {
   border: 1px solid var(--hm-color-control-border);
-  background: var(--hm-color-surface);
 }
 
 .hm-menu__panel {

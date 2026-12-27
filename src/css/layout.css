@@ -51,6 +51,23 @@ ol:is(.hm-grid, .hm-stack) {
     grid-template-columns: none;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
+    column-gap: 0;
+  }
+
+  .hm-grid--board > * {
+    padding-inline: var(--hm-space-6);
+  }
+
+  .hm-grid--board > :first-child {
+    padding-left: 0;
+  }
+
+  .hm-grid--board > :last-child {
+    padding-right: 0;
+  }
+
+  .hm-grid--board > * + * {
+    border-left: 1px solid var(--hm-color-border);
   }
 }
 
@@ -60,22 +77,18 @@ ol:is(.hm-grid, .hm-stack) {
   gap: var(--hm-space-3);
 }
 
-@media (width >= 600px) {
-  .hm-grid--compact {
-    --hm-grid-min: calc(var(--hm-tile-size) + 8.25rem);
-  }
-}
-
 .hm-page-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
-  gap: var(--hm-space-4);
+  gap: var(--hm-space-4) var(--hm-space-6);
 }
 
+/* The action stays beside the title while there is room for a word or two. */
 .hm-page-header__text {
   display: grid;
+  flex: 1 1 10rem;
   gap: var(--hm-space-1);
   min-width: 0;
 }

@@ -4,10 +4,8 @@
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-pill);
-  background: var(--hm-color-surface);
-  box-shadow: var(--hm-shadow-card);
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
 }
 
 .hm-month-picker__step,
@@ -18,7 +16,7 @@
   gap: var(--hm-space-2);
   min-width: calc(var(--hm-control-height) - 2px);
   min-height: calc(var(--hm-control-height) - 2px);
-  border-radius: var(--hm-radius-pill);
+  border-radius: calc(var(--hm-radius-control) - 1px);
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-semibold);
@@ -124,8 +122,8 @@ a.hm-month-picker__month:hover {
 }
 
 .hm-month-picker__month[aria-current]:not([aria-current="false"]) {
-  background: var(--hm-color-primary);
-  color: var(--hm-color-on-primary);
+  background: var(--hm-color-brand);
+  color: var(--hm-color-on-brand);
   font-weight: var(--hm-font-weight-semibold);
 }
 

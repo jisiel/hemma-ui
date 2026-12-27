@@ -42,12 +42,12 @@
 }
 
 .hm-chart__mark {
-  fill: var(--hm-tone-chart, var(--hm-chart-neutral));
+  fill: var(--hm-hue, var(--hm-color-control-border));
 }
 
 .hm-chart__line {
   fill: none;
-  stroke: var(--hm-tone-chart, var(--hm-chart-neutral));
+  stroke: var(--hm-hue, var(--hm-color-control-border));
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -93,8 +93,7 @@
   flex: none;
   width: 0.875rem;
   height: 0.875rem;
-  border-radius: 0.25rem;
-  background: var(--hm-tone-chart, var(--hm-chart-neutral));
+  background: var(--hm-hue, var(--hm-color-control-border));
 }
 
 .hm-chart--donut .hm-chart__legend {

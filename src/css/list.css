@@ -1,24 +1,33 @@
+/* Rows with lines between them. A group has a heading with a darker line. */
 .hm-list {
-  display: grid;
-  gap: var(--hm-space-2);
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--hm-color-border);
   list-style: none;
 }
 
-.hm-list__heading {
-  margin: var(--hm-space-2) 0 0;
-  font-size: var(--hm-font-size-small);
-  font-weight: var(--hm-font-weight-medium);
+.hm-list > li {
+  border-top: 1px solid var(--hm-color-border);
 }
 
-/* A compact row for small screens. A link opens a page, a details element
-   shows more in place. */
+.hm-list__heading {
+  margin: 0;
+  padding-bottom: var(--hm-space-2);
+  border-bottom: 1px solid var(--hm-color-text);
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
+  font-size: var(--hm-font-size-section-title);
+  font-weight: var(--hm-font-weight-medium);
+  line-height: var(--hm-line-height-tight);
+}
+
+.hm-list__heading + .hm-list > li:first-child {
+  border-top: 0;
+}
+
+/* A link opens a page, a details element shows more in place. */
 .hm-list-item {
   display: block;
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-card);
-  background: var(--hm-color-surface);
   color: var(--hm-color-text);
   text-decoration: none;
 }
@@ -28,9 +37,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--hm-space-2) var(--hm-space-3);
-  min-height: 4rem;
-  padding: var(--hm-space-3);
-  border-radius: calc(var(--hm-radius-card) - 1px);
+  min-height: 3.875rem;
+  padding-block: var(--hm-space-2);
   list-style: none;
 }
 
@@ -45,6 +53,15 @@ summary.hm-list-item__row::-webkit-details-marker {
 a.hm-list-item:hover,
 summary.hm-list-item__row:hover {
   background: var(--hm-color-surface-hover);
+  box-shadow: -0.5rem 0 var(--hm-color-surface-hover), 0.5rem 0 var(--hm-color-surface-hover);
+}
+
+.hm-list-item__time {
+  flex: none;
+  min-width: 3.25rem;
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Takes the free space, wherever it stands in the row. */
@@ -60,17 +77,20 @@ summary.hm-list-item__row:hover {
 
 /* On the smallest screens a value or status goes below the text, and the arrow stays beside it. */
 @media (width < 360px) {
-  .hm-list-item__row:has(> .hm-list-item__text + :not(:last-child)):has(> .hm-icon:last-child) > .hm-list-item__text {
-    min-width: calc(100% - var(--hm-tile-size) - var(--hm-icon-size) - 2 * var(--hm-space-3));
+  .hm-list-item__row:has(> .hm-list-item__text + :not(:last-child)):has(> .hm-icon:last-child):not(:has(> .hm-list-item__time)) > .hm-list-item__text {
+    min-width: calc(100% - 2 * (var(--hm-icon-size) + var(--hm-space-3)));
 
     & ~ :not(:last-child) {
       order: 1;
-      margin-inline-start: calc(var(--hm-tile-size) + var(--hm-space-3));
+    }
+
+    &:not(:first-child) ~ :not(:last-child) {
+      margin-inline-start: calc(var(--hm-icon-size) + var(--hm-space-3));
     }
   }
 }
 
-.hm-list-item__row > :is(.hm-icon, .hm-icon-tile, .hm-checkbox, .hm-radio) {
+.hm-list-item__row > :is(.hm-icon, .hm-checkbox, .hm-radio) {
   flex: none;
 }
 
@@ -95,7 +115,18 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 .hm-list-item__details {
   display: grid;
   gap: var(--hm-space-3);
-  padding: 0 var(--hm-space-3) var(--hm-space-3);
+  padding-bottom: var(--hm-space-4);
+}
+
+.hm-list-item__details p {
+  margin: 0;
+}
+
+/* Below the title of a row that starts with a time and a dot. */
+@media (width >= 600px) {
+  .hm-list-item:has(.hm-list-item__time) > .hm-list-item__details {
+    padding-left: calc(4rem + 2 * var(--hm-space-3));
+  }
 }
 
 .hm-list-item__details .hm-button-group > .hm-button--icon {
@@ -135,44 +166,30 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
   overflow-wrap: anywhere;
 }
 
-/* Progress on a card: icon, name, figures and a progress bar. */
-.hm-progress-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-auto-columns: auto;
-  grid-auto-flow: column;
-  align-items: center;
-  gap: var(--hm-space-4);
-  padding: var(--hm-space-4);
-  border: 1px solid var(--hm-color-border);
-  border-radius: var(--hm-radius-card);
-  background: var(--hm-color-surface);
-  box-shadow: var(--hm-shadow-card);
-  color: var(--hm-color-text);
-  text-decoration: none;
-}
-
-a.hm-progress-card:hover {
-  background: var(--hm-color-surface-hover);
-}
-
-.hm-progress-card__body {
-  display: grid;
-  gap: var(--hm-space-1);
-}
-
-.hm-progress-card__title {
-  font-weight: var(--hm-font-weight-semibold);
-}
-
-.hm-progress-card__figures > :last-child {
-  white-space: nowrap;
-}
-
-.hm-progress-card__figures {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--hm-space-3);
-  font-size: var(--hm-font-size-small);
+/* How an amount was worked out. The last line is the result. */
+.hm-description-list--calculation {
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-width: 27.5rem;
   font-variant-numeric: tabular-nums;
+}
+
+.hm-description-list--calculation > div {
+  min-height: 0;
+}
+
+.hm-description-list--calculation > div + div {
+  border-top: 0;
+}
+
+.hm-description-list--calculation dd {
+  text-align: right;
+}
+
+.hm-description-list--calculation > div:last-child {
+  border-top: 1px solid var(--hm-color-text);
+  font-weight: 700;
+}
+
+.hm-description-list--calculation > div:last-child dt {
+  color: inherit;
 }

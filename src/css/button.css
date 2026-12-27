@@ -36,7 +36,6 @@
 }
 
 .hm-button--secondary {
-  --hm-button-bg: var(--hm-color-surface);
   --hm-button-border: var(--hm-color-control-border);
 }
 
@@ -49,33 +48,32 @@
 }
 
 .hm-button--tertiary {
-  --hm-button-text: var(--hm-color-control);
+  --hm-button-text: var(--hm-color-text);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
 .hm-button--tertiary:hover {
-  --hm-button-bg: var(--hm-color-selected-tint);
-  --hm-button-text: var(--hm-color-text);
+  --hm-button-bg: var(--hm-color-surface-raised);
 }
 
 .hm-button--tertiary:active {
-  --hm-button-bg: var(--hm-color-negative-tint);
-  --hm-button-text: var(--hm-color-text);
+  --hm-button-bg: var(--hm-color-track);
 }
 
 /* Starts a deletion. The solid variant confirms it. */
 .hm-button--danger {
-  --hm-button-bg: var(--hm-color-negative-tint);
+  --hm-button-border: var(--hm-color-negative);
   --hm-button-text: var(--hm-color-negative);
 }
 
 .hm-button--danger:hover {
-  --hm-button-border: var(--hm-color-negative);
+  --hm-button-bg: var(--hm-color-surface-raised);
 }
 
 .hm-button--danger:active,
 .hm-button--danger-solid {
+  --hm-button-border: var(--hm-color-danger);
   --hm-button-bg: var(--hm-color-danger);
   --hm-button-text: var(--hm-color-on-danger);
 }
@@ -119,25 +117,6 @@
   border-top-color: transparent;
   border-radius: 50%;
   animation: hm-spin 0.9s linear infinite;
-}
-
-/* The main action floating above the tab bar on small screens. */
-.hm-button--floating {
-  position: fixed;
-  right: var(--hm-space-4);
-  bottom: calc(var(--hm-tab-bar-height) + 2rem + env(safe-area-inset-bottom));
-  z-index: 20;
-  width: calc(var(--hm-control-height) + 0.5rem);
-  height: calc(var(--hm-control-height) + 0.5rem);
-  padding: 0;
-  border-radius: var(--hm-radius-pill);
-  box-shadow: var(--hm-shadow-popup);
-}
-
-@media (width >= 1024px) {
-  .hm-button--floating {
-    display: none;
-  }
 }
 
 @keyframes hm-spin {

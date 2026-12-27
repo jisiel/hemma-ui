@@ -26,8 +26,8 @@
   place-items: center;
   width: 2rem;
   height: 2rem;
+  border: 1px solid var(--hm-color-control-border);
   border-radius: 50%;
-  background: var(--hm-color-neutral-tint);
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
 }
@@ -38,14 +38,14 @@
 }
 
 .hm-step-list__item[aria-current="step"]::before {
-  background: var(--hm-color-primary);
-  color: var(--hm-color-on-primary);
+  border-color: var(--hm-color-brand);
+  background: var(--hm-color-brand);
+  color: var(--hm-color-on-brand);
 }
 
 .hm-step-list__item--done::before {
   content: "\2713" / "";
-  background: var(--hm-color-brand);
-  color: var(--hm-color-on-brand);
+  border-color: var(--hm-color-brand);
 }
 
 .hm-step-list__item a {
@@ -79,7 +79,6 @@
   padding: var(--hm-space-6) var(--hm-space-4);
   border: 1.5px dashed var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface);
   text-align: center;
 }
 
@@ -111,7 +110,7 @@
   padding: 0 var(--hm-space-4);
   border: 1px solid var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface);
+  background: transparent;
   color: var(--hm-color-text);
   font: inherit;
   font-weight: var(--hm-font-weight-semibold);

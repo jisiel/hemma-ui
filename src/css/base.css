@@ -30,14 +30,17 @@
 .hm-card-title {
   margin: 0;
   color: var(--hm-color-heading);
-  font-weight: var(--hm-font-weight-semibold);
+  font-family: var(--hm-font-family-heading);
+  font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .hm-title {
   font-size: var(--hm-font-size-page-title);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
 }
 
 .hm-section-title {
@@ -46,6 +49,7 @@
 
 .hm-card-title {
   font-size: var(--hm-font-size-card-title);
+  font-weight: var(--hm-font-weight-semibold);
 }
 
 .hm-text {
@@ -103,7 +107,9 @@
 }
 
 .hm-number--large {
-  font-size: var(--hm-font-size-figure);
+  font-family: var(--hm-font-family-heading);
+  font-size: var(--hm-font-size-stat);
+  font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
   letter-spacing: -0.015em;
 }

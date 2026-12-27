@@ -211,8 +211,8 @@ legend.hm-field__label {
   }
 
   .hm-select option:checked {
-    background: var(--hm-color-primary);
-    color: var(--hm-color-on-primary);
+    background: var(--hm-color-brand);
+    color: var(--hm-color-on-brand);
     font-weight: var(--hm-font-weight-semibold);
   }
 
@@ -261,9 +261,8 @@ legend.hm-field__label {
 /* Every error on the page in one place, linked to its field. */
 .hm-error-summary {
   padding: var(--hm-space-4);
-  border: 1px solid var(--hm-color-negative);
+  border: 2px solid var(--hm-color-negative);
   border-radius: var(--hm-radius-control);
-  background: var(--hm-color-negative-tint);
   color: var(--hm-color-text);
 }
 

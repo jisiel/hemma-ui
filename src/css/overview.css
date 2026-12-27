@@ -1,0 +1,135 @@
+/* One equal area for each tool, with one fact in it. It reaches the edges of hm-main. */
+.hm-overview {
+  display: grid;
+  margin: 0 calc(-1 * var(--hm-main-padding, 0px));
+  padding: 0;
+  overflow: clip;
+  border-block: 1px solid var(--hm-color-border);
+  list-style: none;
+}
+
+/* The outer lines fall outside and are cut off, so there are only lines between. */
+.hm-overview__area {
+  position: relative;
+  min-width: 0;
+  margin: -1px 0 0 -1px;
+  padding: 1.125rem var(--hm-main-padding, var(--hm-space-4));
+  border: solid var(--hm-color-border);
+  border-width: 1px 0 0 1px;
+}
+
+.hm-overview__summary {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.hm-overview__summary::-webkit-details-marker {
+  display: none;
+}
+
+summary.hm-overview__summary {
+  cursor: pointer;
+}
+
+.hm-overview__name {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-overview__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The link covers the whole area. */
+.hm-overview__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hm-overview__name a:focus-visible {
+  outline: 0;
+}
+
+.hm-overview__name a:focus-visible::after,
+.hm-overview__summary:focus-visible {
+  outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  outline-offset: calc(-1 * var(--hm-focus-width) - 1px);
+}
+
+.hm-overview__summary:focus-visible {
+  outline-offset: var(--hm-focus-offset);
+}
+
+.hm-overview__area:has(.hm-overview__name a):hover,
+.hm-overview__area:has(> details > .hm-overview__summary:hover) {
+  background: var(--hm-color-surface-hover);
+}
+
+.hm-overview__fact {
+  margin-top: 0.625rem;
+  color: var(--hm-color-heading);
+  font-family: var(--hm-font-family-heading);
+  font-size: var(--hm-font-size-stat);
+  font-weight: var(--hm-font-weight-medium);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.hm-overview__detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hm-space-3);
+  margin-top: var(--hm-space-1);
+  color: var(--hm-color-text-muted);
+}
+
+.hm-overview__detail > .hm-icon {
+  transition: rotate var(--hm-duration);
+}
+
+details[open] > .hm-overview__summary .hm-overview__detail > .hm-icon {
+  rotate: 180deg;
+}
+
+.hm-overview__more {
+  display: grid;
+  justify-items: start;
+  padding-top: var(--hm-space-3);
+}
+
+@media (width >= 600px) {
+  .hm-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hm-overview__area {
+    padding-block: 1.75rem 1.5rem;
+  }
+
+  .hm-overview__summary {
+    min-height: 12.375rem;
+  }
+
+  .hm-overview__fact {
+    margin-top: auto;
+  }
+
+  .hm-overview__detail {
+    margin-top: var(--hm-space-2);
+  }
+}
+
+@media (width >= 1024px) {
+  .hm-overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

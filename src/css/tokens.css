@@ -8,19 +8,19 @@
   color-scheme: light dark;
 
   /* Surfaces */
-  --hm-color-bg: light-dark(#f7f4ec, #171b1a);
+  --hm-color-bg: light-dark(#fbf8f1, #171b1a);
   --hm-color-surface: light-dark(#fffdfa, #222927);
-  --hm-color-surface-raised: light-dark(#efe9dd, #2c3532);
-  --hm-color-surface-hover: light-dark(#f6f0e4, #29322f);
-  --hm-color-sidebar: light-dark(#f4ede3, #1b211f);
+  --hm-color-surface-raised: light-dark(#f3eee2, #2c3532);
+  --hm-color-surface-hover: light-dark(#f3eee2, #222927);
+  --hm-color-sidebar: var(--hm-color-bg);
   --hm-color-border: light-dark(#ddd6c9, #3a4441);
-  --hm-color-control-border: light-dark(#8c8577, #7f8a84);
+  --hm-color-control-border: light-dark(#7f8a80, #8b968f);
 
   /* Text */
-  --hm-color-text: light-dark(#252d28, #f4f1e7);
+  --hm-color-text: light-dark(#22332c, #f4f1e7);
   --hm-color-text-muted: light-dark(#545e57, #b9c1b8);
-  --hm-color-text-disabled: light-dark(#7d7a70, #8b938d);
-  --hm-color-heading: light-dark(#17382b, #f4f1e7);
+  --hm-color-text-disabled: light-dark(#75766c, #8b938d);
+  --hm-color-heading: var(--hm-color-text);
   --hm-color-link: light-dark(#1f4f80, #a7c9ef);
 
   /* Actions */
@@ -29,61 +29,55 @@
   --hm-color-primary-active: light-dark(#8b5d0c, #a87a28);
   --hm-color-on-primary: light-dark(#252d28, #1d211f);
   --hm-color-on-primary-active: light-dark(#ffffff, #171b1a);
-  --hm-color-brand: light-dark(#174a33, #2a6547);
-  --hm-color-on-brand: #ffffff;
+  --hm-color-brand: light-dark(#22332c, #f4f1e7);
+  --hm-color-on-brand: light-dark(#fbf8f1, #171b1a);
   --hm-color-danger: light-dark(#a3413d, #a3413d);
   --hm-color-danger-hover: light-dark(#8d3431, #b54c47);
   --hm-color-on-danger: #ffffff;
   --hm-color-disabled: light-dark(#e9e1d3, #2f3735);
   --hm-color-focus: light-dark(#1f5fb4, #a7c9ef);
 
-  /* Controls and what is chosen. They follow the tones until an app sets them */
-  --hm-color-control: var(--hm-color-positive);
-  --hm-color-control-tint: var(--hm-color-positive-tint);
-  --hm-color-selected: var(--hm-color-accent);
-  --hm-color-selected-tint: var(--hm-color-accent-tint);
+  /* Controls and what is chosen. They follow the brand colour until an app sets them */
+  --hm-color-control: var(--hm-color-brand);
+  --hm-color-control-tint: var(--hm-color-surface-raised);
+  --hm-color-selected: var(--hm-color-brand);
+  --hm-color-selected-tint: var(--hm-color-surface-raised);
 
-  /* Meaning: a foreground, a tint for the background and a solid for bars */
+  /* Meaning: a foreground and a tint for a background */
   --hm-color-positive: light-dark(#276548, #8fcbab);
   --hm-color-positive-tint: light-dark(#dde8d3, #23402f);
-  --hm-color-positive-solid: light-dark(#3f8a4c, #7cc58d);
   --hm-color-negative: light-dark(#a3413d, #f4aba1);
   --hm-color-negative-tint: light-dark(#f9ddd6, #4a2b29);
-  --hm-color-negative-solid: light-dark(#a3413d, #ee8b7f);
   --hm-color-info: light-dark(#345e88, #a7c9ef);
   --hm-color-info-tint: light-dark(#dce6f0, #26394d);
-  --hm-color-info-solid: light-dark(#3a78b0, #86b7e8);
   --hm-color-accent: light-dark(#7d530a, #ecc87f);
   --hm-color-accent-tint: light-dark(#fbe7bd, #453717);
-  --hm-color-accent-solid: light-dark(#d49a2a, #ddaf57);
   --hm-color-violet: light-dark(#6a3f86, #d6b8ec);
   --hm-color-violet-tint: light-dark(#ecdcf3, #3d2e4b);
-  --hm-color-violet-solid: light-dark(#8d5fab, #bd97da);
   --hm-color-neutral: light-dark(#545e57, #b9c1b8);
   --hm-color-neutral-tint: light-dark(#e9e4d9, #333c39);
-  --hm-color-neutral-solid: light-dark(#8f8b80, #939c95);
   --hm-color-track: light-dark(#ddd8ce, #434d49);
   --hm-color-backdrop: rgb(20 28 24 / 55%);
 
-  /* Chart fills. Neighbours can be told apart with common colour vision deficiencies */
-  --hm-chart-positive: light-dark(#126a43, #2a7f52);
-  --hm-chart-negative: light-dark(#d9705c, #e27c6c);
-  --hm-chart-info: light-dark(#2f6fa8, #4a8ccc);
-  --hm-chart-accent: light-dark(#c08415, #c48f30);
-  --hm-chart-violet: light-dark(#8d5fab, #a573c9);
-  --hm-chart-neutral: light-dark(#8f8b80, #939c95);
+  /* Which area something belongs to. A hue never means good or bad */
+  --hm-hue-clay: light-dark(#a8542f, #e39a72);
+  --hm-hue-violet: light-dark(#754a92, #bd97da);
+  --hm-hue-blue: light-dark(#2f6496, #7fb0de);
+  --hm-hue-teal: light-dark(#3f6b70, #83b9bd);
+  --hm-hue-green: light-dark(#276548, #7cc58d);
 
   /* Typography */
   --hm-font-family: "Hemma Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --hm-font-size-page-title: 1.875rem;
-  --hm-font-size-section-title: 1.5rem;
-  --hm-font-size-card-title: 1.125rem;
+  --hm-font-family-heading: "Hemma Familjen", "Hemma Inter", system-ui, sans-serif;
+  --hm-font-size-page-title: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
+  --hm-font-size-section-title: 1.375rem;
+  --hm-font-size-card-title: 1.2rem;
   --hm-font-size-body: 1rem;
   --hm-font-size-small: 0.875rem;
   --hm-font-size-caption: 0.8125rem;
-  --hm-font-size-tiny: 0.75rem;
-  --hm-font-size-stat: 1.375rem;
-  --hm-font-size-figure: 2rem;
+  --hm-font-size-tiny: 0.8125rem;
+  --hm-font-size-stat: clamp(1.7rem, 1.4rem + 1vw, 2.4rem);
+  --hm-font-size-figure: clamp(2.7rem, 1.8rem + 4vw, 5.5rem);
   --hm-line-height: 1.5;
   --hm-line-height-tight: 1.25;
   --hm-font-weight-regular: 400;
@@ -99,25 +93,25 @@
   --hm-space-8: 2rem;
   --hm-space-12: 3rem;
   --hm-space-16: 4rem;
+  --hm-page-gap: clamp(1.5rem, 4vw, 2.75rem);
 
   /* Shape */
-  --hm-radius-control: 0.75rem;
-  --hm-radius-card: 1.125rem;
-  --hm-radius-tag: 0.5rem;
+  --hm-radius-control: 0.5rem;
+  --hm-radius-card: 0.625rem;
+  --hm-radius-tag: 0.25rem;
   --hm-radius-pill: 999px;
-  --hm-shadow-card: 0 1px 2px light-dark(rgb(74 60 34 / 8%), rgb(0 0 0 / 25%));
+  --hm-shadow-card: none;
   --hm-shadow-popup: 0 8px 24px light-dark(rgb(74 60 34 / 20%), rgb(0 0 0 / 50%));
 
   /* Sizes */
   --hm-control-height: 3rem;
   --hm-control-height-small: 2.75rem;
-  --hm-chip-height: 2.5rem;
+  --hm-chip-height: 2.75rem;
   --hm-checkbox-size: 1.25rem;
   --hm-control-padding: 1rem;
   --hm-row-height: 3.5rem;
   --hm-icon-size: 1.25rem;
-  --hm-tile-size: 2.5rem;
-  --hm-progress-height: 0.625rem;
+  --hm-progress-height: 1.875rem;
   --hm-tab-bar-height: 3.5rem;
   --hm-sidebar-width: 14rem;
   --hm-content-width: 90rem;
