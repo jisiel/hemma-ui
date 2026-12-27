@@ -1,0 +1,151 @@
+.hm-list {
+  display: grid;
+  gap: var(--hm-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-list__heading {
+  margin: var(--hm-space-2) 0 0;
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-medium);
+}
+
+/* A compact row for small screens. A link opens a page, a details element
+   shows more in place. */
+.hm-list-card {
+  display: block;
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
+  color: var(--hm-color-text);
+  text-decoration: none;
+}
+
+.hm-list-card__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--hm-space-3);
+  min-height: 4rem;
+  padding: var(--hm-space-3);
+  border-radius: calc(var(--hm-radius-card) - 1px);
+  list-style: none;
+}
+
+summary.hm-list-card__row {
+  cursor: pointer;
+}
+
+summary.hm-list-card__row::-webkit-details-marker {
+  display: none;
+}
+
+a.hm-list-card:hover,
+summary.hm-list-card__row:hover {
+  background: var(--hm-color-surface-hover);
+}
+
+.hm-list-card__text {
+  display: grid;
+  min-width: 0;
+}
+
+.hm-list-card__title {
+  font-weight: var(--hm-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.hm-list-card__meta {
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+}
+
+details.hm-list-card .hm-list-card__row > .hm-icon:last-child {
+  transition: rotate var(--hm-duration);
+}
+
+details.hm-list-card[open] .hm-list-card__row > .hm-icon:last-child {
+  rotate: 180deg;
+}
+
+.hm-list-card__details {
+  display: grid;
+  gap: var(--hm-space-3);
+  padding: 0 var(--hm-space-3) var(--hm-space-3);
+}
+
+.hm-list-card__details .hm-action-bar > .hm-button--icon {
+  flex: 0 0 auto;
+}
+
+/* Label and value pairs. */
+.hm-details {
+  margin: 0;
+}
+
+.hm-details > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 2fr) 3fr;
+  align-items: center;
+  gap: var(--hm-space-3);
+  min-height: 2.75rem;
+  padding: var(--hm-space-2) 0;
+}
+
+.hm-details > div + div {
+  border-top: 1px solid var(--hm-color-border);
+}
+
+.hm-details dt {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-3);
+  color: var(--hm-color-text-muted);
+}
+
+.hm-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.hm-details--small {
+  font-size: var(--hm-font-size-small);
+}
+
+/* A saving goal: icon, name, amounts and a progress bar. */
+.hm-goal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--hm-space-4);
+  padding: var(--hm-space-4);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-card);
+  color: var(--hm-color-text);
+  text-decoration: none;
+}
+
+a.hm-goal:hover {
+  background: var(--hm-color-surface-hover);
+}
+
+.hm-goal__body {
+  display: grid;
+  gap: var(--hm-space-1);
+}
+
+.hm-goal__title {
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-goal__figures {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--hm-space-3);
+  font-size: var(--hm-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
