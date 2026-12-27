@@ -14,6 +14,11 @@
   font-weight: var(--hm-font-weight-medium);
 }
 
+/* The grid gap has no effect after a legend. */
+legend.hm-field__label {
+  margin-bottom: var(--hm-space-1);
+}
+
 .hm-field__optional {
   color: var(--hm-color-text-muted);
   font-weight: var(--hm-font-weight-regular);
