@@ -5,9 +5,10 @@
   margin: auto;
   padding: var(--hm-space-6);
   overflow-y: auto;
-  border: 1px solid var(--hm-color-text);
+  border: 1px solid var(--hm-color-border);
   border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-overlay);
   color: var(--hm-color-text);
 }
 
@@ -21,8 +22,7 @@
 }
 
 .hm-dialog__content .hm-card-title {
-  font-size: 1.625rem;
-  font-weight: var(--hm-font-weight-regular);
+  font-size: 1.375rem;
 }
 
 .hm-dialog__content p {
@@ -45,7 +45,7 @@
   margin: calc(var(--hm-space-2) * -1);
   padding: 0;
   border: 0;
-  border-radius: var(--hm-radius-button);
+  border-radius: var(--hm-radius-control);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -64,5 +64,6 @@
     padding: var(--hm-space-4);
     padding-bottom: calc(var(--hm-space-4) + env(safe-area-inset-bottom));
     border-width: 1px 0 0;
+    border-radius: var(--hm-radius-card) var(--hm-radius-card) 0 0;
   }
 }

@@ -80,6 +80,8 @@
   gap: var(--hm-space-2);
   padding: var(--hm-space-6) var(--hm-space-4);
   border: 1.5px dashed var(--hm-color-control-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
   text-align: center;
 }
 
@@ -113,9 +115,9 @@
   min-height: var(--hm-control-height);
   margin-right: var(--hm-space-3);
   padding: 0 var(--hm-space-4);
-  border: 1.5px solid var(--hm-color-text);
-  border-radius: var(--hm-radius-button);
-  background: transparent;
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface-raised);
   color: var(--hm-color-text);
   font: inherit;
   font-weight: var(--hm-font-weight-semibold);
@@ -128,5 +130,5 @@
 
 .hm-file-upload[data-hm-dragging] {
   border-color: var(--hm-color-text);
-  background: var(--hm-color-surface);
+  background: var(--hm-color-surface-raised);
 }

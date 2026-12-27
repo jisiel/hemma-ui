@@ -8,9 +8,9 @@
   gap: var(--hm-space-2);
   min-height: var(--hm-control-height);
   margin: 0;
-  padding: var(--hm-space-2) var(--hm-space-6);
-  border: 1.5px solid var(--hm-button-border);
-  border-radius: var(--hm-radius-button);
+  padding: var(--hm-space-2) 1.25rem;
+  border: 1px solid var(--hm-button-border);
+  border-radius: var(--hm-radius-control);
   background: var(--hm-button-bg);
   color: var(--hm-button-text);
   font: var(--hm-font-weight-semibold) var(--hm-font-size-body) / 1.2 var(--hm-font-family);
@@ -36,27 +36,25 @@
 }
 
 .hm-button--secondary {
-  --hm-button-border: var(--hm-color-text);
+  --hm-button-bg: var(--hm-color-surface);
+  --hm-button-border: var(--hm-color-control-border);
 }
 
 .hm-button--secondary:hover {
-  --hm-button-bg: var(--hm-color-text);
-  --hm-button-text: var(--hm-color-bg);
+  --hm-button-bg: var(--hm-color-surface-raised);
 }
 
 .hm-button--secondary:active {
-  --hm-button-bg: color-mix(in oklab, var(--hm-color-text) 80%, var(--hm-color-bg));
-  --hm-button-text: var(--hm-color-bg);
+  --hm-button-bg: var(--hm-color-border);
 }
 
 .hm-button--tertiary {
-  padding-inline: var(--hm-space-2);
-  text-decoration: underline 1px;
-  text-underline-offset: 0.3em;
+  padding-inline: var(--hm-space-3);
+  --hm-button-text: var(--hm-color-link);
 }
 
 .hm-button--tertiary:hover {
-  text-decoration-thickness: 3px;
+  --hm-button-bg: var(--hm-color-surface-raised);
 }
 
 .hm-button--tertiary:active {
@@ -104,7 +102,6 @@
 .hm-button--tertiary:disabled,
 .hm-button--tertiary[aria-disabled="true"] {
   --hm-button-border: transparent;
-  text-decoration: none;
 }
 
 .hm-button[aria-busy="true"] {

@@ -2,17 +2,15 @@
   display: flex;
   align-items: center;
   gap: var(--hm-space-3);
-  padding-block: var(--hm-space-4);
-  border-block: 1px solid var(--hm-color-text);
+  padding: var(--hm-space-3) var(--hm-space-4);
+  border: 1px solid color-mix(in oklab, var(--hm-tone, var(--hm-color-info)) 32%, var(--hm-color-surface));
+  border-radius: var(--hm-radius-card);
+  background: color-mix(in oklab, var(--hm-tone, var(--hm-color-info)) 9%, var(--hm-color-surface));
   color: var(--hm-color-text);
 }
 
 .hm-banner > .hm-icon {
   color: var(--hm-tone, var(--hm-color-info));
-}
-
-.hm-banner.hm-tone-negative {
-  border-color: var(--hm-color-negative);
 }
 
 .hm-banner.hm-tone-negative .hm-banner__title {
@@ -42,7 +40,7 @@
   margin-left: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--hm-radius-button);
+  border-radius: var(--hm-radius-control);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -55,7 +53,7 @@
 /* The next step a page asks for, with one action. */
 .hm-banner--prominent {
   gap: var(--hm-space-4);
-  padding-block: var(--hm-space-6);
+  padding: var(--hm-space-4) var(--hm-space-6);
 }
 
 .hm-banner--prominent > .hm-icon {
@@ -72,14 +70,10 @@
   .hm-banner--prominent {
     flex-wrap: wrap;
     gap: var(--hm-space-3);
-    padding-block: var(--hm-space-4);
+    padding: var(--hm-space-4);
   }
 
   .hm-banner--prominent > .hm-button {
     flex: 1 1 100%;
   }
-}
-
-.hm-banner + .hm-banner {
-  margin-top: calc(-1px - var(--hm-stack-gap, 0px));
 }

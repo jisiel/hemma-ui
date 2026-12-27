@@ -13,7 +13,7 @@
 }
 
 .hm-checkbox {
-  border-radius: 0;
+  border-radius: var(--hm-radius-small);
 }
 
 .hm-radio {
@@ -135,7 +135,7 @@
 /* Something to do, in a list of its own. The word "Done" comes with the tick. */
 .hm-choice--task {
   min-height: var(--hm-row-height);
-  padding-block: var(--hm-space-2);
+  padding: var(--hm-space-2) var(--hm-list-padding, 0px);
 }
 
 .hm-choice--task > :not(input, .hm-choice__done) {
@@ -154,8 +154,8 @@
   display: block;
 }
 
-/* In the dark area the place says that it is done. Elsewhere it is crossed out. */
-.hm-choice--task:has(:checked):not(.hm-dark-area *) > :not(input, .hm-choice__done) {
+/* A tick, the word, a line through the text and the colour of the row all say it. The row stays where it is. */
+.hm-choice--task:has(:checked) > :not(input, .hm-choice__done) {
   color: var(--hm-color-text-muted);
   text-decoration: line-through;
 }
@@ -170,6 +170,9 @@
 .hm-option-list {
   margin: 0;
   padding: 0;
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
   list-style: none;
 }
 

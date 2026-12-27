@@ -5,19 +5,20 @@
 .hm-progress {
   display: flex;
   gap: 2px;
+  border-radius: calc(var(--hm-progress-height) / 2);
+  overflow: clip;
   min-width: 0;
 }
 
 .hm-progress__step {
   flex: 1;
   height: var(--hm-progress-height);
-  border: 1px solid var(--hm-color-border);
+  background: var(--hm-color-track);
 }
 
 .hm-progress__step[data-level] {
   --hm-progress-from: var(--hm-hue-start, var(--hm-color-border));
   --hm-progress-to: var(--hm-hue, var(--hm-color-text-muted));
-  border: 0;
   background: color-mix(in oklab, var(--hm-progress-to) var(--hm-progress-level), var(--hm-progress-from));
 }
 
@@ -68,16 +69,17 @@
 
 /* More than the limit. */
 .hm-progress__step--over {
-  margin-left: 0.25rem;
-  border: 0;
+  margin-left: 0.125rem;
   background: var(--hm-color-negative);
 }
 
 .hm-progress-list {
   container-type: inline-size;
   margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--hm-color-border);
+  padding: 0 var(--hm-space-4);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
   list-style: none;
 }
 
@@ -86,11 +88,12 @@
   grid-template-columns: minmax(0, 2.2fr) minmax(0, 6fr) minmax(0, 2.6fr);
   align-items: center;
   gap: var(--hm-space-2) 1.75rem;
-  min-height: 5rem;
+  min-height: 4.25rem;
   padding-block: var(--hm-space-3);
 }
 
-.hm-progress-list .hm-progress-row {
+.hm-progress-list > li + li .hm-progress-row,
+.hm-progress-list > .hm-progress-row + .hm-progress-row {
   border-top: 1px solid var(--hm-color-border);
 }
 
@@ -119,7 +122,6 @@
 
 @container (width < 38rem) {
   .hm-progress-row {
-    --hm-progress-height: 1.5rem;
     grid-template-columns: minmax(0, 1fr) auto;
     min-height: 0;
     padding-block: var(--hm-space-4);
@@ -137,7 +139,7 @@
 
 @media (forced-colors: active) {
   .hm-progress__step {
-    border-color: CanvasText;
+    border: 1px solid CanvasText;
   }
 
   .hm-progress__step[data-level] {

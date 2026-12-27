@@ -39,19 +39,8 @@
 
 .hm-title {
   font-size: var(--hm-font-size-page-title);
-  font-weight: var(--hm-font-weight-regular);
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-}
-
-/* What the page is about, above its answer and in the same heading. */
-.hm-title__label {
-  display: block;
-  margin-bottom: 0.75rem;
-  font-family: var(--hm-font-family);
-  font-size: var(--hm-font-size-body);
-  letter-spacing: 0;
-  line-height: var(--hm-line-height);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 .hm-section-title {
@@ -160,7 +149,8 @@ html:not(.hm-js) .hm-js-only {
   left: var(--hm-space-2);
   z-index: 100;
   padding: var(--hm-space-3) var(--hm-space-4);
-  border: 1px solid var(--hm-color-text);
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
   background: var(--hm-color-surface);
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);

@@ -1,107 +1,86 @@
-/* Every tool with one fact: rows on a phone, columns with lines between on wider screens. */
+/* Every tool with one fact, in one or two columns. Each one is a surface that is pressed as a whole. */
 .hm-tool-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, 34%)), 1fr));
+  gap: var(--hm-space-3);
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--hm-color-border);
   list-style: none;
 }
 
 .hm-tool-list > li {
   min-width: 0;
-  border-bottom: 1px solid var(--hm-color-border);
 }
 
 .hm-tool-list a {
   display: grid;
-  align-content: start;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  column-gap: var(--hm-space-4);
   height: 100%;
-  padding-block: 0.875rem;
+  padding: var(--hm-space-4);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
   color: var(--hm-color-text);
   line-height: 1.4;
   text-decoration: none;
 }
 
-.hm-tool-list a:focus-visible {
-  outline: var(--hm-focus-width) solid var(--hm-color-focus);
-  outline-offset: -3px;
+.hm-tool-list a:hover {
+  border-color: var(--hm-color-control-border);
+  background: var(--hm-color-surface-hover);
 }
 
-.hm-tool-list__name {
-  display: flex;
-  align-items: center;
-  gap: 0.5625rem;
+/* The mark of a tool: a disc with a line through it, in the hue of the tool, and an icon. */
+.hm-tool-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(var(--hm-hue-field, var(--hm-hue-rose-field)) 50%, var(--hm-hue-ground, var(--hm-hue-rose-ground)) 50%);
+  color: var(--hm-color-text);
+}
+
+.hm-tool-mark--small {
+  width: 2rem;
+  height: 2rem;
+
+  & > .hm-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.hm-tool-list .hm-tool-mark {
+  grid-row: 1 / span 3;
+}
+
+.hm-tool-list :is(.hm-tool-list__name, .hm-tool-list__fact, .hm-tool-list__detail) {
+  grid-column: 2;
+}
+
+.hm-tool-list__name,
+.hm-tool-list__detail {
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
 }
 
 .hm-tool-list__fact {
-  margin: var(--hm-space-1) 0 0 1.4375rem;
+  color: var(--hm-color-heading);
   font-family: var(--hm-font-family-heading);
-  font-size: 1.6rem;
-  font-weight: var(--hm-font-weight-regular);
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+  font-size: var(--hm-font-size-section-title);
+  font-weight: var(--hm-font-weight-medium);
+  line-height: 1.25;
   overflow-wrap: break-word;
 }
 
-.hm-tool-list a:hover .hm-tool-list__fact {
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
-}
-
-.hm-tool-list__detail {
-  margin: var(--hm-space-1) 0 0 1.4375rem;
-}
-
-@media (width >= 600px) {
-  .hm-tool-list {
-    --hm-tool-columns: 2;
-    grid-template-columns: repeat(var(--hm-tool-columns), minmax(0, 1fr));
-  }
-
-  .hm-tool-list a {
-    padding: 1.125rem 0.875rem 1.5rem 1rem;
-  }
-
-  .hm-tool-list :is(.hm-tool-list__fact, .hm-tool-list__detail) {
-    margin-inline-start: 0;
-  }
-
-  .hm-tool-list__fact {
-    margin-top: var(--hm-space-3);
-  }
-
-  .hm-tool-list > li {
-    border-inline-start: 1px solid var(--hm-color-border);
-  }
-}
-
-/* The first column lines up with the page. */
-@media (600px <= width < 1024px) {
-  .hm-tool-list > li:nth-child(2n + 1) {
-    border-inline-start: 0;
-
-    & > a {
-      padding-inline-start: 0;
-    }
-  }
-}
-
-@media (width >= 1024px) {
-  .hm-tool-list {
-    --hm-tool-columns: 3;
-  }
-
-  .hm-tool-list:has(> :nth-child(4):last-child) {
-    --hm-tool-columns: 4;
-  }
-
-  .hm-tool-list:not(:has(> :nth-child(4):last-child)) > li:nth-child(3n + 1),
-  .hm-tool-list > li:first-child {
-    border-inline-start: 0;
-
-    & > a {
-      padding-inline-start: 0;
-    }
+@media (forced-colors: active) {
+  .hm-tool-mark {
+    border: 1px solid CanvasText;
   }
 }

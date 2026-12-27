@@ -1,19 +1,21 @@
-/* Rows with lines between them. A group has a heading with a darker line. */
+/* Rows that belong together lie on one surface, with lines between them. */
 .hm-list {
+  --hm-list-padding: var(--hm-space-4);
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--hm-color-border);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
   list-style: none;
 }
 
-.hm-list > li {
+.hm-list > li + li {
   border-top: 1px solid var(--hm-color-border);
 }
 
 .hm-list__heading {
   margin: 0;
   padding-bottom: var(--hm-space-2);
-  border-bottom: 1px solid var(--hm-color-text);
   color: var(--hm-color-heading);
   font-family: var(--hm-font-family-heading);
   font-size: var(--hm-font-size-section-title);
@@ -21,7 +23,14 @@
   line-height: var(--hm-line-height-tight);
 }
 
-/* Something that is done steps back, and its mark says so. In the dark area the place says it too. */
+/* The rows in a card or a dialog lie on its surface. */
+:is(.hm-card, .hm-dialog) .hm-list {
+  --hm-list-padding: 0px;
+  border-width: 1px 0;
+  border-radius: 0;
+}
+
+/* Something that is done steps back, and its mark says so. It stays where it is. */
 .hm-list-item--done .hm-list-item__title,
 .hm-table__row--done th {
   color: var(--hm-color-text-muted);
@@ -29,18 +38,15 @@
   text-decoration: line-through;
 }
 
-.hm-dark-area :is(.hm-list-item--done .hm-list-item__title, .hm-table__row--done th) {
-  color: var(--hm-color-text);
-  text-decoration: none;
+/* The surface is gone too, so what is left stands out at a glance. */
+.hm-list > li:is(:has(> .hm-list-item--done), :has(> .hm-choice--task :checked)),
+.hm-table tbody .hm-table__row--done {
+  background: light-dark(var(--hm-color-surface-raised), var(--hm-color-bg));
 }
 
 /* A group inside a section. */
 h3.hm-list__heading {
   font-size: var(--hm-font-size-card-title);
-}
-
-.hm-list__heading + .hm-list > li:first-child {
-  border-top: 0;
 }
 
 /* A link opens a page, a details element shows more in place. */
@@ -56,7 +62,7 @@ h3.hm-list__heading {
   align-items: center;
   gap: var(--hm-space-2) var(--hm-space-3);
   min-height: 3.875rem;
-  padding-block: var(--hm-space-2);
+  padding: var(--hm-space-2) var(--hm-list-padding, 0px);
   list-style: none;
 }
 
@@ -71,7 +77,21 @@ summary.hm-list-item__row::-webkit-details-marker {
 a.hm-list-item:hover,
 summary.hm-list-item__row:hover {
   background: var(--hm-color-surface-hover);
-  box-shadow: -0.5rem 0 var(--hm-color-surface-hover), 0.5rem 0 var(--hm-color-surface-hover);
+}
+
+/* The colour of a row follows the corners of the list. */
+.hm-list > li:first-child,
+.hm-list > li:first-child > :is(a, details),
+.hm-list > li:first-child > details > summary {
+  border-start-start-radius: calc(var(--hm-radius-card) - 1px);
+  border-start-end-radius: calc(var(--hm-radius-card) - 1px);
+}
+
+.hm-list > li:last-child,
+.hm-list > li:last-child > :is(a, details),
+.hm-list > li:last-child > details:not([open]) > summary {
+  border-end-start-radius: calc(var(--hm-radius-card) - 1px);
+  border-end-end-radius: calc(var(--hm-radius-card) - 1px);
 }
 
 .hm-list-item__time {
@@ -133,7 +153,7 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 .hm-list-item__details {
   display: grid;
   gap: var(--hm-space-3);
-  padding-bottom: var(--hm-space-4);
+  padding: 0 var(--hm-list-padding, 0px) var(--hm-space-4);
 }
 
 .hm-list-item__details p {
@@ -143,7 +163,7 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 /* Below the title of a row that starts with a time and a dot. */
 @media (width >= 600px) {
   .hm-list-item:has(.hm-list-item__time) > .hm-list-item__details {
-    padding-left: calc(4rem + 2 * var(--hm-space-3));
+    padding-left: calc(var(--hm-list-padding, 0px) + 4rem + 2 * var(--hm-space-3));
   }
 }
 
@@ -200,7 +220,7 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 }
 
 .hm-description-list--calculation > div:last-child {
-  border-top: 1px solid var(--hm-color-text);
+  border-top: 1px solid var(--hm-color-control-border);
   font-weight: 700;
 }
 

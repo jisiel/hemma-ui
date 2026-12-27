@@ -27,7 +27,7 @@
 .hm-hue-rose {
   --hm-hue: var(--hm-hue-rose);
   --hm-hue-field: var(--hm-hue-rose-field);
-  --hm-hue-on-field: var(--hm-hue-rose-on-field);
+  --hm-hue-ground: var(--hm-hue-rose-ground);
   --hm-hue-lower: var(--hm-hue-rose-lower);
   --hm-hue-start: var(--hm-hue-rose-start);
   --hm-hue-end: var(--hm-hue-rose-end);
@@ -37,7 +37,7 @@
 .hm-hue-clay {
   --hm-hue: var(--hm-hue-clay);
   --hm-hue-field: var(--hm-hue-clay-field);
-  --hm-hue-on-field: var(--hm-hue-clay-on-field);
+  --hm-hue-ground: var(--hm-hue-clay-ground);
   --hm-hue-lower: var(--hm-hue-clay-lower);
   --hm-hue-start: var(--hm-hue-clay-start);
   --hm-hue-end: var(--hm-hue-clay-end);
@@ -47,7 +47,7 @@
 .hm-hue-violet {
   --hm-hue: var(--hm-hue-violet);
   --hm-hue-field: var(--hm-hue-violet-field);
-  --hm-hue-on-field: var(--hm-hue-violet-on-field);
+  --hm-hue-ground: var(--hm-hue-violet-ground);
   --hm-hue-lower: var(--hm-hue-violet-lower);
   --hm-hue-start: var(--hm-hue-violet-start);
   --hm-hue-end: var(--hm-hue-violet-end);
@@ -57,7 +57,7 @@
 .hm-hue-blue {
   --hm-hue: var(--hm-hue-blue);
   --hm-hue-field: var(--hm-hue-blue-field);
-  --hm-hue-on-field: var(--hm-hue-blue-on-field);
+  --hm-hue-ground: var(--hm-hue-blue-ground);
   --hm-hue-lower: var(--hm-hue-blue-lower);
   --hm-hue-start: var(--hm-hue-blue-start);
   --hm-hue-end: var(--hm-hue-blue-end);
@@ -67,7 +67,7 @@
 .hm-hue-teal {
   --hm-hue: var(--hm-hue-teal);
   --hm-hue-field: var(--hm-hue-teal-field);
-  --hm-hue-on-field: var(--hm-hue-teal-on-field);
+  --hm-hue-ground: var(--hm-hue-teal-ground);
   --hm-hue-lower: var(--hm-hue-teal-lower);
   --hm-hue-start: var(--hm-hue-teal-start);
   --hm-hue-end: var(--hm-hue-teal-end);
@@ -77,7 +77,7 @@
 .hm-hue-green {
   --hm-hue: var(--hm-hue-green);
   --hm-hue-field: var(--hm-hue-green-field);
-  --hm-hue-on-field: var(--hm-hue-green-on-field);
+  --hm-hue-ground: var(--hm-hue-green-ground);
   --hm-hue-lower: var(--hm-hue-green-lower);
   --hm-hue-start: var(--hm-hue-green-start);
   --hm-hue-end: var(--hm-hue-green-end);
