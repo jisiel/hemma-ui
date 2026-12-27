@@ -325,6 +325,12 @@ html:not(.hm-js) .hm-js-only {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hm-grid-min)), 1fr));
   gap: var(--hm-space-4);
 }
+ul:is(.hm-grid, .hm-stack),
+ol:is(.hm-grid, .hm-stack) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .hm-grid--compact {
   --hm-grid-min: 8.5rem;
   gap: var(--hm-space-3);
@@ -726,6 +732,21 @@ legend.hm-field__label {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--hm-space-4);
   align-items: start;
+}
+.hm-form__row--items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--hm-space-2);
+}
+.hm-form__row--items > .hm-field {
+  flex: 1 1 10rem;
+}
+.hm-form__row--items > .hm-field--short {
+  flex: 0 1 6rem;
+}
+.hm-form__row--items > .hm-field__error {
+  flex-basis: 100%;
 }
 .hm-error-summary {
   padding: var(--hm-space-4);
@@ -1265,6 +1286,27 @@ legend.hm-field__label {
   max-width: 100%;
   height: auto;
   border-radius: var(--hm-radius-control);
+}
+.hm-image--cover {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.hm-card--link {
+  position: relative;
+}
+.hm-card--link:hover {
+  background: var(--hm-color-surface-hover);
+}
+.hm-card--link .hm-link {
+  color: inherit;
+  text-decoration: none;
+}
+.hm-card--link .hm-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
 /* src/css/banner.css */
@@ -2179,6 +2221,7 @@ a.hm-month-picker__month:hover {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .hm-tab-bar__link:hover {
   background: var(--hm-color-surface-raised);
@@ -2234,8 +2277,12 @@ a.hm-month-picker__month:hover {
 @media print {
   .hm-sidebar,
   .hm-top-app-bar,
-  .hm-tab-bar {
+  .hm-tab-bar,
+  .hm-no-print {
     display: none;
+  }
+  .hm-shell {
+    display: block;
   }
 }
 @media (forced-colors: active) {

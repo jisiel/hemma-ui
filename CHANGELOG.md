@@ -19,6 +19,8 @@ Nothing has to change in an app that uses 2.1.0.
 - A line chart, for values that change over time
 - A donut chart fits in a narrow card, and a list row keeps its arrow beside the text on the smallest screens
 - Charts are drawn at once instead of just after the page is shown
+- Cards that open a page, with `hm-card--link` and `hm-image--cover`, and form rows that can be added and removed, with `hm-form__row--items`
+- A page printed from a wide screen fills the paper, and `hm-no-print` hides something on paper
 - Twenty more icons for the home
 - Jinja: a `checkbox` macro, a hint in `checkbox`, and `base.html` has the logo, `nav_items` and `tab_items` at the top
 

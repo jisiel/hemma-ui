@@ -31,7 +31,7 @@ changing a page, and look up the HTML in static/vendor/hemma-ui/COMPONENTS.md.
 
 The library works with a content security policy that only allows `'self'`.
 
-[jinja/](jinja) has thin macros, a base template and the helpers that a Flask app needs.
+For a Flask app, start with [jinja/README.md](jinja/README.md) instead. [jinja/](jinja) has thin macros, a base template and the helpers that a Flask app needs.
 
 ### Adapt the look
 

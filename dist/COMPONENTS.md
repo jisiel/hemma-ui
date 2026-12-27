@@ -334,6 +334,28 @@ The server decides what is valid and writes the error into the page. Say how to 
 - Hints and errors are tied to the control with `aria-describedby`.
 - An invalid control has `aria-invalid="true"`, which also gives it the red border.
 
+### Rows that can be added and removed
+
+```html
+<form class="hm-form" method="post" action="#">
+  <button class="hm-visually-hidden" type="submit" tabindex="-1" aria-hidden="true">Save</button>
+  <fieldset class="hm-field">
+    <legend class="hm-field__label">Ingredients</legend>
+    <div class="hm-form__row hm-form__row--items">
+      <div class="hm-field hm-field--short"><label class="hm-field__label" for="amount-1">Amount</label><input class="hm-input" id="amount-1" name="amount" value="lots" aria-invalid="true" aria-describedby="row-1-error"></div>
+      <div class="hm-field hm-field--short"><label class="hm-field__label" for="unit-1">Unit</label><input class="hm-input" id="unit-1" name="unit" value="g"></div>
+      <div class="hm-field"><label class="hm-field__label" for="ingredient-1">Name</label><input class="hm-input" id="ingredient-1" name="ingredient" value="Pasta"></div>
+      <button class="hm-button hm-button--secondary hm-button--icon" type="submit" name="remove" value="1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg><span class="hm-visually-hidden">Remove Pasta</span></button>
+      <p class="hm-field__error" id="row-1-error"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> Write the amount as a number.</p>
+    </div>
+  </fieldset>
+  <div><button class="hm-button hm-button--secondary" type="submit" name="add" value="1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add a row</button></div>
+  <div><button class="hm-button hm-button--primary" type="submit">Save</button></div>
+</form>
+```
+
+Add and Remove submit the form, and the server shows it again with one row more or less. Enter presses the first submit button, so a hidden Save comes first.
+
 ## Checkbox
 
 Choose any number of options, or turn one on.
@@ -732,7 +754,24 @@ Apple: Box. Google: Card. Card is the common name on the web.
 </section>
 ```
 
-A photo has `hm-image`, so that it is never wider than its card.
+### Cards that open a page
+
+```html
+<ul class="hm-grid">
+  <li class="hm-card hm-card--link hm-stack hm-stack--small">
+    <img class="hm-image hm-image--cover" src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="">
+    <h2 class="hm-card-title"><a class="hm-link" href="#">Tomato pasta</a></h2>
+    <p class="hm-text hm-text--muted">25 min</p>
+  </li>
+  <li class="hm-card hm-card--link hm-stack hm-stack--small">
+    <img class="hm-image hm-image--cover" src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="">
+    <h2 class="hm-card-title"><a class="hm-link" href="#">Pea soup</a></h2>
+    <p class="hm-text hm-text--muted">40 min</p>
+  </li>
+</ul>
+```
+
+A photo has `hm-image`, so that it is never wider than its card. With `hm-image--cover` every photo fills the width in the same shape.
 
 For news and other short texts, place one card for each in an `hm-stack`. Use a banner for the one that matters most.
 
@@ -1404,7 +1443,7 @@ Apple: Tab bar. Google: Navigation bar. The name from Apple, like the sidebar. F
 </nav>
 ```
 
-Three to five links. When the app has more, the last one leads to a page with the rest.
+Three to five links, each with one short word. When the app has more, the last one leads to a page with the rest.
 
 ## Page header
 

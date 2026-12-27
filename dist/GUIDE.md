@@ -57,12 +57,17 @@ The theme script comes without `defer`, so a saved theme applies before the page
 | Feedback after saving, or a warning inside the page | Banner |
 | A status in words | Status label |
 | A count on a link or button | Badge |
+| Who did or owns something | Avatar with initials, `<span class="hm-avatar" aria-hidden="true">KA</span>`, beside the name |
+| Things with a picture | Cards that open a page, in an `hm-grid` |
+| A rating or a small number | Segmented control, or a select. There are no stars and no stepper |
 | Actions for one row | Menu. One action: a list item with a button |
 | Let people choose the light or dark theme | Theme setting |
 | Confirm a deletion | Dialog, one for the whole page |
 | Nothing to show | Empty state |
 
-Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, `hm-grid` in columns, and `hm-form` keeps a form at a readable width, with `hm-form__row` for fields side by side. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
+Text: `hm-text` on paragraphs and plain lists takes away the margins of the browser, which `hm-stack` replaces. A `fieldset` always has `hm-field`. `hm-no-print` hides something on paper.
+
+Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, with `hm-inline--between` to push them apart, `hm-grid` in columns, and `hm-form` keeps a form at a readable width, with `hm-form__row` for fields side by side. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
 
 A tone gives a part its colour: `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` or `-neutral`. Never let the colour carry the meaning alone. Add a word or an icon.
 
