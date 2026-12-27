@@ -39,6 +39,21 @@ ol:is(.hm-grid, .hm-stack) {
   list-style: none;
 }
 
+/* One column for each child, for groups side by side such as states. */
+@media (width >= 600px) {
+  .hm-grid--board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  .hm-grid--board {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+}
+
 /* Keeps its columns on small screens, for pairs of short values. */
 .hm-grid--compact {
   --hm-grid-min: 8.5rem;
