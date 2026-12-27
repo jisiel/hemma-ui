@@ -3,8 +3,7 @@ import { readTheme, applyTheme, STORAGE_KEY } from "./theme-store.js";
 
 const CONTROL = "input[data-hm-theme]";
 
-function syncControls(root) {
-  const theme = readTheme();
+function syncControls(root, theme = readTheme()) {
   for (const input of findAll(root, CONTROL)) input.checked = input.value === theme;
 }
 
@@ -19,6 +18,7 @@ export function setTheme(theme) {
     // Storage can be blocked. The theme then lasts until the next page.
   }
   applyTheme(theme);
+  syncControls(document, theme);
 }
 
 export function initTheme(root) {
