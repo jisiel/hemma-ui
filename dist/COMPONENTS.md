@@ -234,6 +234,21 @@ Apple: Segmented control. Google: Segmented button.
 </nav>
 ```
 
+### Pages of an app
+
+```html
+<main class="hm-main hm-stack">
+  <nav class="hm-segmented-control hm-segmented-control--pages" aria-label="Budget">
+    <a class="hm-segmented-control__item" href="#">Overview</a>
+    <a class="hm-segmented-control__item" href="#" aria-current="page">Expenses</a>
+    <a class="hm-segmented-control__item" href="#">Import</a>
+  </nav>
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Expenses</h1></div></header>
+</main>
+```
+
+With `hm-segmented-control--pages` it has the pages of the open app, first in `main`. It is shown below 1024 px and when the <a class="hm-link" href="/sidebar.html">sidebar</a> is collapsed, since the sidebar shows them otherwise. Use two to four pages with short names, and leave it out on a page with a link back.
+
 Arrow keys move between radio buttons. Links are reached with Tab.
 
 ## Menu
@@ -1675,7 +1690,7 @@ Every page starts with a <a class="hm-link" href="/page-header.html">page header
 
 ### Several apps
 
-A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in every menu, each with its pages below it. See <a class="hm-link" href="/sidebar.html">Sidebar</a>.
+A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in both menus on every page. The other pages of an app are below it in the <a class="hm-link" href="/sidebar.html">sidebar</a>, and at the top of the page when there is no sidebar or it is collapsed.
 
 ### From page to page
 
@@ -1742,8 +1757,8 @@ Apple: Sidebar. Google: Navigation drawer.
         <li>
           <a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg> Budget</a>
           <ul class="hm-nav__sub">
-            <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#list"/></svg> Expenses</a></li>
-            <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#upload"/></svg> Import</a></li>
+            <li><a class="hm-nav__link" href="#">Expenses</a></li>
+            <li><a class="hm-nav__link" href="#">Import</a></li>
           </ul>
         </li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
@@ -1759,9 +1774,9 @@ Apple: Sidebar. Google: Navigation drawer.
 
 Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.
 
-The current page is a filled row, in the same colour in every tool. The rows are the same on every page. An app with several pages has the others in an `hm-nav__sub`, always in sight, and its own row leads to its first page. On small screens the <a class="hm-link" href="/tab-bar.html">tab bar</a> shows the pages of the open app.
+The current page is a filled row, in the same colour in every tool. The rows are the same on every page. An app with several pages has the others in an `hm-nav__sub`, always in sight, and its own row leads to its first page. Only Home, the apps and settings have icons, so that they stand out from the pages below them. Two levels is the most.
 
-The button collapses the sidebar to its icons and expands it again. The choice is kept in the browser and applies on the next page. Give every link an icon, since the icon is all that is left. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
+The button collapses the sidebar to a narrow strip, with each name below its icon, and expands it again. The strip has only the first level, at most seven rows, and marks the app while one of its other pages is open. Those pages are then at the top of the page, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>. The choice is kept in the browser and applies on the next page. Keep the names short. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
 
 ### Attributes
 
@@ -1790,7 +1805,7 @@ Apple: Tab bar. Google: Navigation bar. The name from Apple, like the sidebar. F
 </nav>
 ```
 
-Three to five links, each with an icon and one short word. In an app these are Home and the pages of the app. On the start page they are Home and the tools used most. The start page lists them all, see <a class="hm-link" href="/tool-list.html">Tool list</a>. On a page that is not in the bar, mark the start page with `aria-current="true"`. Never hide or disable a link.
+Three to five links, each with an icon and one short word. They are Home and the apps used most, and the same on every page. The start page lists every app, see <a class="hm-link" href="/tool-list.html">Tool list</a>. On another page of an app, mark the app with `aria-current="true"`. The pages of an app are at the top of the page, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>. Never hide or disable a link.
 
 ## Icons
 

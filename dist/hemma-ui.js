@@ -693,7 +693,8 @@ var Hemma = (() => {
     for (const sidebar of findAll(root, ".hm-sidebar")) {
       if (!once(sidebar, "sidebar")) continue;
       const nav = sidebar.querySelector("nav") ?? sidebar;
-      const current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+      let current = nav.querySelector('[aria-current]:not([aria-current="false"])');
+      if (current && !current.getClientRects().length) current = current.closest(".hm-nav__sub")?.previousElementSibling ?? current;
       const start = current ?? nav;
       const scroller = restore2(start, current);
       if (document.readyState !== "complete") {
@@ -703,13 +704,7 @@ var Hemma = (() => {
     }
   }
   function syncToggles(root, collapsed = readCollapsed()) {
-    for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) {
-      toggle.setAttribute("aria-expanded", String(!collapsed));
-      for (const link of toggle.closest(".hm-sidebar")?.querySelectorAll(".hm-nav__link") ?? []) {
-        if (collapsed) link.title = link.textContent.trim();
-        else link.removeAttribute("title");
-      }
-    }
+    for (const toggle of findAll(root, "[data-hm-sidebar-toggle]")) toggle.setAttribute("aria-expanded", String(!collapsed));
   }
   delegate("click", "[data-hm-sidebar-toggle]", () => {
     const collapsed = document.documentElement.dataset.hmSidebar !== "collapsed";

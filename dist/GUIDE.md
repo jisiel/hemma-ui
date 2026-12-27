@@ -70,9 +70,10 @@ See "Page header", "Summary" and "Tool list" in COMPONENTS.md.
 
 A start page often leads to several apps. They feel like one home when the frame stays the same:
 
-- The sidebar has the same rows on every page: Home, the apps, then settings. An app with several pages has the others in an `hm-nav__sub` below it, always in sight.
+- The sidebar has the same rows on every page: Home, the apps, then settings. An app with several pages has the others in an `hm-nav__sub` below it, as text without icons, always in sight. Collapsed, the sidebar has only the first level.
 - Each app keeps its one hue on all its pages.
-- The tab bar has Home and the apps on the start page, and Home and the pages of the open app inside it. At most five in all.
+- The tab bar has Home and the apps used most, at most five in all, and is the same on every page.
+- The pages of the open app are also in an `hm-segmented-control--pages`, first in `main`. It is shown only without a sidebar or when the sidebar is collapsed. A page with a link back has none.
 
 ## How a page looks
 
