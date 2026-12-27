@@ -510,21 +510,14 @@ const brand = (library) => `<a class="hm-brand" href="/app/"><img src="${library
 const separator = '<li class="hm-nav__separator" aria-hidden="true"></li>';
 
 /* The menu has the same apps on every page. The open one shows its other pages too, below it in the sidebar and
-   at the top of the page on a small screen. */
+   in the tab bar on a small screen. */
 function layout({ name, app: key, content, dialogs = "", under = name }, library) {
   const app = APPS.find((one) => one.key === key);
   const link = (kind) => ([to, label, symbol]) => `<li><a class="${kind}" href="${address(to)}"${to === under ? ' aria-current="page"' : ""}>${icon(symbol)}${kind === "hm-nav__link" ? label : `<span>${label}</span>`}</a></li>`;
   const row = link("hm-nav__link");
   const apps = APPS.map((one) => [one.key, one.name, one.icon]);
   const appRow = (one) => (one[0] === key ? row(one).replace("</li>", `\n<ul class="hm-nav__sub">\n${app.pages.slice(1).map(row).join("\n")}\n</ul></li>`) : row(one));
-  const tab = (one) => link("hm-tab-bar__link")(one).replace(/(href="[^"]*")>/, one[0] === key && one[0] !== under ? '$1 aria-current="true">' : "$1>");
-  const inMenu = app?.pages.some(([page]) => page === name) || (key === "budget" && under === key);
-  const pages = inMenu
-    ? `</header>
-<nav class="hm-segmented-control hm-segmented-control--pages" aria-label="${app.name}">
-${app.pages.map(([to, label]) => `<a class="hm-segmented-control__item" href="${address(to)}"${to === under ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
-</nav>`
-    : "</header>";
+  const tabs = app ? app.pages : apps;
   return `<a class="hm-skip-link" href="#main">Skip to content</a>
 <div class="hm-shell">
 <header class="hm-top-app-bar">
@@ -546,12 +539,12 @@ ${row(SETTINGS)}
 </nav>
 </header>
 <main class="hm-main hm-stack" id="main" tabindex="-1" data-app-content>
-${content.replace("</header>", pages)}
+${content}
 ${banner("This is a demo", "The family is invented, and nothing you enter is saved.", "info", "info", button("Back to the catalogue", { variant: "secondary", href: "/" }))}
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
 <ul>
-${[HOME, ...apps].map(tab).join("\n")}
+${[HOME, ...tabs].map(link("hm-tab-bar__link")).join("\n")}
 </ul>
 </nav>
 </div>
