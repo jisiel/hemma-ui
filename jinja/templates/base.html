@@ -1,0 +1,41 @@
+{% from "hemma/core.html" import notice %}
+{% from "hemma/navigation.html" import brand, nav, bottom_nav %}
+{# Start here: one line for each page in the navigation, as (key, label, icon, address).
+   A page says where it belongs with {% set section = "overview" %}. #}
+{% set home = url_for("overview") %}
+{% set items = [
+  ("overview", "Overview", "home", home),
+] %}
+{% set section = section|default("") %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% endblock %} – Hemma</title>
+  <link rel="icon" href="{{ hemma_asset('images/logo-mark.svg') }}" type="image/svg+xml">
+  <script src="{{ hemma_asset('hemma-ui-theme.min.js') }}"></script>
+  <link rel="stylesheet" href="{{ hemma_asset('hemma-ui.min.css') }}">
+  <script src="{{ hemma_asset('hemma-ui.min.js') }}" defer></script>
+</head>
+<body class="hm-body">
+  <a class="hm-skip-link" href="#main">Skip to content</a>
+  <div class="hm-shell">
+    <header class="hm-topbar">{{ brand(home) }}</header>
+    <header class="hm-sidebar">
+      {{ brand(home) }}
+      {{ nav(items, section) }}
+    </header>
+    <main class="hm-main" id="main" tabindex="-1">
+      <div class="hm-stack hm-stack--large">
+        {% for tone, message in get_flashed_messages(with_categories=True) %}
+        {{ notice(message, tone=tone, icon_name="success" if tone == "positive" else "info", dismissible=True, attrs={"role": "status"}) }}
+        {% endfor %}
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+    {{ bottom_nav(items[:5], section) }}
+  </div>
+  {% block dialogs %}{% endblock %}
+</body>
+</html>

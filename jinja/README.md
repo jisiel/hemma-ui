@@ -1,0 +1,88 @@
+# Jinja macros for Flask
+
+Thin macros that write the HTML of the components, a base template and the few helpers they need. They are copied into an app and belong to it from then on. They are not part of `dist/`.
+
+## Start an app
+
+1. Copy the library: `npm run vendor -- ../my-app/static/vendor/hemma-ui`
+2. Copy `templates/` to the app's `templates/` and `hemma_ui.py` next to `app.py`.
+3. Connect them. The base template links to a page called `overview`:
+
+```python
+import os
+
+from flask import Flask, render_template
+
+import hemma_ui
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+hemma_ui.init_app(app)
+
+
+@app.get("/")
+def overview():
+    return render_template("overview.html")
+```
+
+4. Write `templates/overview.html`:
+
+```html
+{% extends "base.html" %}
+{% from "hemma/core.html" import button %}
+{% from "hemma/forms.html" import csrf_field, input %}
+{% set section = "overview" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1 class="hm-title">Overview</h1>
+<form class="hm-form" method="post">
+  {{ csrf_field() }}
+  {{ input("name", "Name") }}
+  <div>{{ button("Save", "check") }}</div>
+</form>
+{% endblock %}
+```
+
+Add the pages of the app to `items` at the top of `base.html`.
+
+## What `hemma_ui.init_app` adds
+
+| Name | Used by | Purpose |
+| --- | --- | --- |
+| `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a library file, with the version from `manifest.json` |
+| `percent(part, whole)` | `progress`, `progress_card` | Whole percent |
+| `csrf_token()` | `csrf_field`, `confirm_dialog` | The secret that protects forms |
+| `month_name` (filter) | `period_picker` | `"2026-12"` as `December 2026` |
+
+It also
+
+- refuses a request that changes something without the right `csrf_token`, so every form with `method="post"` needs `{{ csrf_field() }}`
+- sends a content security policy that only allows files from the app itself
+- shows errors with `error.html`
+
+An app that already has its own form protection or headers can leave those parts out, as long as the four names above exist. `csrf_token()` from Flask-WTF works too.
+
+## Macros
+
+| File | Macros |
+| --- | --- |
+| `hemma/core.html` | `icon`, `button`, `badge`, `tile`, `notice` |
+| `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `segmented_radios`, `error_summary`, `confirm_dialog` |
+| `hemma/figures.html` | `stat`, `hero`, `progress`, `progress_row`, `progress_card` |
+| `hemma/navigation.html` | `brand`, `nav`, `bottom_nav`, `period_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
+
+- `attrs` takes further attributes as a dictionary, for example `attrs={"required": ""}`.
+- `nav` and `bottom_nav` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`.
+- `period_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`.
+- `sort_heading(key, label, sort, direction, list_url)` calls `list_url(sort=…, direction=…)` for the address of the sorted list.
+- `field`, `menu` and `notice` can be used with `{% call %}` to put content inside them.
+- `confirm_dialog` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.
+
+The component catalogue shows the HTML they write and explains when to use what.
+
+## Test
+
+```
+pip install flask
+python -m unittest discover -s jinja
+```

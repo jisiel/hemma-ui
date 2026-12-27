@@ -1,0 +1,134 @@
+"""Renders every macro in a small app, with the files that an app would copy."""
+
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+from flask import Flask, render_template_string
+
+HERE = Path(__file__).resolve().parent
+DIST = HERE.parent / "dist"
+sys.path.insert(0, str(HERE))
+
+import hemma_ui  # noqa: E402
+
+IMPORTS = "".join(
+    f'{{% from "hemma/{file}.html" import {names} %}}'
+    for file, names in {
+        "core": "icon, button, badge, tile, notice",
+        "forms": "csrf_field, field, input, textarea, select, segmented_radios, error_summary, confirm_dialog",
+        "figures": "stat, hero, progress, progress_row, progress_card",
+        "navigation": "brand, nav, bottom_nav, period_picker, menu, menu_link, pagination, sort_heading",
+    }.items()
+)
+
+PAGE = '{% extends "base.html" %}' + IMPORTS + """
+{% set section = "overview" %}
+{% block title %}Everything{% endblock %}
+{% block content %}
+<h1>{{ name }}</h1>
+{{ button("Go", "plus", href="/", icon_after="chevron-right") }}
+{{ badge("Done", "positive", "check") }}{{ tile("home", "info") }}
+{{ notice("Saved", "All is well.", dismissible=True) }}
+{% call notice("Next", banner=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
+{{ stat("Left", 5, "flag") }}{{ hero("Done", 3, "2 left", "tasks") }}
+{{ progress_row("Heating", "flame", 3, 4, "3 of 4", "1 left") }}{{ progress_card("Bought", "cart", 1, 3, "1 of 3") }}
+{{ period_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
+{% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
+{{ pagination(1, 10, 21, next="/?page=2") }}
+<table><tr>{{ sort_heading("due", "Due", "due", "asc", list_url) }}</tr></table>
+{{ nav([("a", "A", "home", "/"), None], "a") }}
+<form method="post">
+  {{ csrf_field() }}{{ error_summary({"title": "Enter a title."}) }}
+  {{ input("title", "Title", name, hint="Short", error="Enter a title.", suffix="min") }}
+  {{ textarea("note", "Note", optional=True) }}
+  {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", [("c", "C")])]) }}
+  {{ segmented_radios("status", "Status", [("x", "X"), ("y", "Y")], "x") }}
+</form>
+{% endblock %}
+{% block dialogs %}{{ confirm_dialog("confirm", "Delete?", "will be deleted.", "Delete") }}{% endblock %}
+"""
+
+
+class Elements(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.found = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        self.found.append((tag, dict(attrs)))
+
+
+class MacroTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(folder.cleanup)
+        shutil.copytree(DIST, Path(folder.name) / "vendor" / "hemma-ui")
+        app = Flask(__name__, template_folder=HERE / "templates", static_folder=folder.name, static_url_path="/static")
+        app.config["SECRET_KEY"] = "test"
+        hemma_ui.init_app(app)
+
+        @app.route("/", methods=["GET", "POST"])
+        def overview():
+            return render_template_string(
+                PAGE, name="<b>Name</b>", list_url=lambda **values: "/?" + "&".join(values.values()),
+            )
+
+        cls.app = app
+
+    def setUp(self):
+        self.client = self.app.test_client()
+
+    def test_every_macro_is_rendered(self):
+        defined = set()
+        for path in (HERE / "templates" / "hemma").glob("*.html"):
+            defined |= set(re.findall(r"{% macro (\w+)", path.read_text("utf-8")))
+        internal = {"described", "label_text", "messages", "period_step", "page_step"}
+        self.assertEqual(defined - internal, set(re.findall(r"\w+", IMPORTS)) & defined)
+        self.assertEqual(self.client.get("/").status_code, 200)
+
+    def test_html_is_sound(self):
+        html = self.client.get("/").text
+        elements = Elements(html).found
+        ids = [attrs["id"] for _, attrs in elements if "id" in attrs]
+        self.assertEqual(len(ids), len(set(ids)))
+        symbols = set(re.findall(r'<symbol id="([^"]+)"', (DIST / "icons.svg").read_text("utf-8")))
+        for tag, attrs in elements:
+            self.assertFalse([name for name in attrs if name == "style" or name.startswith("on")], tag)
+            if tag == "use":
+                self.assertIn(attrs["href"].partition("#")[2], symbols)
+            for name in ("for", "aria-describedby", "aria-labelledby"):
+                for target in (attrs.get(name) or "").split():
+                    self.assertIn(target, ids)
+        self.assertNotIn("<b>", html)
+        self.assertNotRegex(html, r"https?:|[\"'(]//")
+
+    def test_library_files_are_found(self):
+        for tag, attrs in Elements(self.client.get("/").text).found:
+            address = attrs.get("src") or (attrs.get("href") if tag == "link" else None)
+            if address:
+                with self.client.get(address) as response:
+                    self.assertEqual(response.status_code, 200, address)
+
+    def test_forms_need_the_token(self):
+        self.assertEqual(self.client.post("/").status_code, 400)
+        token = re.search(r'name="csrf_token" value="([^"]+)"', self.client.get("/").text)[1]
+        self.assertEqual(self.client.post("/", data={"csrf_token": "wrong"}).status_code, 400)
+        self.assertEqual(self.client.post("/", data={"csrf_token": token}).status_code, 200)
+
+    def test_errors_and_headers(self):
+        for path, status in (("/", 200), ("/missing", 404)):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, status)
+            self.assertEqual(response.headers["Content-Security-Policy"], hemma_ui.CSP)
+        self.assertIn("Go to the overview", response.text)
+
+
+if __name__ == "__main__":
+    unittest.main()
