@@ -112,6 +112,11 @@
   background: var(--hm-color-surface);
 }
 
+.hm-segmented-control[aria-invalid="true"],
+[aria-invalid="true"] > .hm-segmented-control {
+  border-color: var(--hm-color-negative);
+}
+
 .hm-segmented-control--block {
   display: flex;
   align-self: stretch;
