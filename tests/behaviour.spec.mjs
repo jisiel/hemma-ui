@@ -370,3 +370,37 @@ test("an option that cannot be chosen is muted", async ({ page }) => {
   const colour = (value) => page.locator(`.hm-option:has(input[value="${value}"]) .hm-option__label`).evaluate((node) => getComputedStyle(node).color);
   expect(await colour("11")).not.toBe(await colour("8"));
 });
+
+test("a line chart covers its values and breaks at an empty cell", async ({ page }) => {
+  await page.route("**/chart.html", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('data-hm-value="-17.9">−17.9 °C', ">") });
+  });
+  await page.goto("/chart.html");
+  const chart = page.locator('[data-hm-chart="line"]');
+  const path = await chart.locator(".hm-chart__line").getAttribute("d");
+  expect(path.match(/M/g)).toHaveLength(2);
+  expect(path).not.toMatch(/NaN|undefined/);
+  await expect(chart.locator(".hm-chart__point")).toHaveCount(7);
+  const labels = await chart.locator('svg text[text-anchor="end"]').allTextContents();
+  expect(labels.length).toBeGreaterThan(2);
+  expect(labels).not.toContain("0");
+});
+
+test("a donut fits in a narrow card", async ({ page }) => {
+  await page.goto("/chart.html");
+  const donut = page.locator('[data-hm-chart="donut"]');
+  for (const width of [240, 300, 420, 520]) {
+    await donut.evaluate((figure, size) => { figure.style.width = `${size}px`; }, width);
+    expect(await donut.evaluate((figure) => figure.scrollWidth - figure.clientWidth), `${width} px`).toBeLessThanOrEqual(0);
+  }
+});
+
+test("the arrow of a list row stays beside the text at 320 px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/list.html");
+  const row = page.locator("a.hm-list-item .hm-list-item__row").first();
+  const [text, arrow] = await Promise.all([row.locator(".hm-list-item__text").boundingBox(), row.locator("> .hm-icon:last-child").boundingBox()]);
+  expect(arrow.x).toBeGreaterThanOrEqual(text.x + text.width);
+  expect(arrow.y).toBeLessThan(text.y + text.height);
+});

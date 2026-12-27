@@ -27,11 +27,12 @@ function valueOf(cell) {
   return value === "" ? NaN : Number(value);
 }
 
-/** Round axis steps that cover the values, always including zero. */
-export function ticks(low, high, count = 4) {
-  const min = Math.min(0, low);
-  const max = Math.max(0, high);
-  if (min === max) return [0, 1];
+/** Round axis steps that cover the values. They include zero unless told otherwise. */
+export function ticks(low, high, count = 4, zero = true) {
+  let min = zero ? Math.min(0, low) : low;
+  let max = zero ? Math.max(0, high) : high;
+  if (min === max && zero) return [0, 1];
+  if (min === max) [min, max] = [min - 1, max + 1];
   const rough = (max - min) / count;
   const power = 10 ** Math.floor(Math.log10(rough));
   const step = [1, 2, 5, 10].find((factor) => factor * power >= rough) * power;
@@ -47,12 +48,14 @@ function barPath(x, width, base, end) {
   return `M${x} ${base}V${inner}Q${x} ${end} ${x + radius} ${end}H${x + width - radius}Q${x + width} ${end} ${x + width} ${inner}V${base}Z`;
 }
 
-function drawBars(table, figure, width) {
+/** Bars, or lines whose axis covers the values without reaching for zero. */
+function drawPlot(table, figure, width) {
+  const lines = figure.dataset.hmChart === "line";
   const [head] = table.tHead.rows;
   const series = [...head.cells].slice(1);
   const rows = [...table.tBodies[0].rows];
   const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf)).filter(Number.isFinite);
-  const steps = ticks(Math.min(0, ...values), Math.max(0, ...values));
+  const steps = values.length ? ticks(Math.min(...values), Math.max(...values), 4, !lines) : [0, 1];
   const format = new Intl.NumberFormat(localeOf(figure));
 
   const longest = Math.max(...steps.map((step) => format.format(step).length));
@@ -79,8 +82,25 @@ function drawBars(table, figure, width) {
   const labelWidth = Math.max(...rows.map((row) => textOf(row.cells[0]).length)) * 7 + 8;
   const every = Math.ceil(labelWidth / band);
 
+  const centreOf = (rowIndex) => left + band * (rowIndex + 0.5);
+  if (lines) {
+    series.forEach((heading, index) => {
+      // An empty cell breaks the line.
+      let path = "";
+      let last;
+      rows.forEach((row, rowIndex) => {
+        const value = valueOf(row.cells[index + 1]);
+        if (!Number.isFinite(value)) return (last = undefined);
+        const joined = last === rowIndex - 1;
+        path += `${joined ? "L" : "M"}${centreOf(rowIndex)} ${y(value)}${joined ? "" : "h0"}`;
+        last = rowIndex;
+      });
+      chart.append(svg("path", { class: `hm-chart__line ${toneClass(heading)}`, d: path }));
+    });
+  }
+
   rows.forEach((row, rowIndex) => {
-    const centre = left + band * (rowIndex + 0.5);
+    const centre = centreOf(rowIndex);
     const label = textOf(row.cells[0]);
     if (rowIndex % every === 0) {
       chart.append(svg("text", { x: centre, y: HEIGHT - 8, "text-anchor": "middle" }, label));
@@ -88,8 +108,12 @@ function drawBars(table, figure, width) {
     series.forEach((heading, index) => {
       const cell = row.cells[index + 1];
       if (!Number.isFinite(valueOf(cell))) return;
-      const x = centre - group / 2 + index * (bar + gap);
       const title = svg("title", {}, `${label}, ${textOf(heading)}: ${textOf(cell)}`);
+      if (lines) {
+        chart.append(svg("circle", { class: "hm-chart__point", cx: centre, cy: y(valueOf(cell)), r: 10 }, title));
+        return;
+      }
+      const x = centre - group / 2 + index * (bar + gap);
       chart.append(
         svg("path", { class: `hm-chart__mark ${toneClass(heading)}`, d: barPath(x, bar, y(0), y(valueOf(cell))) }, title),
       );
@@ -180,13 +204,13 @@ export function initCharts(root) {
     }
     if (data) data.open = false;
     let drawn = Math.round(graphic.getBoundingClientRect().width);
-    if (drawn > 0) graphic.replaceChildren(...drawBars(table, figure, drawn));
+    if (drawn > 0) graphic.replaceChildren(...drawPlot(table, figure, drawn));
     new ResizeObserver(([entry]) => {
       const width = Math.round(entry.contentRect.width);
       if (width === 0 || width === drawn) return;
       drawn = width;
       // Drawing changes the height, which must wait until the observer is done.
-      requestAnimationFrame(() => graphic.replaceChildren(...drawBars(table, figure, width)));
+      requestAnimationFrame(() => graphic.replaceChildren(...drawPlot(table, figure, width)));
     }).observe(graphic);
   }
 }

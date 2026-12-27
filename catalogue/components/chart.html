@@ -1,9 +1,9 @@
 <!--
 title: Chart
 group: Data
-summary: A table that script draws as bars or a donut.
+summary: A table that script draws as bars, lines or a donut.
 also: graph
-parts: bar chart, donut chart
+parts: bar chart, line chart, donut chart
 apple: Chart
 google: none
 order: 54
@@ -23,6 +23,29 @@ order: 54
           <tr><th scope="row">Oct</th><td class="hm-table__number" data-hm-value="390">390 kWh</td><td class="hm-table__number" data-hm-value="420">420 kWh</td></tr>
           <tr><th scope="row">Nov</th><td class="hm-table__number" data-hm-value="410">410 kWh</td><td class="hm-table__number" data-hm-value="560">560 kWh</td></tr>
           <tr><th scope="row">Dec</th><td class="hm-table__number" data-hm-value="400">400 kWh</td><td class="hm-table__number" data-hm-value="640">640 kWh</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+<!-- /example -->
+<!-- example: Lines -->
+<figure class="hm-card hm-chart" data-hm-chart="line" aria-labelledby="lines-title">
+  <figcaption class="hm-card-title" id="lines-title">Freezer, last 24 hours</figcaption>
+  <details class="hm-chart__data" open>
+    <summary>Figures as a table</summary>
+    <div class="hm-table-wrap">
+      <table class="hm-table" aria-labelledby="lines-title">
+        <thead><tr><th scope="col">Time</th><th scope="col" class="hm-table__number" data-hm-tone="info">Temperature</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">00:00</th><td class="hm-table__number" data-hm-value="-18.4">−18.4 °C</td></tr>
+          <tr><th scope="row">03:00</th><td class="hm-table__number" data-hm-value="-18.6">−18.6 °C</td></tr>
+          <tr><th scope="row">06:00</th><td class="hm-table__number" data-hm-value="-18.5">−18.5 °C</td></tr>
+          <tr><th scope="row">09:00</th><td class="hm-table__number" data-hm-value="-17.9">−17.9 °C</td></tr>
+          <tr><th scope="row">12:00</th><td class="hm-table__number" data-hm-value="-16.2">−16.2 °C</td></tr>
+          <tr><th scope="row">15:00</th><td class="hm-table__number" data-hm-value="-14.8">−14.8 °C</td></tr>
+          <tr><th scope="row">18:00</th><td class="hm-table__number" data-hm-value="-16.9">−16.9 °C</td></tr>
+          <tr><th scope="row">21:00</th><td class="hm-table__number" data-hm-value="-18.1">−18.1 °C</td></tr>
         </tbody>
       </table>
     </div>
@@ -51,7 +74,7 @@ order: 54
 <!-- /example -->
 <h2>Attributes</h2>
 <ul>
-<li><code>data-hm-chart</code> on the figure is <code>bar</code> or <code>donut</code>.</li>
+<li><code>data-hm-chart</code> on the figure is <code>bar</code>, <code>line</code> or <code>donut</code>. Bars compare amounts and start at zero. Lines show how a value changes over time, such as a temperature, and an empty cell breaks the line.</li>
 <li><code>data-hm-tone</code> sets the colour of a series on its heading, or of a slice on its row.</li>
 <li><code>data-hm-value</code> holds the number behind a formatted cell. Write it with a decimal point.</li>
 <li>The legend of a donut works out the percent of each slice, so do not write it in the cells.</li>
