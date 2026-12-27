@@ -89,7 +89,7 @@ async function readTokens() {
   const css = await readFile(join(root, "src/css/tokens.css"), "utf8");
   const [block] = css.match(/:where\(:root\) \{[\s\S]*?\n\}/);
   const tokens = [...block.matchAll(/^ {2}(--hm-[\w-]+): (.+);$/gm)].map(([, name, value]) => ({ name, value }));
-  const colours = tokens.filter(({ name }) => /^--hm-(color|chart)-/.test(name));
+  const colours = tokens.filter(({ name }) => /^--hm-(color|hue|chart)-/.test(name));
   const spaces = tokens.filter(({ name }) => name.startsWith("--hm-space-"));
   return {
     colours: colours

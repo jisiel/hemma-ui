@@ -144,6 +144,18 @@
   text-decoration: none;
 }
 
+/* Five tabs fit on the smallest phones too. */
+@media (width < 360px) {
+  .hm-tab-bar {
+    padding-inline: 0.125rem;
+  }
+
+  .hm-tab-bar__link {
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+}
+
 .hm-tab-bar__link > span {
   max-width: 100%;
   overflow: hidden;

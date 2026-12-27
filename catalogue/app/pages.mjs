@@ -337,7 +337,7 @@ function budget(index) {
   const history = Object.entries(EXPENSES).map(([title, rows]) =>
     group(title, rows.map(([time, what, name, amount]) => {
       const [, most, sums] = CATEGORIES.find(([other]) => other === name);
-      const details = `Counts towards ${name} in ${MONTHS[index]}. ${money(sums[index])} of ${money(most)} is used, so it is ${remark(name)}.`;
+      const details = `Counts towards ${name} in ${MONTHS[index]}. ${money(sums[index])} of ${money(most)} is used, so ${rest[name] < 0 ? `it is ${remark(name)}` : `${money(rest[name])} is left`}.`;
       return `<li data-app-value="${name}">${listItem({ time, hue: "green", title: what, meta: name, end: `<span class="hm-number">${money(-amount)}</span>`, details })}</li>`;
     })),
   );

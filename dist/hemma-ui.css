@@ -1845,6 +1845,7 @@ details[open] > .hm-overview__summary .hm-overview__detail > .hm-icon {
 .hm-overview__more {
   display: grid;
   justify-items: start;
+  gap: var(--hm-space-2);
   padding-top: var(--hm-space-3);
 }
 @media (width >= 600px) {
@@ -2265,6 +2266,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   max-width: 100%;
   border: 1px solid var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);
@@ -2498,6 +2500,15 @@ a.hm-month-picker__month:hover {
   font-size: var(--hm-font-size-tiny);
   font-weight: var(--hm-font-weight-medium);
   text-decoration: none;
+}
+@media (width < 360px) {
+  .hm-tab-bar {
+    padding-inline: 0.125rem;
+  }
+  .hm-tab-bar__link {
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+  }
 }
 .hm-tab-bar__link > span {
   max-width: 100%;

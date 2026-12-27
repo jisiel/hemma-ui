@@ -93,7 +93,7 @@ Apple: Button. Google: Button.
 </div>
 ```
 
-The light red button starts a deletion. The solid red one confirms it, and is only used in the confirmation dialog or on the confirmation page.
+The outlined red button starts a deletion. The solid red one confirms it, and is only used in the confirmation dialog or on the confirmation page.
 
 ### Disabled
 
@@ -1280,7 +1280,7 @@ The text beside the steps is required, and it says the same thing. The steps are
 
 Use one step for each thing when there are 2 to 12 of them, otherwise 10 steps. The server works out the steps:
 
-<pre class="cat-pre">`filled = round(value / max * steps)
+<pre tabindex="0" aria-label="How the steps are worked out">`filled = round(value / max * steps)
 if value > 0:    filled = max(filled, 1)          started is never shown as empty
 if value < max:  filled = min(filled, steps - 1)  not done is never shown as full
 if value >= max: filled = steps
