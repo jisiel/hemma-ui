@@ -79,7 +79,21 @@ order: 50
   </div>
 </form>
 <!-- /example -->
-<p>Headings that sort are links, and the server returns the sorted page. Set <code>aria-sort</code> on the heading in use. The actions for selected rows are hidden while nothing is selected.</p>
+<p>Headings that sort are links, and the server returns the sorted page. Set <code>aria-sort</code> on the heading in use. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. Let the server answer Delete with a page that lists the rows and asks, with a solid red button.</p>
+<!-- example: Selection on a small screen -->
+<form class="hm-stack hm-stack--small" method="post" action="/tasks/bulk" data-hm-selection>
+  <label class="hm-choice hm-js-only"><input class="hm-checkbox" type="checkbox" data-hm-select-all>Select all on this page</label>
+  <ul class="hm-list">
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="1" aria-label="Select Clean the oven" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Clean the oven</a><span class="hm-list-item__meta">Kitchen</span></span><span class="hm-number">45 min</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="2" aria-label="Select Water the plants" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Water the plants</a><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span></div></li>
+  </ul>
+  <div class="hm-toolbar">
+    <span class="hm-toolbar__count hm-js-only" role="status" data-hm-selection-count="{count} selected"></span>
+    <div class="hm-inline" data-hm-selection-actions><button class="hm-button hm-button--secondary" name="action" value="done">{{icon check}} Mark as done</button></div>
+  </div>
+</form>
+<!-- /example -->
+<p>To show a table on wide screens and a list on small ones, make two forms, one with <code>hm-only-wide</code> and one with <code>hm-only-narrow</code>. Do not put both in one form, since hidden checkboxes would be counted and sent. Place the paging after the forms.</p>
 <!-- example: Sorted in the browser -->
 <div class="hm-table-wrap">
   <table class="hm-table">
@@ -97,4 +111,4 @@ order: 50
 <!-- /example -->
 <p>For a table that is complete on one page, <code>data-hm-sort="text"</code> or <code>"number"</code> on a heading adds sorting in the browser. Put the raw value in <code>data-hm-sort-value</code> on a cell when its text is formatted.</p>
 <p>A wide table scrolls sideways inside <code>hm-table-wrap</code>. If nothing in the table can take focus, add <code>tabindex="0"</code>, <code>role="region"</code> and <code>aria-label</code> to the wrapper, so that it can be scrolled with the keyboard.</p>
-<p>On small screens, show the same rows as list cards. Use <code>hm-only-wide</code> on the table and <code>hm-only-narrow</code> on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with <code>hm-only-narrow</code> on its field to the filter bar. It is sent on wide screens too, so the order is kept when the filter changes.</p>
+<p>On small screens, show the same rows as a list. Use <code>hm-only-wide</code> on the table and <code>hm-only-narrow</code> on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with <code>hm-only-narrow</code> on its field to the filter bar. It is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as <code>sort=due-desc</code>, in both the select and the headings.</p>

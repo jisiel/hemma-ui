@@ -61,7 +61,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 }
 
 .hm-table tbody tr:has(.hm-table__select :checked) {
-  background: color-mix(in srgb, var(--hm-color-positive-tint) 45%, var(--hm-color-surface));
+  background: color-mix(in srgb, var(--hm-color-control-tint) 45%, var(--hm-color-surface));
 }
 
 .hm-table .hm-table__number {
@@ -146,7 +146,32 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   padding-block: var(--hm-space-3);
 }
 
-/* Actions for the selected rows. */
+/* Actions for the selected rows. While something is selected they stay in sight. */
+.hm-js [data-hm-selection] > :is(.hm-toolbar, .hm-table__footer):has([data-hm-selection-actions]:not([hidden])) {
+  position: sticky;
+  bottom: var(--hm-space-2);
+  z-index: 5;
+  padding: var(--hm-space-2) var(--hm-space-3);
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-popup);
+}
+
+.hm-js:has([data-hm-selection-actions]:not([hidden])) {
+  scroll-padding-bottom: 6rem;
+}
+
+@media (width < 1024px) {
+  .hm-js:has(.hm-tab-bar) [data-hm-selection] > :is(.hm-toolbar, .hm-table__footer):has([data-hm-selection-actions]:not([hidden])) {
+    bottom: calc(var(--hm-tab-bar-height) + env(safe-area-inset-bottom) + var(--hm-space-6));
+  }
+
+  .hm-js:has(.hm-tab-bar):has([data-hm-selection-actions]:not([hidden])) {
+    scroll-padding-bottom: calc(var(--hm-tab-bar-height) + 9rem + env(safe-area-inset-bottom));
+  }
+}
+
 .hm-toolbar {
   display: flex;
   flex-wrap: wrap;
