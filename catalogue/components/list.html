@@ -1,30 +1,32 @@
 <!--
-title: List cards
+title: List
 group: Data
-summary: Compact rows for small screens, and pairs of labels and values.
-keywords: rows, accordion, expand, collapse, details, description list
+summary: Items in rows that open a page or expand.
+keywords: list item, disclosure, accordion
+apple: List, with a disclosure control to expand
+google: List
 order: 51
 -->
-<!-- example: Cards that open a page -->
+<!-- example: Items that open a page -->
 <div class="hm-stack hm-stack--small">
   <h2 class="hm-list__heading">21 December 2026</h2>
   <ul class="hm-list">
-    <li><a class="hm-list-card" href="#"><span class="hm-list-card__row"><span class="hm-icon-tile hm-icon-tile--round hm-tone-positive">{{icon sprout}}</span><span class="hm-list-card__text"><span class="hm-list-card__title">Water the plants</span><span class="hm-list-card__meta">Garden</span></span><span class="hm-number">20 min</span>{{icon chevron-right}}</span></a></li>
+    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-icon-tile hm-icon-tile--round hm-tone-positive">{{icon sprout}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span>{{icon chevron-right}}</span></a></li>
   </ul>
 </div>
 <!-- /example -->
-<!-- example: Cards that expand -->
+<!-- example: Items that expand -->
 <ul class="hm-list">
   <li>
-    <details class="hm-list-card">
-      <summary class="hm-list-card__row"><span class="hm-icon-tile hm-icon-tile--round hm-tone-info">{{icon food}}</span><span class="hm-list-card__text"><span class="hm-list-card__title">Clean the oven</span><span class="hm-list-card__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span>{{icon chevron-down}}</summary>
-      <div class="hm-list-card__details">
-        <dl class="hm-details hm-details--small">
+    <details class="hm-list-item">
+      <summary class="hm-list-item__row"><span class="hm-icon-tile hm-icon-tile--round hm-tone-info">{{icon food}}</span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen · 18 Dec 2026</span></span><span class="hm-number">45 min</span>{{icon chevron-down}}</summary>
+      <div class="hm-list-item__details">
+        <dl class="hm-description-list hm-description-list--small">
           <div><dt>Status</dt><dd>To do</dd></div>
           <div><dt>Assigned to</dt><dd>Everyone</dd></div>
           <div><dt>Note</dt><dd>Let it cool first</dd></div>
         </dl>
-        <div class="hm-action-bar">
+        <div class="hm-button-group">
           <a class="hm-button hm-button--secondary" href="#">{{icon edit}} Edit</a>
           <a class="hm-button hm-button--danger hm-button--icon" href="#">{{icon trash}}<span class="hm-visually-hidden">Delete Clean the oven</span></a>
         </div>
@@ -32,14 +34,4 @@ order: 51
     </details>
   </li>
 </ul>
-<!-- /example -->
-<!-- example: Details -->
-<div class="hm-card">
-  <dl class="hm-details">
-    <div><dt>{{icon flag}} Status</dt><dd>To do</dd></div>
-    <div><dt>{{icon home}} Room</dt><dd>Garden</dd></div>
-    <div><dt>{{icon calendar}} Due</dt><dd>2026-12-21</dd></div>
-    <div><dt>{{icon user}} Assigned to</dt><dd>Everyone</dd></div>
-  </dl>
-</div>
 <!-- /example -->

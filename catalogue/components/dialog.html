@@ -2,8 +2,11 @@
 title: Dialog
 group: Overlays
 summary: Confirms a deletion, or holds a short task.
-keywords: modal, popup, overlay, sheet, drawer, confirm, alert
-order: 60
+keywords: modal, alert, sheet, bottom sheet
+apple: Alert, or sheet for a task
+google: Dialog, or bottom sheet
+naming: Named after the HTML element and the component from Google.
+order: 45
 -->
 <!-- example: Confirm a deletion -->
 <a class="hm-button hm-button--danger" href="/tasks/2/delete" data-hm-dialog-open="confirm-delete" data-hm-action="/tasks/2/delete" data-hm-slot-title="Delete the task?" data-hm-slot-item="Water the plants · 21 December 2026">{{icon trash}} Delete</a>
@@ -15,7 +18,7 @@ order: 60
       <p data-hm-slot="item"></p>
       <p class="hm-text--muted">It is removed for everyone in the household.</p>
     </div>
-    <div class="hm-action-bar">
+    <div class="hm-button-group">
       <button class="hm-button hm-button--secondary" type="button" data-hm-dialog-close autofocus>Cancel</button>
       <button class="hm-button hm-button--danger-solid" type="submit">Delete</button>
     </div>
@@ -36,7 +39,7 @@ order: 60
       <label class="hm-field__label" for="room-name">Name</label>
       <input class="hm-input" id="room-name" name="name" required autofocus>
     </div>
-    <div class="hm-action-bar">
+    <div class="hm-button-group">
       <button class="hm-button hm-button--secondary" type="button" data-hm-dialog-close>Cancel</button>
       <button class="hm-button hm-button--primary" type="submit">Save</button>
     </div>

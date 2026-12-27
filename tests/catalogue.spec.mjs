@@ -6,16 +6,16 @@ const results = (page) => page.locator("[data-cat-search] li a:visible");
 test("search finds components by other names, classes and examples", async ({ page }) => {
   await page.goto("/");
   for (const [text, titles] of [
-    ["dropdown", ["Fields", "Menu"]],
+    ["dropdown", ["Select", "Menu"]],
     ["modal", ["Dialog"]],
-    ["hm-bulk-bar", ["Table"]],
+    ["hm-toolbar", ["Table"]],
     ["empty state", ["Empty state"]],
   ]) {
     await search(page, text);
     for (const title of titles) await expect(results(page).filter({ hasText: title }).first(), text).toBeVisible();
   }
   await search(page, "dropdown");
-  await expect(results(page).filter({ hasText: "Fields" })).toContainText("Also called dropdown");
+  await expect(results(page).filter({ hasText: "Select" })).toContainText("Also called dropdown");
   await search(page, "zzz");
   await expect(page.locator("[role=status]:visible")).toHaveText(/Nothing matches/);
   await page.keyboard.press("Escape");
@@ -48,7 +48,7 @@ for (const selector of [".cat-sidebar", ".hm-sidebar"]) {
     await expect(link).toHaveAttribute("aria-current", "page");
     await expect.poll(async () => Math.abs((await top()) - before)).toBeLessThanOrEqual(1);
     await page.evaluate(() => sessionStorage.clear());
-    await page.goto(library ? "/app/settings.html" : "/shell.html");
+    await page.goto(library ? "/app/settings.html" : "/app-layout.html");
     await expect(page.locator(`${selector} [aria-current]`)).toBeInViewport({ ratio: 1 });
   });
 }

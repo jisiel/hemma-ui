@@ -1,8 +1,11 @@
 <!--
-title: Page shell
+title: App layout
 group: Page structure
-summary: Sidebar from 1024 px, bottom navigation below that, and the page header.
-keywords: layout, sidebar, navigation, navbar, menu, header, tab bar, bottom navigation, grid, stack
+summary: The frame of every page: sidebar, top app bar, content and tab bar.
+keywords: scaffold, split view, top app bar, grid, stack
+apple: Split view
+google: Scaffold
+naming: Neither name is common on the web.
 order: 70
 -->
 <!-- example: Overview page | frame -->
@@ -23,7 +26,7 @@ order: 70
     </nav>
   </aside>
   <div>
-    <header class="hm-topbar">
+    <header class="hm-top-app-bar">
       <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <a class="hm-button hm-button--secondary hm-button--icon hm-button--round" href="#">{{icon user}}<span class="hm-visually-hidden">Account</span></a>
     </header>
@@ -37,12 +40,12 @@ order: 70
           <a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a>
         </div>
       </header>
-      <section class="hm-card hm-stat hm-stat--hero hm-tone-positive" aria-labelledby="done">
+      <section class="hm-card hm-key-figure hm-key-figure--hero hm-tone-positive" aria-labelledby="done">
         {{icon tasks hm-icon--large}}
-        <div class="hm-stat__body">
-          <h2 class="hm-text hm-stat__label" id="done">Done this week</h2>
-          <span class="hm-stat__value">12 of 18 tasks</span>
-          <span class="hm-stat__detail">4 left to do, 2 overdue</span>
+        <div class="hm-key-figure__body">
+          <h2 class="hm-text hm-key-figure__label" id="done">Done this week</h2>
+          <span class="hm-key-figure__value">12 of 18 tasks</span>
+          <span class="hm-key-figure__detail">4 left to do, 2 overdue</span>
         </div>
       </section>
       <section class="hm-stack" aria-labelledby="energy">
@@ -51,32 +54,22 @@ order: 70
           <a class="hm-link hm-link--action" href="#">View energy {{icon chevron-right hm-icon--small}}</a>
         </div>
         <ul class="hm-progress-list">
-          <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="heating">71 %</progress></div><span class="hm-badge hm-tone-positive">260 kWh left</span></li>
+          <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="heating">71 %</progress></div><span class="hm-status-label hm-tone-positive">260 kWh left</span></li>
         </ul>
       </section>
     </main>
   </div>
 </div>
-<nav class="hm-bottom-nav" aria-label="Main, small screens">
+<nav class="hm-tab-bar" aria-label="Main, small screens">
   <ul>
-    <li><a class="hm-bottom-nav__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
-    <li><a class="hm-bottom-nav__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
-    <li><a class="hm-bottom-nav__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
-    <li><a class="hm-bottom-nav__link" href="#">{{icon more}}<span>More</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon more}}<span>More</span></a></li>
   </ul>
 </nav>
 <!-- /example -->
 <p>Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.</p>
-<!-- example: Page header -->
-<header class="hm-page-header">
-  <div class="hm-page-header__text">
-    <p class="hm-text--small">Settings</p>
-    <h2 class="hm-title">Rooms</h2>
-    <p>Rooms used in the whole app.</p>
-  </div>
-  <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} New room</a></div>
-</header>
-<!-- /example -->
 <h2>Layout classes</h2>
 <ul>
 <li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>

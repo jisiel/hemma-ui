@@ -1,0 +1,24 @@
+<!--
+title: Tab bar
+group: Page structure
+summary: The main navigation at the bottom of screens below 1024 px.
+keywords: navigation bar, bottom navigation
+apple: Tab bar
+google: Navigation bar
+naming: The name from Apple, like the sidebar. For Apple a navigation bar is at the top.
+order: 72
+-->
+<!-- example: Tab bar | narrow -->
+<main class="hm-main">
+  <h1 class="hm-title">Overview</h1>
+</main>
+<nav class="hm-tab-bar" aria-label="Main">
+  <ul>
+    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Overview</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
+    <li><a class="hm-tab-bar__link" href="#">{{icon more}}<span>More</span></a></li>
+  </ul>
+</nav>
+<!-- /example -->
+<p>Three to five links. When the app has more, the last one leads to a page with the rest.</p>

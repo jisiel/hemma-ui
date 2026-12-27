@@ -1,0 +1,25 @@
+<!--
+title: Segmented control
+group: Actions
+summary: Two to five choices side by side, where one is always selected.
+keywords: segmented button
+apple: Segmented control
+google: Segmented button
+order: 22
+-->
+<!-- example: Segmented control in a form -->
+<fieldset class="hm-segmented-control">
+  <legend class="hm-visually-hidden">Priority</legend>
+  <label class="hm-segmented-control__item"><input type="radio" name="segment-priority" value="low">Low</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="segment-priority" value="normal" checked>Normal</label>
+  <label class="hm-segmented-control__item"><input type="radio" name="segment-priority" value="high">High</label>
+</fieldset>
+<!-- /example -->
+<!-- example: Segmented control as navigation -->
+<nav class="hm-segmented-control" aria-label="Length of time">
+  <a class="hm-segmented-control__item" href="#" aria-current="page">Month</a>
+  <a class="hm-segmented-control__item" href="#">Quarter</a>
+  <a class="hm-segmented-control__item" href="#">Year</a>
+</nav>
+<!-- /example -->
+<p>Arrow keys move between radio buttons. Links are reached with Tab.</p>

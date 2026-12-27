@@ -1,15 +1,17 @@
 <!--
-title: Progress
+title: Progress indicator
 group: Data
-summary: How much of a limit is used, or how far something has come.
-keywords: progress bar, meter, limit, percent, goal
-order: 52
+summary: How far something has come, or how much of a limit is used.
+keywords: progress bar, gauge
+apple: Progress indicator, or gauge for a limit
+google: Progress indicator
+order: 53
 -->
 <!-- example: Rows against a limit -->
 <ul class="hm-progress-list">
-  <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="use-heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="use-heating">71 %</progress></div><span class="hm-badge hm-tone-positive">260 kWh left</span></li>
-  <li class="hm-progress-row hm-tone-negative">{{icon water}}<span class="hm-progress-row__label" id="use-water">Hot water</span><div class="hm-progress-row__meter"><span>180 of 190 kWh</span><progress class="hm-progress" value="180" max="190" aria-labelledby="use-water">95 %</progress></div><span class="hm-badge hm-tone-negative">10 kWh left</span></li>
-  <li class="hm-progress-row hm-tone-info">{{icon plug}}<span class="hm-progress-row__label" id="use-appliances">Appliances</span><div class="hm-progress-row__meter"><span>145 of 195 kWh</span><progress class="hm-progress" value="145" max="195" aria-labelledby="use-appliances">74 %</progress></div><span class="hm-badge hm-tone-info">50 kWh left</span></li>
+  <li class="hm-progress-row hm-tone-positive">{{icon flame}}<span class="hm-progress-row__label" id="use-heating">Heating</span><div class="hm-progress-row__meter"><span>640 of 900 kWh</span><progress class="hm-progress" value="640" max="900" aria-labelledby="use-heating">71 %</progress></div><span class="hm-status-label hm-tone-positive">260 kWh left</span></li>
+  <li class="hm-progress-row hm-tone-negative">{{icon water}}<span class="hm-progress-row__label" id="use-water">Hot water</span><div class="hm-progress-row__meter"><span>180 of 190 kWh</span><progress class="hm-progress" value="180" max="190" aria-labelledby="use-water">95 %</progress></div><span class="hm-status-label hm-tone-negative">10 kWh left</span></li>
+  <li class="hm-progress-row hm-tone-info">{{icon plug}}<span class="hm-progress-row__label" id="use-appliances">Appliances</span><div class="hm-progress-row__meter"><span>145 of 195 kWh</span><progress class="hm-progress" value="145" max="195" aria-labelledby="use-appliances">74 %</progress></div><span class="hm-status-label hm-tone-info">50 kWh left</span></li>
 </ul>
 <!-- /example -->
 <p>A <code>progress</code> element holds the value, so no inline style is needed. When the limit is passed the bar is full. Say by how much in the text.</p>

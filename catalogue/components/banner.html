@@ -1,0 +1,42 @@
+<!--
+title: Banner
+group: Content
+summary: Tells what happened, or what to do next, inside the page.
+keywords: message
+apple: none
+google: Banner
+naming: Not called an alert. For Apple an alert is a dialog that interrupts.
+order: 44
+-->
+<!-- example: Messages -->
+<div class="hm-stack hm-stack--small">
+  <div class="hm-banner hm-tone-positive" role="status">
+    {{icon success}}
+    <div class="hm-banner__body"><p>The task was saved.</p></div>
+    <button class="hm-banner__dismiss hm-js-only" type="button" data-hm-dismiss>{{icon close}}<span class="hm-visually-hidden">Dismiss</span></button>
+  </div>
+  <div class="hm-banner hm-tone-accent">
+    {{icon warning}}
+    <div class="hm-banner__body"><p>2 tasks are overdue. <a class="hm-link" href="#">Review now</a></p></div>
+  </div>
+  <div class="hm-banner hm-tone-negative" role="alert">
+    {{icon error}}
+    <div class="hm-banner__body"><p>The file could not be read. Save it as CSV and try again.</p></div>
+  </div>
+  <div class="hm-banner hm-tone-info">
+    {{icon info}}
+    <div class="hm-banner__body"><p class="hm-banner__title">Compared with November</p><p>Energy use is 12 % lower.</p></div>
+  </div>
+</div>
+<!-- /example -->
+<p>Use <code>role="status"</code> for the result of an action and <code>role="alert"</code> for errors. A notice that is part of the page has neither.</p>
+<!-- example: Next step -->
+<section class="hm-banner hm-banner--prominent hm-tone-accent" aria-labelledby="next-step">
+  {{icon users}}
+  <div class="hm-banner__body">
+    <h2 class="hm-text hm-banner__title" id="next-step">3 tasks have no one assigned</h2>
+    <p class="hm-text--small">Assign them so that everyone knows what to do.</p>
+  </div>
+  <a class="hm-button hm-button--primary" href="#">Review tasks {{icon chevron-right hm-icon--small}}</a>
+</section>
+<!-- /example -->

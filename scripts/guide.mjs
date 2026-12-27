@@ -4,10 +4,10 @@
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { GROUPS, expandIcons, parse } from "./catalogue.mjs";
+import { GROUPS, expandIcons, names, parse } from "./catalogue.mjs";
 
 // These pages have text about the library itself, or lists that are generated.
-const SKIP = ["index.html", "icons.html", "theming.html"];
+const SKIP = ["index.html", "icons.html", "names.html", "theming.html"];
 const EXAMPLE = /<!-- example: (.+?)(?: \| \w+)? -->\n([\s\S]*?)\n<!-- \/example -->/g;
 
 const toMarkdown = (html) =>
@@ -21,7 +21,7 @@ const toMarkdown = (html) =>
     .replaceAll("&gt;", ">")
     .replaceAll("&amp;", "&");
 
-function component({ title, summary, keywords, body }) {
+function component({ title, summary, apple, google, naming, body }) {
   let text = "";
   let end = 0;
   for (const match of body.matchAll(EXAMPLE)) {
@@ -29,7 +29,7 @@ function component({ title, summary, keywords, body }) {
     text += `\n### ${match[1]}\n\n\`\`\`html\n${expandIcons(match[2])}\n\`\`\`\n`;
     end = match.index + match[0].length;
   }
-  return `## ${title}\n\n${summary}\n\nAlso called: ${keywords}.\n${text}${toMarkdown(body.slice(end))}`;
+  return `## ${title}\n\n${summary}\n${apple ? `\nApple: ${apple}. Google: ${google}.${naming ? ` ${naming}` : ""}\n` : ""}${text}${toMarkdown(body.slice(end))}`;
 }
 
 export async function writeGuides(root, version) {
@@ -48,6 +48,12 @@ export async function writeGuides(root, version) {
     `## Icons\n\n${icons.map((name) => `\`${name}\``).join(", ")}`,
   ];
   await writeFile(join(root, "dist/COMPONENTS.md"), `${components.join("\n\n").replace(/\n{3,}/g, "\n\n").trim()}\n`);
+
+  const table = names(pages).map(({ title, apple, google, naming }) => `| ${title} | ${apple} | ${google} | ${naming} |`);
+  await writeFile(
+    join(root, "docs/names.md"),
+    `# Names\n\nThe names follow the [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/components) from Apple and [Material Design](https://m3.material.io/components) from Google. A class has the name of its component. This table is written by \`npm run build\` from the pages in \`catalogue/components/\`.\n\n| Hemma UI | Apple | Google | Why |\n| --- | --- | --- | --- |\n${table.join("\n")}\n`,
+  );
 
   const guide = (await read("src/GUIDE.md"))
     .replaceAll("{{version}}", version)

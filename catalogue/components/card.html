@@ -1,32 +1,13 @@
 <!--
 title: Card
 group: Content
-summary: Surfaces, key figures and empty states.
-keywords: panel, tile, box, kpi, stat, key figure, empty state, placeholder
-order: 41
+summary: A surface that keeps related content together.
+keywords: box
+apple: Box
+google: Card
+naming: Card is the common name on the web.
+order: 40
 -->
-<!-- example: Main figure -->
-<section class="hm-card hm-stat hm-stat--hero hm-tone-positive" aria-labelledby="done-label">
-  {{icon tasks hm-icon--large}}
-  <div class="hm-stat__body">
-    <h2 class="hm-text hm-stat__label" id="done-label">Done this week</h2>
-    <span class="hm-stat__value">12 of 18 tasks</span>
-    <span class="hm-stat__detail">4 left to do, 2 overdue</span>
-  </div>
-</section>
-<!-- /example -->
-<!-- example: Supporting figures -->
-<div class="hm-grid hm-grid--compact">
-  <div class="hm-card hm-stat">
-    <span class="hm-icon-tile hm-icon-tile--round hm-tone-positive">{{icon check}}</span>
-    <div class="hm-stat__body"><span class="hm-stat__label">Done</span><span class="hm-stat__value hm-number--positive">12</span></div>
-  </div>
-  <div class="hm-card hm-stat">
-    <span class="hm-icon-tile hm-icon-tile--round hm-tone-negative">{{icon warning}}</span>
-    <div class="hm-stat__body"><span class="hm-stat__label">Overdue</span><span class="hm-stat__value hm-number--negative">2</span></div>
-  </div>
-</div>
-<!-- /example -->
 <!-- example: Card with content -->
 <section class="hm-card hm-stack" aria-labelledby="card-title">
   <div class="hm-section-header">
@@ -36,12 +17,3 @@ order: 41
   <p class="hm-text">Any content. Cards do not go inside cards.</p>
 </section>
 <!-- /example -->
-<!-- example: Empty state -->
-<div class="hm-card hm-empty">
-  <span class="hm-icon-tile hm-icon-tile--large hm-icon-tile--round hm-tone-neutral">{{icon tasks}}</span>
-  <h2 class="hm-card-title">No tasks yet</h2>
-  <p>Add the first one, or import a list from a file.</p>
-  <a class="hm-button hm-button--primary" href="#">{{icon plus}} New task</a>
-</div>
-<!-- /example -->
-<p><code>hm-card--flush</code> removes the padding, for a card that holds a list or a table.</p>

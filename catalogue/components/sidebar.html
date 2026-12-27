@@ -1,0 +1,28 @@
+<!--
+title: Sidebar
+group: Page structure
+summary: The main navigation from 1024 px.
+keywords: navigation drawer
+apple: Sidebar
+google: Navigation drawer
+order: 71
+-->
+<!-- example: Sidebar | wide -->
+<div class="hm-shell">
+  <aside class="hm-sidebar">
+    <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+    <nav aria-label="Main">
+      <ul class="hm-nav">
+        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Overview</a></li>
+        <li><a class="hm-nav__link" href="#">{{icon tasks}} Tasks</a></li>
+        <li class="hm-nav__separator" aria-hidden="true"></li>
+        <li><a class="hm-nav__link" href="#">{{icon settings}} Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main class="hm-main">
+    <h1 class="hm-title">Overview</h1>
+  </main>
+</div>
+<!-- /example -->
+<p>Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar stays where it was when a new page opens.</p>

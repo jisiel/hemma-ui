@@ -1,0 +1,32 @@
+<!--
+title: Select
+group: Forms
+summary: Choose one of many options from a list that opens.
+keywords: dropdown, pop-up button, exposed dropdown menu
+apple: Pop-up button
+google: Exposed dropdown menu
+naming: Named after the HTML element. Material calls its web component Select too.
+order: 34
+-->
+<!-- example: Select -->
+<div class="hm-form">
+  <div class="hm-field">
+    <label class="hm-field__label" for="room">Room</label>
+    <div class="hm-select-wrap">
+      <select class="hm-select" id="room" name="room">
+        <option>Kitchen</option>
+        <option>Garden</option>
+        <option>Garage</option>
+        <option>Storage</option>
+      </select>
+    </div>
+  </div>
+  <div class="hm-field">
+    <label class="hm-field__label" for="room-disabled">Room, disabled</label>
+    <div class="hm-select-wrap">
+      <select class="hm-select" id="room-disabled" disabled><option>Kitchen</option></select>
+    </div>
+  </div>
+</div>
+<!-- /example -->
+<p>This is the browser's own select element. Browsers that can style the open list show it in the design of the library, others show their own.</p>

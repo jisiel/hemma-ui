@@ -29,11 +29,11 @@ export function parse(file, text) {
   const [, header, body] = text.match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/) ?? [];
   if (!header) throw new Error(`${file} has no header`);
   const page = Object.fromEntries(header.split("\n").map((line) => line.split(/:\s*(.*)/).slice(0, 2)));
-  for (const key of ["title", "group", "summary", "keywords"]) {
+  for (const key of ["title", "group", "summary"]) {
     if (!page[key]) throw new Error(`${file} has no ${key}`);
   }
   if (!GROUPS.includes(page.group)) throw new Error(`${file} has an unknown group: ${page.group}`);
-  return { ...page, order: Number(page.order ?? 50), name: file.replace(/\.html$/, ""), body };
+  return { keywords: "", ...page, order: Number(page.order ?? 50), name: file.replace(/\.html$/, ""), body };
 }
 
 const head = (title) => `<!doctype html>
@@ -48,7 +48,7 @@ const head = (title) => `<!doctype html>
 <script src="${LIBRARY}/hemma-ui.min.js" defer></script>`;
 
 function renderBody(page, frames) {
-  const pattern = /<!-- example: (.+?)(?: \| (frame|narrow))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
+  const pattern = /<!-- example: (.+?)(?: \| (frame|narrow|wide))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
   return expandIcons(
     page.body.replace(pattern, (_, title, kind, raw) => {
       const code = expandIcons(raw);
@@ -57,7 +57,7 @@ function renderBody(page, frames) {
       if (kind) {
         const name = `${page.name}-${slug(title)}.html`;
         frames.push([name, `${head(title)}\n</head>\n<body class="hm-body">\n${code}\n</body>\n</html>\n`]);
-        preview = `<div class="cat-example__preview cat-example__preview--frame"><iframe class="cat-frame${kind === "narrow" ? " cat-frame--narrow" : ""}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
+        preview = `<div class="cat-example__preview cat-example__preview--frame"${kind === "wide" ? ` tabindex="0" role="region" aria-label="${escape(title)}, preview"` : ""}><iframe class="cat-frame${kind === "frame" ? "" : ` cat-frame--${kind}`}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
 <p class="cat-example__open"><a class="hm-link" href="/frames/${name}">Open on its own page</a></p>`;
       }
       return `<section class="cat-example" aria-labelledby="${id}">
@@ -143,9 +143,33 @@ const search = (id) => `<div class="hm-js-only cat-search" data-cat-search>
 <ul></ul></div>
 </div>`;
 
-const themeChoice = `<fieldset class="hm-segmented hm-segmented--block hm-js-only">
+const hasNames = ({ apple }) => apple;
+const otherName = (name) => (name === "none" ? "–" : name);
+
+/* What Apple and Google call each component. */
+export const names = (pages) =>
+  pages
+    .filter(hasNames)
+    .map(({ name, title, apple, google, naming = "" }) => ({ name, title, apple: otherName(apple), google: otherName(google), naming }));
+
+const namesTable = (pages) => `<div class="hm-table-wrap" tabindex="0" role="region" aria-label="Names">
+<table class="hm-table">
+<caption>Names of the components</caption>
+<thead><tr><th scope="col">Hemma UI</th><th scope="col">Apple</th><th scope="col">Google</th><th scope="col">Why</th></tr></thead>
+<tbody>
+${names(pages)
+  .map(({ name, title, apple, google, naming }) => `<tr><th scope="row"><a class="hm-link" href="/${name}.html">${title}</a></th><td>${apple}</td><td>${google}</td><td>${naming}</td></tr>`)
+  .join("\n")}
+</tbody>
+</table>
+</div>`;
+
+const nameNote = (page) =>
+  names([page]).map(({ apple, google, naming }) => `<p class="hm-text hm-text--small hm-text--muted">Apple: ${apple}. Google: ${google}.${naming && ` ${naming}`}</p>`).join("");
+
+const themeChoice = `<fieldset class="hm-segmented-control hm-segmented-control--block hm-js-only">
 <legend class="hm-visually-hidden">Theme</legend>
-${["Light", "Dark", "System"].map((name) => `<label class="hm-segmented__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
+${["Light", "Dark", "System"].map((name) => `<label class="hm-segmented-control__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
 </fieldset>`;
 
 function renderPage(page, pages, version, frames) {
@@ -181,8 +205,9 @@ ${nav}
 <header class="hm-page-header"><div class="hm-page-header__text">
 <h1 class="hm-title">${escape(page.title)}</h1>
 <p>${escape(page.summary)}</p>
+${nameNote(page)}
 </div></header>
-${renderBody(page, frames).replaceAll("{{version}}", version)}
+${renderBody(page, frames).replaceAll("{{version}}", version).replace("{{names}}", () => namesTable(pages))}
 </main>
 </div>
 </div>

@@ -2,7 +2,9 @@
 title: Table
 group: Data
 summary: Sortable rows with selection, row menus and paging.
-keywords: data grid, sort, pagination, paging, bulk actions, rows
+keywords: data table, pagination, toolbar
+apple: Table
+google: Data table
 order: 50
 -->
 <!-- example: Table with selection -->
@@ -26,8 +28,8 @@ order: 50
           <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="1" aria-label="Select Change the filter, 25 December" data-hm-select-row></td>
           <td class="hm-table__date">2026-12-25</td>
           <th scope="row">Change the filter</th>
-          <td><span class="hm-badge hm-tone-positive">Done</span></td>
-          <td><span class="hm-badge hm-tone-accent">Kitchen</span></td>
+          <td><span class="hm-status-label hm-tone-positive">Done</span></td>
+          <td><span class="hm-status-label hm-tone-accent">Kitchen</span></td>
           <td class="hm-table__number"><span class="hm-number">15 min</span></td>
           <td class="hm-table__actions">
             <details class="hm-menu">
@@ -43,8 +45,8 @@ order: 50
           <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="2" aria-label="Select Water the plants, 21 December" data-hm-select-row checked></td>
           <td class="hm-table__date">2026-12-21</td>
           <th scope="row">Water the plants</th>
-          <td><span class="hm-badge hm-tone-info">To do</span></td>
-          <td><span class="hm-badge hm-tone-violet">Garden</span></td>
+          <td><span class="hm-status-label hm-tone-info">To do</span></td>
+          <td><span class="hm-status-label hm-tone-violet">Garden</span></td>
           <td class="hm-table__number"><span class="hm-number">20 min</span></td>
           <td class="hm-table__actions">
             <details class="hm-menu">
@@ -60,8 +62,8 @@ order: 50
     </table>
   </div>
   <div class="hm-table__footer">
-    <div class="hm-bulk-bar">
-      <span class="hm-bulk-bar__count hm-js-only" role="status" data-hm-selection-count="{count} selected">1 selected</span>
+    <div class="hm-toolbar">
+      <span class="hm-toolbar__count hm-js-only" role="status" data-hm-selection-count="{count} selected">1 selected</span>
       <div class="hm-inline" data-hm-selection-actions>
         <button class="hm-button hm-button--secondary" name="action" value="done">{{icon check}} Mark as done</button>
         <button class="hm-button hm-button--danger" name="action" value="delete">{{icon trash}} Delete</button>
@@ -86,9 +88,9 @@ order: 50
       <tr><th scope="col" data-hm-sort="text">Room</th><th scope="col" class="hm-table__number" data-hm-sort="number">Tasks</th><th scope="col">Status</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-accent">{{icon food}}</span>Kitchen</span></th><td class="hm-table__number">42</td><td><span class="hm-badge hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-violet">{{icon sprout}}</span>Garden</span></th><td class="hm-table__number">12</td><td><span class="hm-badge hm-tone-positive">Active</span></td></tr>
-      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span>Garage</span></th><td class="hm-table__number">6</td><td><span class="hm-badge hm-tone-neutral">Inactive</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-accent">{{icon food}}</span>Kitchen</span></th><td class="hm-table__number">42</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-violet">{{icon sprout}}</span>Garden</span></th><td class="hm-table__number">12</td><td><span class="hm-status-label hm-tone-positive">Active</span></td></tr>
+      <tr><th scope="row"><span class="hm-table__label"><span class="hm-icon-tile hm-tone-info">{{icon car}}</span>Garage</span></th><td class="hm-table__number">6</td><td><span class="hm-status-label hm-tone-neutral">Inactive</span></td></tr>
     </tbody>
   </table>
 </div>

@@ -103,7 +103,7 @@
   outline-offset: -3px;
 }
 
-.cat-sidebar .hm-segmented__item {
+.cat-sidebar .hm-segmented-control__item {
   padding-inline: var(--hm-space-2);
 }
 
@@ -283,4 +283,15 @@
   .cat-example__preview:not(.cat-example__preview--frame) {
     padding: var(--hm-space-3);
   }
+}
+
+/* Wide enough for the sidebar. The preview scrolls sideways when it does not fit. */
+.cat-example__preview:has(> .cat-frame--wide) {
+  overflow-x: auto;
+}
+
+.cat-frame--wide {
+  width: 64rem;
+  max-width: none;
+  height: 24rem;
 }
