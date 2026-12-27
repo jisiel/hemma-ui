@@ -352,27 +352,6 @@ var Hemma = (() => {
   // src/js/print.js
   delegate("click", "[data-hm-print]", () => window.print());
 
-  // src/js/tasks.js
-  var places = /* @__PURE__ */ new WeakMap();
-  delegate("change", "[data-hm-tasks] .hm-choice--task input", (event, box) => {
-    const tasks = box.closest("[data-hm-tasks]");
-    const done = tasks.querySelector("[data-hm-tasks-done]");
-    const row = box.closest("li");
-    if (!done || !row || done.contains(row) === box.checked) return;
-    if (box.checked) {
-      const from = row.parentElement;
-      const rows = [...from.children];
-      places.set(row, { from, after: rows.slice(rows.indexOf(row) + 1) });
-      done.querySelector("ul").append(row);
-    } else {
-      const { from, after = [] } = places.get(row) ?? { from: document.getElementById(row.dataset.hmList) };
-      const to = from ?? [...tasks.querySelectorAll("ul")].find((list) => !done.contains(list));
-      to?.insertBefore(row, after.find((other) => other.parentElement === to) ?? null);
-    }
-    done.hidden = !done.querySelector("li");
-    box.focus({ preventScroll: true });
-  });
-
   // src/js/table.js
   var ALL = "[data-hm-select-all]";
   var ROW = "[data-hm-select-row]";
