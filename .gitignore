@@ -1,0 +1,8 @@
+node_modules/
+catalogue/site/
+test-results/
+playwright-report/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
