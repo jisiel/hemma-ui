@@ -404,3 +404,10 @@ test("the arrow of a list row stays beside the text at 320 px", async ({ page })
   expect(arrow.x).toBeGreaterThanOrEqual(text.x + text.width);
   expect(arrow.y).toBeLessThan(text.y + text.height);
 });
+
+test("a wide page fills the paper when it is printed", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto("/frames/app-layout-overview-page.html");
+  await page.emulateMedia({ media: "print" });
+  expect((await page.locator("main").boundingBox()).width).toBeGreaterThan(900);
+});

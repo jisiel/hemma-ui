@@ -120,6 +120,7 @@
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .hm-tab-bar__link:hover {
@@ -188,8 +189,13 @@
 @media print {
   .hm-sidebar,
   .hm-top-app-bar,
-  .hm-tab-bar {
+  .hm-tab-bar,
+  .hm-no-print {
     display: none;
+  }
+
+  .hm-shell {
+    display: block;
   }
 }
 
