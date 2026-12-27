@@ -1381,12 +1381,6 @@ legend.hm-field__label {
 .hm-status-mark--started {
   border: 0;
 }
-.hm-status-mark.hm-status-mark--started .hm-icon {
-  width: 100%;
-  height: 100%;
-  color: var(--hm-color-positive);
-  stroke-width: 2;
-}
 .hm-status-mark--late {
   border-color: var(--hm-color-negative);
   background: var(--hm-color-negative);
@@ -1399,6 +1393,12 @@ legend.hm-field__label {
   width: 0.875rem;
   height: 0.875rem;
   color: var(--hm-color-bg);
+}
+.hm-status-mark.hm-status-mark--started .hm-icon {
+  width: 100%;
+  height: 100%;
+  color: var(--hm-color-positive);
+  stroke-width: 2;
 }
 .hm-avatar {
   display: inline-grid;
