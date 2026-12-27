@@ -1,0 +1,3 @@
+{% from "hemma/core.html" import button %}
+{{ button("Add transaction", "plus", href=url_for("new_transaction"), class="hm-only-wide") }}
+{{ button("Add transaction", "plus", href=url_for("new_transaction"), class="hm-button--floating hm-only-narrow", hide_label=True) }}

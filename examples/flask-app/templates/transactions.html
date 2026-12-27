@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% from "hemma/core.html" import icon, button, amount, kind_badge, category_badge, category_tile %}
+{% from "hemma/forms.html" import select %}
+{% from "hemma/navigation.html" import period_picker, pagination, sort_heading %}
+{% set section = "transactions" %}
+{% block title %}Transactions{% endblock %}
+{% block content %}
+<div class="hm-page-header">
+  <div class="hm-page-header__text">
+    <h1 class="hm-title">Transactions</h1>
+    <p>Find, sort and change transactions.</p>
+  </div>
+  <div class="hm-page-header__actions">
+    {{ period_picker(MONTHS, g.month, "transactions") }}
+    {% include "_add_buttons.html" %}
+  </div>
+</div>
+
+<div class="hm-stack">
+  <form class="hm-filter-bar" method="get" action="{{ url_for('transactions') }}" role="search" aria-label="Transactions" data-hm-filter-bar>
+    {% if g.chosen_month %}<input type="hidden" name="month" value="{{ g.chosen_month }}">{% endif %}
+    <input type="hidden" name="sort" value="{{ sort }}">
+    <input type="hidden" name="direction" value="{{ direction }}">
+    <div class="hm-field">
+      <label class="hm-field__label" for="q">Search</label>
+      <span class="hm-input-group">
+        {{ icon("search") }}
+        <input class="hm-input" type="search" id="q" name="q" value="{{ filters.q }}">
+      </span>
+    </div>
+    <div class="hm-filter-bar__fields">
+      {{ select("kind", "Type", filters.kind, [("", "All")] + KIND_OPTIONS) }}
+      {{ select("category", "Category", filters.category, [("", "All"), (UNCATEGORISED, "Uncategorised")], groups=CATEGORY_GROUPS) }}
+      {{ select("account", "Account", filters.account, [("", "All")] + ACCOUNT_OPTIONS) }}
+      {{ button("Apply", "filter", "secondary") }}
+    </div>
+    {{ button("Filters", "filter", "secondary", type="button", class="hm-button--icon hm-filter-bar__open", hide_label=True, attrs={"data-hm-dialog-open": "filters"}) }}
+    <dialog class="hm-dialog hm-dialog--sheet" id="filters" aria-labelledby="filters-title">
+      <div class="hm-dialog__content">
+        <div class="hm-dialog__header">
+          <h2 class="hm-card-title" id="filters-title">Filters</h2>
+          <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{ icon("close") }}<span class="hm-visually-hidden">Close</span></button>
+        </div>
+        <div data-hm-filter-slot></div>
+      </div>
+    </dialog>
+  </form>
+
+  <nav class="hm-chips hm-only-narrow" aria-label="Quick filters">
+    {% for label, kind, category in (("All", "", ""), ("Uncategorised", "", UNCATEGORISED), ("Income", "income", ""), ("Expenses", "expense", "")) %}
+    <a class="hm-chip" href="{{ list_url(kind=kind, category=category) }}" {% if filters.kind == kind and filters.category == category %}aria-current="true"{% endif %}>
+      {{- label }}{% if category and uncategorised %} <span class="hm-count">{{ uncategorised }}</span>{% endif -%}
+    </a>
+    {% endfor %}
+  </nav>
+
+  {% set active = {
+    "q": filters.q, "kind": KINDS[filters.kind].name if filters.kind in KINDS,
+    "category": CATEGORIES[filters.category].name if filters.category in CATEGORIES else "Uncategorised" if filters.category,
+    "account": ACCOUNTS[filters.account] if filters.account in ACCOUNTS,
+  } %}
+  {% if active.values()|select|list %}
+  <ul class="hm-chips" aria-label="Active filters">
+    {% for name, text in active.items() if text %}
+    <li><a class="hm-chip hm-chip--removable" href="{{ list_url(**{name: None}) }}"><span class="hm-visually-hidden">Remove filter</span> {{ text }} {{ icon("close", "hm-icon--small") }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if rows %}
+  <div data-hm-selection>
+    {# The row menus sit inside the table, so the checkboxes name this form instead of being inside it. #}
+    <form id="selected" method="get" action="{{ url_for('delete_transactions') }}"></form>
+    <div class="hm-table-wrap hm-only-wide">
+      <table class="hm-table" aria-label="Transactions in {{ g.month|month_name }}">
+        <thead>
+          <tr>
+            <th class="hm-table__select" scope="col">
+              <span class="hm-visually-hidden">Select</span>
+              <input class="hm-checkbox hm-js-only" type="checkbox" aria-label="Select all on this page" data-hm-select-all>
+            </th>
+            {{ sort_heading("date", "Date", sort, direction, list_url) }}
+            {{ sort_heading("text", "Description", sort, direction, list_url) }}
+            <th scope="col">Type</th>
+            {{ sort_heading("category", "Category", sort, direction, list_url) }}
+            {{ sort_heading("amount", "Amount", sort, direction, list_url, "hm-table__number") }}
+            <th class="hm-table__actions" scope="col"><span class="hm-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for transaction in rows %}
+          <tr>
+            <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="{{ transaction.id }}" form="selected" aria-label="Select {{ transaction.text }}, {{ transaction.date }}" data-hm-select-row></td>
+            <td class="hm-table__date">{{ transaction.date }}</td>
+            <th scope="row"><a class="hm-link" href="{{ url_for('transaction', transaction_id=transaction.id) }}">{{ transaction.text }}</a></th>
+            <td>{{ kind_badge(transaction.kind) }}</td>
+            <td>{{ category_badge(transaction.category) }}</td>
+            <td class="hm-table__number">{{ amount(transaction) }}</td>
+            <td class="hm-table__actions">{% include "_transaction_menu.html" %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hm-stack hm-stack--small hm-only-narrow">
+      {% for day, transactions in by_date %}
+      {% if day %}<h2 class="hm-list__heading">{{ day|long_date }}</h2>{% endif %}
+      <ul class="hm-list">
+        {% for transaction in transactions %}
+        <li>
+          <a class="hm-list-card" href="{{ url_for('transaction', transaction_id=transaction.id) }}">
+            <span class="hm-list-card__row">
+              {{ category_tile(transaction.category) }}
+              <span class="hm-list-card__text">
+                <span class="hm-list-card__title">{{ transaction.text }}</span>
+                <span class="hm-list-card__meta">
+                  {{- CATEGORIES[transaction.category].name if transaction.category else "Uncategorised" }}
+                  {%- if not day %} • {{ transaction.date|long_date }}{% endif -%}
+                </span>
+              </span>
+              {{ amount(transaction) }}
+              {{ icon("chevron-right", "hm-icon--small") }}
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+
+    <div class="hm-table__footer">
+      <div class="hm-bulk-bar hm-only-wide">
+        <span class="hm-bulk-bar__count hm-js-only" aria-live="polite" data-hm-selection-count></span>
+        <span data-hm-selection-actions>{{ button("Delete selected", "trash", "danger", attrs={"form": "selected"}) }}</span>
+      </div>
+      {{ pagination(start + 1, start + rows|length, total,
+         list_url(page=page - 1) if page > 1, list_url(page=page + 1) if page < pages) }}
+    </div>
+  </div>
+  {% else %}
+  <div class="hm-card hm-empty">
+    {{ icon("search", "hm-icon--large") }}
+    <h2 class="hm-card-title">No transactions found</h2>
+    <p>Nothing in {{ g.month|month_name }} matches. Try another month or fewer filters.</p>
+    {{ button("Clear filters", variant="secondary", href=url_for("transactions", month=g.chosen_month)) }}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block dialogs %}{% include "_delete_dialog.html" %}{% endblock %}

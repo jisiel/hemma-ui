@@ -1,0 +1,10 @@
+{% from "hemma/navigation.html" import menu, menu_link %}
+{% set delete_url = url_for("delete_transaction", transaction_id=transaction.id) %}
+{% call menu("Actions for " ~ transaction.text, outlined) %}
+{% if not outlined %}{{ menu_link("Show", "eye", url_for("transaction", transaction_id=transaction.id)) }}
+{{ menu_link("Edit", "edit", url_for("edit_transaction", transaction_id=transaction.id)) }}{% endif %}
+{{ menu_link("Duplicate", "copy", url_for("new_transaction", copy=transaction.id)) }}
+<li class="hm-menu__separator" aria-hidden="true"></li>
+{{ menu_link("Delete", "trash", delete_url, danger=True, attrs={
+  "data-hm-dialog-open": "confirm-delete", "data-hm-action": delete_url, "data-hm-slot-name": transaction.text}) }}
+{% endcall %}

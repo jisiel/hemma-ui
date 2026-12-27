@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "hemma/core.html" import icon, button %}
+{% from "hemma/forms.html" import csrf_field, error_summary, segmented_radios, input, select, textarea %}
+{% set section = "transactions" %}
+{% set heading = "Edit transaction" if existing else "Add transaction" %}
+{% set back = url_for("transaction", transaction_id=existing.id) if existing else url_for("transactions") %}
+{% block title %}{{ "Error: " if errors }}{{ heading }}{% endblock %}
+{% block content %}
+<div class="hm-stack hm-stack--small">
+  <a class="hm-link hm-link--action" href="{{ back }}">{{ icon("arrow-left", "hm-icon--small") }} {{ existing.text if existing else "Transactions" }}</a>
+  <h1 class="hm-title">{{ heading }}</h1>
+</div>
+
+<form class="hm-form" method="post" novalidate data-hm-submit-once>
+  {{ csrf_field() }}
+  {% if errors %}{{ error_summary(errors) }}{% endif %}
+  {{ segmented_radios("kind", "Type", KIND_OPTIONS, values.kind, errors.kind) }}
+  <div class="hm-form__row">
+    {{ input("amount", "Amount", values.amount, error=errors.amount, suffix="kr", class="hm-input--amount",
+       hint="Without a sign. The type decides if money comes in or goes out.", attrs={"inputmode": "decimal", "autocomplete": "off", "required": ""}) }}
+    {{ input("date", "Date", values.date, error=errors.date,
+       attrs={"type": "date", "min": first_day, "max": last_day, "required": ""}) }}
+  </div>
+  {{ input("text", "Description", values.text, error=errors.text, attrs={"maxlength": 80, "autocomplete": "off", "required": ""}) }}
+  <div class="hm-form__row">
+    {{ select("category", "Category", values.category, [("", "Uncategorised")], CATEGORY_GROUPS, error=errors.category) }}
+    {{ select("account", "Account", values.account, ACCOUNT_OPTIONS, error=errors.account) }}
+  </div>
+  {{ textarea("note", "Note", values.note, error=errors.note, optional=True, attrs={"maxlength": 200, "rows": 3}) }}
+  <div class="hm-action-bar">
+    {{ button("Cancel", variant="secondary", href=back) }}
+    {{ button("Save", "check", attrs={"data-hm-busy-label": "Saving"}) }}
+  </div>
+</form>
+{% endblock %}

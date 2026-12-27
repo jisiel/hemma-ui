@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "hemma/core.html" import button, amount, category_tile %}
+{% from "hemma/forms.html" import csrf_field %}
+{% set section = "transactions" %}
+{% set count = transactions|length %}
+{% set heading = "Delete the transaction?" if count == 1 else "Delete " ~ count ~ " transactions?" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1 class="hm-title">{{ heading }}</h1>
+<form class="hm-form" method="post" data-hm-submit-once>
+  {{ csrf_field() }}
+  <p class="hm-text">This cannot be undone.</p>
+  <ul class="hm-list">
+    {% for transaction in transactions %}
+    <li class="hm-list-card">
+      <input type="hidden" name="id" value="{{ transaction.id }}">
+      <div class="hm-list-card__row">
+        {{ category_tile(transaction.category) }}
+        <span class="hm-list-card__text">
+          <span class="hm-list-card__title">{{ transaction.text }}</span>
+          <span class="hm-list-card__meta">{{ transaction.date|long_date }}</span>
+        </span>
+        {{ amount(transaction) }}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="hm-action-bar">
+    {{ button("Cancel", variant="secondary", href=url_for("transactions", month=transactions[0].month)) }}
+    {{ button("Delete", "trash", "danger-solid", attrs={"data-hm-busy-label": "Deleting"}) }}
+  </div>
+</form>
+{% endblock %}
