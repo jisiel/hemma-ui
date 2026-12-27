@@ -35,17 +35,16 @@
   overflow-wrap: anywhere;
 }
 
-/* A heading is larger and has a line under it, like the headings of lists. The pages are indented below. */
+/* A heading is larger, and the pages are indented below it. */
 .cat-nav ul {
   margin: var(--hm-space-1) 0 var(--hm-space-6);
-  padding: 0 0 0 var(--hm-space-3);
+  padding: 0;
   list-style: none;
 }
 
 .cat-nav__group {
   margin: 0 var(--hm-space-3);
   padding: var(--hm-space-1) 0;
-  border-bottom: 1px solid var(--hm-color-text);
   color: var(--hm-color-heading);
   font-family: var(--hm-font-family-heading);
   font-size: 1.0625rem;
@@ -56,7 +55,8 @@
   display: flex;
   align-items: center;
   min-height: 2.25rem;
-  padding: var(--hm-space-1) var(--hm-space-3);
+  padding: var(--hm-space-1) var(--hm-space-3) var(--hm-space-1) var(--hm-space-6);
+  border-radius: 0.625rem;
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
   text-decoration: none;
@@ -66,19 +66,10 @@
   background: var(--hm-color-surface-raised);
 }
 
-/* The disc of the menu. It stands before the page, since the list scrolls and would cut it off on the line. */
 .cat-nav__link[aria-current] {
-  gap: var(--hm-space-2);
-  font-weight: 650;
-}
-
-.cat-nav__link[aria-current]::before {
-  content: "";
-  flex: none;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
   background: var(--hm-color-selected);
+  color: var(--hm-color-on-selected);
+  font-weight: 600;
 }
 
 .cat-search ul {
@@ -217,6 +208,7 @@
   overflow: clip;
   overflow-clip-margin: 6px;
   border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
 }
 
 .cat-example__preview--frame {
@@ -267,6 +259,7 @@
   margin: 0;
   padding: var(--hm-space-4);
   overflow: auto;
+  border-radius: var(--hm-radius-control);
   background: var(--hm-color-surface);
   font-size: var(--hm-font-size-small);
   line-height: 1.6;

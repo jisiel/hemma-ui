@@ -46,9 +46,11 @@ const head = (title) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${escape(title)}</title>
 <link rel="icon" href="${LIBRARY}/images/logo-mark.svg" type="image/svg+xml">
+<link rel="preload" href="${LIBRARY}/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${LIBRARY}/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${LIBRARY}/hemma-ui.min.css">
 <script src="${LIBRARY}/hemma-ui-theme.min.js"></script>
-<script src="${LIBRARY}/hemma-ui.min.js" defer></script>`;
+<script src="${LIBRARY}/hemma-ui.min.js" defer blocking="render"></script>`;
 
 function renderBody(page, frames) {
   const pattern = /<!-- example: (.+?)(?: \| (frame|narrow|wide))? -->\n([\s\S]*?)\n<!-- \/example -->/g;

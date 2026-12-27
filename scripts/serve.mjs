@@ -1,4 +1,5 @@
 /* Builds the catalogue and serves it on this computer with a strict policy. */
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
@@ -31,12 +32,19 @@ await buildCatalogue();
 createServer(async (request, response) => {
   response.setHeader("Content-Security-Policy", POLICY);
   response.setHeader("X-Content-Type-Options", "nosniff");
-  response.setHeader("Cache-Control", "no-store");
   try {
     const path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
     const file = normalize(join(site, path.endsWith("/") ? `${path}index.html` : path));
     if (!file.startsWith(site + sep)) throw new Error("Outside the site");
     const body = await readFile(file);
+    // Fonts are kept. The rest is asked for again, and fetched only when it has changed.
+    const tag = `"${createHash("sha256").update(body).digest("base64url")}"`;
+    response.setHeader("Cache-Control", extname(file) === ".woff2" ? "max-age=86400" : "no-cache");
+    response.setHeader("ETag", tag);
+    if (request.headers["if-none-match"] === tag) {
+      response.statusCode = 304;
+      return response.end();
+    }
     response.setHeader("Content-Type", TYPES[extname(file)] ?? "application/octet-stream");
     response.end(body);
   } catch {

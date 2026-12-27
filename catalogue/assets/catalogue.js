@@ -49,14 +49,28 @@ menu?.addEventListener("toggle", () => {
   if (place.top < frame.top + 56 || place.bottom > frame.bottom) current.scrollIntoView({ block: "center" });
 });
 
-/* A preview of a page is as high as the page in it. The narrow and wide ones keep a fixed height, like a screen. */
+/* A preview of a page is as high as the page in it. The narrow and wide ones keep a fixed height, like a screen.
+   The height is remembered, so that the text below does not move the next time. */
+const heightKey = (frame) => `catalogue-height ${frame.clientWidth} ${frame.getAttribute("src")}`;
 for (const frame of document.querySelectorAll(".cat-frame:not(.cat-frame--narrow, .cat-frame--wide)")) {
   let width = 0;
+  try {
+    const height = Number(sessionStorage.getItem(heightKey(frame)));
+    if (height) frame.style.height = `${height}px`;
+  } catch {
+    // Storage can be turned off.
+  }
   const fit = () => {
     const page = frame.contentDocument?.documentElement;
     if (!page || frame.contentDocument.URL === "about:blank") return;
     frame.style.height = "0";
-    frame.style.height = `${page.scrollHeight}px`;
+    const height = page.scrollHeight;
+    frame.style.height = `${height}px`;
+    try {
+      sessionStorage.setItem(heightKey(frame), String(height));
+    } catch {
+      // Storage can be turned off.
+    }
   };
   frame.addEventListener("load", () => {
     fit();

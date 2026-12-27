@@ -12,7 +12,7 @@
 
   /* Backgrounds, text and lines, which are warm and green by default */
   --hm-color-bg: light-dark(#f7f4f4, #1a1718);
-  --hm-color-sidebar: light-dark(#f7f4f4, #1a1718);
+  --hm-color-sidebar: light-dark(#efe8e8, #221d1e);
   --hm-color-surface: light-dark(#fffdfd, #262122);
   --hm-color-surface-raised: light-dark(#efe8e8, #312a2c);
   --hm-color-surface-hover: light-dark(#f6eeef, #2d2628);
@@ -26,8 +26,9 @@
   --hm-color-disabled: light-dark(#e8e0e0, #352e30);
   --hm-color-text-disabled: light-dark(#7e7476, #948a8c);
   --hm-hue-rose-field: light-dark(#f0dcdf, #3f2a2e);
-  --hm-color-earth: light-dark(#3a2529, #120f10);
-  --hm-color-earth-border: #6b5358;
+  --hm-hue-rose-ground: light-dark(#e2c1c6, #33292a);
+  --hm-hue-rose-lower: #7c1d2c;
+  --hm-color-selected: light-dark(#f0d3d7, #5a2c34);
   --hm-color-track: light-dark(#ddd5d6, #493f42);
 
   /* Compact */
@@ -41,7 +42,7 @@
   --hm-page-gap: 1.25rem;
   --hm-progress-height: 1.25rem;
   --hm-font-size-page-title: 1.5rem;
-  --hm-font-size-overview-title: 2rem;
+  --hm-font-size-summary: 1.75rem;
   --hm-font-size-section-title: 1.25rem;
   --hm-font-size-card-title: 1.0625rem;
   --hm-font-size-stat: 1.5rem;
