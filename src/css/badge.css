@@ -1,0 +1,114 @@
+/* Tones set two variables that badges, icon tiles, notices and bars share. */
+.hm-tone-positive {
+  --hm-tone: var(--hm-color-positive);
+  --hm-tone-tint: var(--hm-color-positive-tint);
+  --hm-tone-solid: var(--hm-color-positive-solid);
+  --hm-tone-chart: var(--hm-chart-positive);
+}
+
+.hm-tone-negative {
+  --hm-tone: var(--hm-color-negative);
+  --hm-tone-tint: var(--hm-color-negative-tint);
+  --hm-tone-solid: var(--hm-color-negative-solid);
+  --hm-tone-chart: var(--hm-chart-negative);
+}
+
+.hm-tone-info {
+  --hm-tone: var(--hm-color-info);
+  --hm-tone-tint: var(--hm-color-info-tint);
+  --hm-tone-solid: var(--hm-color-info-solid);
+  --hm-tone-chart: var(--hm-chart-info);
+}
+
+.hm-tone-accent {
+  --hm-tone: var(--hm-color-accent);
+  --hm-tone-tint: var(--hm-color-accent-tint);
+  --hm-tone-solid: var(--hm-color-accent-solid);
+  --hm-tone-chart: var(--hm-chart-accent);
+}
+
+.hm-tone-violet {
+  --hm-tone: var(--hm-color-violet);
+  --hm-tone-tint: var(--hm-color-violet-tint);
+  --hm-tone-solid: var(--hm-color-violet-solid);
+  --hm-tone-chart: var(--hm-chart-violet);
+}
+
+.hm-tone-neutral {
+  --hm-tone: var(--hm-color-neutral);
+  --hm-tone-tint: var(--hm-color-neutral-tint);
+  --hm-tone-solid: var(--hm-color-neutral-solid);
+  --hm-tone-chart: var(--hm-chart-neutral);
+}
+
+.hm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 100%;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--hm-radius-tag);
+  background: var(--hm-tone-tint, var(--hm-color-neutral-tint));
+  color: var(--hm-tone, var(--hm-color-neutral));
+  font-size: var(--hm-font-size-caption);
+  font-weight: var(--hm-font-weight-semibold);
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.hm-badge .hm-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.hm-badge--dot::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.hm-icon-tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-tone-tint, var(--hm-color-neutral-tint));
+  color: var(--hm-tone, var(--hm-color-neutral));
+}
+
+.hm-icon-tile--round {
+  border-radius: 50%;
+}
+
+.hm-icon-tile--large {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.hm-icon-tile--large .hm-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.hm-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--hm-color-neutral-tint);
+  color: var(--hm-color-text);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+@media (forced-colors: active) {
+  .hm-badge {
+    border: 1px solid CanvasText;
+  }
+}
