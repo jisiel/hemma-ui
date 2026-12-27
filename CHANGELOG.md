@@ -27,7 +27,8 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 | Jinja: `progress(label, value, max)` and `progress_row(label, icon_name, …)` | `progress(value, max)` and `progress_row(label, value, max, text, detail, hue)` |
 
 - New: `hm-summary`, the answer of an overview, with an `hm-disc` that holds the most important fact or a donut chart with `data-hm-disc`. The guide says when to use it
-- New: `hm-tool-mark`, the mark of a tool with its icon and hue, `hm-nav__sub` for the other pages of the open app in the sidebar, and `hm-segmented-control--pages` for the same pages on small screens
+- `hm-form` is as wide as the page, so that it lines up with what is above and below it. The steps of `hm-step-list` are joined by a line
+- New: `hm-tool-mark`, the mark of a tool with its icon and hue and `hm-nav__sub` for the other pages of the open app in the sidebar
 - Going from page to page no longer moves the menu or repaints the text. The guide has a new head with two preloaded fonts, and browsers that can keep the old page until the new one is ready
 - New: `hm-tool-list` for the start page, with one fact for each tool
 - New: `hm-switch` for a setting that applies at once

@@ -136,13 +136,6 @@
   outline: 2px solid var(--hm-color-negative);
 }
 
-/* The pages of the open app, where there is no sidebar to show them. */
-@media (width >= 1024px) {
-  .hm-segmented-control--pages {
-    display: none;
-  }
-}
-
 /* As wide as the other fields of a form. */
 .hm-field > .hm-segmented-control {
   display: flex;

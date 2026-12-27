@@ -231,7 +231,6 @@ legend.hm-field__label {
 .hm-form {
   display: grid;
   gap: var(--hm-space-4);
-  max-width: 36rem;
 }
 
 .hm-form__row {

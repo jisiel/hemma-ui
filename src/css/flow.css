@@ -1,8 +1,6 @@
 /* Numbered steps for a task that spans several pages. */
 .hm-step-list {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
+  display: flex;
   gap: var(--hm-space-4);
   margin: 0;
   padding: 0;
@@ -32,6 +30,21 @@
   font-weight: var(--hm-font-weight-semibold);
 }
 
+/* A line to the next step. */
+@media (width >= 600px) {
+  .hm-step-list__item:not(:last-child) {
+    flex: 1 1 auto;
+  }
+
+  .hm-step-list__item:not(:last-child)::after {
+    content: "";
+    flex: 1;
+    min-width: var(--hm-space-4);
+    height: 1px;
+    background: var(--hm-color-control-border);
+  }
+}
+
 .hm-step-list__item[aria-current="step"] {
   color: var(--hm-color-text);
   font-weight: var(--hm-font-weight-semibold);
@@ -56,8 +69,6 @@
 
 @media (width < 600px) {
   .hm-step-list {
-    grid-auto-columns: auto;
-    justify-content: start;
     gap: var(--hm-space-2);
   }
 
@@ -86,13 +97,9 @@
 }
 
 .hm-file-upload > .hm-icon {
-  width: 3.25rem;
-  height: 3.25rem;
-  padding: 0.25rem 0.9375rem 1.625rem;
-  border: 1px solid var(--hm-color-control-border);
-  border-radius: 50%;
-  background: linear-gradient(var(--hm-color-disc) 50%, var(--hm-hue-lower, var(--hm-hue-rose-lower)) 50%);
-  color: var(--hm-color-on-disc);
+  width: 2rem;
+  height: 2rem;
+  color: var(--hm-color-text-muted);
 }
 
 .hm-file-upload__label {
