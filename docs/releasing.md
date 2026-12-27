@@ -9,7 +9,7 @@ Versions follow [Semantic Versioning](https://semver.org/). The public interface
 ## Make a release
 
 1. Set the version: `npm version 1.2.0 --no-git-tag-version`
-2. Describe the changes in `CHANGELOG.md`. For a major version, say what an app has to change.
+2. Describe the changes in `CHANGELOG.md`. For a major version, say what an app has to change. While you work, the heading is `## 1.2.0 – Unreleased`, and the catalogue shows the version as unreleased. Put the date there when you release.
 3. Run `npm run build` and `npm test`.
 4. Run the test of the Jinja macros: `python -m unittest discover -s jinja`
 5. Commit, tag and push:

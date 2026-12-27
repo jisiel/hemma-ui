@@ -89,7 +89,7 @@ test("the menu, the version and the theme setting are in reach on a phone", asyn
   await page.evaluate(() => window.scrollTo(0, 1500));
   const menu = page.locator(".cat-mobile-nav > summary");
   await expect(menu).toBeInViewport();
-  await expect(menu).toContainText(/Version \d+\.\d+\.\d+/);
+  await expect(menu).toContainText(/\d+\.\d+\.\d+/);
   await menu.click();
   await page.locator(".cat-mobile-nav").getByText("Dark", { exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
