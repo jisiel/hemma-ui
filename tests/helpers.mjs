@@ -1,8 +1,10 @@
 import { readdirSync } from "node:fs";
+import { appPages } from "../catalogue/app/pages.mjs";
 import { test as base, expect } from "@playwright/test";
 
 const folder = new URL("../catalogue/components/", import.meta.url);
 export const pages = readdirSync(folder).map((file) => file.replace(".html", ""));
+export const appNames = appPages("").map(({ name }) => name);
 
 /* Every test fails on a request to another host and on errors in the console. */
 export const test = base.extend({

@@ -1,10 +1,11 @@
 /*
- * Generates the catalogue in catalogue/site/ from catalogue/components/ and
- * dist/. Needs only Node.js, so it runs without installing any packages.
+ * Generates the catalogue in catalogue/site/ from catalogue/components/,
+ * catalogue/app/ and dist/. Needs only Node.js, so it runs without installing any packages.
  */
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { appPages } from "../catalogue/app/pages.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const source = join(root, "catalogue");
@@ -102,6 +103,7 @@ function renderNav(pages, current) {
         (page) =>
           `<li><a class="cat-nav__link" href="/${page.name === "index" ? "" : `${page.name}.html`}"${page === current ? ' aria-current="page"' : ""}>${escape(page.title)}</a></li>`,
       );
+    if (group === "Start") links.push('<li><a class="cat-nav__link" href="/app/">Example app</a></li>');
     return links.length ? `<h2 class="cat-nav__group">${group}</h2>\n<ul>\n${links.join("\n")}\n</ul>` : "";
   }).join("\n");
 }
@@ -162,6 +164,7 @@ export async function buildCatalogue() {
 
   await rm(site, { recursive: true, force: true });
   await mkdir(join(site, "frames"), { recursive: true });
+  await mkdir(join(site, "app"));
   await cp(join(root, "dist"), join(site, LIBRARY), { recursive: true });
   await cp(join(source, "assets"), site, { recursive: true });
 
@@ -183,6 +186,10 @@ export async function buildCatalogue() {
     await writeFile(join(site, `${page.name}.html`), renderPage(page, pages, version, frames));
   }
   for (const [name, html] of frames) await writeFile(join(site, "frames", name), html);
+  for (const { name, title, body } of appPages(LIBRARY)) {
+    const html = `${head(`${title} – Hemma`)}\n<script src="/example-app.js" defer></script>\n</head>\n<body class="hm-body">\n${expandIcons(body)}\n</body>\n</html>\n`;
+    await writeFile(join(site, "app", `${name}.html`), html);
+  }
   return pages.map((page) => page.name);
 }
 
