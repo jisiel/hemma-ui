@@ -411,3 +411,23 @@ test("a wide page fills the paper when it is printed", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   expect((await page.locator("main").boundingBox()).width).toBeGreaterThan(900);
 });
+
+for (const width of [375, 1200]) {
+  test(`a button in a card that opens a page can be pressed at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/frames/app-layout-board.html");
+    await page.evaluate(() => document.addEventListener("submit", (event) => { event.preventDefault(); document.title = "sent"; }));
+    await page.getByRole("button", { name: "Start" }).click();
+    await expect(page).toHaveTitle("sent");
+  });
+}
+
+test("paper is light in the dark theme", async ({ page }) => {
+  await page.goto("/frames/app-layout-board.html");
+  const colour = () => page.locator("body").evaluate((body) => getComputedStyle(body).color);
+  const light = await colour();
+  await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
+  expect(await colour()).not.toBe(light);
+  await page.emulateMedia({ media: "print" });
+  expect(await colour()).toBe(light);
+});
