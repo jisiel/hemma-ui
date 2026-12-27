@@ -18,3 +18,15 @@ test("dist refers to no other server", () => {
     expect(urls.filter((url) => !url.includes("www.w3.org/")), path).toEqual([]);
   }
 });
+
+test("the guide only names classes and variables that exist", () => {
+  const css = read("dist/hemma-ui.css").toString();
+  const guide = read("dist/GUIDE.md").toString();
+  for (const [name] of guide.matchAll(/(?<![\w-])hm-[a-z]+(?:-{1,2}[a-z]+)*/g)) {
+    expect(css.includes(`.${name}`), name).toBe(true);
+  }
+  for (const [name] of guide.matchAll(/--hm-[a-z0-9-]*[a-z0-9]/g)) {
+    expect(css, name).toContain(`${name}:`);
+  }
+  expect(`${guide}${read("dist/COMPONENTS.md")}`).not.toContain("{{");
+});

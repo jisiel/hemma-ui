@@ -8,8 +8,8 @@ The library is made for a home app with many tools, such as cleaning, meals and 
 
 ## Use it in an app
 
-1. Check out the tag of the version you want.
-2. Copy `dist/` to `static/vendor/hemma-ui/` in the app, by hand or with `npm run vendor -- ../my-app/static/vendor/hemma-ui`.
+1. Download the zip file of the version you want from [Releases](https://github.com/sirenelwing/hemma-component-library/releases), or check out its tag.
+2. Copy the files, which are in `dist/` in this repository, to `static/vendor/hemma-ui/` in the app, by hand or with `npm run vendor -- ../my-app/static/vendor/hemma-ui`.
 3. Load the files in the page head and set the body class:
 
 ```html
@@ -21,6 +21,13 @@ The library is made for a home app with many tools, such as cleaning, meals and 
 ```
 
 Commit the copy together with the app. The version in use is in `static/vendor/hemma-ui/manifest.json`, along with a checksum for every file. The app serves all files itself and never needs internet access.
+
+`GUIDE.md` in the copy tells how to build pages with the library, and `COMPONENTS.md` has the HTML of every component. If a coding agent works in the app, add this to the app's `CLAUDE.md` or `AGENTS.md`:
+
+```
+The user interface is built with Hemma UI. Read static/vendor/hemma-ui/GUIDE.md before
+changing a page, and look up the HTML in static/vendor/hemma-ui/COMPONENTS.md.
+```
 
 The library works with a content security policy that only allows `'self'`.
 
@@ -36,7 +43,7 @@ Override the CSS variables in a stylesheet of the app. Do not edit the copied fi
 }
 ```
 
-Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. The page "Colours and tokens" in the catalogue lists every variable and shows a theme with large controls.
+Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. The page "Colours and tokens" in the catalogue lists what to change for a new theme, shows one with large controls and has every variable.
 
 A component that only one tool needs belongs in that tool. Move it to the library when a second one needs it.
 

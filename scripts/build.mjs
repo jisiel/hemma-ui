@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeGuides } from "./guide.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const src = join(root, "src");
@@ -69,6 +70,8 @@ for (const file of (await readdir(join(src, "icons"))).sort()) {
   );
 }
 await writeFile(join(dist, "icons.svg"), `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols.join("\n")}\n</svg>\n`);
+
+await writeGuides(root, version);
 
 /* Lets an app check which version it has and that no file was changed. */
 const files = {};

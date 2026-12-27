@@ -1,0 +1,87 @@
+# Hemma UI {{version}}: guide for building pages
+
+For people and coding agents who build an app with this library. It is copied into the app together with the library, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
+
+## Rules
+
+1. Write the HTML with the app's own templates. There is no framework and no build step.
+2. Copy the structure and classes from COMPONENTS.md. Do not invent `hm-` classes or `data-hm-` attributes.
+3. Never edit the files in this folder. The next update replaces them. Put changes in the app's own stylesheet.
+4. Change the look with CSS variables, not by overriding `hm-` classes.
+5. No inline styles, inline scripts or files from other servers. The app may use a content security policy of `'self'`.
+6. Every page has to work without JavaScript. Forms post to the server, and a link that opens a dialog leads to a page that does the same job.
+7. Before writing CSS of your own, check that no component or layout class does it already.
+
+## Page
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Overview – Hemma</title>
+  <link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"></script>
+  <script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer></script>
+</head>
+<body class="hm-body">
+  <!-- "Page shell" in COMPONENTS.md: sidebar, content and bottom navigation -->
+</body>
+</html>
+```
+
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v={{version}}`, so that browsers fetch the new files after an update.
+
+## Choose a component
+
+| Need | Use |
+| --- | --- |
+| Navigation and page frame | Page shell |
+| The one thing a page is about | Main figure, `hm-stat--hero`. The value is short and stays on one line |
+| A few figures | Supporting figures in `hm-grid hm-grid--compact` |
+| Rows to compare or sort | Table in `hm-table-wrap` |
+| Rows on a small screen, or links to pages | List cards |
+| Facts about one thing | Details |
+| Tick things off, or pick from a list | Option list |
+| How much of something is done or used | Progress row or progress card |
+| Two to four choices | Segmented control. More choices: select |
+| Filter what is shown | Chips, or the filter bar for several filters |
+| Feedback after saving, or a warning | Notice |
+| Actions for one row | Row menu |
+| Confirm a deletion | Dialog, one for the whole page |
+| Nothing to show | Empty state |
+
+Layout: `hm-stack` puts space between blocks, with `--small` and `--large`. `hm-inline` places things in a row, `hm-grid` in columns, and `hm-form` keeps a form at a readable width. `hm-only-wide` and `hm-only-narrow` show something on one kind of screen, and `hm-js-only` only when script runs.
+
+A tone gives a part its colour: `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` or `-neutral`. Never let the colour carry the meaning alone. Add a word or an icon.
+
+Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg>`. The names are at the end of COMPONENTS.md.
+
+## Accessibility
+
+- `lang` on the html element, one `h1` for each page and headings in order
+- A visible label for every field. `aria-describedby` points to its hint and error, and a field with an error has `aria-invalid="true"`
+- A button with only an icon has text in `hm-visually-hidden` that names the item, as in "Delete Water the plants"
+- `aria-current="page"` on the current link in the navigation
+- Text contrast of at least 4.5:1, and 3:1 for borders and focus marks, after a colour is changed
+
+## Make a theme
+
+Set the variables on `:root` in the app's stylesheet. Colours take a value for each theme: `light-dark(light, dark)`.
+
+{{theme-table}}
+
+Text on a changed colour has a variable of its own, such as `--hm-color-on-primary`. `--hm-color-negative` and `--hm-color-danger` mean errors and deletion, so keep them red. All variables and their defaults are at the top of `hemma-ui.css`.
+
+## HTML added after load
+
+Most behaviour works at once. Call `Hemma.init(element)` when the added HTML has a sortable table, row selection, a month picker, a chart or theme controls.
+
+## Before you are done
+
+1. Go through the page with only the keyboard.
+2. Look at it at 320 and 1440 pixels, in the light and the dark theme.
+3. Turn JavaScript off and try the forms.
+4. Check that the console shows no errors and that nothing is loaded from another server.
