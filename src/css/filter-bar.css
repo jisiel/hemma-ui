@@ -20,6 +20,16 @@
   display: none;
 }
 
+@media (width >= 1024px) {
+  .hm-filter-bar > .hm-filter-bar__fields {
+    flex-wrap: nowrap;
+  }
+
+  .hm-filter-bar > .hm-filter-bar__fields > .hm-field {
+    flex: 0 0 clamp(7rem, 11vw, 9rem);
+  }
+}
+
 @media (width < 1024px) {
   .hm-filter-bar {
     grid-template-columns: minmax(0, 1fr);
