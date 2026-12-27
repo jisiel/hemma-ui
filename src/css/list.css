@@ -131,10 +131,6 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
   overflow-wrap: anywhere;
 }
 
-.hm-description-list--small {
-  font-size: var(--hm-font-size-small);
-}
-
 /* Progress on a card: icon, name, figures and a progress bar. */
 .hm-progress-card {
   display: grid;

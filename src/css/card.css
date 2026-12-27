@@ -110,7 +110,7 @@
     font-size: 1.125rem;
   }
 
-  .hm-key-figure > .hm-icon-tile:not(.hm-icon-tile--large) {
+  .hm-key-figure > .hm-icon-tile {
     width: 2rem;
     height: 2rem;
   }

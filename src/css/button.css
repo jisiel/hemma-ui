@@ -89,14 +89,6 @@
   padding: 0;
 }
 
-.hm-button--round {
-  border-radius: var(--hm-radius-pill);
-}
-
-.hm-button--block {
-  width: 100%;
-}
-
 .hm-button:disabled,
 .hm-button[aria-disabled="true"] {
   --hm-button-bg: var(--hm-color-disabled);

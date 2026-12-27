@@ -61,14 +61,6 @@
   height: 1rem;
 }
 
-.hm-status-label--dot::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: currentcolor;
-}
-
 .hm-icon-tile {
   display: inline-grid;
   flex: none;
@@ -80,16 +72,17 @@
   color: var(--hm-tone, var(--hm-color-neutral));
 }
 
-.hm-icon-tile--round {
+/* The part it sits in decides its shape and size, so that they are the same everywhere. */
+:is(.hm-key-figure, .hm-empty-state) > .hm-icon-tile {
   border-radius: 50%;
 }
 
-.hm-icon-tile--large {
+:is(.hm-progress-card, .hm-empty-state) > .hm-icon-tile {
   width: calc(var(--hm-tile-size) * 1.4);
   height: calc(var(--hm-tile-size) * 1.4);
 }
 
-.hm-icon-tile--large .hm-icon {
+:is(.hm-progress-card, .hm-empty-state) > .hm-icon-tile .hm-icon {
   width: 1.75rem;
   height: 1.75rem;
 }

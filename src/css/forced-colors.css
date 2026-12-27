@@ -1,8 +1,7 @@
 /* Forced colours remove backgrounds, so drawn shapes and states are set here. */
 @media (forced-colors: active) {
   .hm-select-wrap::after,
-  .hm-table__sort::after,
-  .hm-status-label--dot::before {
+  .hm-table__sort::after {
     forced-color-adjust: none;
     background: CanvasText;
   }

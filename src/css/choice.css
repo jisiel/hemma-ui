@@ -79,12 +79,6 @@
   cursor: not-allowed;
 }
 
-.hm-choice--boxed {
-  padding: var(--hm-space-3) var(--hm-space-4);
-  border-radius: var(--hm-radius-control);
-  background: var(--hm-color-surface-raised);
-}
-
 /* Pick one from a list, for example a room. */
 .hm-option-list {
   margin: 0;
