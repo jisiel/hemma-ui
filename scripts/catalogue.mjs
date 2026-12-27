@@ -1,0 +1,191 @@
+/*
+ * Generates the catalogue in catalogue/site/ from catalogue/components/ and
+ * dist/. Needs only Node.js, so it runs without installing any packages.
+ */
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const source = join(root, "catalogue");
+export const site = join(source, "site");
+const LIBRARY = "/static/vendor/hemma-ui";
+const GROUPS = ["Start", "Foundations", "Actions", "Forms", "Content", "Data", "Overlays", "Page structure"];
+
+const escape = (text) =>
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* {{icon name}} and {{icon name class}} keep the sources readable. */
+const expandIcons = (html) =>
+  html.replace(
+    /\{\{icon ([\w-]+)(?: ([\w -]+))?\}\}/g,
+    (_, name, extra) =>
+      `<svg class="hm-icon${extra ? ` ${extra}` : ""}" aria-hidden="true"><use href="${LIBRARY}/icons.svg#${name}"/></svg>`,
+  );
+
+function parse(file, text) {
+  const [, header, body] = text.match(/^<!--\n([\s\S]*?)\n-->\n([\s\S]*)$/) ?? [];
+  if (!header) throw new Error(`${file} has no header`);
+  const page = Object.fromEntries(header.split("\n").map((line) => line.split(/:\s*(.*)/).slice(0, 2)));
+  for (const key of ["title", "group", "summary"]) {
+    if (!page[key]) throw new Error(`${file} has no ${key}`);
+  }
+  if (!GROUPS.includes(page.group)) throw new Error(`${file} has an unknown group: ${page.group}`);
+  return { ...page, order: Number(page.order ?? 50), name: file.replace(/\.html$/, ""), body };
+}
+
+const head = (title) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${escape(title)}</title>
+<link rel="icon" href="${LIBRARY}/images/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${LIBRARY}/hemma-ui.min.css">
+<script src="${LIBRARY}/hemma-ui-theme.min.js"></script>
+<script src="${LIBRARY}/hemma-ui.min.js" defer></script>`;
+
+function renderBody(page, frames) {
+  const pattern = /<!-- example: (.+?)(?: \| (frame|narrow))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
+  return expandIcons(
+    page.body.replace(pattern, (_, title, kind, raw) => {
+      const code = expandIcons(raw);
+      const id = `example-${slug(title)}`;
+      let preview = `<div class="cat-example__preview">\n${code}\n</div>`;
+      if (kind) {
+        const name = `${page.name}-${slug(title)}.html`;
+        frames.push([name, `${head(title)}\n</head>\n<body class="hm-body">\n${code}\n</body>\n</html>\n`]);
+        preview = `<div class="cat-example__preview cat-example__preview--frame"><iframe class="cat-frame${kind === "narrow" ? " cat-frame--narrow" : ""}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
+<p class="cat-example__open"><a class="hm-link" href="/frames/${name}">Open on its own page</a></p>`;
+      }
+      return `<section class="cat-example" aria-labelledby="${id}">
+<h2 class="hm-card-title" id="${id}">${escape(title)}</h2>
+${preview}
+<details class="cat-code"><summary>HTML</summary>
+<button class="hm-button hm-button--secondary hm-js-only" type="button" data-copy>Copy</button>
+<pre tabindex="0" aria-label="HTML for ${escape(title)}"><code>${escape(code)}</code></pre></details>
+</section>`;
+    }),
+  );
+}
+
+/* Reads the tokens from the stylesheet, so the reference is always complete. */
+async function readTokens() {
+  const css = await readFile(join(root, "src/css/tokens.css"), "utf8");
+  const [block] = css.match(/:where\(:root\) \{[\s\S]*?\n\}/);
+  const tokens = [...block.matchAll(/^ {2}(--hm-[\w-]+): (.+);$/gm)].map(([, name, value]) => ({ name, value }));
+  const colours = tokens.filter(({ name }) => /^--hm-(color|chart)-/.test(name));
+  const spaces = tokens.filter(({ name }) => name.startsWith("--hm-space-"));
+  return {
+    colours: colours
+      .map(({ name }) => `<li><span class="cat-swatch cat${name.slice(1)}"></span><code>${name.slice(5)}</code></li>`)
+      .join("\n"),
+    spaces: spaces
+      .map(({ name, value }) => `<div><code>${name}</code> ${parseFloat(value) * 16} px<div class="cat-space cat${name.slice(1)}"></div></div>`)
+      .join("\n"),
+    table: tokens
+      .map(({ name, value }) => `<tr><td><code>${name}</code></td><td><code>${escape(value)}</code></td></tr>`)
+      .join("\n"),
+    css: [
+      ...colours.map(({ name }) => `.cat${name.slice(1)} { background: var(${name}); }`),
+      ...spaces.map(({ name }) => `.cat${name.slice(1)} { width: var(${name}); }`),
+    ].join("\n"),
+  };
+}
+
+function renderNav(pages, current) {
+  return GROUPS.map((group) => {
+    const links = pages
+      .filter((page) => page.group === group)
+      .map(
+        (page) =>
+          `<li><a class="cat-nav__link" href="/${page.name === "index" ? "" : `${page.name}.html`}"${page === current ? ' aria-current="page"' : ""}>${escape(page.title)}</a></li>`,
+      );
+    return links.length ? `<h2 class="cat-nav__group">${group}</h2>\n<ul>\n${links.join("\n")}\n</ul>` : "";
+  }).join("\n");
+}
+
+const themeChoice = `<fieldset class="hm-segmented hm-segmented--block hm-js-only">
+<legend class="hm-visually-hidden">Theme</legend>
+${["Light", "Dark", "System"].map((name) => `<label class="hm-segmented__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
+</fieldset>`;
+
+function renderPage(page, pages, version, frames) {
+  const nav = renderNav(pages, page);
+  return `${head(`${page.title} · Hemma UI`)}
+<link rel="stylesheet" href="/catalogue.css">
+<link rel="stylesheet" href="/tokens.css">
+<script src="/catalogue.js" defer></script>
+</head>
+<body class="hm-body">
+<a class="hm-skip-link" href="#main">Skip to content</a>
+<div class="hm-shell">
+<aside class="hm-sidebar cat-sidebar">
+<a class="hm-brand" href="/"><img src="${LIBRARY}/images/logo-mark.svg" alt="" width="32" height="32">Hemma UI</a>
+<nav class="cat-nav" aria-label="Components">
+${nav}
+</nav>
+<div class="hm-sidebar__footer hm-stack hm-stack--small">${themeChoice}
+<p class="hm-text hm-text--small hm-text--muted">Version ${escape(version)}</p></div>
+</aside>
+<div>
+<details class="cat-mobile-nav">
+<summary>{{menu}} Components</summary>
+<nav class="cat-nav" aria-label="Components, small screens">
+${nav}
+</nav>
+</details>
+<main class="hm-main cat-main" id="main" tabindex="-1">
+<header class="hm-page-header"><div class="hm-page-header__text">
+<h1 class="hm-title">${escape(page.title)}</h1>
+<p>${escape(page.summary)}</p>
+</div></header>
+${renderBody(page, frames).replaceAll("{{version}}", version)}
+</main>
+</div>
+</div>
+</body>
+</html>
+`.replace("{{menu}}", expandIcons("{{icon menu}}"));
+}
+
+export async function buildCatalogue() {
+  const { version } = JSON.parse(await readFile(join(root, "dist/manifest.json"), "utf8"));
+  const files = (await readdir(join(source, "components"))).filter((file) => file.endsWith(".html"));
+  const pages = await Promise.all(
+    files.map(async (file) =>
+      parse(file, (await readFile(join(source, "components", file), "utf8")).replaceAll("\r\n", "\n")),
+    ),
+  );
+  pages.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+
+  await rm(site, { recursive: true, force: true });
+  await mkdir(join(site, "frames"), { recursive: true });
+  await cp(join(root, "dist"), join(site, LIBRARY), { recursive: true });
+  await cp(join(source, "assets"), site, { recursive: true });
+
+  const icons = [...(await readFile(join(root, "dist/icons.svg"), "utf8")).matchAll(/<symbol id="([^"]+)"/g)];
+  const iconList = icons.map(([, name]) => `<li>{{icon ${name}}}<code>${name}</code></li>`).join("\n");
+  const tokens = await readTokens();
+  const generated = {
+    "{{icons}}": iconList,
+    "{{colours}}": tokens.colours,
+    "{{spaces}}": tokens.spaces,
+    "{{tokens}}": tokens.table,
+  };
+  await writeFile(join(site, "tokens.css"), tokens.css);
+
+  const frames = [];
+  for (const page of pages) {
+    for (const [mark, html] of Object.entries(generated)) page.body = page.body.replace(mark, () => html);
+    await writeFile(join(site, `${page.name}.html`), renderPage(page, pages, version, frames));
+  }
+  for (const [name, html] of frames) await writeFile(join(site, "frames", name), html);
+  return pages.map((page) => page.name);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const names = await buildCatalogue();
+  console.log(`Built the catalogue: ${names.length} pages`);
+}
