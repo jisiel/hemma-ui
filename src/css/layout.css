@@ -1,0 +1,95 @@
+.hm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hm-stack-gap, var(--hm-space-4));
+  min-width: 0;
+}
+
+.hm-stack--small {
+  --hm-stack-gap: var(--hm-space-2);
+}
+
+.hm-stack--large {
+  --hm-stack-gap: var(--hm-space-6);
+}
+
+.hm-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hm-space-2);
+}
+
+.hm-inline--between {
+  justify-content: space-between;
+}
+
+.hm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hm-grid-min, 16rem)), 1fr));
+  gap: var(--hm-space-4);
+}
+
+/* Keeps its columns on small screens, for pairs and triples of short values. */
+.hm-grid--compact {
+  --hm-grid-min: 8.5rem;
+  gap: var(--hm-space-3);
+}
+
+.hm-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hm-space-4);
+}
+
+.hm-page-header__text {
+  display: grid;
+  gap: var(--hm-space-1);
+  min-width: 0;
+}
+
+.hm-page-header__text p {
+  margin: 0;
+  color: var(--hm-color-text-muted);
+}
+
+.hm-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hm-space-3);
+}
+
+.hm-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hm-space-2) var(--hm-space-4);
+}
+
+/* Buttons that end a form or a dialog. */
+.hm-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--hm-space-2);
+}
+
+@media (width < 600px) {
+  .hm-action-bar > * {
+    flex: 1 1 8rem;
+  }
+
+  .hm-only-wide {
+    display: none !important;
+  }
+}
+
+@media (width >= 600px) {
+  .hm-only-narrow {
+    display: none !important;
+  }
+}

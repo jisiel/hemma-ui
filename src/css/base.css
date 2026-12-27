@@ -1,0 +1,149 @@
+/* Nothing here touches elements without an hm- class. */
+[class^="hm-"],
+[class*=" hm-"],
+[class^="hm-"]::before,
+[class*=" hm-"]::before,
+[class^="hm-"]::after,
+[class*=" hm-"]::after {
+  box-sizing: border-box;
+}
+
+.hm-body {
+  margin: 0;
+  background: var(--hm-color-bg);
+  color: var(--hm-color-text);
+  font-family: var(--hm-font-family);
+  font-size: var(--hm-font-size-body);
+  line-height: var(--hm-line-height);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(.hm-body, [class^="hm-"], [class*=" hm-"]):focus-visible {
+  outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  outline-offset: var(--hm-focus-offset);
+}
+
+.hm-title,
+.hm-section-title,
+.hm-card-title {
+  margin: 0;
+  color: var(--hm-color-heading);
+  font-weight: var(--hm-font-weight-semibold);
+  line-height: var(--hm-line-height-tight);
+  text-wrap: balance;
+}
+
+.hm-title {
+  font-size: var(--hm-font-size-page-title);
+  letter-spacing: -0.015em;
+}
+
+.hm-section-title {
+  font-size: var(--hm-font-size-section-title);
+}
+
+.hm-card-title {
+  font-size: var(--hm-font-size-card-title);
+}
+
+.hm-text {
+  margin: 0;
+}
+
+.hm-text--small {
+  font-size: var(--hm-font-size-small);
+}
+
+.hm-text--muted {
+  color: var(--hm-color-text-muted);
+}
+
+.hm-link {
+  color: var(--hm-color-link);
+  text-underline-offset: 0.2em;
+  border-radius: 0.25rem;
+}
+
+.hm-link--action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hm-space-1);
+  min-height: 1.5rem;
+  font-weight: var(--hm-font-weight-medium);
+  text-decoration: none;
+}
+
+.hm-link--action:hover {
+  text-decoration: underline;
+}
+
+.hm-icon {
+  flex: none;
+  width: var(--hm-icon-size);
+  height: var(--hm-icon-size);
+  vertical-align: middle;
+}
+
+.hm-icon--small {
+  width: 1rem;
+  height: 1rem;
+}
+
+.hm-icon--large {
+  width: 2rem;
+  height: 2rem;
+}
+
+.hm-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--hm-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.hm-amount--large {
+  font-size: var(--hm-font-size-amount);
+  line-height: var(--hm-line-height-tight);
+  letter-spacing: -0.015em;
+}
+
+.hm-amount--positive {
+  color: var(--hm-color-positive);
+}
+
+.hm-amount--negative {
+  color: var(--hm-color-negative);
+}
+
+.hm-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Controls that need JavaScript stay hidden until it runs. */
+html:not(.hm-js) .hm-js-only {
+  display: none !important;
+}
+
+.hm-skip-link {
+  position: absolute;
+  top: var(--hm-space-2);
+  left: var(--hm-space-2);
+  z-index: 100;
+  padding: var(--hm-space-3) var(--hm-space-4);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
+  color: var(--hm-color-text);
+  font-weight: var(--hm-font-weight-semibold);
+}
+
+.hm-skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
