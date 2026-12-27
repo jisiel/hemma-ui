@@ -1,0 +1,243 @@
+import { test, expect } from "./helpers.mjs";
+
+const focusIn = (page, selector) =>
+  page.evaluate((target) => document.activeElement?.matches(target), selector);
+
+test.describe("menu", () => {
+  test("is used with the keyboard", async ({ page }) => {
+    await page.goto("/menu.html");
+    const trigger = page.locator("main .hm-menu > summary");
+    const items = page.locator("main .hm-menu__item");
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(items.first()).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await expect(items.last()).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(items.first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(items.first()).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test("closes on a press outside and when another opens", async ({ page }) => {
+    await page.goto("/table.html");
+    const menus = page.locator("main .hm-menu");
+    await menus.nth(1).locator("summary").click();
+    await menus.nth(0).locator("summary").click();
+    await expect(menus.nth(1)).not.toHaveAttribute("open");
+    await expect(menus.nth(0)).toHaveAttribute("open", "");
+    await page.locator("h1").click();
+    await expect(menus.nth(0)).not.toHaveAttribute("open");
+  });
+
+  test("is not cut off by a scrolling table", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.goto("/table.html");
+    const menu = page.locator("main .hm-menu").last();
+    await menu.locator("summary").click();
+    const item = menu.locator(".hm-menu__item").last();
+    await expect(item).toBeInViewport({ ratio: 1 });
+    const onTop = await item.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    });
+    expect(onTop).toBe(true);
+  });
+});
+
+test.describe("dialog", () => {
+  test("starts on Cancel, takes its texts from the opener and returns focus", async ({ page }) => {
+    await page.goto("/dialog.html");
+    const opener = page.locator('[data-hm-dialog-open="confirm-delete"]');
+    const dialog = page.locator("#confirm-delete");
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+    await expect(dialog.getByRole("heading")).toHaveText("Delete the transaction?");
+    await expect(dialog.locator("form")).toHaveAttribute("action", "/transactions/2/delete");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+
+  test("closes on the backdrop but not on its own surface", async ({ page }) => {
+    await page.goto("/dialog.html");
+    const dialog = page.locator("#confirm-delete");
+    await page.locator('[data-hm-dialog-open="confirm-delete"]').click();
+    await dialog.getByRole("heading").click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(5, 5);
+    await expect(dialog).toBeHidden();
+  });
+
+  test("treats slot texts as text", async ({ page }) => {
+    await page.goto("/dialog.html");
+    await page.locator('[data-hm-dialog-open="confirm-delete"]').evaluate((opener) => {
+      opener.setAttribute("data-hm-slot-item", "<b>Store</b>");
+      opener.click();
+    });
+    await expect(page.locator('#confirm-delete [data-hm-slot="item"]')).toHaveText("<b>Store</b>");
+  });
+});
+
+test("filter fields move into the sheet and back", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/filter-bar.html");
+  const form = page.locator("main form.hm-filter-bar");
+  const open = form.getByRole("button", { name: "Filter (0)" });
+  await expect(form.getByLabel("Type")).toBeHidden();
+  await open.click();
+  await form.getByLabel("Type").selectOption("Income");
+  expect(await form.evaluate((element) => new FormData(element).getAll("type"))).toEqual(["Income"]);
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await open.click();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator("#filter-sheet")).toBeHidden();
+  await expect(form.getByLabel("Type")).toHaveValue("Income");
+  await expect(form.locator(":scope > .hm-filter-bar__fields")).toBeVisible();
+});
+
+test("month picker shows one year and moves by row", async ({ page }) => {
+  await page.goto("/period.html");
+  await page.locator("main .hm-period__trigger").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByLabel("December 2026")).toBeFocused();
+  await expect(page.getByLabel("December 2025")).toBeHidden();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByLabel("August 2026")).toBeFocused();
+  await page.locator(".hm-period__year:visible").getByRole("button", { name: "Previous year" }).click();
+  await expect(page.getByLabel("December 2025")).toBeVisible();
+  await expect(page.getByLabel("August 2026")).toBeHidden();
+});
+
+test("table selection updates the count and the actions", async ({ page }) => {
+  await page.goto("/table.html");
+  const all = page.getByLabel("Select all");
+  const count = page.locator("[data-hm-selection-count]");
+  const actions = page.locator("[data-hm-selection-actions]");
+  await expect(count).toHaveText("1 selected");
+  expect(await all.evaluate((box) => box.indeterminate)).toBe(true);
+  await all.check();
+  await expect(count).toHaveText("2 selected");
+  await all.uncheck();
+  await expect(count).toHaveText("0 selected");
+  await expect(actions).toBeHidden();
+});
+
+test("table sorts numbers as numbers", async ({ page }) => {
+  await page.goto("/table.html");
+  const table = page.locator("table").last();
+  const heading = table.locator("th", { hasText: "Transactions" });
+  const cells = table.locator("tbody .hm-table__number");
+  await heading.getByRole("button").click();
+  await expect(cells).toHaveText(["6", "12", "42"]);
+  await expect(heading).toHaveAttribute("aria-sort", "ascending");
+  await heading.getByRole("button").click();
+  await expect(cells).toHaveText(["42", "12", "6"]);
+});
+
+test("form is sent once and its button turns busy", async ({ page }) => {
+  await page.goto("/button.html");
+  const button = page.locator("form[data-hm-submit-once] button");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-busy", "true");
+  await expect(button).toHaveText("Saving…");
+  const repeated = await button.evaluate((element) => {
+    let prevented;
+    document.addEventListener("submit", (event) => (prevented = event.defaultPrevented), { capture: false, once: true });
+    element.form.requestSubmit(element);
+    return prevented;
+  });
+  expect(repeated).toBe(true);
+});
+
+test("notice is dismissed without losing focus", async ({ page }) => {
+  await page.goto("/notice.html");
+  await page.getByRole("button", { name: "Dismiss" }).click();
+  await expect(page.getByRole("status")).toHaveCount(0);
+  expect(await focusIn(page, "main")).toBe(true);
+});
+
+test("option list is searched", async ({ page }) => {
+  await page.goto("/choice.html");
+  const search = page.getByLabel("Search category");
+  await search.fill("hou");
+  await expect(page.locator("#category-options li:visible")).toHaveText(["Housing"]);
+  await search.fill("xyz");
+  await expect(page.getByRole("status")).toBeVisible();
+});
+
+test("theme choice is kept on the next page", async ({ page }) => {
+  await page.goto("/theming.html");
+  await page.locator('main input[data-hm-theme][value="dark"]').check();
+  await page.goto("/button.html");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(23, 27, 26)");
+});
+
+test("app overrides win whatever the stylesheet order", async ({ page }) => {
+  await page.goto("/button.html");
+  await page.evaluate(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(":root { --hm-color-primary: rgb(1, 2, 3); }");
+    document.adoptedStyleSheets.push(sheet);
+  });
+  await expect(page.locator("main .hm-button--primary").first()).toHaveCSS("background-color", "rgb(1, 2, 3)");
+});
+
+test("charts are drawn and keep their table", async ({ page }) => {
+  await page.goto("/chart.html");
+  await expect(page.locator('[data-hm-chart="bar"] .hm-chart__mark')).toHaveCount(12);
+  await expect(page.locator('[data-hm-chart="donut"] .hm-chart__mark')).toHaveCount(5);
+  await page.locator("summary", { hasText: "Figures as a table" }).first().click();
+  await expect(page.getByRole("cell", { name: "34 000 kr" })).toBeVisible();
+});
+
+test("dropped file ends up in the field", async ({ page }) => {
+  await page.goto("/file-upload.html");
+  const name = await page.locator(".hm-file").evaluate((area) => {
+    const data = new DataTransfer();
+    data.items.add(new File(["a;b"], "statement.csv", { type: "text/csv" }));
+    area.dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
+    return area.querySelector("input").files[0]?.name;
+  });
+  expect(name).toBe("statement.csv");
+});
+
+test("focus is clearly marked", async ({ page }) => {
+  await page.goto("/button.html");
+  const button = page.locator("main .hm-button--primary").first();
+  await page.locator("main").focus();
+  await button.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(button).toHaveCSS("outline-style", "solid");
+  await expect(button).toHaveCSS("outline-width", "3px");
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("menus, cards and tables still work", async ({ page }) => {
+    await page.goto("/menu.html");
+    await page.locator("main .hm-menu > summary").click();
+    await expect(page.locator("main .hm-menu__item").first()).toBeVisible();
+    await page.goto("/chart.html");
+    await expect(page.locator("table").first()).toBeVisible();
+    await page.goto("/period.html");
+    await page.locator("main .hm-period__trigger").click();
+    await expect(page.getByLabel("December 2025")).toBeVisible();
+    await page.goto("/dialog.html");
+    await expect(page.locator("a[data-hm-dialog-open]")).toHaveAttribute("href", "/transactions/2/delete");
+    await expect(page.locator("button[data-hm-dialog-open]")).toBeHidden();
+  });
+
+  test("filter fields stay visible on small screens", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto("/filter-bar.html");
+    await expect(page.locator("main form.hm-filter-bar").getByLabel("Type")).toBeVisible();
+  });
+});
