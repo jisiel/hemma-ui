@@ -111,7 +111,26 @@
   min-width: 0;
 }
 
-.hm-option:hover {
+.hm-option:has(:disabled) {
+  color: var(--hm-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* A second line that explains the choice. */
+.hm-choice__hint,
+.hm-option__hint {
+  display: block;
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+  font-weight: var(--hm-font-weight-regular);
+}
+
+.hm-choice:has(:disabled) .hm-choice__hint,
+.hm-option:has(:disabled) .hm-option__hint {
+  color: inherit;
+}
+
+.hm-option:not(:has(:disabled)):hover {
   background: var(--hm-color-surface-hover);
 }
 

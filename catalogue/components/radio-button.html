@@ -15,6 +15,24 @@ order: 32
   <label class="hm-choice"><input class="hm-radio" type="radio" name="repeat" value="yearly" disabled>Every year</label>
 </fieldset>
 <!-- /example -->
+<!-- example: Options with more text -->
+<fieldset class="hm-field">
+  <legend class="hm-field__label">Time</legend>
+  <ul class="hm-option-list">
+    <li><label class="hm-option"><input class="hm-radio" type="radio" name="time" value="8" checked><span class="hm-option__label">08.00–11.00<span class="hm-option__hint">Before lunch</span></span></label></li>
+    <li><label class="hm-option"><input class="hm-radio" type="radio" name="time" value="11" disabled><span class="hm-option__label">11.00–14.00<span class="hm-option__hint">Booked by a neighbour</span></span><span class="hm-status-label hm-tone-neutral">Taken</span></label></li>
+  </ul>
+</fieldset>
+<!-- /example -->
+<p>An option that cannot be chosen is <code>disabled</code> and says why. For a radio button or checkbox outside a list, put the text in a <code>span</code> with <code>hm-choice__hint</code> inside it.</p>
+<!-- example: Error -->
+<fieldset class="hm-field" aria-describedby="colour-error">
+  <legend class="hm-field__label">Colour</legend>
+  <label class="hm-choice"><input class="hm-radio" type="radio" id="colour" name="colour" value="red" aria-invalid="true">Red</label>
+  <label class="hm-choice"><input class="hm-radio" type="radio" name="colour" value="blue" aria-invalid="true">Blue</label>
+  <p class="hm-field__error" id="colour-error">{{icon error}} Choose a colour.</p>
+</fieldset>
+<!-- /example -->
 <!-- example: Searchable option list -->
 <div class="hm-form">
   <div class="hm-input-group hm-js-only">{{icon search}}<input class="hm-input" type="search" aria-label="Search room" placeholder="Search room" data-hm-filter-list="room-options"></div>
