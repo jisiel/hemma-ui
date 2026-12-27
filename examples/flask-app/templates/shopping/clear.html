@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "hemma/core.html" import button %}
+{% from "hemma/forms.html" import csrf_field %}
+{% set section = "shopping" %}
+{% block title %}Remove what is bought?{% endblock %}
+{% block content %}
+<h1 class="hm-title">Remove what is bought?</h1>
+<form class="hm-form" method="post" data-hm-submit-once>
+  {{ csrf_field() }}
+  <p class="hm-text">{{ items|map(attribute="name")|join(", ") or "Nothing is bought yet." }}</p>
+  <div class="hm-action-bar">
+    {{ button("Cancel", variant="secondary", href=url_for("shopping.index")) }}
+    {{ button("Remove", "trash", "danger-solid") }}
+  </div>
+</form>
+{% endblock %}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "hemma/core.html" import category_tile %}
+{% from "hemma/core.html" import tile %}
 {% from "hemma/forms.html" import segmented_radios %}
 {% set section = "settings" %}
 {% block title %}Settings{% endblock %}
@@ -7,32 +7,20 @@
 <div class="hm-page-header">
   <div class="hm-page-header__text">
     <h1 class="hm-title">Settings</h1>
-    <p>Categories and appearance.</p>
+    <p>Shared by all tools.</p>
   </div>
 </div>
 
-<section class="hm-stack" aria-labelledby="categories-heading">
-  <h2 class="hm-section-title" id="categories-heading">Categories</h2>
-  <nav class="hm-segmented" aria-label="Type of category">
-    {% for key, name in KIND_OPTIONS %}
-    <a class="hm-segmented__item" href="{{ url_for('settings', month=g.chosen_month, kind=key) }}" {% if key == kind %}aria-current="true"{% endif %}>{{ name }}</a>
-    {% endfor %}
-  </nav>
-  <div class="hm-table-wrap" tabindex="0" role="region" aria-label="Table of categories">
-    <table class="hm-table" aria-labelledby="categories-heading">
-      <thead>
-        <tr>
-          <th scope="col">Category</th>
-          <th class="hm-table__number" scope="col">Used</th>
-          {% if kind == "expense" %}<th class="hm-table__number" scope="col">Budget</th>{% endif %}
-        </tr>
-      </thead>
+<section class="hm-stack" aria-labelledby="rooms-heading">
+  <h2 class="hm-section-title" id="rooms-heading">Rooms</h2>
+  <div class="hm-table-wrap">
+    <table class="hm-table" aria-labelledby="rooms-heading">
+      <thead><tr><th scope="col" data-hm-sort="text">Room</th><th class="hm-table__number" scope="col" data-hm-sort="number">Tasks</th></tr></thead>
       <tbody>
-        {% for category, used in categories %}
+        {% for room, used in rooms %}
         <tr>
-          <th scope="row"><span class="hm-table__label">{{ category_tile(category.key) }}{{ category.name }}</span></th>
-          <td class="hm-table__number">{{ used }} {{ "time" if used == 1 else "times" }}</td>
-          {% if kind == "expense" %}<td class="hm-table__number">{{ category.budget|money(False) }}</td>{% endif %}
+          <th scope="row"><span class="hm-table__label">{{ tile(room.icon, room.tone) }}{{ room.name }}</span></th>
+          <td class="hm-table__number">{{ used }}</td>
         </tr>
         {% endfor %}
       </tbody>

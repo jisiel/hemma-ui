@@ -1,0 +1,44 @@
+{% from "hemma/core.html" import icon, badge, tile %}
+{% from "hemma/navigation.html" import menu, menu_link %}
+
+{% macro status_badge(task) -%}
+{% set status = OVERDUE if task.overdue else STATUSES[task.status] %}
+{{ badge(status.name, status.tone, status.icon) }}
+{%- endmacro %}
+
+{% macro room_tile(task, class="") -%}
+{{ tile(ROOMS[task.room].icon, ROOMS[task.room].tone, class) }}
+{%- endmacro %}
+
+{% macro minutes(task) -%}
+<span class="hm-number">{{ task.minutes }}&nbsp;min</span>
+{%- endmacro %}
+
+{% macro task_card(task, show_date=False) %}
+<a class="hm-list-card" href="{{ url_for('tasks.show', task_id=task.id) }}">
+  <span class="hm-list-card__row">
+    {{ room_tile(task) }}
+    <span class="hm-list-card__text">
+      <span class="hm-list-card__title">{{ task.title }}</span>
+      <span class="hm-list-card__meta">
+        {{- (OVERDUE if task.overdue else STATUSES[task.status]).name }} • {{ PEOPLE[task.person] if task.person else "Anyone" }}
+        {%- if show_date %} • {{ task.due|long_date }}{% endif -%}
+      </span>
+    </span>
+    {{ minutes(task) }}
+    {{ icon("chevron-right", "hm-icon--small") }}
+  </span>
+</a>
+{% endmacro %}
+
+{% macro task_menu(task, outlined=False) %}
+{% set delete_url = url_for("tasks.delete", task_id=task.id) %}
+{% call menu("Actions for " ~ task.title, outlined) %}
+{% if not outlined %}{{ menu_link("Show", "eye", url_for("tasks.show", task_id=task.id)) }}
+{{ menu_link("Edit", "edit", url_for("tasks.edit", task_id=task.id)) }}{% endif %}
+{{ menu_link("Duplicate", "copy", url_for("tasks.new", copy=task.id)) }}
+<li class="hm-menu__separator" aria-hidden="true"></li>
+{{ menu_link("Delete", "trash", delete_url, danger=True, attrs={
+  "data-hm-dialog-open": "confirm-delete", "data-hm-action": delete_url, "data-hm-slot-name": task.title}) }}
+{% endcall %}
+{% endmacro %}

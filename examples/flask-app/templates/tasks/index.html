@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% from "hemma/core.html" import icon, button, badge %}
+{% from "hemma/forms.html" import select, confirm_dialog %}
+{% from "hemma/navigation.html" import pagination, sort_heading %}
+{% from "tasks/_parts.html" import status_badge, minutes, task_card, task_menu %}
+{% set section = "tasks" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<div class="hm-page-header">
+  <div class="hm-page-header__text">
+    <h1 class="hm-title">Tasks</h1>
+    <p>Find, sort and change tasks.</p>
+  </div>
+  <div class="hm-page-header__actions">
+    {{ button("Add task", "plus", href=url_for("tasks.new"), class="hm-only-wide") }}
+    {{ button("Add task", "plus", href=url_for("tasks.new"), class="hm-button--floating hm-only-narrow", hide_label=True) }}
+  </div>
+</div>
+
+<div class="hm-stack">
+  <form class="hm-filter-bar" method="get" action="{{ url_for('tasks.index') }}" role="search" aria-label="Tasks" data-hm-filter-bar>
+    <input type="hidden" name="sort" value="{{ sort }}">
+    <input type="hidden" name="direction" value="{{ direction }}">
+    <div class="hm-field">
+      <label class="hm-field__label" for="q">Search</label>
+      <span class="hm-input-group">
+        {{ icon("search") }}
+        <input class="hm-input" type="search" id="q" name="q" value="{{ filters.q }}">
+      </span>
+    </div>
+    <div class="hm-filter-bar__fields">
+      {{ select("status", "Status", filters.status, [("", "All"), ("overdue", OVERDUE.name)] + STATUS_OPTIONS) }}
+      {{ select("room", "Room", filters.room, [("", "All")] + ROOM_OPTIONS) }}
+      {{ select("person", "Person", filters.person, [("", "All"), (UNASSIGNED, "Anyone")] + PERSON_OPTIONS) }}
+      {{ button("Apply", "filter", "secondary") }}
+    </div>
+    {{ button("Filters", "filter", "secondary", type="button", class="hm-button--icon hm-filter-bar__open", hide_label=True, attrs={"data-hm-dialog-open": "filters"}) }}
+    <dialog class="hm-dialog hm-dialog--sheet" id="filters" aria-labelledby="filters-title">
+      <div class="hm-dialog__content">
+        <div class="hm-dialog__header">
+          <h2 class="hm-card-title" id="filters-title">Filters</h2>
+          <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{ icon("close") }}<span class="hm-visually-hidden">Close</span></button>
+        </div>
+        <div data-hm-filter-slot></div>
+      </div>
+    </dialog>
+  </form>
+
+  <nav class="hm-chips hm-only-narrow" aria-label="Quick filters">
+    {% for label, status in (("All", ""), ("Overdue", "overdue"), ("To do", "todo"), ("Done", "done")) %}
+    <a class="hm-chip" href="{{ list_url(status=status) }}" {% if filters.status == status %}aria-current="true"{% endif %}>
+      {{- label }}{% if status == "overdue" and overdue %} <span class="hm-count">{{ overdue }}</span>{% endif -%}
+    </a>
+    {% endfor %}
+  </nav>
+
+  {% set active = {
+    "q": filters.q,
+    "status": OVERDUE.name if filters.status == "overdue" else STATUSES[filters.status].name if filters.status in STATUSES,
+    "room": ROOMS[filters.room].name if filters.room in ROOMS,
+    "person": "Anyone" if filters.person == UNASSIGNED else PEOPLE[filters.person] if filters.person in PEOPLE,
+  } %}
+  {% if active.values()|select|list %}
+  <ul class="hm-chips" aria-label="Active filters">
+    {% for name, text in active.items() if text %}
+    <li><a class="hm-chip hm-chip--removable" href="{{ list_url(**{name: None}) }}"><span class="hm-visually-hidden">Remove filter</span> {{ text }} {{ icon("close", "hm-icon--small") }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if rows %}
+  <div data-hm-selection>
+    {# The row menus sit inside the table, so the checkboxes name this form instead of being inside it. #}
+    <form id="selected" method="get" action="{{ url_for('tasks.delete_selected') }}"></form>
+    <div class="hm-table-wrap hm-only-wide">
+      <table class="hm-table" aria-label="Tasks">
+        <thead>
+          <tr>
+            <th class="hm-table__select" scope="col">
+              <span class="hm-visually-hidden">Select</span>
+              <input class="hm-checkbox hm-js-only" type="checkbox" aria-label="Select all on this page" data-hm-select-all>
+            </th>
+            {{ sort_heading("due", "Due", sort, direction, list_url) }}
+            {{ sort_heading("title", "Task", sort, direction, list_url) }}
+            <th scope="col">Status</th>
+            {{ sort_heading("room", "Room", sort, direction, list_url) }}
+            {{ sort_heading("minutes", "Time", sort, direction, list_url, "hm-table__number") }}
+            <th class="hm-table__actions" scope="col"><span class="hm-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for task in rows %}
+          <tr>
+            <td class="hm-table__select"><input class="hm-checkbox" type="checkbox" name="id" value="{{ task.id }}" form="selected" aria-label="Select {{ task.title }}, {{ task.due }}" data-hm-select-row></td>
+            <td class="hm-table__date">{{ task.due }}</td>
+            <th scope="row"><a class="hm-link" href="{{ url_for('tasks.show', task_id=task.id) }}">{{ task.title }}</a></th>
+            <td>{{ status_badge(task) }}</td>
+            <td>{{ badge(ROOMS[task.room].name, ROOMS[task.room].tone) }}</td>
+            <td class="hm-table__number">{{ minutes(task) }}</td>
+            <td class="hm-table__actions">{{ task_menu(task) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hm-stack hm-stack--small hm-only-narrow">
+      {% for day, tasks in by_date %}
+      {% if day %}<h2 class="hm-list__heading">{{ day|long_date }}</h2>{% endif %}
+      <ul class="hm-list">
+        {% for task in tasks %}<li>{{ task_card(task, show_date=not day) }}</li>{% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+
+    <div class="hm-table__footer">
+      <div class="hm-bulk-bar hm-only-wide">
+        <span class="hm-bulk-bar__count hm-js-only" aria-live="polite" data-hm-selection-count></span>
+        <span data-hm-selection-actions>{{ button("Delete selected", "trash", "danger", attrs={"form": "selected"}) }}</span>
+      </div>
+      {{ pagination(start + 1, start + rows|length, total,
+         list_url(page=page - 1) if page > 1, list_url(page=page + 1) if page < pages) }}
+    </div>
+  </div>
+  {% else %}
+  <div class="hm-card hm-empty">
+    {{ icon("search", "hm-icon--large") }}
+    <h2 class="hm-card-title">No tasks found</h2>
+    <p>Nothing matches. Try fewer filters.</p>
+    {{ button("Clear filters", variant="secondary", href=url_for("tasks.index")) }}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block dialogs %}{{ confirm_dialog("confirm-delete", "Delete the task?", "will be deleted. This cannot be undone.", "Delete") }}{% endblock %}

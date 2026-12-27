@@ -1,4 +1,4 @@
-{% from "hemma/core.html" import icon, tile, badge %}
+{% from "hemma/core.html" import icon, tile %}
 
 {% macro stat(label, value, icon_name, tone="neutral", value_class="") %}
 <div class="hm-card hm-stat">
@@ -10,7 +10,7 @@
 </div>
 {% endmacro %}
 
-{% macro hero(label, value, detail, icon_name="savings", tone="positive") %}
+{% macro hero(label, value, detail, icon_name, tone="positive") %}
 <div class="hm-card hm-stat hm-stat--hero hm-tone-{{ tone }}">
   {{ icon(icon_name, "hm-icon--large") }}
   <div class="hm-stat__body">
@@ -25,31 +25,26 @@
 <progress class="hm-progress" value="{{ [value, max]|min }}" max="{{ max }}" aria-label="{{ label }}">{{ percent(value, max) }}%</progress>
 {%- endmacro %}
 
-{# The tone says how much of the budget is left. #}
-{% macro progress_row(label, icon_name, spent, budget) %}
-{% set left = budget - spent %}
-<li class="hm-progress-row hm-tone-{{ 'negative' if left < 0 else 'accent' if spent >= budget * 0.9 else 'positive' }}">
+{# The text says how much is used, and the remark what that means. #}
+{% macro progress_row(label, icon_name, value, max, text, remark, tone="positive") %}
+<li class="hm-progress-row hm-tone-{{ tone }}">
   {{ icon(icon_name) }}
   <span class="hm-progress-row__label">{{ label }}</span>
   <div class="hm-progress-row__meter">
-    <span>{{ spent|money(False) }} of {{ budget|money(False) }}</span>
-    {{ progress(label, spent, budget) }}
+    <span>{{ text }}</span>
+    {{ progress(label, value, max) }}
   </div>
-  <span class="hm-badge">{{ left|abs|money(False) }} {{ "over" if left < 0 else "left" }}</span>
+  <span class="hm-badge">{{ remark }}</span>
 </li>
 {% endmacro %}
 
-{% macro goal(name, icon_name, tone, saved, target, href) %}
-<a class="hm-goal hm-tone-{{ tone }}" href="{{ href }}">
+{% macro progress_card(label, icon_name, value, max, text, tone="positive") %}
+<div class="hm-progress-card hm-tone-{{ tone }}">
   {{ tile(icon_name, tone, "hm-icon-tile--large") }}
-  <span class="hm-goal__body">
-    <span class="hm-goal__title">{{ name }}</span>
-    <span class="hm-goal__figures">
-      <span>{{ saved|money(False) }}{% if target %} of {{ target|money(False) }}{% endif %}</span>
-      <span>{% if target %}{{ percent(saved, target) }}%{% else %}No target{% endif %}</span>
-    </span>
-    {% if target %}{{ progress(name, saved, target) }}{% endif %}
+  <span class="hm-progress-card__body">
+    <span class="hm-progress-card__title">{{ label }}</span>
+    <span class="hm-progress-card__figures"><span>{{ text }}</span><span>{{ percent(value, max) }}%</span></span>
+    {{ progress(label, value, max) }}
   </span>
-  {{ icon("chevron-right") }}
-</a>
+</div>
 {% endmacro %}

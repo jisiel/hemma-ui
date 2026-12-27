@@ -9,18 +9,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from app import CSP, HEMMA_UI_VERSION, VENDOR, create_app, money, parse_amount  # noqa: E402
+from app import CSP, HEMMA_UI_VERSION, VENDOR, create_app  # noqa: E402
+from tools.budget import money  # noqa: E402
 
 PAGES = (
-    "/", "/?month=2026-09", "/transactions", "/transactions?q=rent&sort=amount&direction=asc",
-    "/transactions?category=none", "/transactions?q=nothing-like-this", "/transactions?page=2",
-    "/transactions/1", "/transactions/new", "/transactions/new?copy=1", "/transactions/1/edit",
-    "/transactions/1/delete", "/transactions/delete?id=1&id=2", "/budget", "/savings",
-    "/analytics", "/analytics?month=2026-09", "/settings", "/settings?kind=income", "/more",
+    "/", "/tasks/", "/tasks/?q=oven&sort=minutes&direction=desc", "/tasks/?status=overdue",
+    "/tasks/?person=none&room=garden", "/tasks/?q=nothing-like-this", "/tasks/?page=2", "/tasks/1",
+    "/tasks/9", "/tasks/new", "/tasks/new?copy=1", "/tasks/1/edit", "/tasks/1/delete",
+    "/tasks/delete?id=1&id=2", "/shopping/", "/shopping/clear", "/budget/", "/budget/?month=2026-09",
+    "/settings", "/more",
 )
 VALID = {
-    "kind": "expense", "amount": "1 234,50", "text": "Bookshop", "date": "2026-12-10",
-    "category": "leisure", "account": "everyday", "note": "",
+    "title": "Paint the fence", "status": "todo", "due": "2026-12-24", "minutes": "90",
+    "room": "garden", "person": "", "note": "",
 }
 
 
@@ -68,7 +69,7 @@ class AppTest(unittest.TestCase):
     def post(self, path, data=None, token=True):
         data = dict(data or {})
         if token:
-            self.client.get("/transactions/new")
+            self.client.get("/tasks/new")
             with self.client.session_transaction() as session:
                 data["csrf_token"] = session["csrf"]
         return self.client.post(path, data=data)
@@ -119,75 +120,100 @@ class AppTest(unittest.TestCase):
                         queue.append(link)
         self.assertGreater(len(seen), 50)
 
-    def test_figures_add_up(self):
+    def test_overview_collects_the_tools(self):
         text = self.client.get("/").text
-        self.assertIn(money(34_299_00, False), text)
-        self.assertIn(money(-15_668_00, False), text)
-        self.assertIn(money(18_631_00, False), text)
+        for part in ("8 of 21", "13 tasks left", "2 tasks are overdue", "5 things to buy", money(2_085)):
+            self.assertIn(part, text)
 
     def test_filter_sort_and_pages(self):
-        text = self.client.get("/transactions?category=none").text
-        self.assertIn("1–3 of 3", text)
-        text = self.client.get("/transactions?sort=amount&direction=asc").text
-        self.assertLess(text.index(">Rent<"), text.index(">Electricity<"))
-        self.assertIn('aria-sort="ascending"', text)
-        self.assertIn("21–22 of 22", self.client.get("/transactions?page=99").text)
+        self.assertIn("1–2 of 2", self.client.get("/tasks/?status=overdue").text)
+        text = self.client.get("/tasks/?sort=minutes&direction=desc").text
+        self.assertLess(text.index(">Bake for the holidays<"), text.index(">Defrost the freezer<"))
+        self.assertIn('aria-sort="descending"', text)
+        self.assertIn("21–21 of 21", self.client.get("/tasks/?page=99").text)
 
-    def test_save_a_transaction(self):
-        response = self.post("/transactions/new", VALID)
+    def test_save_a_task(self):
+        response = self.post("/tasks/new", VALID)
         self.assertEqual(response.status_code, 302)
         text = self.client.get(response.location).text
-        self.assertIn(money(-1_234_50), text)
-        self.assertIn("The transaction is saved.", text)
+        self.assertIn("90 min", text)
+        self.assertIn("The task is saved.", text)
+
+    def test_finish_a_task(self):
+        self.assertIn("Overdue", self.client.get("/tasks/9").text)
+        self.assertEqual(self.post("/tasks/9/done").status_code, 302)
+        text = self.client.get("/tasks/9").text
+        self.assertNotIn("Overdue", text)
+        self.assertNotIn("Mark as done", text)
 
     def test_text_is_escaped(self):
-        response = self.post("/transactions/new", {**VALID, "text": "<b>\"Bold\"</b>"})
-        for path in (response.location, "/transactions?q=bold"):
+        response = self.post("/tasks/new", {**VALID, "title": "<b>\"Bold\"</b>"})
+        self.post("/shopping/add", {"name": "<b>Bold</b>"})
+        for path in (response.location, "/tasks/?q=bold", "/shopping/"):
             text = self.client.get(path).text
             self.assertNotIn("<b>", text)
             self.assertIn("&lt;b&gt;", text)
 
     def test_errors_are_connected_to_their_fields(self):
-        response = self.post("/transactions/new", {**VALID, "amount": "ten", "text": "", "category": "salary"})
+        response = self.post("/tasks/new", {**VALID, "minutes": "ten", "title": "", "room": "attic"})
         self.assertEqual(response.status_code, 422)
         page = Page(response.text)
         controls = {attrs.get("id"): attrs for _, attrs in page.elements}
         summary = [attrs.get("href") for attrs in page.all("a")]
-        for name in ("amount", "text", "category"):
+        for name in ("minutes", "title", "room"):
             self.assertEqual(controls[name]["aria-invalid"], "true")
             self.assertIn(f"{name}-error", controls[name]["aria-describedby"].split())
             self.assertIn(f"{name}-error", controls)
             self.assertIn(f"#{name}", summary)
-        self.assertNotIn("aria-invalid", controls["date"])
-        self.assertEqual(controls["amount"]["value"], "ten")
+        self.assertNotIn("aria-invalid", controls["due"])
+        self.assertEqual(controls["minutes"]["value"], "ten")
 
-    def test_amounts(self):
-        self.assertEqual(parse_amount("845,5"), 845_50)
-        self.assertEqual(parse_amount("1 234.50"), 1_234_50)
-        for text in ("", "-5", "1.234", "1e3", "٣"):
-            self.assertIsNone(parse_amount(text), text)
+    def test_minutes_must_be_a_short_whole_number(self):
+        for text in ("", "0", "-5", "1.5", "1000", "٣", "²"):
+            with self.subTest(text):
+                self.assertEqual(self.post("/tasks/new", {**VALID, "minutes": text}).status_code, 422)
 
     def test_csrf_token_is_required(self):
-        for path in ("/transactions/new", "/transactions/1/edit", "/transactions/1/delete", "/transactions/delete"):
+        paths = (
+            "/tasks/new", "/tasks/1/edit", "/tasks/1/done", "/tasks/1/delete", "/tasks/delete",
+            "/shopping/", "/shopping/add", "/shopping/clear",
+        )
+        for path in paths:
             with self.subTest(path):
                 self.assertEqual(self.post(path, VALID, token=False).status_code, 400)
-                self.client.get("/transactions/new")
+                self.client.get("/tasks/new")
                 self.assertEqual(self.post(path, {**VALID, "csrf_token": "wrong"}, token=False).status_code, 400)
-        self.assertEqual(self.client.get("/transactions/1").status_code, 200)
+        self.assertEqual(self.client.get("/tasks/1").status_code, 200)
 
     def test_delete_without_script(self):
-        page = self.page("/transactions/1/delete")
+        page = self.page("/tasks/1/delete")
         self.assertIn("csrf_token", [attrs.get("name") for attrs in page.all("input")])
-        self.assertEqual(self.post("/transactions/1/delete").status_code, 302)
-        self.assertEqual(self.client.get("/transactions/1").status_code, 404)
+        self.assertEqual(self.post("/tasks/1/delete").status_code, 302)
+        self.assertEqual(self.client.get("/tasks/1").status_code, 404)
 
     def test_delete_several(self):
-        self.assertIn("Delete 2 transactions?", self.client.get("/transactions/delete?id=1&id=2").text)
-        self.assertEqual(self.client.get("/transactions/1").status_code, 200)
-        self.assertEqual(self.post("/transactions/delete", {"id": ["1", "2"]}).status_code, 302)
-        for transaction_id in (1, 2):
-            self.assertEqual(self.client.get(f"/transactions/{transaction_id}").status_code, 404)
-        self.assertEqual(self.client.get("/transactions/delete").status_code, 302)
+        self.assertIn("Delete 2 tasks?", self.client.get("/tasks/delete?id=1&id=2").text)
+        self.assertEqual(self.client.get("/tasks/1").status_code, 200)
+        self.assertEqual(self.post("/tasks/delete", {"id": ["1", "2"]}).status_code, 302)
+        for task_id in (1, 2):
+            self.assertEqual(self.client.get(f"/tasks/{task_id}").status_code, 404)
+        self.assertEqual(self.client.get("/tasks/delete").status_code, 302)
+
+    def test_shopping_list(self):
+        self.post("/shopping/add", {"name": "Coffee"})
+        self.post("/shopping/", {"bought": ["4", "9"]})
+        self.assertIn("2 of 9", self.client.get("/shopping/").text)
+        self.post("/shopping/clear")
+        text = self.client.get("/shopping/").text
+        self.assertIn("0 of 7", text)
+        self.assertNotIn("Coffee", text)
+        self.assertEqual(self.post("/shopping/add", {"name": " "}).status_code, 422)
+
+    def test_budget_follows_the_month(self):
+        self.assertIn(money(15_915), self.client.get("/budget/").text)
+        text = self.client.get("/budget/?month=2026-09").text
+        self.assertIn(money(15_340), text)
+        self.assertNotIn("over its limit", text)
 
     def test_library_is_unchanged_and_versioned(self):
         manifest = json.loads((VENDOR / "manifest.json").read_text("utf-8"))

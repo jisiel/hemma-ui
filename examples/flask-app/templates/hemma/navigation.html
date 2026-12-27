@@ -95,7 +95,7 @@
 {# A heading that the server sorts by. #}
 {% macro sort_heading(key, label, sort, direction, list_url, class="") %}
 {% set active = key == sort %}
-{% set other = "asc" if active and direction == "desc" or not active and key != "date" else "desc" %}
+{% set other = "desc" if active and direction == "asc" else "asc" %}
 <th scope="col" class="{{ class }}" {% if active %}aria-sort="{{ direction }}ending"{% endif %}>
   <a class="hm-table__sort" href="{{ list_url(sort=key, direction=other) }}">{{ label }}</a>
 </th>

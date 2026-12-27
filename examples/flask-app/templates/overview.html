@@ -1,45 +1,45 @@
 {% extends "base.html" %}
 {% from "hemma/core.html" import icon, button, notice %}
-{% from "hemma/figures.html" import hero, stat, progress_row %}
-{% from "hemma/navigation.html" import period_picker %}
+{% from "hemma/figures.html" import hero %}
+{% from "tasks/_parts.html" import task_card %}
+{% from "_tool_cards.html" import tool_cards %}
 {% set section = "overview" %}
 {% block title %}Overview{% endblock %}
 {% block content %}
 <div class="hm-page-header">
   <div class="hm-page-header__text">
     <h1 class="hm-title">Overview</h1>
-    <p>The household’s money in {{ g.month|month_name }}</p>
+    <p>The home on {{ today|long_date }}</p>
   </div>
-  <div class="hm-page-header__actions">
-    {{ period_picker(MONTHS, g.month, "overview") }}
-    {% include "_add_buttons.html" %}
-  </div>
+  <div class="hm-page-header__actions">{{ button("Add task", "plus", href=url_for("tasks.new")) }}</div>
 </div>
 
 <div class="hm-stack">
-  {{ hero("Result for the month", totals.result|money(False),
-     "Income " ~ totals.income|money(False) ~ " – expenses " ~ totals.expenses|money(False),
-     tone="positive" if totals.result >= 0 else "negative") }}
-  <div class="hm-grid hm-grid--compact">
-    {{ stat("Income", totals.income|money(False), "arrow-up-right", "positive", "hm-amount--positive") }}
-    {{ stat("Expenses", (-totals.expenses)|money(False), "arrow-down", "negative", "hm-amount--negative") }}
-  </div>
-  {% if uncategorised %}
-  {% call notice(
-    "1 transaction needs a category" if uncategorised == 1 else uncategorised ~ " transactions need a category",
-    "The budget and the analytics become more accurate.", tone="accent", icon_name="tag", banner=True) %}
-  {{ button("Review transactions", href=url_for("transactions", month=g.chosen_month, category=UNCATEGORISED), icon_after="chevron-right") }}
+  {{ hero("Tasks done this month", (total - left|length) ~ " of " ~ total, left|length ~ " left", "tasks") }}
+  {% if overdue %}
+  {% call notice("1 task is overdue" if overdue == 1 else overdue ~ " tasks are overdue",
+    "Do them today or choose a new date.", tone="accent", icon_name="bell", banner=True) %}
+  {{ button("Review tasks", variant="secondary", href=url_for("tasks.index", status="overdue"), icon_after="chevron-right") }}
   {% endcall %}
   {% endif %}
 </div>
 
-<section class="hm-stack hm-stack--small" aria-labelledby="budget-heading">
+<section class="hm-stack hm-stack--small" aria-labelledby="tools-heading">
+  <h2 class="hm-card-title" id="tools-heading">Tools</h2>
+  {{ tool_cards(TOOLS, {
+    "tasks": left|length ~ " tasks left",
+    "shopping": to_buy ~ " things to buy",
+    "budget": budget_left|money ~ " left this month",
+  }) }}
+</section>
+
+<section class="hm-stack hm-stack--small" aria-labelledby="next-heading">
   <div class="hm-section-header">
-    <h2 class="hm-card-title" id="budget-heading">Budget – spent this month</h2>
-    <a class="hm-link hm-link--action" href="{{ url_for('budget', month=g.chosen_month) }}">Show budget {{ icon("chevron-right", "hm-icon--small") }}</a>
+    <h2 class="hm-card-title" id="next-heading">Next to do</h2>
+    <a class="hm-link hm-link--action" href="{{ url_for('tasks.index') }}">Show tasks {{ icon("chevron-right", "hm-icon--small") }}</a>
   </div>
-  <ul class="hm-progress-list">
-    {% for row in budget %}{{ progress_row(row.category.name, row.category.icon, row.spent, row.budget) }}{% endfor %}
+  <ul class="hm-list">
+    {% for task in left[:3] %}<li>{{ task_card(task, show_date=True) }}</li>{% endfor %}
   </ul>
 </section>
 {% endblock %}

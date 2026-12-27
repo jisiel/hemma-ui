@@ -1,27 +1,9 @@
 {% extends "base.html" %}
+{% from "_tool_cards.html" import tool_cards %}
 {% from "hemma/core.html" import icon, tile %}
 {% set section = "more" %}
 {% block title %}More{% endblock %}
 {% block content %}
 <h1 class="hm-title">More</h1>
-<ul class="hm-list">
-  {% for endpoint, title, text, icon_name, tone in (
-    ("savings", "Savings", "Goals and deposits", "savings", "positive"),
-    ("analytics", "Analytics", "Income and expenses over time", "analytics", "info"),
-    ("settings", "Settings", "Categories and appearance", "settings", "neutral"),
-  ) %}
-  <li>
-    <a class="hm-list-card" href="{{ url_for(endpoint, month=g.chosen_month) }}">
-      <span class="hm-list-card__row">
-        {{ tile(icon_name, tone) }}
-        <span class="hm-list-card__text">
-          <span class="hm-list-card__title">{{ title }}</span>
-          <span class="hm-list-card__meta">{{ text }}</span>
-        </span>
-        {{ icon("chevron-right", "hm-icon--small") }}
-      </span>
-    </a>
-  </li>
-  {% endfor %}
-</ul>
+{{ tool_cards(TOOLS[2:] + ({"key": "settings", "name": "Settings", "text": "Rooms and appearance", "icon": "settings", "tone": "neutral"},)) }}
 {% endblock %}

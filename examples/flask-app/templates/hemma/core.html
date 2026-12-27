@@ -18,25 +18,8 @@
 <span class="hm-badge hm-tone-{{ tone }}">{% if icon_name %}{{ icon(icon_name) }}{% endif %}{{ label }}</span>
 {%- endmacro %}
 
-{% macro kind_badge(kind) -%}
-{{ badge(KINDS[kind].name, KINDS[kind].tone, KINDS[kind].icon) }}
-{%- endmacro %}
-
-{% macro category_badge(key) -%}
-{% if key %}{{ badge(CATEGORIES[key].name, CATEGORIES[key].tone) }}{% else %}{{ badge("Uncategorised") }}{% endif %}
-{%- endmacro %}
-
 {% macro tile(icon_name, tone="neutral", class="") -%}
 <span class="hm-icon-tile hm-tone-{{ tone }} {{ class }}">{{ icon(icon_name) }}</span>
-{%- endmacro %}
-
-{% macro category_tile(key, class="") -%}
-{% if key %}{{ tile(CATEGORIES[key].icon, CATEGORIES[key].tone, class) }}{% else %}{{ tile("tag", "neutral", class) }}{% endif %}
-{%- endmacro %}
-
-{# The amount of a transaction. Transfers have no tone since nothing is spent. #}
-{% macro amount(transaction, class="") -%}
-<span class="hm-amount {{ {'income': 'hm-amount--positive', 'expense': 'hm-amount--negative'}.get(transaction.kind, '') }} {{ class }}">{{ transaction.amount|money(plus=True) }}</span>
 {%- endmacro %}
 
 {% macro notice(title, text="", tone="info", icon_name="info", banner=False, dismissible=False, attrs={}) -%}
