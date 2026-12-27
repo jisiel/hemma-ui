@@ -59,7 +59,7 @@
     gap: var(--hm-space-2);
   }
 
-  .hm-steps__item:not([aria-current="step"]) > * {
+  .hm-steps__item:not([aria-current="step"]) > :not(:focus, :focus-within) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -69,7 +69,7 @@
   }
 }
 
-/* A native file input inside its label. Script adds the file name. */
+/* A native file input, which shows the name of the chosen file itself. */
 .hm-file {
   position: relative;
   display: grid;
