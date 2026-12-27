@@ -112,11 +112,14 @@
   outline-offset: -3px;
 }
 
-.cat-sidebar .hm-segmented-control__item {
-  padding-inline: var(--hm-space-2);
-}
-
 .cat-mobile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--hm-color-bg);
   padding: var(--hm-space-2) var(--hm-space-4);
   border-bottom: 1px solid var(--hm-color-border);
 }
@@ -128,6 +131,13 @@
   min-height: 2.75rem;
   font-weight: var(--hm-font-weight-semibold);
   cursor: pointer;
+}
+
+.cat-version {
+  margin-left: auto;
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-caption);
+  font-weight: var(--hm-font-weight-regular);
 }
 
 .cat-example {

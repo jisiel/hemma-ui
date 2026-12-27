@@ -82,3 +82,32 @@ for (const selector of [".cat-sidebar", ".hm-sidebar"]) {
     await expect(page.locator(`${selector} [aria-current]`)).toBeInViewport({ ratio: 1 });
   });
 }
+
+test("the menu, the version and the theme setting are in reach on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto("/table.html");
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  const menu = page.locator(".cat-mobile-nav > summary");
+  await expect(menu).toBeInViewport();
+  await expect(menu).toContainText(/Version \d+\.\d+\.\d+/);
+  await menu.click();
+  await page.locator(".cat-mobile-nav").getByText("Dark", { exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("the theme setting is the same everywhere", async ({ page }) => {
+  for (const address of ["/theme-setting.html", "/app/settings.html"]) {
+    await page.goto(address);
+    for (const setting of await page.locator(".hm-theme-setting").all()) {
+      const words = await setting.locator(".hm-segmented-control__item").allTextContents();
+      expect(words.map((text) => text.trim())).toEqual(["System", "Light", "Dark"]);
+      await expect(setting.locator(".hm-icon")).toHaveCount(3);
+    }
+  }
+});
+
+test("the whole card opens the page", async ({ page }) => {
+  await page.goto("/card.html");
+  await page.locator(".hm-card--link").first().click({ position: { x: 60, y: 60 } });
+  await expect(page).toHaveURL(/meals/);
+});

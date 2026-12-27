@@ -173,10 +173,9 @@ ${names(pages)
 const nameNote = (page) =>
   [page].filter(hasNames).map(({ apple, google, naming }) => `<p class="hm-text hm-text--small hm-text--muted">Apple: ${apple}. Google: ${google}.${naming ? ` ${naming}` : ""}</p>`).join("");
 
-const themeChoice = `<fieldset class="hm-segmented-control hm-segmented-control--block hm-js-only">
-<legend class="hm-visually-hidden">Theme</legend>
-${["Light", "Dark", "System"].map((name) => `<label class="hm-segmented-control__item"><input type="radio" name="theme" value="${name.toLowerCase()}" data-hm-theme>${name}</label>`).join("\n")}
-</fieldset>`;
+/* The example on the page for the theme setting, so that the catalogue uses what it shows. */
+const themeSetting = (pages, name) =>
+  expandIcons(pages.find((page) => page.name === "theme-setting").body.match(/<fieldset.*?<\/fieldset>/s)[0].replaceAll("theme-example", name));
 
 function renderPage(page, pages, version, frames) {
   const nav = renderNav(pages, page);
@@ -196,16 +195,17 @@ ${expandIcons(search("search"))}
 <nav class="cat-nav" aria-label="Components">
 ${nav}
 </nav>
-<div class="hm-sidebar__footer hm-stack hm-stack--small">${themeChoice}
+<div class="hm-sidebar__footer hm-stack hm-stack--small">${themeSetting(pages, "theme")}
 <p class="hm-text hm-text--small hm-text--muted">Version ${escape(version)}</p></div>
 </aside>
 <div>
 <details class="cat-mobile-nav">
-<summary>{{menu}} Menu and search</summary>
+<summary>{{menu}} Menu and search <span class="cat-version">Version ${escape(version)}</span></summary>
 ${expandIcons(search("search-small"))}
 <nav class="cat-nav" aria-label="Components, small screens">
 ${nav}
 </nav>
+${themeSetting(pages, "theme-small")}
 </details>
 <main class="hm-main cat-main" id="main" tabindex="-1">
 <header class="hm-page-header"><div class="hm-page-header__text">
