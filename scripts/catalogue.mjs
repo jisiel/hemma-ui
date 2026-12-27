@@ -7,12 +7,14 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { appPages } from "../catalogue/app/pages.mjs";
 import { progress } from "../catalogue/app/parts.mjs";
+import { previews } from "../catalogue/previews.mjs";
+import { markdownSection } from "./markdown.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const source = join(root, "catalogue");
 export const site = join(source, "site");
 const LIBRARY = "/static/vendor/hemma-ui";
-export const GROUPS = ["Start", "Foundations", "Actions", "Forms", "Content", "Data", "Overlays", "Page structure"];
+export const GROUPS = ["Start", "Foundations", "Layout and navigation", "Actions", "Forms", "Content", "Data", "Feedback"];
 
 const escape = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -36,7 +38,7 @@ export function parse(file, text) {
     if (!page[key]) throw new Error(`${file} has no ${key}`);
   }
   if (!GROUPS.includes(page.group)) throw new Error(`${file} has an unknown group: ${page.group}`);
-  return { ...page, order: Number(page.order ?? 50), name: file.replace(/\.html$/, ""), body };
+  return { ...page, name: file.replace(/\.html$/, ""), body };
 }
 
 const head = (title) => `<!doctype html>
@@ -51,6 +53,32 @@ const head = (title) => `<!doctype html>
 <link rel="stylesheet" href="${LIBRARY}/hemma-ui.min.css">
 <script src="${LIBRARY}/hemma-ui-theme.min.js"></script>
 <script src="${LIBRARY}/hemma-ui.min.js" defer blocking="render"></script>`;
+
+/* By category, and then by name so that a component is quick to find. The overview is the start page. */
+export const byPlace = (a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || (b.name === "index") - (a.name === "index") || (a.title < b.title ? -1 : 1);
+
+const address = (page) => (page.name === "index" ? "/" : `/${page.name}.html`);
+
+/* Every page with a small picture, made of the component itself. */
+const overview = (pages) =>
+  GROUPS.slice(1)
+    .map((group) => `<section class="cat-overview" aria-labelledby="${slug(group)}">
+<h2 class="hm-section-title" id="${slug(group)}">${group}</h2>
+<ul>
+${pages
+  .filter((page) => page.group === group)
+  .map((page) => {
+    if (!previews[page.name]) throw new Error(`${page.name} has no preview in catalogue/previews.mjs`);
+    return `<li class="hm-card hm-card--link">
+<div class="cat-overview__preview" aria-hidden="true" inert><div>${previews[page.name]}</div></div>
+<h3 class="hm-card-title"><a class="hm-link" href="${address(page)}">${escape(page.title)}</a></h3>
+<p>${escape(page.summary)}</p>
+</li>`;
+  })
+  .join("\n")}
+</ul>
+</section>`)
+    .join("\n");
 
 function renderBody(page, frames) {
   const pattern = /<!-- example: (.+?)(?: \| (frame|narrow|wide))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
@@ -110,18 +138,26 @@ async function readTokens() {
   };
 }
 
+/* The first group is links of their own. The others fold, and the one with the current page is open. menu.js opens
+   those that were left open. */
 function renderNav(pages, current) {
   return GROUPS.map((group) => {
-    const links = pages
-      .filter((page) => page.group === group)
-      .map(
-        (page) =>
-          `<li><a class="cat-nav__link" href="/${page.name === "index" ? "" : `${page.name}.html`}"${page === current ? ' aria-current="page"' : ""}>${escape(page.title)}</a></li>`,
-      );
-    if (group === "Start") links.push('<li><a class="cat-nav__link" href="/app/">Example app</a></li>');
-    return links.length ? `<h2 class="cat-nav__group">${group}</h2>\n<ul>\n${links.join("\n")}\n</ul>` : "";
+    const here = pages.filter((page) => page.group === group);
+    const links = `<ul>
+${here.map((page) => `<li><a class="cat-nav__link" href="${address(page)}"${page === current ? ' aria-current="page"' : ""}>${escape(page.title)}</a></li>`).join("\n")}
+</ul>`;
+    if (group === "Start") return links;
+    return `<details class="cat-nav__group" data-cat-group="${slug(group)}"${here.includes(current) ? " open" : ""}>
+<summary>${group}{{icon chevron-down hm-icon--small}}</summary>
+${links}
+</details>`;
   }).join("\n");
 }
+
+/* Outside the menu, since it is not a page about a component. */
+const appLink = `<div class="cat-app">
+<a class="hm-button hm-button--secondary" href="/app/">{{icon home}}<span>Open example app</span></a>
+</div>`;
 
 const listOf = (text = "") => text.split(", ").filter((name) => name && name !== "none");
 
@@ -133,7 +169,7 @@ const listOf = (text = "") => text.split(", ").filter((name) => name && name !==
 function searchIndex(pages) {
   const entries = pages.map(({ name, title, apple, google, also, parts, body }) => ({
     title,
-    href: name === "index" ? "/" : `/${name}.html`,
+    href: address({ name }),
     names: [
       ...listOf(also).map((other) => ({ from: "Common name", name: other })),
       ...listOf(apple).slice(0, 1).map((other) => ({ from: "Apple", name: other })),
@@ -186,7 +222,7 @@ const themeSetting = (pages, name) =>
 const githubLink = `<a class="cat-github" href="https://github.com/sirenelwing/hemma-ui"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span class="hm-visually-hidden">Hemma UI on GitHub</span></a>`;
 
 function renderPage(page, pages, version, versionLabel, frames) {
-  const nav = renderNav(pages, page);
+  const nav = expandIcons(renderNav(pages, page));
   return `${head(`${page.title} · Hemma UI`)}
 <link rel="stylesheet" href="/catalogue.css">
 <link rel="stylesheet" href="/tokens.css">
@@ -203,7 +239,8 @@ ${expandIcons(search("search"))}
 <nav class="cat-nav" aria-label="Components">
 ${nav}
 </nav>
-<div class="hm-sidebar__footer hm-stack hm-stack--small">${themeSetting(pages, "theme")}
+<div class="hm-sidebar__footer hm-stack hm-stack--small">${expandIcons(appLink)}
+${themeSetting(pages, "theme")}
 <div class="hm-inline hm-inline--between"><p class="hm-text hm-text--small hm-text--muted">${escape(versionLabel)}</p>${githubLink}</div></div>
 </aside>
 <div>
@@ -214,10 +251,12 @@ ${expandIcons(search("search-small"))}
 <nav class="cat-nav" aria-label="Components, small screens">
 ${nav}
 </nav>
+${expandIcons(appLink)}
 ${themeSetting(pages, "theme-small")}
 </details>
 ${githubLink}
 </header>
+<script src="/menu.js"></script>
 <main class="hm-main cat-main" id="main" tabindex="-1">
 <header class="hm-page-header"><div class="hm-page-header__text">
 <h1 class="hm-title">${escape(page.title)}</h1>
@@ -244,7 +283,7 @@ export async function buildCatalogue() {
       parse(file, (await readFile(join(source, "components", file), "utf8")).replaceAll("\r\n", "\n")),
     ),
   );
-  pages.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  pages.sort(byPlace);
 
   await rm(site, { recursive: true, force: true });
   await mkdir(join(site, "frames"), { recursive: true });
@@ -263,6 +302,12 @@ export async function buildCatalogue() {
     "{{theme-table}}": await readThemeTable(),
     "{{theme-example}}": escape(await readFile(join(source, "assets/theme-example.css"), "utf8")),
   };
+  generated["{{overview}}"] = overview(pages);
+  for (const { body } of pages) {
+    for (const [mark, file, heading] of body.matchAll(/\{\{markdown (\S+) \| (.+?)\}\}/g)) {
+      generated[mark] = markdownSection(await readFile(join(root, file), "utf8"), file, heading);
+    }
+  }
   await writeFile(join(site, "tokens.css"), tokens.css);
 
   await writeFile(join(site, "search-index.js"), searchIndex(pages));

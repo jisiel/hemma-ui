@@ -47,6 +47,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - `--hm-color-control` and `--hm-color-selected` follow `--hm-color-brand` until an app sets them
 - Error summaries have an icon, status labels have no tint, and the actions of a page stay beside a title that fits on one line
 - The guide says how a page should look
+- The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 
 ## 3.0.0 – 2026-12-27
 

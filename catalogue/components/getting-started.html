@@ -1,0 +1,33 @@
+<!--
+title: Getting started
+group: Start
+summary: How to put Hemma UI into an app and build the first page.
+also: install, introduction, setup
+-->
+<p>The app writes the HTML with its own templates. Hemma UI adds the look, and script only where a behaviour needs it. There is nothing to install, and nothing is loaded from another server.</p>
+<h2>Add it to an app</h2>
+{{markdown README.md | Use it in an app}}
+<h2>Start a Flask app</h2>
+<p>For Flask there are thin Jinja macros and a base template with the whole frame. In another kind of app, copy the HTML from the pages here instead, and begin with <a class="hm-link" href="/app-layout.html">App layout</a>.</p>
+{{markdown jinja/README.md | Start an app}}
+<h2>Build a page</h2>
+<ol>
+<li>Decide what the page is for. An overview answers how things are going and has a <a class="hm-link" href="/summary.html">summary</a>. A working page goes straight to the work. The guide says how to choose.</li>
+<li>Begin with the <a class="hm-link" href="/page-header.html">page header</a>, with the heading and the main action.</li>
+<li>Find the components in the <a class="hm-link" href="/">overview</a> or with the search, and copy their HTML.</li>
+</ol>
+<h2>Adapt the look</h2>
+{{markdown README.md | Adapt the look}}
+<h2>Update to a new version</h2>
+{{markdown docs/releasing.md | Update an app}}
+<h2>Conventions</h2>
+<ul>
+<li>Classes start with <code>hm-</code>. Elements without such a class are left alone, so Hemma UI can be added to an existing page step by step.</li>
+<li>Behaviour is switched on with attributes that start with <code>data-hm-</code>. All texts come from the HTML, so they can be in any language.</li>
+<li>State is expressed in HTML: <code>disabled</code>, <code>aria-invalid</code>, <code>aria-current</code>, <code>aria-busy</code>.</li>
+<li>No component needs inline styles or inline scripts. A content security policy of <code>'self'</code> is enough.</li>
+</ul>
+<h2>Without JavaScript</h2>
+<p>Links, forms, menus, expandable lists, the month picker and progress indicators work as plain HTML. Dialog openers are links to a page that does the same job. Charts are shown as tables. Give a control that is useless without script the class <code>hm-js-only</code>.</p>
+<h2>HTML added after load</h2>
+<p>Most behaviour works at once for added HTML. Call <code>Hemma.init(element)</code> when the HTML contains a sortable table, row selection, a month picker, a chart or theme controls.</p>

@@ -67,8 +67,8 @@ test("search works on a small screen", async ({ page }) => {
 for (const selector of [".cat-sidebar", ".hm-sidebar"]) {
   test(`${selector} stays where it was on the next page`, async ({ page }) => {
     const library = selector === ".hm-sidebar";
-    await page.setViewportSize({ width: 1280, height: library ? 300 : 600 });
-    await page.goto(library ? "/app/budget.html" : "/");
+    await page.setViewportSize({ width: 1280, height: library ? 300 : 500 });
+    await page.goto(library ? "/app/budget.html" : "/badge.html");
     const top = () => page.locator(library ? ".hm-sidebar" : ".cat-sidebar .cat-nav").evaluate((element) => element.scrollTop);
     const link = page.locator(`${selector} nav a`).filter({ hasText: library ? "Import" : "Dialog" });
     await link.scrollIntoViewIfNeeded();
@@ -114,20 +114,20 @@ test("the whole card opens the page", async ({ page }) => {
 
 test("the menu on a phone opens where it was left", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 600 });
-  await page.goto("/");
+  await page.goto("/select.html");
   const menu = page.locator(".cat-mobile-nav");
-  const summary = menu.locator("summary");
+  const summary = menu.locator("> summary");
   const current = menu.locator(".cat-nav [aria-current]");
   await summary.click();
-  await menu.locator(".cat-nav a").filter({ hasText: "Description list" }).click();
-  await expect(page).toHaveURL(/description-list/);
+  await menu.locator(".cat-nav a").filter({ hasText: "Text field" }).click();
+  await expect(page).toHaveURL(/text-field/);
   await summary.click();
   await expect(current).toBeInViewport({ ratio: 1 });
 
-  await menu.evaluate((element) => element.scrollBy(0, -120));
+  await menu.evaluate((element) => element.scrollBy(0, -40));
   await page.waitForTimeout(200);
   const place = await menu.evaluate((element) => element.scrollTop);
-  expect(place).toBeGreaterThan(100);
+  expect(place).toBeGreaterThan(40);
   await summary.click();
   await expect(menu).not.toHaveAttribute("open");
   await summary.click();
@@ -198,4 +198,39 @@ test("a preview is as high as the page in it", async ({ page }) => {
       expect(await frame.evaluate((element) => element.contentDocument.documentElement.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
     }
   }
+});
+
+for (const width of [390, 1280]) {
+  test(`the categories stay as they were left at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const nav = page.locator(".cat-nav:visible");
+    const opened = () => nav.locator("details[open] > summary").allInnerTexts();
+    const show = async () => width < 1024 && page.getByText("Menu and search").click();
+    await page.goto("/");
+    await show();
+    expect(await opened()).toEqual([]);
+    await nav.getByText("Forms", { exact: true }).click();
+    await nav.getByRole("link", { name: "Switch" }).click();
+    await expect(page).toHaveURL(/switch/);
+    await show();
+    await nav.getByText("Data", { exact: true }).click();
+    await nav.getByRole("link", { name: "Table" }).click();
+    await expect(page).toHaveURL(/table/);
+    await show();
+    expect(await opened()).toEqual(["Forms", "Data"]);
+    await nav.getByText("Forms", { exact: true }).click();
+    await page.goto("/chart.html");
+    await show();
+    expect(await opened()).toEqual(["Data"]);
+  });
+}
+
+test("the overview has every page, and the example app is not in the menu", async ({ page }) => {
+  await page.goto("/");
+  const addresses = (links) => links.evaluateAll((all) => all.map((link) => link.getAttribute("href")));
+  const menu = await addresses(page.locator(".cat-sidebar .cat-nav details a"));
+  expect(await addresses(page.locator(".cat-overview a"))).toEqual(menu);
+  await expect(page.locator('.cat-nav a[href^="/app/"]')).toHaveCount(0);
+  await page.locator(".cat-sidebar").getByRole("link", { name: "Open example app" }).click();
+  await expect(page).toHaveURL(/\/app\/$/);
 });

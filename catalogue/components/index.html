@@ -1,27 +1,8 @@
 <!--
-title: Introduction
+title: Overview
 group: Start
-summary: HTML, CSS and JavaScript components for apps that render their pages on the server.
-also: getting started, install
-order: 1
+summary: Components in plain HTML, CSS and JavaScript for apps that render their pages on the server.
+also: introduction, components
 -->
-<p>The app writes the HTML with its own templates. Hemma UI adds the look, and script only where a behaviour needs it. This catalogue is the shared reference: every component is shown live with the HTML that produces it.</p>
-<p>The <a class="hm-link" href="/app/">example app</a> shows the components together, in a home app for a family.</p>
-<h2>Include Hemma UI</h2>
-<p>Copy <code>dist/</code> to <code>static/vendor/hemma-ui/</code> in the app and add these lines to the head of the page. Nothing is loaded from another server.</p>
-<pre tabindex="0" aria-label="HTML for the page head"><code>&lt;link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css"&gt;
-&lt;script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"&gt;&lt;/script&gt;
-&lt;script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer blocking="render"&gt;&lt;/script&gt;</code></pre>
-<p>Set <code>class="hm-body"</code> on the body element. The theme script has no <code>defer</code>, so a saved theme and a collapsed sidebar apply before the page is painted, and <code>blocking="render"</code> lets the rest find its place before that too. The guide has the whole head, with the fonts preloaded.</p>
-<p>The folder also has <code>GUIDE.md</code> and <code>COMPONENTS.md</code>, with the rules and the HTML for whoever builds the app. Point a coding agent to them, for example in the <code>CLAUDE.md</code> of the app.</p>
-<h2>Conventions</h2>
-<ul>
-<li>Classes start with <code>hm-</code>. Elements without such a class are left alone, so Hemma UI can be added to an existing page step by step.</li>
-<li>Behaviour is switched on with attributes that start with <code>data-hm-</code>. All texts come from the HTML, so they can be in any language.</li>
-<li>State is expressed in HTML: <code>disabled</code>, <code>aria-invalid</code>, <code>aria-current</code>, <code>aria-busy</code>.</li>
-<li>No component needs inline styles or inline scripts. A content security policy of <code>'self'</code> is enough.</li>
-</ul>
-<h2>Without JavaScript</h2>
-<p>Links, forms, menus, expandable lists, the month picker and progress indicators work as plain HTML. Dialog openers are links to a page that does the same job. Charts are shown as tables. Give a control that is useless without script the class <code>hm-js-only</code>.</p>
-<h2>HTML added after load</h2>
-<p>Most behaviour works at once for added HTML. Call <code>Hemma.init(element)</code> when the HTML contains a sortable table, row selection, a month picker, a chart or theme controls.</p>
+<p>Everything in Hemma UI is on this page, by category. Every component has a page with live examples, the HTML that produces them and how it is used. New here? Begin with <a class="hm-link" href="/getting-started.html">Getting started</a>.</p>
+{{overview}}
