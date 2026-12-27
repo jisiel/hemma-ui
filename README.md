@@ -100,4 +100,4 @@ Claude, an AI model from Anthropic, wrote the code and the documentation under m
 - [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), SIL Open Font License 1.1
 - [Lucide](https://lucide.dev/) icons, ISC License
 
-The licence texts are in `dist/licenses/`.
+The licence texts are in `dist/licenses/`. The versions, and how to replace a font or add an icon, are in [docs/fonts-and-icons.md](docs/fonts-and-icons.md).
