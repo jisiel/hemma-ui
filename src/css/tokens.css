@@ -59,7 +59,7 @@
   --hm-color-track: light-dark(#ddd8ce, #434d49);
   --hm-color-backdrop: rgb(20 28 24 / 55%);
 
-  /* Chart fills, kept apart in lightness so that they work without hue */
+  /* Chart fills. Neighbours can be told apart with common colour vision deficiencies */
   --hm-chart-positive: light-dark(#126a43, #2a7f52);
   --hm-chart-negative: light-dark(#d9705c, #e27c6c);
   --hm-chart-info: light-dark(#2f6fa8, #4a8ccc);
