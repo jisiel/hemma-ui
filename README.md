@@ -2,7 +2,9 @@
 
 Components in plain HTML, CSS and JavaScript for web apps that render their pages on the server, such as Flask apps with Jinja templates. There is no framework to adopt and nothing to install in the app. Pages keep working when JavaScript does not run.
 
-![Overview page in the light theme](docs/overview-light.png)
+The library is made for a home app with many tools, such as tasks, shopping and a budget. The tools share the same components and can still look different.
+
+![Overview of the example app in the light theme](docs/overview-light.png)
 
 ## Use it in an app
 
@@ -22,7 +24,7 @@ Commit the copy together with the app. The version in use is in `static/vendor/h
 
 The library works with a content security policy that only allows `'self'`.
 
-[examples/flask-app](examples/flask-app) is a complete Flask app with thin Jinja macros to copy from.
+[examples/flask-app](examples/flask-app) is a complete Flask app with three tools and thin Jinja macros to copy from.
 
 ### Adapt the look
 
@@ -34,7 +36,9 @@ Override the CSS variables in a stylesheet of the app. Do not edit the copied fi
 }
 ```
 
-Every variable is listed on the page "Colours and tokens" in the catalogue.
+Colours, text sizes, rounding, spacing and the size of controls are all variables, so a tool can have a look of its own without new components. The page "Colours and tokens" in the catalogue lists every variable and shows a theme with large controls.
+
+A component that only one tool needs belongs in that tool. Move it to the library when a second one needs it.
 
 ## Component catalogue
 
@@ -63,9 +67,9 @@ npm run build
 npm test
 ```
 
-The tests run in Chromium, Firefox and WebKit. They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server.
+The tests run in Chromium, Firefox and WebKit. They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server.
 
-A new component gets a stylesheet in `src/css/`, a page in `catalogue/components/` and, if it has behaviour, a script in `src/js/` and a test. Script reads its settings and texts from the HTML.
+Names say what a component is, not which tool it was made for. A new component gets a stylesheet in `src/css/`, a page in `catalogue/components/` and, if it has behaviour, a script in `src/js/` and a test. Script reads its settings and texts from the HTML.
 
 See [docs/releasing.md](docs/releasing.md) for versions and releases, and [docs/accessibility.md](docs/accessibility.md) for the requirements on every component.
 

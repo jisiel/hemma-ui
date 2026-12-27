@@ -6,7 +6,7 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 
 - Text contrast of at least 4.5:1 and control borders of at least 3:1, in both themes
 - A 3 pixel focus mark on everything that takes focus
-- Buttons and fields that are 48 pixels high. Chips and menu items are at least 40, and checkboxes have a larger touch area
+- Buttons and fields that are 48 pixels high. Chips and menu items are at least 40, and checkboxes have a larger touch area. A theme can make them larger with variables
 - Keyboard use of menus, dialogs, the month picker and tables
 - Focus that moves into a dialog and back again
 - Less motion when the operating system asks for it
@@ -17,7 +17,7 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 - The `lang` attribute on the html element. It also decides number format in charts and sort order in tables
 - One `h1` for each page and headings in order
 - A visible label for every field, and `aria-describedby` for its hint and error
-- Hidden text for buttons with only an icon. It should name the item, as in "Delete Rent"
+- Hidden text for buttons with only an icon. It should name the item, as in "Delete Water the plants"
 - Meaning in words or signs, not in colour alone
 - `aria-current` on the current link, `aria-sort` on the sorted heading and `aria-invalid` on fields with errors
 - A real page behind every link that opens a dialog
