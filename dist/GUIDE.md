@@ -136,20 +136,9 @@ A tone, on status labels and banners, says what something means: `hm-tone-positi
 
 Icons: `<svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg>`. The names are at the end of COMPONENTS.md.
 
-## Steps of a progress indicator
+## Progress
 
-The server writes the steps, so there is neither script nor inline style. Use one step for each thing when there are 2 to 12, otherwise 10 steps:
-
-```text
-filled = round(value / max * steps)
-if value > 0:    filled = max(filled, 1)
-if value < max:  filled = min(filled, steps - 1)
-if value >= max: filled = steps
-if value > max:  add one step with hm-progress__step--over
-data-level of filled step i, from 0 = 10 if filled is 1, else 1 + round(9 * i / (filled - 1))
-```
-
-Leave `data-level` out on the empty steps. When `max` is 0, show only the text. There is always a text beside the steps, such as "3 of 5 done" or "140 kr over", since the steps are hidden from screen readers. The Jinja macro `progress_row` does all of this.
+`<progress class="hm-progress" value="3" max="5" aria-hidden="true"></progress>` with a text beside it that says the same, such as "3 of 5 done" or "140 kr over". Over the limit the bar is full and has `hm-progress--over`. When `max` is 0, show only the text. The Jinja macro `progress_row` does all of this.
 
 ## Forms
 
@@ -181,7 +170,7 @@ Set the variables on `:root` in the app's stylesheet. Colours take a value for e
 | Text | `--hm-color-text`, `--hm-color-text-muted`, `--hm-color-heading`, `--hm-color-link` | |
 | Lines and focus | `--hm-color-border`, `--hm-color-control-border`, `--hm-color-focus` | |
 | Disabled parts | `--hm-color-disabled`, `--hm-color-text-disabled`, `--hm-color-track` | |
-| The colour of a tool | `--hm-hue-blue` with `-field`, `-ground`, `-lower`, `-start` and `-end`, and the same for `clay`, `violet`, `teal`, `green` and `rose` | The hue is for dots, ticks and bars. In a summary and a tool mark the field is above the line and the ground below it, and `-lower` is the lower half of the disc. Progress goes from start to end. `rose` is for pages without a hue |
+| The colour of a tool | `--hm-hue-blue` with `-field`, `-ground`, and `-lower`, and the same for `clay`, `violet`, `teal`, `green` and `rose` | The hue is for dots, ticks and bars. In a summary and a tool mark the field is above the line and the ground below it, and `-lower` is the lower half of the disc. `rose` is for pages without a hue |
 | The disc | `--hm-color-disc`, `--hm-color-on-disc`, `--hm-color-on-disc-lower` | The upper half with its text, and the text in the lower half |
 | Charts | `--hm-chart-clay` and one for each other hue, and `--hm-chart-neutral` | Shades of the hues that can be told apart beside each other. They do not follow the hues |
 | Tones | `--hm-color-positive`, `--hm-color-accent`, `--hm-color-info`, `--hm-color-violet`, `--hm-color-neutral` | The icon of status labels and banners |
@@ -236,7 +225,7 @@ A new main colour also needs the backgrounds, text and lines, since the default 
   --hm-space-6: 1rem;
   --hm-space-8: 1.5rem;
   --hm-page-gap: 1.25rem;
-  --hm-progress-height: 1.25rem;
+  --hm-progress-height: 0.5rem;
   --hm-font-size-page-title: 1.5rem;
   --hm-font-size-summary: 1.75rem;
   --hm-font-size-section-title: 1.25rem;
@@ -261,7 +250,7 @@ Large controls, for a tablet on the wall or for children, look like this:
   --hm-checkbox-size: 2rem;
   --hm-icon-size: 1.75rem;
   --hm-row-height: 4.5rem;
-  --hm-progress-height: 2.5rem;
+  --hm-progress-height: 1rem;
   --hm-tab-bar-height: 4.5rem;
 }
 ```

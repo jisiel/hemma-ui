@@ -1337,7 +1337,7 @@ For how an amount was worked out, add `hm-description-list--calculation`. See <a
 
 ## Progress indicator
 
-How far something has come, or how much of a limit is used, in steps from pale to deep.
+How far something has come, or how much of a limit is used.
 
 Apple: Progress indicator, or gauge for a limit. Google: Progress indicator.
 
@@ -1347,17 +1347,17 @@ Apple: Progress indicator, or gauge for a limit. Google: Progress indicator.
 <ul class="hm-progress-list">
   <li class="hm-progress-row hm-hue-blue">
     <span class="hm-progress-row__label">Cleaning</span>
-    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <progress class="hm-progress" value="3" max="5" aria-hidden="true"></progress>
     <span class="hm-progress-row__value"><span>3 of 5 done</span></span>
   </li>
   <li class="hm-progress-row hm-hue-violet">
     <span class="hm-progress-row__label">Activities</span>
-    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <progress class="hm-progress" value="3" max="8" aria-hidden="true"></progress>
     <span class="hm-progress-row__value"><span>3 of 8 done today</span></span>
   </li>
   <li class="hm-progress-row hm-hue-teal">
     <span class="hm-progress-row__label">Shopping</span>
-    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <progress class="hm-progress" value="0" max="6" aria-hidden="true"></progress>
     <span class="hm-progress-row__value"><span>0 of 6 bought</span></span>
   </li>
 </ul>
@@ -1369,36 +1369,25 @@ Apple: Progress indicator, or gauge for a limit. Google: Progress indicator.
 <ul class="hm-progress-list">
   <li class="hm-progress-row hm-hue-green">
     <span class="hm-progress-row__label">Heating</span>
-    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <progress class="hm-progress" value="640" max="900" aria-hidden="true"></progress>
     <span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span>
   </li>
   <li class="hm-progress-row hm-hue-green">
     <span class="hm-progress-row__label">Hot water</span>
-    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="2"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="5"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="8"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step hm-progress__step--over"></span></span>
-    <span class="hm-progress-row__value"><span class="hm-number--negative">15 kWh over</span><span class="hm-progress-row__detail">205 of 190 kWh</span></span>
+    <progress class="hm-progress hm-progress--over" value="190" max="190" aria-hidden="true"></progress>
+    <span class="hm-progress-row__value"><span class="hm-number--negative"><svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg>15 kWh over</span><span class="hm-progress-row__detail">205 of 190 kWh</span></span>
   </li>
   <li class="hm-progress-row hm-hue-green">
     <span class="hm-progress-row__label">Appliances</span>
-    <span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span>
+    <progress class="hm-progress" value="145" max="195" aria-hidden="true"></progress>
     <span class="hm-progress-row__value"><span>50 kWh left</span><span class="hm-progress-row__detail">145 of 195 kWh</span></span>
   </li>
 </ul>
 ```
 
-The text beside the steps is required, and it says the same thing. The steps are hidden from screen readers, so do not add `role="progressbar"`. The hue is the one of the area. Over the limit adds one red step, and the others keep their hue.
+A `progress` element holds the value, so neither script nor inline style is needed. The text beside it is required, since it says the same thing in words. That is why the bar has `aria-hidden="true"`.
 
-### Which steps to fill
-
-Use one step for each thing when there are 2 to 12 of them, otherwise 10 steps. The server works out the steps:
-
-<pre tabindex="0" aria-label="How the steps are worked out">`filled = round(value / max * steps)
-if value > 0:    filled = max(filled, 1)          started is never shown as empty
-if value < max:  filled = min(filled, steps - 1)  not done is never shown as full
-if value >= max: filled = steps
-over   = value > max                              one more step, hm-progress__step--over
-level  = 10 if filled is 1, else 1 + round(9 * i / (filled - 1))   for step i, from 0`</pre>
-
-Write the level in `data-level` on each filled step, and leave it out on the others. The last filled step always has the full hue. When `max` is 0, leave the steps out and show only the text. For something that takes an unknown time, use the busy state of the button.
+The hue is the one of the area. Over the limit the bar is full and has `hm-progress--over`, and the text says by how much, after a warning icon. When `max` is 0, leave the bar out and show only the text. For something that takes an unknown time, use the busy state of the button.
 
 ## Chart
 
@@ -1664,7 +1653,7 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
           <a class="hm-link hm-link--action" href="#">View energy <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a>
         </div>
         <ul class="hm-progress-list">
-          <li class="hm-progress-row hm-hue-green"><span class="hm-progress-row__label">Heating</span><span class="hm-progress" aria-hidden="true"><span class="hm-progress__step" data-level="1"></span><span class="hm-progress__step" data-level="3"></span><span class="hm-progress__step" data-level="4"></span><span class="hm-progress__step" data-level="6"></span><span class="hm-progress__step" data-level="7"></span><span class="hm-progress__step" data-level="9"></span><span class="hm-progress__step" data-level="10"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span><span class="hm-progress__step"></span></span><span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span></li>
+          <li class="hm-progress-row hm-hue-green"><span class="hm-progress-row__label">Heating</span><progress class="hm-progress" value="640" max="900" aria-hidden="true"></progress><span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span></li>
         </ul>
       </section>
     </main>
