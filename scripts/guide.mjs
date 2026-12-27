@@ -21,7 +21,7 @@ const toMarkdown = (html) =>
     .replaceAll("&gt;", ">")
     .replaceAll("&amp;", "&");
 
-function component({ title, summary, body }) {
+function component({ title, summary, keywords, body }) {
   let text = "";
   let end = 0;
   for (const match of body.matchAll(EXAMPLE)) {
@@ -29,7 +29,7 @@ function component({ title, summary, body }) {
     text += `\n### ${match[1]}\n\n\`\`\`html\n${expandIcons(match[2])}\n\`\`\`\n`;
     end = match.index + match[0].length;
   }
-  return `## ${title}\n\n${summary}\n${text}${toMarkdown(body.slice(end))}`;
+  return `## ${title}\n\n${summary}\n\nAlso called: ${keywords}.\n${text}${toMarkdown(body.slice(end))}`;
 }
 
 export async function writeGuides(root, version) {
