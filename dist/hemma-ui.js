@@ -1,4 +1,4 @@
-/*! hemma-ui 1.1.2 */
+/*! hemma-ui 2.0.0 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -84,7 +84,7 @@ var Hemma = (() => {
     );
   }
   function monthFrom(month, step) {
-    const cells = [...month.closest(".hm-period__months").children];
+    const cells = [...month.closest(".hm-month-picker__months").children];
     let index = cells.indexOf(month.closest("li")) + step;
     while (cells[index] && !cells[index].querySelector("a[href]")) index += step;
     return cells[index]?.querySelector("a[href]") ?? month;
@@ -129,7 +129,7 @@ var Hemma = (() => {
       return;
     }
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const inGrid = Boolean(event.target.closest(".hm-period__months"));
+    const inGrid = Boolean(event.target.closest(".hm-month-picker__months"));
     const steps = inGrid ? { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 } : { ArrowDown: 1, ArrowUp: -1 };
     if (!(event.key in steps) && event.key !== "Home" && event.key !== "End") return;
     const onTrigger = event.target.closest("summary") !== null;
@@ -141,7 +141,7 @@ var Hemma = (() => {
       (items2.find((item) => item.matches("[aria-current]")) ?? items2[0])?.focus();
       return;
     }
-    const items = inGrid ? visibleItems(menu).filter((item) => item.matches(".hm-period__month")) : visibleItems(menu);
+    const items = inGrid ? visibleItems(menu).filter((item) => item.matches(".hm-month-picker__month")) : visibleItems(menu);
     const last = items.length - 1;
     const index = items.indexOf(document.activeElement);
     let next;
@@ -221,9 +221,9 @@ var Hemma = (() => {
     true
   );
 
-  // src/js/bottom-nav.js
+  // src/js/tab-bar.js
   document.addEventListener("focusin", ({ target }) => {
-    const nav = document.querySelector(".hm-bottom-nav");
+    const nav = document.querySelector(".hm-tab-bar");
     if (!nav || nav.contains(target) || target.closest("dialog, .hm-button--floating") || !target.matches(":focus-visible")) return;
     const limit = nav.getBoundingClientRect();
     if (limit.height === 0) return;
@@ -291,12 +291,12 @@ var Hemma = (() => {
     sent.clear();
   });
 
-  // src/js/notice.js
+  // src/js/banner.js
   delegate("click", "[data-hm-dismiss]", (event, button) => {
-    const notice = button.closest(".hm-notice");
-    if (!notice) return;
-    const main = notice.closest("main") ?? document.querySelector("main");
-    notice.remove();
+    const banner = button.closest(".hm-banner");
+    if (!banner) return;
+    const main = banner.closest("main") ?? document.querySelector("main");
+    banner.remove();
     if (main) {
       if (!main.hasAttribute("tabindex")) main.tabIndex = -1;
       main.focus({ preventScroll: true });
@@ -306,15 +306,15 @@ var Hemma = (() => {
   // src/js/file.js
   var hasFiles = (event) => event.dataTransfer?.types.includes("Files");
   var inputOf = (area) => area.querySelector("input[type=file]:not(:disabled)");
-  delegate("dragover", ".hm-file", (event, area) => {
+  delegate("dragover", ".hm-file-upload", (event, area) => {
     if (!hasFiles(event) || !inputOf(area)) return;
     event.preventDefault();
     area.toggleAttribute("data-hm-dragging", true);
   });
-  delegate("dragleave", ".hm-file", (event, area) => {
+  delegate("dragleave", ".hm-file-upload", (event, area) => {
     if (!area.contains(event.relatedTarget)) area.removeAttribute("data-hm-dragging");
   });
-  delegate("drop", ".hm-file", (event, area) => {
+  delegate("drop", ".hm-file-upload", (event, area) => {
     const input = inputOf(area);
     if (!hasFiles(event) || !input) return;
     event.preventDefault();
@@ -409,11 +409,11 @@ var Hemma = (() => {
     document.querySelectorAll("[data-hm-selection]").forEach(updateSelection);
   });
 
-  // src/js/period.js
-  function initPeriods(root) {
-    for (const panel of findAll(root, ".hm-period__panel")) {
-      if (!once(panel, "period")) continue;
-      const years = [...panel.querySelectorAll(".hm-period__year")];
+  // src/js/month-picker.js
+  function initMonthPickers(root) {
+    for (const panel of findAll(root, ".hm-month-picker__panel")) {
+      if (!once(panel, "month-picker")) continue;
+      const years = [...panel.querySelectorAll(".hm-month-picker__year")];
       const current = years.findIndex((year) => year.querySelector("[aria-current]"));
       const show = (index) => {
         years.forEach((year, position) => {
@@ -427,7 +427,7 @@ var Hemma = (() => {
         const button = event.target.closest("[data-hm-year-step]");
         if (!button) return;
         const step = button.dataset.hmYearStep;
-        const index = years.indexOf(button.closest(".hm-period__year")) + Number(step);
+        const index = years.indexOf(button.closest(".hm-month-picker__year")) + Number(step);
         show(index);
         const same = years[index].querySelector(`[data-hm-year-step="${step}"]`);
         (same.disabled ? years[index].querySelector("a, button:not(:disabled)") : same)?.focus();
@@ -690,10 +690,10 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "1.1.2";
+  var version = "2.0.0";
   function init(root = document) {
     initTables(root);
-    initPeriods(root);
+    initMonthPickers(root);
     initCharts(root);
     initTheme(root);
     initSidebar(root);

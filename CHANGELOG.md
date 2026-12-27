@@ -2,6 +2,33 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 2.0.0 – 2026-12-27
+
+The components now have the names that Apple and Google use, so that it is clear what is what. `docs/names.md` has the whole list and the reasons. Nothing looks or works differently, but an app has to change these names in its HTML and CSS. Go from the top, since the old badge becomes a status label before the old count becomes a badge.
+
+| Before | Now |
+| --- | --- |
+| `hm-badge` | `hm-status-label` |
+| `hm-count` | `hm-badge` |
+| `hm-notice--banner` | `hm-banner--prominent` |
+| `hm-notice` | `hm-banner` |
+| `hm-bottom-nav`, `--hm-bottom-nav-height` | `hm-tab-bar`, `--hm-tab-bar-height` |
+| `hm-topbar` | `hm-top-app-bar` |
+| `hm-period` | `hm-month-picker` |
+| `hm-segmented` | `hm-segmented-control` |
+| `hm-list-card` | `hm-list-item` |
+| `hm-details` | `hm-description-list` |
+| `hm-stat` | `hm-key-figure` |
+| `hm-empty` | `hm-empty-state` |
+| `hm-steps` | `hm-step-list` |
+| `hm-file` | `hm-file-upload` |
+| `hm-bulk-bar` | `hm-toolbar` |
+| `hm-action-bar` | `hm-button-group` |
+
+- The Jinja macros follow: `badge` is `status_label`, `notice` is `banner` with `prominent` in place of `banner`, `stat` is `key_figure`, `bottom_nav` is `tab_bar`, `period_picker` is `month_picker` and `segmented_radios` is `segmented_control`
+- Every component has a page of its own in the catalogue, with its names from Apple and Google
+- `COMPONENTS.md` no longer lists loosely related words
+
 ## 1.1.2 – 2026-12-27
 
 Nothing has to change in an app that uses 1.1.1.

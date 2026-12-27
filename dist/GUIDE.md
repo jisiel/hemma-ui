@@ -1,4 +1,4 @@
-# Hemma UI 1.1.2: guide for building pages
+# Hemma UI 2.0.0: guide for building pages
 
 For people and coding agents who build an app with this library. It is copied into the app together with the library, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
@@ -27,29 +27,32 @@ For people and coding agents who build an app with this library. It is copied in
   <script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer></script>
 </head>
 <body class="hm-body">
-  <!-- "Page shell" in COMPONENTS.md: sidebar, content and bottom navigation -->
+  <!-- "App layout" in COMPONENTS.md: sidebar, top app bar, content and tab bar -->
 </body>
 </html>
 ```
 
-The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v=1.1.2`, so that browsers fetch the new files after an update.
+The theme script comes without `defer`, so a saved theme applies before the page is painted. Add the version to the addresses, as in `hemma-ui.min.css?v=2.0.0`, so that browsers fetch the new files after an update.
 
 ## Choose a component
 
 | Need | Use |
 | --- | --- |
-| Navigation and page frame | Page shell |
-| The one thing a page is about | Main figure, `hm-stat--hero`. The value is short and stays on one line |
-| A few figures | Supporting figures in `hm-grid hm-grid--compact` |
+| Frame and navigation of a page | App layout, with a sidebar and a tab bar |
+| The one thing a page is about | Key figure with `hm-key-figure--hero`. The value is short and stays on one line |
+| A few figures | Key figures in `hm-grid hm-grid--compact` |
 | Rows to compare or sort | Table in `hm-table-wrap` |
-| Rows on a small screen, or links to pages | List cards |
-| Facts about one thing | Details |
-| Tick things off, or pick from a list | Option list |
+| Rows on a small screen, or links to pages | List |
+| Facts about one thing | Description list |
+| Tick things off | Checkboxes, in an `hm-option-list` when there are many |
+| Choose one of a few | Radio buttons |
 | How much of something is done or used | Progress row or progress card |
-| Two to four choices | Segmented control. More choices: select |
-| Filter what is shown | Chips, or the filter bar for several filters |
-| Feedback after saving, or a warning | Notice |
-| Actions for one row | Row menu |
+| Choose one of two to five short options | Segmented control. More options: select |
+| Filter what is shown | Chips for one filter, or the filter bar for several filters |
+| Feedback after saving, or a warning inside the page | Banner |
+| A status in words | Status label |
+| A count on a link or button | Badge |
+| Actions for one row | Menu |
 | Confirm a deletion | Dialog, one for the whole page |
 | Nothing to show | Empty state |
 
@@ -82,7 +85,7 @@ Set the variables on `:root` in the app's stylesheet. Colours take a value for e
 | Lines and focus | `--hm-color-border`, `--hm-color-control-border`, `--hm-color-focus` | |
 | Charts | `--hm-chart-positive` and one for each other tone | They do not follow the tones |
 | Shape | `--hm-radius-control`, `--hm-radius-card`, `--hm-radius-tag` | |
-| Larger controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-tile-size`, `--hm-row-height`, `--hm-bottom-nav-height` | |
+| Larger controls | `--hm-control-height`, `--hm-control-height-small`, `--hm-chip-height`, `--hm-checkbox-size`, `--hm-icon-size`, `--hm-tile-size`, `--hm-row-height`, `--hm-tab-bar-height` | |
 | Text sizes | `--hm-font-size-body`, `--hm-font-size-small`, `--hm-font-size-caption`, `--hm-font-size-tiny`, `--hm-font-size-card-title` | |
 
 Text on a changed colour has a variable of its own, such as `--hm-color-on-primary`. `--hm-color-negative` and `--hm-color-danger` mean errors and deletion, so keep them red. All variables and their defaults are at the top of `hemma-ui.css`.
