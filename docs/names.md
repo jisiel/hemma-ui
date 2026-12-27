@@ -14,7 +14,7 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Search field | Search field | Search bar |  |
 | Select | Pop-up button | Exposed dropdown menu | Named after the HTML element. Material calls its web component Select too. |
 | Date picker | Date picker | Date picker |  |
-| Month picker | Date picker | Date picker | Not called a date picker, because it chooses a whole month and moves to another page. |
+| Month picker | – | – | Neither has a picker for whole months. Not called a date picker, because no day is chosen. |
 | Filter bar | – | – | Neither has this component. It is made of a search field, selects and a sheet. |
 | Step list | – | – | Not called a stepper. In the guidelines from Apple a stepper changes a number up and down. |
 | Error summary | – | – | Neither has this component. The name comes from the GOV.UK Design System. |

@@ -3,23 +3,53 @@ import { test, expect } from "./helpers.mjs";
 const search = (page, text) => page.getByRole("searchbox", { name: "Search the catalogue" }).fill(text);
 const results = (page) => page.locator("[data-cat-search] li a:visible");
 
-test("search finds components by other names, classes and examples", async ({ page }) => {
+/* What a search has to give, in order. Nothing else may come up. */
+const SEARCHES = {
+  dropdown: ["Select", "Menu"],
+  "drop down": ["Select", "Menu"],
+  modal: ["Dialog"],
+  popup: ["Select"],
+  alert: ["Dialog"],
+  date: ["Date picker"],
+  calendar: [],
+  error: ["Error summary", "Error"],
+  button: ["Button", "Radio button", "Button group"],
+  menu: ["Menu"],
+  checkboxes: ["Checkbox"],
+  search: ["Search field", "Searchable option list"],
+  switch: [],
+  navigation: ["Sidebar", "Tab bar"],
+  pagination: ["Table"],
+  "progress bar": ["Progress indicator"],
+  "hm-toolbar": ["Table"],
+  "hm-tab-bar": ["Tab bar"],
+};
+
+test("search gives the components with that name and nothing else", async ({ page }) => {
   await page.goto("/");
-  for (const [text, titles] of [
-    ["dropdown", ["Select", "Menu"]],
-    ["modal", ["Dialog"]],
-    ["hm-toolbar", ["Table"]],
-    ["empty state", ["Empty state"]],
-  ]) {
+  for (const [text, titles] of Object.entries(SEARCHES)) {
     await search(page, text);
-    for (const title of titles) await expect(results(page).filter({ hasText: title }).first(), text).toBeVisible();
+    const found = await results(page).evaluateAll((links) => links.map((link) => link.firstChild.textContent));
+    expect.soft(found, text).toEqual(titles);
   }
-  await search(page, "dropdown");
-  await expect(results(page).filter({ hasText: "Select" })).toContainText("Also called dropdown");
+});
+
+test("search says why something is found and is used with the keyboard", async ({ page }) => {
+  await page.goto("/");
+  await search(page, "exposed");
+  await expect(results(page)).toHaveText(["SelectGoogle: Exposed dropdown menu"]);
   await search(page, "zzz");
-  await expect(page.locator("[role=status]:visible")).toHaveText(/Nothing matches/);
+  await expect(page.locator("[role=status]:visible")).toHaveText("Nothing here is called “zzz”.");
+  await expect(page.locator("[data-cat-names]:visible")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".cat-sidebar nav")).toBeVisible();
+  await search(page, "dropdown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await expect(results(page).nth(1)).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByRole("searchbox", { name: "Search the catalogue" })).toBeFocused();
   await search(page, "row menu");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/menu\.html#example-row-menu$/);

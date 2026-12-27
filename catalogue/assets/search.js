@@ -1,39 +1,68 @@
-/* Search in the catalogue. The index is written when the catalogue is built. */
-const index = window.catalogueIndex.map((entry) => ({ ...entry, name: entry.title.toLowerCase() }));
+/*
+ * Search in the catalogue. It looks for names, not for words in the text, so a
+ * result is always the thing itself. The index is written when the catalogue is built.
+ */
+const LIMIT = 8;
+const EXAMPLE = 6;
+const plain = (text) => text.toLowerCase().replaceAll("-", " ").trim();
+const joined = (text) => plain(text).replaceAll(" ", "");
 
-/* Every word has to match. A name counts more than other names, and those more than the text. */
-function score(entry, words) {
-  let total = 0;
-  for (const word of words) {
-    if (entry.name.startsWith(word)) total += 5;
-    else if (entry.name.includes(word)) total += 4;
-    else if (entry.keywords.startsWith(word) || entry.keywords.includes(` ${word}`)) total += 3;
-    else if (entry.text.includes(word)) total += 1;
-    else return 0;
-  }
-  return total + (entry.page ? 0 : 0.5);
+const index = window.catalogueIndex.map((page) => ({ ...page, words: plain(page.title).split(/\s+/) }));
+
+/* "drop down" and "pop-up" are found however they are written. */
+const startsWith = (name, query) => joined(name).startsWith(joined(query));
+
+function findPage(page, query) {
+  const { title, href, names, parts } = page;
+  if (joined(title) === joined(query)) return { title, href, rank: 0 };
+  if (startsWith(title, query)) return { title, href, rank: 1 };
+  if (plain(query).split(/\s+/).every((part) => page.words.some((word) => word.startsWith(part)))) return { title, href, rank: 2 };
+  const name = names.find((entry) => joined(entry.name) === joined(query)) ?? names.find((entry) => startsWith(entry.name, query));
+  if (name) return { title, href, rank: joined(name.name) === joined(query) ? 3 : 4, note: `${name.from}: ${name.name}` };
+  const part = parts.find((entry) => startsWith(entry, query));
+  return part && { title, href, rank: 5, note: `Includes ${part}` };
 }
 
-/* Says where an example is, or which other name of the component was matched. */
-function explain({ name, page, keywords }, words) {
-  if (page) return page;
-  const names = keywords.split(", ").filter((other) => words.some((word) => !name.includes(word) && ` ${other}`.includes(` ${word}`)));
-  return names.length ? `Also called ${names.join(", ")}` : "";
+/* Examples come after the components, and only when their title starts with the query. */
+const findExamples = ({ title, href, examples }, query) =>
+  examples
+    .filter((example) => startsWith(example.title, query) && !new RegExp(`^${title}(e?s)?$`, "i").test(example.title))
+    .map((example) => ({ title: example.title, href: `${href}#${example.id}`, rank: EXAMPLE, note: `Example in ${title}` }));
+
+function findNames(query) {
+  return index
+    .flatMap((page) => [findPage(page, query), ...findExamples(page, query)])
+    .filter(Boolean)
+    .sort((a, b) => a.rank - b.rank);
 }
 
-function result(entry, words) {
-  const { title, href } = entry;
-  const explanation = explain(entry, words);
+/* A class leads to the component it belongs to, or else to the pages that use it. */
+function findCode(query) {
+  const own = index.filter(({ href }) => `hm-${href.slice(1, -5)}`.startsWith(query));
+  const using = index.filter(({ code }) => code.some((name) => name.startsWith(query)));
+  return (own.length ? own : using).map(({ title, href, code }) => ({ title, href, note: code.find((name) => name.startsWith(query)) }));
+}
+
+function find(text) {
+  const query = text.trim().toLowerCase();
+  if (/^\.?(hm|data-hm)-/.test(query)) return findCode(query.replace(/^\./, ""));
+  if (!joined(query)) return [];
+  // A plural is tried without its ending, since the names are in the singular.
+  const tries = [query, query.replace(/s$/, ""), query.replace(/es$/, "")].map(findNames);
+  return tries.find(([first]) => first?.rank < EXAMPLE) ?? tries[0];
+}
+
+function result({ title, href, note }) {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.className = "cat-nav__link cat-result";
   link.href = href;
   link.append(title);
-  if (explanation) {
-    const place = document.createElement("span");
-    place.className = "cat-result__page";
-    place.textContent = explanation;
-    link.append(place);
+  if (note) {
+    const text = document.createElement("span");
+    text.className = "cat-result__note";
+    text.textContent = note;
+    link.append(text);
   }
   item.append(link);
   return item;
@@ -43,29 +72,37 @@ for (const search of document.querySelectorAll("[data-cat-search]")) {
   const input = search.querySelector("input");
   const status = search.querySelector("[role=status]");
   const list = search.querySelector("ul");
+  const names = search.querySelector("[data-cat-names]");
   const nav = search.nextElementSibling;
 
   const update = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const found = index
-      .map((entry) => [score(entry, words), entry])
-      .filter(([points]) => words.length && points)
-      .sort(([a], [b]) => b - a)
-      .slice(0, 12);
-    list.replaceChildren(...found.map(([, entry]) => result(entry, words)));
-    nav.hidden = words.length > 0;
-    list.parentElement.hidden = !words.length;
-    status.textContent = found.length ? `${found.length} ${found.length === 1 ? "match" : "matches"}` : "Nothing matches. Try another word.";
+    const searching = Boolean(input.value.trim());
+    const found = find(input.value).slice(0, LIMIT);
+    list.replaceChildren(...found.map(result));
+    nav.hidden = searching;
+    list.parentElement.hidden = !searching;
+    names.hidden = found.length > 0;
+    status.textContent = found.length ? `${found.length} ${found.length === 1 ? "result" : "results"}` : `Nothing here is called “${input.value.trim()}”.`;
   };
 
   input.addEventListener("input", update);
-  input.addEventListener("keydown", (event) => {
+  search.addEventListener("keydown", (event) => {
+    const links = [...list.querySelectorAll("a")];
+    const position = links.indexOf(document.activeElement);
     if (event.key === "Escape" && input.value) {
       event.preventDefault();
       input.value = "";
+      input.focus();
       update();
+    } else if (event.key === "Enter" && event.target === input) {
+      links[0]?.click();
+    } else if (event.key === "ArrowDown" && links[position + 1]) {
+      event.preventDefault();
+      links[position + 1].focus();
+    } else if (event.key === "ArrowUp" && position >= 0) {
+      event.preventDefault();
+      (links[position - 1] ?? input).focus();
     }
-    if (event.key === "Enter") list.querySelector("a")?.click();
   });
   // The browser may bring back the text when someone returns to the page.
   addEventListener("pageshow", update);

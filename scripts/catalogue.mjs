@@ -33,7 +33,7 @@ export function parse(file, text) {
     if (!page[key]) throw new Error(`${file} has no ${key}`);
   }
   if (!GROUPS.includes(page.group)) throw new Error(`${file} has an unknown group: ${page.group}`);
-  return { keywords: "", ...page, order: Number(page.order ?? 50), name: file.replace(/\.html$/, ""), body };
+  return { ...page, order: Number(page.order ?? 50), name: file.replace(/\.html$/, ""), body };
 }
 
 const head = (title) => `<!doctype html>
@@ -118,29 +118,35 @@ function renderNav(pages, current) {
   }).join("\n");
 }
 
-/* Pages and their examples. Class and attribute names lead to the page that uses them. */
+const listOf = (text = "") => text.split(", ").filter((name) => name && name !== "none");
+
+/*
+ * What the search finds. Each page has its other names, with who uses them
+ * (`also` in its header), the parts it describes (`parts`), its examples and
+ * the classes and attributes in its HTML.
+ */
 function searchIndex(pages) {
-  const address = ({ name }) => (name === "index" ? "/" : `/${name}.html`);
-  const text = ({ summary, body }) =>
-    [...new Set(`${summary} ${body}`.toLowerCase().match(/[a-z0-9][\w-]*/g))].join(" ");
-  const entries = pages.flatMap((page) => [
-    { title: page.title, href: address(page), keywords: page.keywords.toLowerCase(), text: text(page) },
-    ...[...page.body.matchAll(/<!-- example: (.+?)(?: \| \w+)? -->/g)].map(([, title]) => ({
-      title,
-      page: page.title,
-      href: `${address(page)}#example-${slug(title)}`,
-      keywords: "",
-      text: "",
-    })),
-  ]);
-  entries.push({ title: "Example app", href: "/app/", keywords: "demo, template, sample, family", text: "" });
+  const entries = pages.map(({ name, title, apple, google, also, parts, body }) => ({
+    title,
+    href: name === "index" ? "/" : `/${name}.html`,
+    names: [
+      ...listOf(also).map((other) => ({ from: "Common name", name: other })),
+      ...listOf(apple).slice(0, 1).map((other) => ({ from: "Apple", name: other })),
+      ...listOf(google).slice(0, 1).map((other) => ({ from: "Google", name: other })),
+    ],
+    parts: listOf(parts),
+    examples: [...body.matchAll(/<!-- example: (.+?)(?: \| \w+)? -->/g)].map(([, example]) => ({ title: example, id: `example-${slug(example)}` })),
+    code: [...new Set(body.match(/\b(?:data-hm|hm)-[\w-]+/g))],
+  }));
+  entries.push({ title: "Example app", href: "/app/", names: [{ from: "Common name", name: "demo" }], parts: [], examples: [], code: [] });
   return `window.catalogueIndex = ${JSON.stringify(entries)};\n`;
 }
 
 const search = (id) => `<div class="hm-js-only cat-search" data-cat-search>
 <div class="hm-input-group">{{icon search}}<input class="hm-input" type="search" id="${id}" aria-label="Search the catalogue" placeholder="Search" autocomplete="off"></div>
 <div hidden><p class="cat-search__status" role="status"></p>
-<ul></ul></div>
+<ul></ul>
+<p class="cat-search__names" data-cat-names><a class="hm-link" href="/names.html">See all names</a></p></div>
 </div>`;
 
 const hasNames = ({ apple }) => apple;
@@ -165,7 +171,7 @@ ${names(pages)
 </div>`;
 
 const nameNote = (page) =>
-  names([page]).map(({ apple, google, naming }) => `<p class="hm-text hm-text--small hm-text--muted">Apple: ${apple}. Google: ${google}.${naming && ` ${naming}`}</p>`).join("");
+  [page].filter(hasNames).map(({ apple, google, naming }) => `<p class="hm-text hm-text--small hm-text--muted">Apple: ${apple}. Google: ${google}.${naming ? ` ${naming}` : ""}</p>`).join("");
 
 const themeChoice = `<fieldset class="hm-segmented-control hm-segmented-control--block hm-js-only">
 <legend class="hm-visually-hidden">Theme</legend>

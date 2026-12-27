@@ -89,7 +89,16 @@
   padding-block: var(--hm-space-2);
 }
 
-.cat-result__page {
+.cat-search:has(input:focus) li:first-child .cat-result {
+  background: var(--hm-color-surface-raised);
+}
+
+.cat-search__names {
+  margin: 0;
+  padding-inline: var(--hm-space-3);
+}
+
+.cat-result__note {
   color: var(--hm-color-text-muted);
   font-size: var(--hm-font-size-caption);
 }
