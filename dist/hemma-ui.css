@@ -2,13 +2,13 @@
 /* src/css/tokens.css */
 :where(:root) {
   color-scheme: light dark;
-  --hm-color-bg: light-dark(#fbf8f1, #171b1a);
+  --hm-color-bg: light-dark(#f3f1ec, #171b1a);
   --hm-color-surface: light-dark(#fffdfa, #222927);
-  --hm-color-surface-raised: light-dark(#f3eee2, #2c3532);
-  --hm-color-surface-hover: light-dark(#f3eee2, #222927);
+  --hm-color-surface-raised: light-dark(#e8e4db, #2c3532);
+  --hm-color-surface-hover: light-dark(#e8e4db, #222927);
   --hm-color-sidebar: var(--hm-color-bg);
-  --hm-color-border: light-dark(#ddd6c9, #3a4441);
-  --hm-color-control-border: light-dark(#7f8a80, #8b968f);
+  --hm-color-border: light-dark(#d5cfc3, #3a4441);
+  --hm-color-control-border: light-dark(#78837a, #8b968f);
   --hm-color-text: light-dark(#22332c, #f4f1e7);
   --hm-color-text-muted: light-dark(#545e57, #b9c1b8);
   --hm-color-text-disabled: light-dark(#75766c, #8b938d);
@@ -20,7 +20,7 @@
   --hm-color-on-primary: light-dark(#252d28, #1d211f);
   --hm-color-on-primary-active: light-dark(#ffffff, #171b1a);
   --hm-color-brand: light-dark(#22332c, #f4f1e7);
-  --hm-color-on-brand: light-dark(#fbf8f1, #171b1a);
+  --hm-color-on-brand: light-dark(#f3f1ec, #171b1a);
   --hm-color-danger: light-dark(#a3413d, #a3413d);
   --hm-color-danger-hover: light-dark(#8d3431, #b54c47);
   --hm-color-on-danger: #ffffff;
@@ -44,16 +44,26 @@
   --hm-color-neutral-tint: light-dark(#e9e4d9, #333c39);
   --hm-color-track: light-dark(#ddd8ce, #434d49);
   --hm-color-backdrop: rgb(20 28 24 / 55%);
-  --hm-hue-clay: light-dark(#a8542f, #e39a72);
-  --hm-hue-violet: light-dark(#754a92, #bd97da);
-  --hm-hue-blue: light-dark(#2f6496, #7fb0de);
-  --hm-hue-teal: light-dark(#3f6b70, #83b9bd);
-  --hm-hue-green: light-dark(#276548, #7cc58d);
-  --hm-chart-clay: light-dark(#d5774c, #dd8258);
-  --hm-chart-violet: light-dark(#9a62bd, #a573c9);
-  --hm-chart-blue: light-dark(#2f6fa8, #4a8ccc);
-  --hm-chart-teal: light-dark(#1f9da3, #22a9ac);
-  --hm-chart-green: light-dark(#126a43, #2a7f52);
+  --hm-hue-clay-start: light-dark(#ecd9bb, #54341d);
+  --hm-hue-clay: light-dark(#bf6428, #e08d4e);
+  --hm-hue-clay-end: light-dark(#8a3f17, #f6cfa0);
+  --hm-hue-violet-start: light-dark(#d5d1e7, #362f59);
+  --hm-hue-violet: light-dark(#7567b8, #a79be3);
+  --hm-hue-violet-end: light-dark(#43326b, #d9d2fa);
+  --hm-hue-blue-start: light-dark(#c8d9ec, #1f3659);
+  --hm-hue-blue: light-dark(#3a6fc4, #6fa2ec);
+  --hm-hue-blue-end: light-dark(#1d3466, #c2dafb);
+  --hm-hue-teal-start: light-dark(#cddadb, #223d47);
+  --hm-hue-teal: light-dark(#47798a, #7fb0bd);
+  --hm-hue-teal-end: light-dark(#1b303c, #c9e2e8);
+  --hm-hue-green-start: light-dark(#cedbc0, #223f2a);
+  --hm-hue-green: light-dark(#437d4b, #79b882);
+  --hm-hue-green-end: light-dark(#1f4529, #c9e8c5);
+  --hm-chart-clay: light-dark(#cf7022, #dd8433);
+  --hm-chart-violet: light-dark(#9b6fd0, #a47fdd);
+  --hm-chart-blue: light-dark(#2b63b8, #4a86e0);
+  --hm-chart-teal: light-dark(#0893a2, #21a8b0);
+  --hm-chart-green: light-dark(#2c7a4b, #24804a);
   --hm-chart-neutral: light-dark(#8f8b80, #939c95);
   --hm-font-family:
     "Hemma Inter",
@@ -901,6 +911,10 @@ legend.hm-field__label {
   color: var(--hm-color-text-disabled);
   cursor: not-allowed;
 }
+.hm-choice--task .hm-checkbox:is(:checked) {
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive);
+}
 .hm-choice--task:has(:checked) {
   color: var(--hm-color-text-muted);
   text-decoration: line-through;
@@ -1198,22 +1212,32 @@ legend.hm-field__label {
 }
 .hm-hue-clay {
   --hm-hue: var(--hm-hue-clay);
+  --hm-hue-start: var(--hm-hue-clay-start);
+  --hm-hue-end: var(--hm-hue-clay-end);
   --hm-hue-chart: var(--hm-chart-clay);
 }
 .hm-hue-violet {
   --hm-hue: var(--hm-hue-violet);
+  --hm-hue-start: var(--hm-hue-violet-start);
+  --hm-hue-end: var(--hm-hue-violet-end);
   --hm-hue-chart: var(--hm-chart-violet);
 }
 .hm-hue-blue {
   --hm-hue: var(--hm-hue-blue);
+  --hm-hue-start: var(--hm-hue-blue-start);
+  --hm-hue-end: var(--hm-hue-blue-end);
   --hm-hue-chart: var(--hm-chart-blue);
 }
 .hm-hue-teal {
   --hm-hue: var(--hm-hue-teal);
+  --hm-hue-start: var(--hm-hue-teal-start);
+  --hm-hue-end: var(--hm-hue-teal-end);
   --hm-hue-chart: var(--hm-chart-teal);
 }
 .hm-hue-green {
   --hm-hue: var(--hm-hue-green);
+  --hm-hue-start: var(--hm-hue-green-start);
+  --hm-hue-end: var(--hm-hue-green-end);
   --hm-hue-chart: var(--hm-chart-green);
 }
 .hm-dot {
@@ -1248,6 +1272,39 @@ legend.hm-field__label {
   height: 1rem;
   color: var(--hm-tone, var(--hm-color-neutral));
 }
+.hm-status-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--hm-color-control-border);
+  border-radius: 50%;
+}
+.hm-status-mark .hm-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--hm-color-bg);
+  stroke-width: 2.75;
+}
+.hm-status-mark--done {
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive);
+}
+.hm-status-mark--late {
+  border-color: var(--hm-color-negative);
+  border-radius: var(--hm-radius-tag);
+  background: var(--hm-color-negative);
+}
+.hm-status-label .hm-status-mark {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.hm-status-label .hm-status-mark .hm-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--hm-color-bg);
+}
 .hm-avatar {
   display: inline-grid;
   flex: none;
@@ -1261,6 +1318,14 @@ legend.hm-field__label {
   font-weight: var(--hm-font-weight-semibold);
 }
 @media (forced-colors: active) {
+  .hm-status-mark:is(.hm-status-mark--done, .hm-status-mark--late) {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: CanvasText;
+    & .hm-icon {
+      color: Canvas;
+    }
+  }
   .hm-dot {
     forced-color-adjust: none;
     border-color: CanvasText;
@@ -1467,35 +1532,41 @@ legend.hm-field__label {
   border: 1px solid var(--hm-color-border);
 }
 .hm-progress__step[data-level] {
+  --hm-progress-from: var(--hm-hue-start, var(--hm-color-border));
+  --hm-progress-to: var(--hm-hue, var(--hm-color-text-muted));
   border: 0;
-  background: color-mix(in oklab, var(--hm-hue, var(--hm-color-text)) var(--hm-progress-level), var(--hm-color-bg));
+  background: color-mix(in oklab, var(--hm-progress-to) var(--hm-progress-level), var(--hm-progress-from));
+}
+.hm-progress__step:is([data-level="6"], [data-level="7"], [data-level="8"], [data-level="9"], [data-level="10"]) {
+  --hm-progress-from: var(--hm-hue, var(--hm-color-text-muted));
+  --hm-progress-to: var(--hm-hue-end, var(--hm-color-text));
 }
 .hm-progress__step[data-level="1"] {
-  --hm-progress-level: 22%;
+  --hm-progress-level: 0%;
 }
 .hm-progress__step[data-level="2"] {
-  --hm-progress-level: 31%;
+  --hm-progress-level: 25%;
 }
 .hm-progress__step[data-level="3"] {
-  --hm-progress-level: 39%;
+  --hm-progress-level: 50%;
 }
 .hm-progress__step[data-level="4"] {
-  --hm-progress-level: 48%;
+  --hm-progress-level: 75%;
 }
 .hm-progress__step[data-level="5"] {
-  --hm-progress-level: 57%;
+  --hm-progress-level: 100%;
 }
 .hm-progress__step[data-level="6"] {
-  --hm-progress-level: 65%;
+  --hm-progress-level: 20%;
 }
 .hm-progress__step[data-level="7"] {
-  --hm-progress-level: 74%;
+  --hm-progress-level: 40%;
 }
 .hm-progress__step[data-level="8"] {
-  --hm-progress-level: 83%;
+  --hm-progress-level: 60%;
 }
 .hm-progress__step[data-level="9"] {
-  --hm-progress-level: 91%;
+  --hm-progress-level: 80%;
 }
 .hm-progress__step[data-level="10"] {
   --hm-progress-level: 100%;
@@ -1591,6 +1662,12 @@ legend.hm-field__label {
   font-size: var(--hm-font-size-section-title);
   font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
+}
+.hm-list-item--done .hm-list-item__title,
+.hm-table__row--done th {
+  color: var(--hm-color-text-muted);
+  font-weight: var(--hm-font-weight-regular);
+  text-decoration: line-through;
 }
 h3.hm-list__heading {
   font-size: var(--hm-font-size-card-title);
@@ -1763,17 +1840,14 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
   display: grid;
   margin: 0 calc(-1 * var(--hm-main-padding, 0px));
   padding: 0;
-  overflow: clip;
-  border-block: 1px solid var(--hm-color-border);
+  gap: 2px;
   list-style: none;
 }
 .hm-overview__area {
   position: relative;
   min-width: 0;
-  margin: -1px 0 0 -1px;
   padding: 1.125rem var(--hm-main-padding, var(--hm-space-4));
-  border: solid var(--hm-color-border);
-  border-width: 1px 0 0 1px;
+  background: var(--hm-hue-start, var(--hm-color-surface-raised));
 }
 .hm-overview__summary {
   display: flex;
@@ -1816,7 +1890,7 @@ summary.hm-overview__summary {
 }
 .hm-overview__area:has(.hm-overview__name a):hover,
 .hm-overview__area:has(> details > .hm-overview__summary:hover) {
-  background: var(--hm-color-surface-hover);
+  background: color-mix(in oklab, var(--hm-hue-start, var(--hm-color-surface-raised)) 88%, var(--hm-hue, var(--hm-color-text)));
 }
 .hm-overview__fact {
   margin-top: 0.625rem;
@@ -1834,7 +1908,6 @@ summary.hm-overview__summary {
   justify-content: space-between;
   gap: var(--hm-space-3);
   margin-top: var(--hm-space-1);
-  color: var(--hm-color-text-muted);
 }
 .hm-overview__detail > .hm-icon {
   transition: rotate var(--hm-duration);
@@ -2266,7 +2339,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-self: start;
+  width: fit-content;
   max-width: 100%;
   border: 1px solid var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);
@@ -2635,7 +2708,9 @@ a.hm-month-picker__month:hover {
 }
 .hm-step-list__item--done::before {
   content: "✓" / "";
-  border-color: var(--hm-color-brand);
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive);
+  color: var(--hm-color-bg);
 }
 .hm-step-list__item a {
   color: inherit;

@@ -1,21 +1,17 @@
-/* One equal area for each tool, with one fact in it. It reaches the edges of hm-main. */
+/* One equal area for each tool in its hue, with one fact in it. It reaches the edges of hm-main. */
 .hm-overview {
   display: grid;
   margin: 0 calc(-1 * var(--hm-main-padding, 0px));
   padding: 0;
-  overflow: clip;
-  border-block: 1px solid var(--hm-color-border);
+  gap: 2px;
   list-style: none;
 }
 
-/* The outer lines fall outside and are cut off, so there are only lines between. */
 .hm-overview__area {
   position: relative;
   min-width: 0;
-  margin: -1px 0 0 -1px;
   padding: 1.125rem var(--hm-main-padding, var(--hm-space-4));
-  border: solid var(--hm-color-border);
-  border-width: 1px 0 0 1px;
+  background: var(--hm-hue-start, var(--hm-color-surface-raised));
 }
 
 .hm-overview__summary {
@@ -69,7 +65,7 @@ summary.hm-overview__summary {
 
 .hm-overview__area:has(.hm-overview__name a):hover,
 .hm-overview__area:has(> details > .hm-overview__summary:hover) {
-  background: var(--hm-color-surface-hover);
+  background: color-mix(in oklab, var(--hm-hue-start, var(--hm-color-surface-raised)) 88%, var(--hm-hue, var(--hm-color-text)));
 }
 
 .hm-overview__fact {
@@ -89,7 +85,6 @@ summary.hm-overview__summary {
   justify-content: space-between;
   gap: var(--hm-space-3);
   margin-top: var(--hm-space-1);
-  color: var(--hm-color-text-muted);
 }
 
 .hm-overview__detail > .hm-icon {

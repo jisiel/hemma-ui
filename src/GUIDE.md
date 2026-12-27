@@ -42,7 +42,7 @@ These rules are what makes apps with Hemma UI look and feel the same.
 2. **Details on demand.** Hide what few need in a `details` element: how an amount was calculated, what a row counts towards. One level only, never one inside another.
 3. **Space and lines, not boxes.** A section is a heading with rows below it. Use a card only for a thing that is opened, moved or chosen as a whole, such as a dish with a photo.
 4. **One primary button in each view**, for the main action, in the page header or last in a form. An open dialog is a view of its own. Everything else is secondary or tertiary. A page without a main action has none.
-5. **Hues say where, tones say how.** Each tool has one hue in the whole app, on its dot and its progress indicators. Tones are for status labels and banners. Red is only for errors, deletion and what is over a limit.
+5. **Hues say where, tones say how.** Each tool has one hue in the whole app, on its area in the overview, its dot and its progress indicators. Tones are for status labels and banners. Red is only for errors, deletion and what is over a limit.
 6. **Never colour alone.** The same fact is always in text.
 7. **The same on a phone.** The same order, actions and ways to open details. Only the number of columns changes.
 
@@ -72,6 +72,7 @@ These rules are what makes apps with Hemma UI look and feel the same.
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
 | Feedback after saving, or a warning inside the page | Banner |
 | A status in words | Status label |
+| Whether something is done | `hm-status-mark` with its word: filled with a tick, an empty ring, or a red square when it is late. What is left comes first and what is done last, with `hm-list-item--done` or `hm-table__row--done`. See "Status label" and "List" |
 | A count on a link or button | Badge |
 | Who did or owns something | Avatar with initials, `<span class="hm-avatar" aria-hidden="true">KA</span>`, beside the name |
 | Things with a picture | Cards that open a page, in an `hm-grid` |

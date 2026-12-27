@@ -19,7 +19,7 @@ import hemma_ui  # noqa: E402
 IMPORTS = "".join(
     f'{{% from "hemma/{file}.html" import {names} %}}'
     for file, names in {
-        "core": "icon, button, status_label, dot, banner",
+        "core": "icon, button, status_label, status_mark, dot, banner",
         "forms": "csrf_field, field, input, textarea, select, checkbox, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
         "figures": "page_answer, calculation, key_figures, progress, progress_row, overview_area",
         "navigation": "brand, nav, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
@@ -32,7 +32,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 {% block content %}
 {% call page_answer(name, "5 left", "2 overdue", button("Add", "plus", href="/")) %}{{ calculation([("Limit", 7), ("Left", 5)]) }}{% endcall %}
 {{ button("Go", "plus", href="/", icon_after="chevron-right") }}
-{{ status_label("Done", "positive", "check") }}{{ dot("blue") }}{{ status_label("Imported", None) }}
+{{ status_label("Done", "positive", "check") }}{{ dot("blue") }}{{ status_mark("done") }}{{ status_mark() }}{{ status_mark("late") }}{{ status_label("Imported", None) }}
 {{ banner("Saved", "All is well.", dismissible=True) }}
 {% call banner("Next", prominent=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
 {{ key_figures([("Left", 5)]) }}

@@ -10,12 +10,20 @@ order: 42
 -->
 <!-- example: Types and states -->
 <div class="hm-inline">
-  <span class="hm-status-label hm-tone-positive">{{icon check}} Done</span>
-  <span class="hm-status-label hm-tone-negative">{{icon warning}} Overdue</span>
+  <span class="hm-status-label hm-tone-positive">{{icon shield}} Insured</span>
+  <span class="hm-status-label hm-tone-negative">{{icon warning}} Missing</span>
   <span class="hm-status-label hm-tone-info">{{icon calendar}} Planned</span>
   <span class="hm-status-label">Imported</span>
 </div>
 <!-- /example -->
+<!-- example: Done or not done -->
+<div class="hm-inline">
+  <span class="hm-status-label"><span class="hm-status-mark hm-status-mark--done">{{icon check}}</span>Done</span>
+  <span class="hm-status-label"><span class="hm-status-mark"></span>To do</span>
+  <span class="hm-status-label hm-tone-negative"><span class="hm-status-mark hm-status-mark--late">{{icon exclamation}}</span>Overdue</span>
+</div>
+<!-- /example -->
+<p>Use <code>hm-status-mark</code> wherever something is done or not done. The three differ in shape and fill, not only in colour. In a list the mark comes first in the row, see <a class="hm-link" href="/list.html">List</a>. What the person ticks in the page is a <a class="hm-link" href="/checkbox.html">checkbox</a>.</p>
 <h2>Tones</h2>
 <p>The classes <code>hm-tone-positive</code>, <code>-negative</code>, <code>-info</code>, <code>-accent</code>, <code>-violet</code> and <code>-neutral</code> colour the icon of a status label or a banner. Only negative colours the text too, for an error or something over a limit. The text carries the meaning, the tone supports it.</p>
 <h2>Hues</h2>
@@ -28,4 +36,4 @@ order: 42
   <span class="hm-inline"><span class="hm-dot hm-dot--hollow hm-hue-green"></span> Budget</span>
 </div>
 <!-- /example -->
-<p>A hue says which area something belongs to, never whether it is good or bad. The classes <code>hm-hue-clay</code>, <code>-violet</code>, <code>-blue</code>, <code>-teal</code> and <code>-green</code> colour dots, progress indicators and chart series. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.</p>
+<p>A hue says which area something belongs to, never whether it is good or bad. The classes <code>hm-hue-clay</code>, <code>-violet</code>, <code>-blue</code>, <code>-teal</code> and <code>-green</code> colour dots, progress indicators, chart series and the areas of an overview. Each has a pale, a middle and a deep shade. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.</p>

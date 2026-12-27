@@ -32,26 +32,36 @@
 /* Hues say which area something belongs to, never whether it is good or bad. */
 .hm-hue-clay {
   --hm-hue: var(--hm-hue-clay);
+  --hm-hue-start: var(--hm-hue-clay-start);
+  --hm-hue-end: var(--hm-hue-clay-end);
   --hm-hue-chart: var(--hm-chart-clay);
 }
 
 .hm-hue-violet {
   --hm-hue: var(--hm-hue-violet);
+  --hm-hue-start: var(--hm-hue-violet-start);
+  --hm-hue-end: var(--hm-hue-violet-end);
   --hm-hue-chart: var(--hm-chart-violet);
 }
 
 .hm-hue-blue {
   --hm-hue: var(--hm-hue-blue);
+  --hm-hue-start: var(--hm-hue-blue-start);
+  --hm-hue-end: var(--hm-hue-blue-end);
   --hm-hue-chart: var(--hm-chart-blue);
 }
 
 .hm-hue-teal {
   --hm-hue: var(--hm-hue-teal);
+  --hm-hue-start: var(--hm-hue-teal-start);
+  --hm-hue-end: var(--hm-hue-teal-end);
   --hm-hue-chart: var(--hm-chart-teal);
 }
 
 .hm-hue-green {
   --hm-hue: var(--hm-hue-green);
+  --hm-hue-start: var(--hm-hue-green-start);
+  --hm-hue-end: var(--hm-hue-green-end);
   --hm-hue-chart: var(--hm-chart-green);
 }
 
@@ -92,6 +102,46 @@
   color: var(--hm-tone, var(--hm-color-neutral));
 }
 
+/* Done, waiting or late, told apart by shape and fill as well as colour. The word stands beside it. */
+.hm-status-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--hm-color-control-border);
+  border-radius: 50%;
+}
+
+.hm-status-mark .hm-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--hm-color-bg);
+  stroke-width: 2.75;
+}
+
+.hm-status-mark--done {
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive);
+}
+
+.hm-status-mark--late {
+  border-color: var(--hm-color-negative);
+  border-radius: var(--hm-radius-tag);
+  background: var(--hm-color-negative);
+}
+
+.hm-status-label .hm-status-mark {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.hm-status-label .hm-status-mark .hm-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--hm-color-bg);
+}
+
 .hm-avatar {
   display: inline-grid;
   flex: none;
@@ -106,6 +156,16 @@
 }
 
 @media (forced-colors: active) {
+  .hm-status-mark:is(.hm-status-mark--done, .hm-status-mark--late) {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: CanvasText;
+
+    & .hm-icon {
+      color: Canvas;
+    }
+  }
+
   .hm-dot {
     forced-color-adjust: none;
     border-color: CanvasText;

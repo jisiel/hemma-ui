@@ -48,6 +48,17 @@ test("chores are filtered by person and ticks move the progress indicator", asyn
   await expect(page.getByRole("heading", { name: "5 to buy" })).toBeVisible();
 });
 
+test("what is done is marked, crossed out and last at every width", async ({ page }) => {
+  for (const [width, row, title] of [[390, ".hm-list-item", ".hm-list-item__title"], [1280, "tbody tr", "th"]]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/app/cleaning.html");
+    const rows = page.locator(`${row}:visible`);
+    await expect(rows).toHaveCount(10);
+    const states = await rows.evaluateAll((all, title) => all.map((one) => [one.innerText.includes("Done"), Boolean(one.querySelector(".hm-status-mark--done")), getComputedStyle(one.querySelector(title)).textDecorationLine === "line-through"]), title);
+    expect(states.map((state) => state.join()), String(width)).toEqual([...Array(5).fill("false,false,false"), ...Array(5).fill("true,true,true")]);
+  }
+});
+
 test("an area of the overview opens and counts what is left", async ({ page }) => {
   await page.goto("/app/");
   const area = page.locator(".hm-overview__area", { hasText: "Shopping" });

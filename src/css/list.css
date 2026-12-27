@@ -21,6 +21,14 @@
   line-height: var(--hm-line-height-tight);
 }
 
+/* Something that is done steps back, and its mark says so. */
+.hm-list-item--done .hm-list-item__title,
+.hm-table__row--done th {
+  color: var(--hm-color-text-muted);
+  font-weight: var(--hm-font-weight-regular);
+  text-decoration: line-through;
+}
+
 /* A group inside a section. */
 h3.hm-list__heading {
   font-size: var(--hm-font-size-card-title);

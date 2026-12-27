@@ -3,7 +3,7 @@
  * macros do in a template language. The texts are written by us and not escaped.
  */
 export const icon = (name, extra = "") => `{{icon ${name}${extra && ` ${extra}`}}}`;
-export const statusLabel = (label, tone, name) => `<span class="hm-status-label${tone ? ` hm-tone-${tone}` : ""}">${name ? icon(name) : ""}${label}</span>`;
+export const mark = (state) => `<span class="hm-status-mark${{ done: " hm-status-mark--done", overdue: " hm-status-mark--late" }[state] ?? ""}">${{ done: icon("check"), overdue: icon("exclamation") }[state] ?? ""}</span>`;
 export const dot = (hue, waits = true) => `<span class="hm-dot${waits ? "" : " hm-dot--hollow"} hm-hue-${hue}"></span>`;
 
 export function button(label, { icon: name, iconAfter, variant = "primary", href, className = "", attributes = 'type="submit"' } = {}) {
@@ -42,8 +42,8 @@ ${action}
 </div>`;
 
 /* A row with a time and a dot, a link to a page, or one that opens with more text. */
-export function listItem({ time, hue, title, meta, end = "", href, details }) {
-  const content = `${time ? `<span class="hm-list-item__time">${time}</span>` : ""}${hue ? dot(hue) : ""}
+export function listItem({ state, time, hue, title, meta, end = "", href, details }) {
+  const content = `${state ? mark(state) : ""}${time ? `<span class="hm-list-item__time">${time}</span>` : ""}${hue ? dot(hue) : ""}
 <span class="hm-list-item__text"><span class="hm-list-item__title">${title}</span>${meta ? `<span class="hm-list-item__meta">${meta}</span>` : ""}</span>
 ${end}`;
   if (details) {
@@ -51,7 +51,7 @@ ${end}`;
 <div class="hm-list-item__details"><p>${details}</p></div></details>`;
   }
   if (href) return `<a class="hm-list-item" href="${href}"><span class="hm-list-item__row">${content}${icon("chevron-right", "hm-icon--small")}</span></a>`;
-  return `<div class="hm-list-item"><div class="hm-list-item__row">${content}</div></div>`;
+  return `<div class="hm-list-item${state === "done" ? " hm-list-item--done" : ""}"><div class="hm-list-item__row">${content}</div></div>`;
 }
 
 export const group = (title, rows, level = 3) => `<div data-app-group>

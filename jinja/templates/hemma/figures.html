@@ -54,7 +54,7 @@
 
 {# One area of an overview. A link to the tool, or with a call block an area that opens in place. #}
 {% macro overview_area(name, hue, fact, detail, href, waits=False) %}
-<li class="hm-overview__area">
+<li class="hm-overview__area hm-hue-{{ hue }}">
   {% if caller %}<details><summary class="hm-overview__summary">{% else %}<div class="hm-overview__summary">{% endif %}
     {% set hidden %}<span class="hm-visually-hidden">, {{ "something" if waits else "nothing" }} waits</span>{% endset %}
     {% if caller %}<span class="hm-overview__name">{{ dot(hue, not waits) }}{{ name }}{{ hidden }}</span>

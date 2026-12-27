@@ -45,7 +45,9 @@
 
 .hm-step-list__item--done::before {
   content: "\2713" / "";
-  border-color: var(--hm-color-brand);
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive);
+  color: var(--hm-color-bg);
 }
 
 .hm-step-list__item a {

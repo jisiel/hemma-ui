@@ -3,7 +3,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-self: start;
+  width: fit-content;
   max-width: 100%;
   border: 1px solid var(--hm-color-control-border);
   border-radius: var(--hm-radius-control);

@@ -8,7 +8,7 @@
 | Text | `--hm-color-text`, `--hm-color-text-muted`, `--hm-color-heading`, `--hm-color-link` | |
 | Lines and focus | `--hm-color-border`, `--hm-color-control-border`, `--hm-color-focus` | |
 | Disabled parts | `--hm-color-disabled`, `--hm-color-text-disabled`, `--hm-color-track` | |
-| Areas | `--hm-hue-clay`, `--hm-hue-violet`, `--hm-hue-blue`, `--hm-hue-teal`, `--hm-hue-green` | Dots and progress indicators. The pale steps are mixed with the background |
+| Areas | `--hm-hue-blue`, `--hm-hue-blue-start` and `--hm-hue-blue-end`, and the same for `clay`, `violet`, `teal` and `green` | Dots have the middle shade. Progress indicators go from start to end, and the areas of an overview have the start shade |
 | Charts | `--hm-chart-clay` and one for each other hue, and `--hm-chart-neutral` | Shades of the hues that can be told apart beside each other. They do not follow the hues |
 | Tones | `--hm-color-positive`, `--hm-color-accent`, `--hm-color-info`, `--hm-color-violet`, `--hm-color-neutral` | The icon of status labels and banners |
 | Typeface | `--hm-font-family`, `--hm-font-family-heading` | All text, and headings with the large figures |

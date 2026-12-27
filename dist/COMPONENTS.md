@@ -748,7 +748,7 @@ To let the setting work without script, or follow a person to other devices, use
 
 ## Overview
 
-One equal area for each tool, with one fact that answers how it is going.
+One equal area for each tool, in its hue, with one fact that answers how it is going.
 
 Apple: none. Google: none. Neither has this component. The nearest is a widget on a home screen.
 
@@ -796,7 +796,7 @@ Apple: none. Google: none. Neither has this component. The nearest is a widget o
 - The fact is at most three words or one amount. "1 overdue" and "Tomato pasta" are good. "Cleaning tool" and "12 items" say nothing about how it is going.
 - The dot is filled when something waits and hollow when nothing does. Hidden text says the same.
 - An area either opens in place with `details`, to tick something off, or is a link to the tool. The one that opens also has a link to the tool in it.
-- Give each tool a hue of its own, see <a class="hm-link" href="/status-label.html">Status label</a>. Empty places in the last row stay empty.
+- The hue class on the area gives it its colour. Give each tool a hue of its own, see <a class="hm-link" href="/status-label.html">Status label</a>. Empty places in the last row stay empty.
 
 ## Card
 
@@ -878,12 +878,24 @@ Apple: Label. Google: none. Not called a badge. For both, a badge is a count or 
 
 ```html
 <div class="hm-inline">
-  <span class="hm-status-label hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg> Done</span>
-  <span class="hm-status-label hm-tone-negative"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg> Overdue</span>
+  <span class="hm-status-label hm-tone-positive"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#shield"/></svg> Insured</span>
+  <span class="hm-status-label hm-tone-negative"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg> Missing</span>
   <span class="hm-status-label hm-tone-info"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> Planned</span>
   <span class="hm-status-label">Imported</span>
 </div>
 ```
+
+### Done or not done
+
+```html
+<div class="hm-inline">
+  <span class="hm-status-label"><span class="hm-status-mark hm-status-mark--done"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span>Done</span>
+  <span class="hm-status-label"><span class="hm-status-mark"></span>To do</span>
+  <span class="hm-status-label hm-tone-negative"><span class="hm-status-mark hm-status-mark--late"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#exclamation"/></svg></span>Overdue</span>
+</div>
+```
+
+Use `hm-status-mark` wherever something is done or not done. The three differ in shape and fill, not only in colour. In a list the mark comes first in the row, see <a class="hm-link" href="/list.html">List</a>. What the person ticks in the page is a <a class="hm-link" href="/checkbox.html">checkbox</a>.
 
 ### Tones
 
@@ -903,7 +915,7 @@ The classes `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` and `
 </div>
 ```
 
-A hue says which area something belongs to, never whether it is good or bad. The classes `hm-hue-clay`, `-violet`, `-blue`, `-teal` and `-green` colour dots, progress indicators and chart series. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.
+A hue says which area something belongs to, never whether it is good or bad. The classes `hm-hue-clay`, `-violet`, `-blue`, `-teal` and `-green` colour dots, progress indicators, chart series and the areas of an overview. Each has a pale, a middle and a deep shade. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.
 
 ## Badge
 
@@ -1152,6 +1164,28 @@ The text takes the free space in the row. A dot, a checkbox, a number or a statu
   </li>
 </ul>
 ```
+
+### Done and not done
+
+```html
+<div class="hm-stack">
+  <div>
+    <h2 class="hm-list__heading">To do</h2>
+    <ul class="hm-list">
+      <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-status-mark hm-status-mark--late"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#exclamation"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Overdue, Monday</span></span></div></div></li>
+      <li><div class="hm-list-item"><div class="hm-list-item__row"><span class="hm-status-mark"></span><span class="hm-list-item__text"><span class="hm-list-item__title">Vacuum all floors</span><span class="hm-list-item__meta">To do, Wednesday</span></span></div></div></li>
+    </ul>
+  </div>
+  <div>
+    <h2 class="hm-list__heading">Done</h2>
+    <ul class="hm-list">
+      <li><div class="hm-list-item hm-list-item--done"><div class="hm-list-item__row"><span class="hm-status-mark hm-status-mark--done"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#check"/></svg></span><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Done, Tuesday</span></span></div></div></li>
+    </ul>
+  </div>
+</div>
+```
+
+What is left comes first and what is done comes last. A done row has `hm-list-item--done`, and in a table `hm-table__row--done`. The word stands in the row too, since the mark has no text.
 
 ### History
 
@@ -1627,4 +1661,4 @@ Apple: Title in a toolbar. Google: Top app bar. A header inside the page. The ba
 
 ## Icons
 
-`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `monitor`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sprout`, `star`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wrench`
+`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clock`, `close`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `exclamation`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `monitor`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sprout`, `star`, `success`, `sun`, `swap`, `tag`, `tasks`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wrench`

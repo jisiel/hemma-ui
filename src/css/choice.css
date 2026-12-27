@@ -80,6 +80,11 @@
 }
 
 /* Something to do is crossed out when it is done. A setting is not. */
+.hm-choice--task .hm-checkbox:is(:checked) {
+  border-color: var(--hm-color-positive);
+  background: var(--hm-color-positive);
+}
+
 .hm-choice--task:has(:checked) {
   color: var(--hm-color-text-muted);
   text-decoration: line-through;

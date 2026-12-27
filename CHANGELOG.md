@@ -23,7 +23,8 @@ A calmer look. Pages open with their answer, space and thin lines replace cards,
 | Jinja: `tile`, `key_figure`, `hero`, `progress_card`, `percent` | `dot`, `key_figures`, `page_answer`, `progress_row`, `progress_steps` |
 | Jinja: `progress(label, value, max)` and `progress_row(label, icon_name, …)` | `progress(value, max)` and `progress_row(label, value, max, text, detail, hue)` |
 
-- New: overview, with one area and one fact for each tool
+- New: overview, with one area in its own colour and one fact for each tool
+- New: `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, left and late in the same way everywhere. Ticked tasks and finished steps are filled green
 - New: progress in steps from pale to deep, with one red step when something is over a limit
 - New: a history row in the list, with a time, a dot and an explanation
 - New: `hm-disclosure`, `hm-description-list--calculation` and `hm-choice--task`

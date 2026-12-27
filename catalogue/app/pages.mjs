@@ -2,7 +2,7 @@
  * The pages of the example app: a home app for a family with invented data.
  * Every page belongs to the same day, so they always look the same.
  */
-import { banner, button, dot, group, icon, input, link, listItem, menu, pageAnswer, progressRow, section, select, statusLabel, steps, tasks } from "./parts.mjs";
+import { banner, button, dot, group, icon, input, link, listItem, mark, menu, pageAnswer, progressRow, section, select, steps, tasks } from "./parts.mjs";
 
 const PEOPLE = ["Kim", "Robin", "Maja", "Leo"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -10,12 +10,7 @@ const TODAY = "Wednesday";
 const day = (name) => `${name} ${21 + DAYS.indexOf(name)} December`;
 const count = (number, one, many = `${one}s`) => `${number} ${number === 1 ? one : many}`;
 
-const STATUS = {
-  overdue: ["Overdue", "negative", "warning"],
-  todo: ["To do", "info", "flag"],
-  done: ["Done", "positive", "check"],
-};
-const status = (key) => statusLabel(...STATUS[key]);
+const STATUS = { overdue: "Overdue", todo: "To do", done: "Done" };
 
 /* Cleaning */
 
@@ -31,7 +26,9 @@ const chores = [
   ["Vacuum all floors", "Whole home", "Wednesday", "Kim", 40, "todo"],
   ["Tidy the toys", "Living room", "Friday", "Leo", 15, "todo"],
   ["Take out the recycling", "Whole home", "Saturday", "Robin", 15, "todo"],
-].map(([title, room, on, person, minutes, state]) => ({ title, room, on, person, minutes, state }));
+]
+  .map(([title, room, on, person, minutes, state]) => ({ title, room, on, person, minutes, state }))
+  .sort((a, b) => Object.keys(STATUS).indexOf(a.state) - Object.keys(STATUS).indexOf(b.state));
 const doneChores = chores.filter(({ state }) => state === "done").length;
 const overdueChores = chores.filter(({ state }) => state === "overdue");
 
@@ -57,13 +54,13 @@ ${["Everyone", ...PEOPLE].map((name, index) => `<label class="hm-chip"><input ty
 <tbody>
 ${chores
   .map(
-    (chore) => `<tr data-app-value="${chore.person}">
+    (chore) => `<tr data-app-value="${chore.person}"${chore.state === "done" ? ' class="hm-table__row--done"' : ""}>
 <th scope="row">${chore.title}</th>
 <td>${chore.room}</td>
 <td data-hm-value="${DAYS.indexOf(chore.on)}">${chore.on}</td>
 <td>${chore.person}</td>
 <td class="hm-table__number" data-hm-value="${chore.minutes}">${chore.minutes}&nbsp;min</td>
-<td>${status(chore.state)}</td>
+<td><span class="hm-status-label${chore.state === "overdue" ? " hm-tone-negative" : ""}">${mark(chore.state)}${STATUS[chore.state]}</span></td>
 <td class="hm-table__actions">${choreMenu(chore)}</td>
 </tr>`,
   )
@@ -71,14 +68,14 @@ ${chores
 </tbody>
 </table>
 </div>
-<ul class="hm-list hm-only-narrow" aria-label="Chores this week">
-${chores
-  .map(
-    (chore) =>
-      `<li data-app-value="${chore.person}">${listItem({ title: chore.title, meta: `${STATUS[chore.state][0]}, ${chore.on}, ${chore.person}`, end: choreMenu(chore) })}</li>`,
-  )
+<div class="hm-stack hm-stack--large hm-only-narrow">
+${Object.entries(STATUS)
+  .map(([state, name]) => {
+    const rows = chores.filter((chore) => chore.state === state);
+    return group(name, rows.map((chore) => `<li data-app-value="${chore.person}">${listItem({ state, title: chore.title, meta: `${name}, ${chore.on}, ${chore.person}`, end: choreMenu(chore) })}</li>`), 2);
+  })
   .join("\n")}
-</ul>
+</div>
 </div>`;
 
 const personOptions = [["", "Choose a person"], ...PEOPLE.map((name) => [name, name])];
@@ -418,13 +415,13 @@ function area(tool) {
   const hidden = `<span class="hm-visually-hidden" data-app-waits>, ${waits ? "something" : "nothing"} waits</span>`;
   const href = `/app/${tool.key}.html`;
   if (!tool.todo) {
-    return `<li class="hm-overview__area"><div class="hm-overview__summary">
+    return `<li class="hm-overview__area hm-hue-${tool.hue}"><div class="hm-overview__summary">
 <h2 class="hm-overview__name">${dot(tool.hue, waits)}<a href="${href}">${tool.name}${hidden}</a></h2>
 <span class="hm-overview__fact">${tool.fact}</span>
 <span class="hm-overview__detail">${tool.detail}</span>
 </div></li>`;
   }
-  return `<li class="hm-overview__area"><details data-app-progress>
+  return `<li class="hm-overview__area hm-hue-${tool.hue}"><details data-app-progress>
 <summary class="hm-overview__summary">
 <span class="hm-overview__name">${dot(tool.hue)}${tool.name}${hidden}</span>
 <span class="hm-overview__fact"><span data-app-left>${tool.todo.length}</span> ${tool.left}</span>

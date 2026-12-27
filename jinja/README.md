@@ -68,7 +68,7 @@ An app that already has its own form protection or headers can leave those parts
 
 | File | Macros |
 | --- | --- |
-| `hemma/core.html` | `icon`, `button`, `status_label`, `dot`, `banner` |
+| `hemma/core.html` | `icon`, `button`, `status_label`, `status_mark`, `dot`, `banner` |
 | `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `segmented_control`, `theme_setting`, `file_upload`, `error_summary`, `confirm_dialog` |
 | `hemma/figures.html` | `page_answer`, `calculation`, `key_figures`, `progress`, `progress_row`, `overview_area` |
 | `hemma/navigation.html` | `brand`, `nav`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |

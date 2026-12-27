@@ -8,13 +8,13 @@
   color-scheme: light dark;
 
   /* Surfaces */
-  --hm-color-bg: light-dark(#fbf8f1, #171b1a);
+  --hm-color-bg: light-dark(#f3f1ec, #171b1a);
   --hm-color-surface: light-dark(#fffdfa, #222927);
-  --hm-color-surface-raised: light-dark(#f3eee2, #2c3532);
-  --hm-color-surface-hover: light-dark(#f3eee2, #222927);
+  --hm-color-surface-raised: light-dark(#e8e4db, #2c3532);
+  --hm-color-surface-hover: light-dark(#e8e4db, #222927);
   --hm-color-sidebar: var(--hm-color-bg);
-  --hm-color-border: light-dark(#ddd6c9, #3a4441);
-  --hm-color-control-border: light-dark(#7f8a80, #8b968f);
+  --hm-color-border: light-dark(#d5cfc3, #3a4441);
+  --hm-color-control-border: light-dark(#78837a, #8b968f);
 
   /* Text */
   --hm-color-text: light-dark(#22332c, #f4f1e7);
@@ -30,7 +30,7 @@
   --hm-color-on-primary: light-dark(#252d28, #1d211f);
   --hm-color-on-primary-active: light-dark(#ffffff, #171b1a);
   --hm-color-brand: light-dark(#22332c, #f4f1e7);
-  --hm-color-on-brand: light-dark(#fbf8f1, #171b1a);
+  --hm-color-on-brand: light-dark(#f3f1ec, #171b1a);
   --hm-color-danger: light-dark(#a3413d, #a3413d);
   --hm-color-danger-hover: light-dark(#8d3431, #b54c47);
   --hm-color-on-danger: #ffffff;
@@ -59,19 +59,29 @@
   --hm-color-track: light-dark(#ddd8ce, #434d49);
   --hm-color-backdrop: rgb(20 28 24 / 55%);
 
-  /* Which area something belongs to. A hue never means good or bad */
-  --hm-hue-clay: light-dark(#a8542f, #e39a72);
-  --hm-hue-violet: light-dark(#754a92, #bd97da);
-  --hm-hue-blue: light-dark(#2f6496, #7fb0de);
-  --hm-hue-teal: light-dark(#3f6b70, #83b9bd);
-  --hm-hue-green: light-dark(#276548, #7cc58d);
+  /* Which area something belongs to, from pale to deep. A hue never means good or bad */
+  --hm-hue-clay-start: light-dark(#ecd9bb, #54341d);
+  --hm-hue-clay: light-dark(#bf6428, #e08d4e);
+  --hm-hue-clay-end: light-dark(#8a3f17, #f6cfa0);
+  --hm-hue-violet-start: light-dark(#d5d1e7, #362f59);
+  --hm-hue-violet: light-dark(#7567b8, #a79be3);
+  --hm-hue-violet-end: light-dark(#43326b, #d9d2fa);
+  --hm-hue-blue-start: light-dark(#c8d9ec, #1f3659);
+  --hm-hue-blue: light-dark(#3a6fc4, #6fa2ec);
+  --hm-hue-blue-end: light-dark(#1d3466, #c2dafb);
+  --hm-hue-teal-start: light-dark(#cddadb, #223d47);
+  --hm-hue-teal: light-dark(#47798a, #7fb0bd);
+  --hm-hue-teal-end: light-dark(#1b303c, #c9e2e8);
+  --hm-hue-green-start: light-dark(#cedbc0, #223f2a);
+  --hm-hue-green: light-dark(#437d4b, #79b882);
+  --hm-hue-green-end: light-dark(#1f4529, #c9e8c5);
 
   /* The same hues as chart fills, in shades that can be told apart with common colour vision deficiencies */
-  --hm-chart-clay: light-dark(#d5774c, #dd8258);
-  --hm-chart-violet: light-dark(#9a62bd, #a573c9);
-  --hm-chart-blue: light-dark(#2f6fa8, #4a8ccc);
-  --hm-chart-teal: light-dark(#1f9da3, #22a9ac);
-  --hm-chart-green: light-dark(#126a43, #2a7f52);
+  --hm-chart-clay: light-dark(#cf7022, #dd8433);
+  --hm-chart-violet: light-dark(#9b6fd0, #a47fdd);
+  --hm-chart-blue: light-dark(#2b63b8, #4a86e0);
+  --hm-chart-teal: light-dark(#0893a2, #21a8b0);
+  --hm-chart-green: light-dark(#2c7a4b, #24804a);
   --hm-chart-neutral: light-dark(#8f8b80, #939c95);
 
   /* Typography */
