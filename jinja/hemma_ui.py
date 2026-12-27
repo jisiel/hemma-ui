@@ -20,9 +20,19 @@ CSP = "; ".join((
 ))
 
 
-def percent(part, whole):
-    """A whole number of percent, for the progress bars."""
-    return round(100 * part / whole) if whole else 0
+def progress_steps(value, most):
+    """The steps of a progress indicator: a level from 1 to 10, 0 for an empty step, or "over"."""
+    if not most:
+        return []
+    count = most if most in range(2, 13) else 10
+    if value >= most:
+        filled = count
+    else:
+        filled = min(int(value / most * count + 0.5), count - 1)
+        if value > 0:
+            filled = max(filled, 1)
+    levels = [10] if filled == 1 else [1 + int(9 * i / (filled - 1) + 0.5) for i in range(filled)]
+    return levels + [0] * (count - filled) + (["over"] if value > most else [])
 
 
 def month_name(month):
@@ -50,7 +60,7 @@ def init_app(app):
         return url_for("static", filename=f"vendor/hemma-ui/{name}", v=version)
 
     # Globals, since imported macros do not see the values given to a page.
-    app.jinja_env.globals.update(hemma_asset=hemma_asset, percent=percent, csrf_token=csrf_token)
+    app.jinja_env.globals.update(hemma_asset=hemma_asset, progress_steps=progress_steps, csrf_token=csrf_token)
     app.jinja_env.filters["month_name"] = month_name
 
     @app.before_request

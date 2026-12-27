@@ -35,13 +35,11 @@
     </aside>
     <div>
     <header class="hm-top-app-bar">{{ brand(home, app_name, logo) }}</header>
-    <main class="hm-main" id="main" tabindex="-1">
-      <div class="hm-stack hm-stack--large">
-        {% for tone, message in get_flashed_messages(with_categories=True) %}
-        {{ banner(message, tone="info" if tone == "message" else tone, icon_name="success" if tone == "positive" else "info", dismissible=True, attrs={"role": "status"}) }}
-        {% endfor %}
-        {% block content %}{% endblock %}
-      </div>
+    <main class="hm-main hm-stack" id="main" tabindex="-1">
+      {% for tone, message in get_flashed_messages(with_categories=True) %}
+      {{ banner(message, tone="info" if tone == "message" else tone, icon_name="success" if tone == "positive" else "info", dismissible=True, attrs={"role": "status"}) }}
+      {% endfor %}
+      {% block content %}{% endblock %}
     </main>
     </div>
   </div>

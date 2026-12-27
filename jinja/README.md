@@ -52,7 +52,7 @@ With `novalidate` the errors from the server are shown, and not the ones of the 
 | Name | Used by | Purpose |
 | --- | --- | --- |
 | `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a Hemma UI file, with the version from `manifest.json` |
-| `percent(part, whole)` | `progress`, `progress_card` | Whole percent |
+| `progress_steps(value, max)` | `progress` | Which steps to fill, and how deep |
 | `csrf_token()` | `csrf_field`, `confirm_dialog` | The secret that protects forms |
 | `month_name` (filter) | `month_picker` | `"2026-12"` as `December 2026` |
 
@@ -68,9 +68,9 @@ An app that already has its own form protection or headers can leave those parts
 
 | File | Macros |
 | --- | --- |
-| `hemma/core.html` | `icon`, `button`, `status_label`, `tile`, `banner` |
+| `hemma/core.html` | `icon`, `button`, `status_label`, `dot`, `banner` |
 | `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `segmented_control`, `theme_setting`, `file_upload`, `error_summary`, `confirm_dialog` |
-| `hemma/figures.html` | `key_figure`, `hero`, `progress`, `progress_row`, `progress_card` |
+| `hemma/figures.html` | `page_answer`, `calculation`, `key_figures`, `progress`, `progress_row`, `overview_area` |
 | `hemma/navigation.html` | `brand`, `nav`, `tab_bar`, `month_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
 - `attrs` takes further attributes as a dictionary, for example `attrs={"required": ""}`.
@@ -79,6 +79,9 @@ An app that already has its own form protection or headers can leave those parts
 - `checkbox(name, label, checked, hint=…)` suits a setting that is on or off. The browser sends nothing for a box that is not ticked.
 - `sort_heading(key, label, sort, list_url)` takes the current order as one value, such as `"due-desc"`, and calls `list_url(sort="due-asc")` for the address of the sorted list.
 - `theme_setting()` keeps the choice in the browser. To keep it on the server, remove `hemma-ui-theme.min.js` from `base.html`, write `data-theme` on the html element there and put `theme_setting(current)` in a form.
+- `page_answer(label, answer, detail="", action="")` opens a page with its answer, for example `page_answer("Budget, December", "2 595 kr left", action=button("Add expense", "plus", href=…))`. Put `calculation([("Limit", …), ("Spent", …), ("Left", …)])` in a `{% call %}` to show how it was calculated.
+- `progress_row(label, value, max, text, detail="", hue="blue")` goes in a `<ul class="hm-progress-list">`. The text is required and says the same as the steps, for example "3 of 5 done". A lone `progress(value, max)` needs such a text beside it, and an element around it with a class such as `hm-hue-blue`.
+- `overview_area(name, hue, fact, detail, href, waits=False)` goes in a `<ul class="hm-overview">`. With a `{% call %}` the area opens in place and shows what is in the block.
 - `field`, `menu` and `banner` can be used with `{% call %}` to put content inside them.
 - `confirm_dialog(id, title, text, confirm, dismiss="Cancel", icon_name="trash")` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.
 

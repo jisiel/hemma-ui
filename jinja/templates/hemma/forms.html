@@ -110,7 +110,7 @@
 
 {% macro error_summary(errors) %}
 <div class="hm-error-summary" role="alert" tabindex="-1" autofocus>
-  <h2 class="hm-card-title">Check the form</h2>
+  <h2 class="hm-card-title">{{ icon("error") }} Check the form</h2>
   <ul>
     {% for name, message in errors.items() %}<li><a href="#{{ name }}">{{ message }}</a></li>{% endfor %}
   </ul>
