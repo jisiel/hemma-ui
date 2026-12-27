@@ -10,7 +10,7 @@ The files are kept in this repository. Nothing is fetched from another server, n
 
 Each font has two files, one with the characters for Swedish and other Western European languages, and `latin-ext` with more Latin letters. Both hold all weights that the library uses.
 
-`exclamation.svg` is the only icon that is not from Lucide. Some of the others have a name of our own that says what they are for, such as `energy` for `zap`. Their drawings are not changed.
+`exclamation.svg` and `circle-half.svg` are our own and not from Lucide. Some of the others have a name of our own that says what they are for, such as `energy` for `zap`. Their drawings are not changed.
 
 The licences are in `src/licenses` and are copied to `dist/` with the files.
 
