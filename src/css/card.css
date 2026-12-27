@@ -1,0 +1,115 @@
+.hm-card {
+  min-width: 0;
+  padding: var(--hm-card-padding, var(--hm-space-6));
+  border: 1px solid var(--hm-color-border);
+  border-radius: var(--hm-radius-card);
+  background: var(--hm-color-surface);
+  box-shadow: var(--hm-shadow-card);
+}
+
+.hm-card--flush {
+  --hm-card-padding: 0;
+  overflow: hidden;
+}
+
+/* One value with a label and an optional icon. */
+.hm-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--hm-space-4);
+  padding: var(--hm-space-4) var(--hm-space-6);
+}
+
+.hm-stat__body {
+  display: grid;
+  min-width: 0;
+}
+
+.hm-stat__label {
+  font-size: var(--hm-font-size-small);
+}
+
+.hm-stat__value {
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--hm-font-weight-semibold);
+  line-height: var(--hm-line-height-tight);
+}
+
+.hm-stat__detail {
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+}
+
+/* The one figure a page is about. */
+.hm-stat--hero {
+  align-items: flex-start;
+  padding: var(--hm-space-6);
+  border-color: transparent;
+  background: var(--hm-tone-tint, var(--hm-color-positive-tint));
+  box-shadow: none;
+}
+
+.hm-stat--hero > .hm-icon {
+  color: var(--hm-tone, var(--hm-color-positive));
+}
+
+.hm-stat--hero .hm-stat__label {
+  font-size: var(--hm-font-size-body);
+}
+
+.hm-stat--hero .hm-stat__value {
+  color: var(--hm-tone, var(--hm-color-positive));
+  font-size: 2.25rem;
+}
+
+.hm-stat--hero .hm-stat__detail {
+  color: var(--hm-color-text);
+}
+
+@media (width < 600px) {
+  .hm-card {
+    --hm-card-padding: var(--hm-space-4);
+  }
+
+  .hm-card--flush {
+    --hm-card-padding: 0;
+  }
+
+  .hm-stat {
+    gap: var(--hm-space-2);
+    padding: var(--hm-space-3);
+  }
+
+  .hm-stat__value {
+    font-size: 1.125rem;
+  }
+
+  .hm-stat > .hm-icon-tile {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .hm-stat--hero {
+    gap: var(--hm-space-4);
+    padding: var(--hm-space-4);
+  }
+
+  .hm-stat--hero .hm-stat__value {
+    font-size: var(--hm-font-size-amount);
+  }
+}
+
+.hm-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--hm-space-3);
+  padding: var(--hm-space-8) var(--hm-space-4);
+  text-align: center;
+}
+
+.hm-empty p {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--hm-color-text-muted);
+}
