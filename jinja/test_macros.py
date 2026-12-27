@@ -20,7 +20,7 @@ IMPORTS = "".join(
     f'{{% from "hemma/{file}.html" import {names} %}}'
     for file, names in {
         "core": "icon, button, status_label, tile, banner",
-        "forms": "csrf_field, field, input, textarea, select, segmented_control, error_summary, confirm_dialog",
+        "forms": "csrf_field, field, input, textarea, select, segmented_control, theme_setting, error_summary, confirm_dialog",
         "figures": "key_figure, hero, progress, progress_row, progress_card",
         "navigation": "brand, nav, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
     }.items()
@@ -47,7 +47,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
   {{ input("title", "Title", name, hint="Short", error="Enter a title.", suffix="min") }}
   {{ textarea("note", "Note", optional=True) }}
   {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", [("c", "C")])]) }}
-  {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}
+  {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}
 </form>
 {% endblock %}
 {% block dialogs %}{{ confirm_dialog("confirm", "Delete?", "will be deleted.", "Delete") }}{% endblock %}
@@ -70,6 +70,7 @@ class MacroTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         cls.addClassCleanup(folder.cleanup)
         shutil.copytree(DIST, Path(folder.name) / "vendor" / "hemma-ui")
+        shutil.copy(HERE / "static" / "app.css", folder.name)
         app = Flask(__name__, template_folder=HERE / "templates", static_folder=folder.name, static_url_path="/static")
         app.config["SECRET_KEY"] = "test"
         hemma_ui.init_app(app)

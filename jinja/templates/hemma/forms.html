@@ -62,14 +62,26 @@
 
 {# Radio buttons drawn as one segmented control. #}
 {% macro segmented_control(name, label, options, value=None, error=None, class="", attrs={}) %}
-<fieldset class="hm-field {{ class }}" id="{{ name }}" {{ described(name, None, error) }}>
+<fieldset class="hm-field {{ class }}" {{ described(name, None, error) }}>
   <legend class="hm-field__label">{{ label }}</legend>
   <div class="hm-segmented-control hm-segmented-control--block">
     {% for key, text in options %}
-    <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ "checked" if key == value }} {{ attrs|xmlattr }}>{{ text }}</label>
+    <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ {"id": name if loop.first else None}|xmlattr }} {{ "checked" if key == value }} {{ attrs|xmlattr }}>{{ text }}</label>
     {% endfor %}
   </div>
   {{ messages(name, None, error) }}
+</fieldset>
+{% endmacro %}
+
+{# Light, dark or the theme of the device. Kept in the browser and needs script. #}
+{% macro theme_setting(label="Theme") %}
+<fieldset class="hm-field hm-js-only">
+  <legend class="hm-field__label">{{ label }}</legend>
+  <div class="hm-segmented-control">
+    {% for key, text in [("system", "System"), ("light", "Light"), ("dark", "Dark")] %}
+    <label class="hm-segmented-control__item"><input type="radio" name="theme" value="{{ key }}" data-hm-theme>{{ text }}</label>
+    {% endfor %}
+  </div>
 </fieldset>
 {% endmacro %}
 

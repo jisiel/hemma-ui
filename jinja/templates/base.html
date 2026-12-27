@@ -1,7 +1,8 @@
 {% from "hemma/core.html" import banner %}
 {% from "hemma/navigation.html" import brand, nav, tab_bar %}
-{# Start here: one line for each page in the navigation, as (key, label, icon, address).
+{# Start here: the name of the app, and one line for each page in the navigation, as (key, label, icon, address).
    A page says where it belongs with {% set section = "overview" %}. #}
+{% set app_name = "Hemma" %}
 {% set home = url_for("overview") %}
 {% set items = [
   ("overview", "Overview", "home", home),
@@ -12,30 +13,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{% block title %}{% endblock %} – Hemma</title>
+  <title>{% block title %}{% endblock %} – {{ app_name }}</title>
   <link rel="icon" href="{{ hemma_asset('images/logo-mark.svg') }}" type="image/svg+xml">
   <script src="{{ hemma_asset('hemma-ui-theme.min.js') }}"></script>
   <link rel="stylesheet" href="{{ hemma_asset('hemma-ui.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
   <script src="{{ hemma_asset('hemma-ui.min.js') }}" defer></script>
 </head>
 <body class="hm-body">
   <a class="hm-skip-link" href="#main">Skip to content</a>
   <div class="hm-shell">
-    <header class="hm-top-app-bar">{{ brand(home) }}</header>
-    <header class="hm-sidebar">
-      {{ brand(home) }}
+    <aside class="hm-sidebar">
+      {{ brand(home, app_name) }}
       {{ nav(items, section) }}
-    </header>
+    </aside>
+    <div>
+    <header class="hm-top-app-bar">{{ brand(home, app_name) }}</header>
     <main class="hm-main" id="main" tabindex="-1">
       <div class="hm-stack hm-stack--large">
         {% for tone, message in get_flashed_messages(with_categories=True) %}
-        {{ banner(message, tone=tone, icon_name="success" if tone == "positive" else "info", dismissible=True, attrs={"role": "status"}) }}
+        {{ banner(message, tone="info" if tone == "message" else tone, icon_name="success" if tone == "positive" else "info", dismissible=True, attrs={"role": "status"}) }}
         {% endfor %}
         {% block content %}{% endblock %}
       </div>
     </main>
-    {{ tab_bar(items[:5], section) }}
+    </div>
   </div>
+  {{ tab_bar(items[:5], section) }}
   {% block dialogs %}{% endblock %}
 </body>
 </html>

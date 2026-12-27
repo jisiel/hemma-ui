@@ -1,7 +1,7 @@
 {% from "hemma/core.html" import icon %}
 
-{% macro brand(href) -%}
-<a class="hm-brand" href="{{ href }}"><img src="{{ hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">Hemma</a>
+{% macro brand(href, name="Hemma") -%}
+<a class="hm-brand" href="{{ href }}"><img src="{{ hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">{{ name }}</a>
 {%- endmacro %}
 
 {# Items are (key, label, icon, address). None draws a separator. #}
@@ -19,12 +19,13 @@
 </nav>
 {% endmacro %}
 
-{# Pages without a link of their own mark the last one, More, as current. #}
+{# A page that is not in the items marks the last one as current, which should be More.
+   A page without a section, such as an error page, marks none. #}
 {% macro tab_bar(items, current) %}
 <nav class="hm-tab-bar" aria-label="Main">
   <ul>
     {% for key, label, icon_name, href in items %}
-    {% set inside = loop.last and current not in items|map(attribute=0) %}
+    {% set inside = loop.last and current and current not in items|map(attribute=0) %}
     <li><a class="hm-tab-bar__link" href="{{ href }}" {% if key == current %}aria-current="page"{% elif inside %}aria-current="true"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span></a></li>
     {% endfor %}
   </ul>
