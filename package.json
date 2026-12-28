@@ -1,6 +1,6 @@
 {
   "name": "hemma-ui",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "private": true,
   "description": "Accessible HTML, CSS and JavaScript components for server-rendered web apps, with no framework and no external requests.",
   "keywords": [

@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 4.1.0 – Unreleased
+
+- Chart: labels at the edges of a narrow bar chart keep a distance from the ones beside them, also in fonts wider than Inter
+
 ## 4.0.1 – 2026-12-28
 
 - The text of a chart follows a larger text size in the browser
