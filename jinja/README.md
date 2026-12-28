@@ -22,6 +22,7 @@ Every text that the macros write by themselves, such as "(optional)" and "Previo
 | `hemma/figures.html` | `page_header`, `summary`, `calculation`, `key_figures`, `progress`, `progress_row`, `tool_item` |
 | `hemma/navigation.html` | `brand`, `nav`, `page_nav`, `sidebar_toggle`, `tab_bar`, `month_picker`, `step_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
+- Imported macros see neither the values given to a page nor those from context processors. Give them what they need as arguments.
 - `attrs` takes further attributes as a dictionary, for example `attrs={"required": ""}`.
 - `nav`, `page_nav` and `tab_bar` take `(key, label, icon, address)` items and the key of the current page. `None` draws a separator in `nav`. An app with several pages has them last, first itself, as in `("budget", "Budget", "pie", "/budget", [("budget", "Overview", "/budget"), ("import", "Import", "/budget/import")])`. `nav` shows the others below the app, and `page_nav` shows them all at the top of the page on small screens and when the sidebar is collapsed. A page whose key is not in the items marks none.
 - `month_picker(months, current, endpoint)` takes months such as `"2026-12"` from one year, in order. The view named by `endpoint` gets the chosen one as `month`. For several years, write the HTML from `COMPONENTS.md` instead.

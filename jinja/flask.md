@@ -95,7 +95,7 @@ What is missing is shown at the field before the form is sent. The server checks
 | --- | --- | --- |
 | `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a Hemma UI file, with the version from `manifest.json` |
 | `csrf_token()` | `csrf_field`, `confirm_dialog` | The secret that protects forms |
-| `month_name` (filter) | Your own pages | `"2026-12"` as `December 2026`, in English |
+| `month_name` (filter) | Your own pages | `"2026-12"` as `December 2026`, in English. The month picker takes its names from `hemma_texts.html` |
 
 It also
 
