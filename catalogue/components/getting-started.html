@@ -2,14 +2,19 @@
 title: Getting started
 group: Start
 summary: How to put Hemma UI into an app and build the first page.
-also: install, introduction, setup
+also: install, introduction, setup, flask, django, framework
 -->
-<p>The app writes the HTML with its own templates. Hemma UI adds the look, and script only where a behaviour needs it. There is nothing to install, and nothing is loaded from another server.</p>
+<p>Hemma UI is plain HTML, CSS and JavaScript. It works with any framework on the server, or none. The app writes the HTML with its own templates, Hemma UI adds the look, and script only where a behaviour needs it. Nothing is loaded from another server.</p>
 <h2>Download and add the files</h2>
 {{markdown README.md | Use it in an app}}
-<h2>Start a Flask app</h2>
-<p>For Flask there are thin Jinja macros and a base template with the whole frame. In another kind of app, copy the HTML from the pages here instead, and begin with <a class="hm-link" href="/app-layout.html">App layout</a>.</p>
-{{markdown jinja/README.md | Start an app}}
+<h2>Any framework, or none</h2>
+{{markdown README.md | Load the files}}
+<p>Begin with the HTML of <a class="hm-link" href="/app-layout.html">App layout</a>. When the same HTML is needed in several places, put it in a partial, an include or a component of the framework.</p>
+<h2>Flask</h2>
+{{markdown jinja/flask.md | Start a Flask app}}
+<h2>Django</h2>
+<p>The pages are written with Jinja, which Django supports beside its own template language. That way Flask and Django share the same macros. To write pages in Django's own language, copy the HTML from the pages here instead.</p>
+{{markdown jinja/django.md | Start a Django app}}
 <h2>Build a page</h2>
 <ol>
 <li>Decide what the page is for. An overview answers how things are going and has a <a class="hm-link" href="/summary.html">summary</a>. A working page goes straight to the work. The guide says how to choose.</li>

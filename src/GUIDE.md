@@ -4,7 +4,7 @@ For people and coding agents who build an app with Hemma UI. It is copied into t
 
 ## Rules
 
-1. Write the HTML with the app's own templates. There is no framework and no build step.
+1. Write the HTML with the app's own templates, in any framework. There is no build step. In Flask and Django there are Jinja macros for the most common components.
 2. Copy the structure and classes from COMPONENTS.md. Do not invent `hm-` classes or `data-hm-` attributes.
 3. Never edit the files in this folder. The next update replaces them. Put changes in the app's own stylesheet.
 4. Never restyle a component: no rules of your own for `hm-` classes, and no copies with small differences. The components are there so that the same thing looks and works the same everywhere. Change the look of the whole app with CSS variables. If a component does not fit, use another one or change it in Hemma UI.
