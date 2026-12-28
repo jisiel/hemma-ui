@@ -255,6 +255,7 @@
   font-size: var(--hm-font-size-body);
   line-height: var(--hm-line-height);
   overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--hm-color-text) 8%, transparent);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -1936,6 +1937,9 @@ summary.hm-list-item__row:hover {
 .hm-list-item__text {
   display: grid;
   flex: 1 1 0;
+  min-width: 5.5rem;
+}
+.hm-list-item__text:has(+ .hm-icon:last-child) {
   min-width: min(5.5rem, 100% - 2 * (var(--hm-icon-size) + var(--hm-space-3)));
 }
 .hm-list-item__text > .hm-status-label {
