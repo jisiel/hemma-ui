@@ -27,6 +27,11 @@ document.addEventListener("submit", (event) => {
   if (button.dataset.hmBusyLabel) label.textContent = button.dataset.hmBusyLabel;
 });
 
+/* A switch applies at once, so form[data-hm-submit-on-switch] is sent when one in it changes. */
+document.addEventListener("change", (event) => {
+  if (event.target.matches("form[data-hm-submit-on-switch] .hm-switch")) event.target.form.requestSubmit();
+});
+
 /* The back button can bring the page back exactly as it was left. */
 window.addEventListener("pageshow", (event) => {
   if (!event.persisted) return;

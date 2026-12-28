@@ -53,6 +53,8 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - A chart with one series has the main colour on a page without a hue, and the values on the axis have a real minus sign
 - Long words, large amounts, hundreds of rows and other scripts stay inside every component. Status labels wrap outside tables, charts shorten labels and amounts that do not fit, and the fact in a disc gets smaller
 - The breakpoints are in `em`, so larger text in the browser gets the layouts for small screens, and text of twice the size fits on a phone
+- New: `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-switch` for a form with switches
+- Only the name of a finished task is crossed out, not the text below it
 - The guide says how a page should look
 - The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 
