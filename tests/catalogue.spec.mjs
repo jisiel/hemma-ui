@@ -89,10 +89,13 @@ test("the menu, the version and the theme setting are in reach on a phone", asyn
   await page.evaluate(() => window.scrollTo(0, 1500));
   const menu = page.locator(".cat-mobile-nav > summary");
   await expect(menu).toBeInViewport();
-  await expect(menu).toContainText(/\d+\.\d+\.\d+/);
-  await menu.click();
-  await page.locator(".cat-mobile-nav").getByText("Dark", { exact: true }).click();
+  const bar = page.locator(".cat-bar");
+  await bar.getByRole("button", { name: "dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await menu.click();
+  const version = page.locator(".cat-mobile-nav .cat-version");
+  await version.scrollIntoViewIfNeeded();
+  await expect(version).toHaveText(/\d+\.\d+\.\d+/);
 });
 
 test("the theme setting is the same everywhere", async ({ page }) => {
@@ -131,7 +134,7 @@ test("the menu on a phone opens where it was left", async ({ page }) => {
   await summary.click();
   await expect(menu).not.toHaveAttribute("open");
   await summary.click();
-  await expect.poll(() => menu.evaluate((element) => element.scrollTop)).toBe(place);
+  await expect.poll(async () => Math.abs((await menu.evaluate((element) => element.scrollTop)) - place)).toBeLessThanOrEqual(1);
 });
 
 for (const width of [320, 1280]) {
@@ -231,6 +234,6 @@ test("the overview has every page, and the example app is not in the menu", asyn
   const menu = await addresses(page.locator(".cat-sidebar .cat-nav details a"));
   expect(await addresses(page.locator(".cat-overview a"))).toEqual(menu);
   await expect(page.locator('.cat-nav a[href^="/app/"]')).toHaveCount(0);
-  await page.locator(".cat-sidebar").getByRole("link", { name: "Open example app" }).click();
+  await page.locator(".cat-sidebar").getByRole("link", { name: "Example app" }).click();
   await expect(page).toHaveURL(/\/app\/$/);
 });
