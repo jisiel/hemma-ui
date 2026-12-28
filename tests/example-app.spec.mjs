@@ -79,6 +79,7 @@ test("the sidebar has the same rows on every page", async ({ page }) => {
   await page.goto("/app/");
   const before = await apps();
   await page.locator(".hm-nav a", { hasText: "Budget" }).click();
+  await page.waitForURL("**/budget.html");
   expect(await apps()).toEqual(before);
   await page.locator(".hm-nav__sub a", { hasText: "Import" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Import from the bank");
@@ -128,6 +129,8 @@ test("the pages of an app are at the top when the sidebar does not show them", a
   await expect(pages.locator("[aria-current]")).toHaveText("Import");
   const colour = (name) => page.locator(".hm-nav > li > a", { hasText: name }).evaluate((link) => getComputedStyle(link).backgroundColor);
   expect(await colour("Budget")).not.toBe(await colour("Meals"));
+  // WebKit on Windows crashes when the window changes size in the middle of a transition between pages.
+  await page.waitForTimeout(500);
   await page.setViewportSize({ width: 320, height: 700 });
   const tabs = page.locator(".hm-tab-bar a");
   for (const name of ["index", "budget", "budget-import", "chore", "settings"]) {

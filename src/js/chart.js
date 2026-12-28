@@ -58,7 +58,7 @@ function drawPlot(table, figure, width) {
 
   const labels = rows.map((row) => textOf(row.cells[0]));
   const longest = Math.max(...steps.map((step) => format.format(step).length));
-  const left = longest * 7 + 12;
+  const left = longest * 9 + 8;
   const top = 8;
   const band = (width - left) / rows.length;
   // Labels that would run into each other take turns on lines below each other. With many

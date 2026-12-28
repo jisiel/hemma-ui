@@ -581,7 +581,7 @@ var Hemma = (() => {
     const format = new Intl.NumberFormat(localeOf(figure));
     const labels = rows.map((row) => textOf(row.cells[0]));
     const longest = Math.max(...steps.map((step) => format.format(step).length));
-    const left = longest * 7 + 12;
+    const left = longest * 9 + 8;
     const top = 8;
     const band = (width - left) / rows.length;
     const every = Math.ceil((Math.max(...labels.map((label) => label.length)) * 7 + 8) / band);

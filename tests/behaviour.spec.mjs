@@ -463,7 +463,9 @@ test("something that is ticked is marked as done and stays where it is", async (
   const before = await rows.first().boundingBox();
   const colour = () => rows.first().evaluate((row) => getComputedStyle(row).backgroundColor);
   const plain = await colour();
-  await box.check();
+  // Safari does not give focus to a checkbox that is clicked, so the keyboard is used.
+  await box.focus();
+  await box.press("Space");
   await expect(rows.first().getByText("Done")).toBeVisible();
   await expect(box).toBeFocused();
   expect(await rows.first().boundingBox()).toEqual(before);
