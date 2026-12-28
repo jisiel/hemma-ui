@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## 4.1.0 – Unreleased
+## 4.1.0 – 2026-12-28
 
 - Segmented control with the pages of an app: five pages have room on a phone 390 px wide. On a smaller one the row scrolls, with the open page in sight
 - Month picker: the macro takes months from several years, with buttons between the years, and can take the address of each month instead of an endpoint
