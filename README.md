@@ -77,6 +77,8 @@ A component that only one tool needs belongs in that tool. Move it to Hemma UI w
 
 ## Component catalogue
 
+https://hemma-ui.sirenelwing.se shows the latest release, and https://hemma-ui.sirenelwing.se/preview/ what is being made for the next one.
+
 The catalogue has an overview of every component by category, a page on getting started, and a page for each component with its variants, states, HTML, attributes and keyboard use. It needs Node.js 20.12 or later but no packages and no internet access.
 
 ```
