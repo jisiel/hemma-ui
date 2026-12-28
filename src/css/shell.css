@@ -322,6 +322,7 @@
       line-height: var(--hm-line-height-tight);
       text-align: center;
       overflow-wrap: anywhere;
+      hyphens: auto;
     }
 
     & :is(.hm-nav__sub, .hm-sidebar__footer) {
@@ -367,6 +368,7 @@
   }
 
   [data-hm-print],
+  .hm-page-header__actions > .hm-button,
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
@@ -378,6 +380,13 @@
 
   .hm-shell {
     display: block;
+  }
+
+  .hm-chart,
+  .hm-summary,
+  .hm-list-item,
+  .hm-table tr {
+    break-inside: avoid;
   }
 }
 

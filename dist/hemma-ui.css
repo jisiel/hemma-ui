@@ -1678,10 +1678,12 @@ legend.hm-field__label {
 .hm-banner:not(.hm-banner--prominent) > :is(.hm-button, form) {
   max-width: 50%;
 }
-.hm-banner__body p {
+.hm-banner__body :is(p, h2, h3) {
   margin: 0;
 }
 .hm-banner__title {
+  font-family: inherit;
+  font-size: inherit;
   font-weight: var(--hm-font-weight-semibold);
 }
 .hm-banner__dismiss {
@@ -1720,6 +1722,15 @@ legend.hm-field__label {
   }
 }
 @media (width < 37.5em) {
+  .hm-banner:has(> :is(.hm-button, form)) {
+    flex-wrap: wrap;
+    & > .hm-banner__body {
+      flex-basis: 9rem;
+    }
+  }
+  .hm-banner:not(.hm-banner--prominent) > :is(.hm-button, form) {
+    max-width: 100%;
+  }
   .hm-banner--prominent {
     flex-wrap: wrap;
     gap: var(--hm-space-3);
@@ -1734,11 +1745,8 @@ legend.hm-field__label {
     flex-wrap: wrap;
     padding-inline: var(--hm-space-3);
   }
-  .hm-banner__body {
+  .hm-banner.hm-banner > .hm-banner__body {
     flex-basis: 5rem;
-  }
-  .hm-banner:not(.hm-banner--prominent) > :is(.hm-button, form) {
-    max-width: 100%;
   }
 }
 
@@ -1795,9 +1803,12 @@ legend.hm-field__label {
   font-size: var(--hm-font-size-card-title);
   font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
+  hyphens: auto;
+  hyphenate-limit-chars: 10;
 }
 .hm-progress-row__value {
   display: grid;
+  grid-column: -2 / -1;
   font-size: var(--hm-font-size-small);
   font-variant-numeric: tabular-nums;
 }
@@ -2201,6 +2212,8 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 @media (width < 17em) {
   .hm-summary {
     --hm-font-size-summary: 1.375rem;
+    hyphens: auto;
+    hyphenate-limit-chars: 10;
     container-type: inline-size;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3260,6 +3273,7 @@ a.hm-month-picker__month:hover {
       line-height: var(--hm-line-height-tight);
       text-align: center;
       overflow-wrap: anywhere;
+      hyphens: auto;
     }
     & :is(.hm-nav__sub, .hm-sidebar__footer) {
       display: none;
@@ -3293,6 +3307,7 @@ a.hm-month-picker__month:hover {
     print-color-adjust: exact;
   }
   [data-hm-print],
+  .hm-page-header__actions > .hm-button,
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
@@ -3303,6 +3318,12 @@ a.hm-month-picker__month:hover {
   }
   .hm-shell {
     display: block;
+  }
+  .hm-chart,
+  .hm-summary,
+  .hm-list-item,
+  .hm-table tr {
+    break-inside: avoid;
   }
 }
 @media (forced-colors: active) {

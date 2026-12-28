@@ -100,6 +100,7 @@ What is missing is shown at the field before the form is sent. The server checks
 It also
 
 - refuses a request that changes something without the right `csrf_token`, so every form with `method="post"` needs `{{ csrf_field() }}`
+  The check runs before the app's own `before_request`. An app with sign-in loads the user in a `context_processor`, or registers its function before `init_app`, so that the error page knows who is signed in
 - sends a content security policy that only allows files from the app itself. It starts from `'none'` and lists each kind of file, which is a little stricter than the policy in `GUIDE.md`. Both work
 - shows errors with `error.html`
 

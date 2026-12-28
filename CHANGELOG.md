@@ -5,6 +5,12 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## 4.0.1 – Unreleased
 
 - The text of a chart follows a larger text size in the browser
+- A banner puts its button below the text on a phone when there is no room beside it, and a heading in it has the size of the text
+- Long words in the collapsed sidebar, in progress rows and in a summary with very large text are divided with a hyphen, in browsers that know the language
+- The amount in a progress row without a bar is in line with the others
+- The buttons in a page header are not printed, and a chart or a row is not split between two papers
+- New icons: `train`, `plane`, `ship` and `printer`
+- Flask: a text for a file that is too large. `hemma_texts.html` in an app needs the two new rows to say it in another language
 
 ## 4.0.0 – 2026-12-28
 

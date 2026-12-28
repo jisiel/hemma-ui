@@ -26,11 +26,13 @@
   max-width: 50%;
 }
 
-.hm-banner__body p {
+.hm-banner__body :is(p, h2, h3) {
   margin: 0;
 }
 
 .hm-banner__title {
+  font-family: inherit;
+  font-size: inherit;
   font-weight: var(--hm-font-weight-semibold);
 }
 
@@ -77,6 +79,19 @@
 }
 
 @media (width < 37.5em) {
+  /* The button goes below the text when the two do not have room beside each other. */
+  .hm-banner:has(> :is(.hm-button, form)) {
+    flex-wrap: wrap;
+
+    & > .hm-banner__body {
+      flex-basis: 9rem;
+    }
+  }
+
+  .hm-banner:not(.hm-banner--prominent) > :is(.hm-button, form) {
+    max-width: 100%;
+  }
+
   .hm-banner--prominent {
     flex-wrap: wrap;
     gap: var(--hm-space-3);
@@ -94,11 +109,7 @@
     padding-inline: var(--hm-space-3);
   }
 
-  .hm-banner__body {
+  .hm-banner.hm-banner > .hm-banner__body {
     flex-basis: 5rem;
-  }
-
-  .hm-banner:not(.hm-banner--prominent) > :is(.hm-button, form) {
-    max-width: 100%;
   }
 }
