@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## 4.0.0 – Unreleased
+## 4.0.0 – 2026-12-28
 
 A look of its own, with warm paper, soft colours and a horizon with a disc. The frame is the same on every page and in every tool, and each tool has one colour in its content. An app has to change the HTML below.
 
