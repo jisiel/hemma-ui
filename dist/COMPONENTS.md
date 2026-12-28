@@ -25,6 +25,7 @@ The HTML of every component. Addresses assume that Hemma UI is in `/static/vendo
 - [Step list](#step-list)
 - [Switch](#switch)
 - [Text field](#text-field)
+- [Board](#board)
 - [Card](#card)
 - [Description list](#description-list)
 - [List](#list)
@@ -185,40 +186,10 @@ A page before sign-in has no sidebar and no tab bar. The content then has the wh
 - `hm-stack` places children below each other with 16 px between, or 8 and 24 px with `--small` and `--large`.
 - `hm-inline` places them in a row that wraps. `--between` pushes them to the two ends.
 - `hm-form` puts space between fields and is as wide as the page. `hm-form__row` in it places fields side by side when there is room. `hm-form__row--items` keeps short and long fields, a checkbox and a button on one line, with `hm-field--short` on the narrow fields.
-- `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens, with lines between.
+- `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones. For groups side by side, see [Board](#board).
 - `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page. It is not on the paper, nor are the buttons in the page header. Give other buttons `hm-no-print`.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
 - The widths in these pages are for ordinary text. With larger text in the browser the layouts for small screens come sooner. Write the media queries of the app in `em` too, 37.5em for 600 px and 64em for 1024 px.
-
-### Board
-
-```html
-<main class="hm-main hm-stack">
-  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
-  <div class="hm-grid hm-grid--board">
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-waiting">
-      <h2 class="hm-card-title" id="board-waiting">To do</h2>
-      <article class="hm-card hm-card--link hm-stack hm-stack--small">
-        <h3 class="hm-card-title"><a class="hm-link" href="#">Clean the oven</a></h3>
-        <p class="hm-text hm-text--muted">Kitchen</p>
-        <form method="post" action="/tasks/1/start"><button class="hm-button hm-button--secondary" type="submit">Start<span class="hm-visually-hidden"> Clean the oven</span></button></form>
-      </article>
-    </section>
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-started">
-      <h2 class="hm-card-title" id="board-started">In progress</h2>
-      <p class="hm-text hm-text--muted">Nothing here.</p>
-    </section>
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-checked">
-      <h2 class="hm-card-title" id="board-checked">To check</h2>
-      <p class="hm-text hm-text--muted">Nothing here.</p>
-    </section>
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-done">
-      <h2 class="hm-card-title" id="board-done">Done</h2>
-      <p class="hm-text hm-text--muted">Nothing here.</p>
-    </section>
-  </div>
-</main>
-```
 
 ## Month picker
 
@@ -1230,6 +1201,53 @@ For a rule that HTML does not have, call `setCustomValidity` on the control with
 ```
 
 Add and Remove submit the form, and the server shows it again with one row more or less. Enter presses the first submit button, so a hidden Save comes first.
+
+## Board
+
+Groups side by side, such as what is to do, in progress and done.
+
+Apple: none. Google: none. Neither has this component. It is the common name on the web.
+
+### Board
+
+```html
+<main class="hm-main hm-stack">
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
+  <div class="hm-grid hm-grid--board">
+    <section class="hm-stack hm-stack--small" aria-labelledby="board-todo">
+      <h2 class="hm-card-title" id="board-todo">To do</h2>
+      <article class="hm-card hm-card--link hm-stack hm-stack--small">
+        <h3 class="hm-card-title"><a class="hm-link" href="/tasks/1">Clean the oven</a></h3>
+        <p class="hm-text hm-text--muted">Kitchen</p>
+        <form method="post" action="/tasks/1/start"><button class="hm-button hm-button--secondary" type="submit">Start<span class="hm-visually-hidden"> Clean the oven</span></button></form>
+      </article>
+      <article class="hm-card hm-card--link hm-stack hm-stack--small">
+        <h3 class="hm-card-title"><a class="hm-link" href="/tasks/2">Water the plants</a></h3>
+        <p class="hm-text hm-text--muted">Garden</p>
+        <form method="post" action="/tasks/2/start"><button class="hm-button hm-button--secondary" type="submit">Start<span class="hm-visually-hidden"> Water the plants</span></button></form>
+      </article>
+    </section>
+    <section class="hm-stack hm-stack--small" aria-labelledby="board-started">
+      <h2 class="hm-card-title" id="board-started">In progress</h2>
+      <article class="hm-card hm-card--link hm-stack hm-stack--small">
+        <h3 class="hm-card-title"><a class="hm-link" href="/tasks/3">Vacuum all floors</a></h3>
+        <p class="hm-text hm-text--muted">Whole home</p>
+        <form method="post" action="/tasks/3/finish"><button class="hm-button hm-button--secondary" type="submit">Finish<span class="hm-visually-hidden"> Vacuum all floors</span></button></form>
+      </article>
+    </section>
+    <section class="hm-stack hm-stack--small" aria-labelledby="board-done">
+      <h2 class="hm-card-title" id="board-done">Done</h2>
+      <p class="hm-text hm-text--muted">Nothing here.</p>
+    </section>
+  </div>
+</main>
+```
+
+Each group is a section with a heading of its own, so that a screen reader says which one a card is in. From 1024 px the groups are beside each other with lines between, from 600 px two by two, and on a phone below each other. Two to four groups have room.
+
+A card moves with a button, not only by being dragged, so that it works with a keyboard and on a phone. The button sends a form. The server saves the new state and answers with a redirect to the same page, where the card is in its new group. A group without cards says so.
+
+The heading of the card is the link to the task, see [Card](#card). When there is only one group, or many things in each, a [list](#list) is easier to read.
 
 ## Card
 
