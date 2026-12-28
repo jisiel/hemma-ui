@@ -92,6 +92,8 @@ A start page often leads to several apps. They feel like one home when the frame
 - The tab bar has Home and the apps used most, at most five in all, and is the same on every page. What does not fit there, such as settings, is reached from the top app bar, see "App layout".
 - The pages of the open app are also in an `hm-segmented-control--pages`, first in `main`. It is shown only without a sidebar or when the sidebar is collapsed. A page with a link back has none. It has all the pages of the app, also the first one, which `hm-nav__sub` leaves out since the row of the app leads there.
 
+When one thing has several pages of its own, such as a journey with an itinerary, a budget and a diary, list them in an `hm-tool-list` on its page, each with one fact. Each of those pages has a link back.
+
 One app with many sections works the same way. Its sections take the place of the apps: each has a row with an icon, at most seven rows in all, and sections that belong together are pages below one of them. The first row is the overview, the tab bar has the four or five sections used most, and the rest is in the top app bar.
 
 ## How a page looks

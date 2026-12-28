@@ -186,7 +186,7 @@ A page before sign-in has no sidebar and no tab bar. The content then has the wh
 - `hm-inline` places them in a row that wraps. `--between` pushes them to the two ends.
 - `hm-form` puts space between fields and is as wide as the page. `hm-form__row` in it places fields side by side when there is room. `hm-form__row--items` keeps short and long fields, a checkbox and a button on one line, with `hm-field--short` on the narrow fields.
 - `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens, with lines between.
-- `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page, and is not on the paper itself.
+- `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page. It is not on the paper, nor are the buttons in the page header. Give other buttons `hm-no-print`.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
 - The widths in these pages are for ordinary text. With larger text in the browser the layouts for small screens come sooner. Write the media queries of the app in `em` too, 37.5em for 600 px and 64em for 1024 px.
 
@@ -386,7 +386,7 @@ Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar s
 
 The current page is a filled row, in the same colour in every tool. The rows are the same on every page. An app with several pages has the others in an `hm-nav__sub`, always in sight, and its own row leads to its first page. Only Home, the apps and settings have icons, so that they stand out from the pages below them. Two levels is the most.
 
-The button collapses the sidebar to a narrow strip, with each name below its icon, and expands it again. The strip has only the first level, at most seven rows, and marks the app while one of its other pages is open. Those pages are then at the top of the page, see [Segmented control](#segmented-control). The choice is kept in the browser and applies on the next page. Keep the names short. Leave the button out if the sidebar should always be open.
+The button collapses the sidebar to a narrow strip, with each name below its icon, and expands it again. About eleven letters fit there. A longer word is divided by the browser when it knows the language of the page. Put `&shy;` where it may be divided to be sure, as in `Einstel&shy;lungen`. The strip has only the first level, at most seven rows, and marks the app while one of its other pages is open. Those pages are then at the top of the page, see [Segmented control](#segmented-control). The choice is kept in the browser and applies on the next page. Keep the names short. Leave the button out if the sidebar should always be open.
 
 Who is signed in, or something else that is not a page, can be last in the sidebar in a `<div class="hm-sidebar__footer">`. It is hidden while the sidebar is collapsed, so nothing may be only there.
 
@@ -849,7 +849,7 @@ Apple: none. Google: none. Neither has this component. It is the file input of H
 </div>
 ```
 
-The file field is the browser's own, so choosing a file works without script. The browser does not check the size, nor the type of a dropped file. With `data-hm-error` the script checks both, with `data-hm-max-size` in MB. With `multiple` each file is checked. The server must check type and size in either case.
+The file field is the browser's own, so choosing a file works without script. Its button is in the language of the browser, not of the page. The browser does not check the size, nor the type of a dropped file. With `data-hm-error` the script checks both, with `data-hm-max-size` in MB. With `multiple` each file is checked. The server must check type and size in either case.
 
 ## Filter bar
 
@@ -2022,4 +2022,4 @@ A hue says which area something belongs to, never whether it is good or bad. The
 
 ## Icons
 
-`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `circle-half`, `clock`, `close`, `cloud`, `cloud-fog`, `cloud-lightning`, `cloud-rain`, `cloud-snow`, `cloud-sun`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `exclamation`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `monitor`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plug`, `plus`, `refrigerator`, `search`, `settings`, `shield`, `shirt`, `sidebar`, `snowflake`, `sprout`, `star`, `success`, `sun`, `swap`, `tag`, `tasks`, `thermometer`, `ticket`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wind`, `wrench`
+`analytics`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-right`, `basket`, `bed`, `bell`, `bike`, `book-open`, `box`, `calendar`, `camera`, `car`, `card`, `cart`, `category`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `circle-half`, `clock`, `close`, `cloud`, `cloud-fog`, `cloud-lightning`, `cloud-rain`, `cloud-snow`, `cloud-sun`, `coffee`, `coins`, `copy`, `download`, `dumbbell`, `edit`, `education`, `energy`, `error`, `exclamation`, `eye`, `file`, `filter`, `flag`, `flame`, `folder`, `food`, `gift`, `heart`, `home`, `info`, `key`, `light`, `lightbulb`, `list`, `lock`, `logout`, `mail`, `map-pin`, `menu`, `minus`, `monitor`, `moon`, `more`, `music`, `note`, `paw-print`, `phone`, `pie`, `pill`, `plane`, `plug`, `plus`, `printer`, `refrigerator`, `search`, `settings`, `shield`, `ship`, `shirt`, `sidebar`, `snowflake`, `sprout`, `star`, `success`, `sun`, `swap`, `tag`, `tasks`, `thermometer`, `ticket`, `train`, `transfer`, `trash`, `trees`, `trend-down`, `trend-up`, `tv`, `umbrella`, `upload`, `user`, `users`, `wallet`, `warning`, `washing-machine`, `water`, `wifi`, `wind`, `wrench`
