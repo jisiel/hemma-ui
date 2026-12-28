@@ -4,6 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## 4.1.0 – Unreleased
 
+- Flask and Django: `hemma_asset` follows the content of the file instead of the version, so a browser never keeps an old file. To get it, replace `hemma_ui.py` or `hemma_ui_django.py`
 - Chart: labels at the edges of a narrow bar chart keep a distance from the ones beside them, also in fonts wider than Inter
 
 ## 4.0.1 – 2026-12-28

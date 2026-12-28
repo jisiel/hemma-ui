@@ -38,13 +38,14 @@ def middleware(get_response):
 
 
 @cache
-def library_version():
-    return json.loads(Path(finders.find("vendor/hemma-ui/manifest.json")).read_text("utf-8"))["version"]
+def library_manifest():
+    return json.loads(Path(finders.find("vendor/hemma-ui/manifest.json")).read_text("utf-8"))
 
 
 def hemma_asset(name):
-    """The address of a Hemma UI file. The version makes browsers fetch updates."""
-    return f"{static(f'vendor/hemma-ui/{name}')}?v={library_version()}"
+    """The address of a Hemma UI file. It follows the content, so that browsers fetch a file that has changed."""
+    manifest = library_manifest()
+    return f"{static(f'vendor/hemma-ui/{name}')}?v={manifest['files'].get(name, manifest['version'])[:12]}"
 
 
 def url_for(name, **values):

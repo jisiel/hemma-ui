@@ -38,11 +38,11 @@ def init_app(app):
     The app needs a SECRET_KEY, since the form protection uses the session.
     """
     library = Path(app.static_folder) / "vendor" / "hemma-ui"
-    version = json.loads((library / "manifest.json").read_text("utf-8"))["version"]
+    manifest = json.loads((library / "manifest.json").read_text("utf-8"))
 
     def hemma_asset(name):
-        """The address of a Hemma UI file. The version makes browsers fetch updates."""
-        return url_for("static", filename=f"vendor/hemma-ui/{name}", v=version)
+        """The address of a Hemma UI file. It follows the content, so that browsers fetch a file that has changed."""
+        return url_for("static", filename=f"vendor/hemma-ui/{name}", v=manifest["files"].get(name, manifest["version"])[:12])
 
     # Globals, since imported macros do not see the values given to a page.
     app.jinja_env.globals.update(hemma_asset=hemma_asset, csrf_token=csrf_token)

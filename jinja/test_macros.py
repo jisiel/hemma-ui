@@ -1,5 +1,6 @@
 """Renders every macro in a small app, with the files that an app would copy."""
 
+import hashlib
 import importlib.util
 import os
 import re
@@ -101,7 +102,12 @@ class StartTest(unittest.TestCase):
         with mock.patch.dict(sys.modules, started_app=module), mock.patch.dict(os.environ, SECRET_KEY="test"):
             spec.loader.exec_module(module)
         client = module.app.test_client()
-        token = token_in(client.get("/").text)
+        page = client.get("/").text
+        addresses = set(re.findall(r'/hemma-ui/([\w./-]+)\?v=(\w+)', page))
+        self.assertIn("hemma-ui.min.css", dict(addresses))
+        for name, mark in addresses:
+            self.assertEqual(hashlib.sha256((DIST / name).read_bytes()).hexdigest()[:12], mark, name)
+        token = token_in(page)
         empty = client.post("/", data={"csrf_token": token, "name": " "})
         self.assertEqual(empty.status_code, 422)
         self.assertIn('id="name-error"', empty.text)

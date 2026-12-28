@@ -153,7 +153,7 @@ What is missing is shown at the field before the form is sent. The form in Djang
 
 | Name | Used by | Purpose |
 | --- | --- | --- |
-| `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a Hemma UI file, with the version from `manifest.json` |
+| `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a Hemma UI file, with the start of its checksum from `manifest.json`, so that browsers fetch a file that has changed |
 | `url_for(name, …)` | `month_picker`, `base.html` | Address of a page by its name in `urls.py`, or of a file with `url_for("static", filename=…)` |
 | `csrf_token()` | `csrf_field`, `confirm_dialog` | Django's form protection. Every form with `method="post"` needs `{{ csrf_field() }}` |
 | `get_flashed_messages()` | `base.html` | The texts from `django.contrib.messages`. `success`, `warning` and `error` get the tones positive, accent and negative, and the others info |
