@@ -1023,6 +1023,9 @@ legend.hm-field__label {
   float: inline-start;
   width: 100%;
 }
+.hm-choice__more {
+  padding: 0 var(--hm-list-padding, 0px) var(--hm-space-3) calc(var(--hm-list-padding, 0px) + var(--hm-checkbox-size) + var(--hm-space-3));
+}
 .hm-input-group:has([data-hm-filter-list]) ~ * > .hm-option-list {
   max-height: 24rem;
   overflow-y: auto;
@@ -2812,8 +2815,12 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 .hm-month-picker__trigger {
   padding-inline: var(--hm-space-2);
 }
+span.hm-month-picker__trigger {
+  min-width: 0;
+  cursor: default;
+}
 .hm-month-picker__step:hover,
-.hm-month-picker__trigger:hover {
+summary.hm-month-picker__trigger:hover {
   background: var(--hm-color-surface-raised);
 }
 .hm-month-picker__step[aria-disabled=true] {
