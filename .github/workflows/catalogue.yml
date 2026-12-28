@@ -14,13 +14,10 @@ concurrency:
   group: pages
 
 jobs:
-  publish:
+  build:
     # Skipped until GitHub Pages is turned on for the repository.
     if: github.event.repository.has_pages
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,5 +29,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: catalogue/site
+  # A job of its own, since the uploaded files are not always found in the same second.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
