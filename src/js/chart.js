@@ -35,7 +35,7 @@ function widthOf(text) {
   pen ??= document.createElement("canvas").getContext("2d");
   if (!pen) return text.length * 7;
   pen.font = `13px ${getComputedStyle(document.body).fontFamily}`;
-  return Math.max(Math.min(text.length, 40) * 7, pen.measureText(text).width * 1.05);
+  return Math.max(Math.min(text.length, 40) * 7, pen.measureText(text).width * 1.1);
 }
 
 /** Cuts a text that is too wide. The table and the tooltip have all of it. */
