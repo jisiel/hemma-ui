@@ -147,6 +147,8 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
 
 Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.
 
+The top app bar is shown only together with the tab bar. It is the way on a phone to what has no place in the tab bar. One such page, for example settings or the account, is a button with an icon as above. Several pages, and signing out, go in a <a class="hm-link" href="/menu.html">menu</a> with `hm-menu__trigger--outlined` in the same place. On wide screens the same pages are last in the sidebar.
+
 Every page starts with a <a class="hm-link" href="/page-header.html">page header</a>. Put the hue of the tool on the `body`, as in `class="hm-body hm-hue-clay"`. The summary, checkboxes, switches and charts then get it. The frame has the same colours in every tool, so that only the content changes.
 
 ### Several apps
@@ -350,7 +352,9 @@ Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar s
 
 The current page is a filled row, in the same colour in every tool. The rows are the same on every page. An app with several pages has the others in an `hm-nav__sub`, always in sight, and its own row leads to its first page. Only Home, the apps and settings have icons, so that they stand out from the pages below them. Two levels is the most.
 
-The button collapses the sidebar to a narrow strip, with each name below its icon, and expands it again. The strip has only the first level, at most seven rows, and marks the app while one of its other pages is open. Those pages are then at the top of the page, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>. The choice is kept in the browser and applies on the next page. Keep the names short. The footer is hidden while the sidebar is collapsed. Leave the button out if the sidebar should always be open.
+The button collapses the sidebar to a narrow strip, with each name below its icon, and expands it again. The strip has only the first level, at most seven rows, and marks the app while one of its other pages is open. Those pages are then at the top of the page, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>. The choice is kept in the browser and applies on the next page. Keep the names short. Leave the button out if the sidebar should always be open.
+
+Who is signed in, or something else that is not a page, can be last in the sidebar in a `<div class="hm-sidebar__footer">`. It is hidden while the sidebar is collapsed, so nothing may be only there.
 
 ### Attributes
 
@@ -418,7 +422,7 @@ Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`.
 </form>
 ```
 
-To let the setting work without script, or follow a person to other devices, use an ordinary form without `data-hm-theme`. Save the choice on the server and write `data-theme="light"` or `data-theme="dark"` on the html element, or nothing for the theme of the device. Leave out `hemma-ui-theme.min.js` then, since a choice kept in the browser would win over the one from the server.
+To let the setting work without script, or follow a person to other devices, use an ordinary form without `data-hm-theme`. Save the choice on the server and write `data-theme="light"` or `data-theme="dark"` on the html element, or nothing for the theme of the device. Keep `hemma-ui-theme.min.js`, which also places the sidebar. It changes the theme only when a control with `data-hm-theme` has saved a choice in the browser, so use only one of the two ways in an app.
 
 ## Button
 
@@ -762,7 +766,7 @@ The page shows the filter in its address, so a filtered list can be bookmarked a
 
 The search field can be left out.
 
-The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted.
+The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in `aria-label`.
 
 ### On a small screen
 
@@ -1404,7 +1408,7 @@ Apple: Chart. Google: none.
 ### Attributes
 
 - `data-hm-chart` on the figure is `bar`, `line` or `donut`. Bars compare amounts and start at zero. Lines show how a value changes over time, such as a temperature, and an empty cell breaks the line.
-- `data-hm-hue` sets the colour of a series on its heading, or of a slice on its row. Use them in the order `blue`, `clay`, `violet`, `green`, which keeps neighbours easy to tell apart. Leave it out for grey, such as "Other" or a limit. A chart with only one series gets the hue of the page without it.
+- `data-hm-hue` sets the colour of a series on its heading, or of a slice on its row. Use them in the order `blue`, `clay`, `violet`, `green`, which keeps neighbours easy to tell apart. Leave it out for grey, such as "Other" or a limit. A chart with only one series gets the hue of the page without it, or `--hm-color-brand` on a page that has none.
 - `data-hm-value` holds the number behind a formatted cell. Write it with a decimal point.
 - The legend of a donut works out the percent of each slice, so do not write it in the cells.
 - `data-hm-selected` on a row draws its bar in full and the others paler, for example the chosen month.

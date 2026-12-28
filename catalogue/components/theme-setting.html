@@ -29,4 +29,4 @@ naming: Both describe dark mode, but not as a component. It is a segmented contr
   <div><button class="hm-button hm-button--primary" type="submit">Save</button></div>
 </form>
 <!-- /example -->
-<p>To let the setting work without script, or follow a person to other devices, use an ordinary form without <code>data-hm-theme</code>. Save the choice on the server and write <code>data-theme="light"</code> or <code>data-theme="dark"</code> on the html element, or nothing for the theme of the device. Leave out <code>hemma-ui-theme.min.js</code> then, since a choice kept in the browser would win over the one from the server.</p>
+<p>To let the setting work without script, or follow a person to other devices, use an ordinary form without <code>data-hm-theme</code>. Save the choice on the server and write <code>data-theme="light"</code> or <code>data-theme="dark"</code> on the html element, or nothing for the theme of the device. Keep <code>hemma-ui-theme.min.js</code>, which also places the sidebar. It changes the theme only when a control with <code>data-hm-theme</code> has saved a choice in the browser, so use only one of the two ways in an app.</p>

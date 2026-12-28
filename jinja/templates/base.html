@@ -13,7 +13,8 @@
 ] %}
 {% set section = section|default("") %}
 {# At most five, for the tab bar, with labels of about seven letters. Longer ones are cut off on a phone.
-   With more pages, take the four or five most used. #}
+   Write the list out here if a page needs a shorter label than in the sidebar, or if there are more than five.
+   The others then go in a menu in hm-top-app-bar, see "App layout" in COMPONENTS.md. #}
 {% set tab_items = nav_items|select|list %}
 {% set hue = hue|default("") %}
 <!doctype html>
