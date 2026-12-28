@@ -2,11 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## 4.1.1 – Unreleased
+## 4.1.1 – 2026-12-28
 
+- Filter bar: a search with only a button has the button beside it on phones and tablets too, instead of below at full width
 - `COMPONENTS.md`: the board has a page of its own, with what the server does
 - `COMPONENTS.md`: the links in the examples have addresses as in an app, instead of `#`, and more pages say what the server does. The filter bar is shown with the list that it filters
-- Filter bar: a search with only a button has the button beside it on phones and tablets too, instead of below at full width
 - `COMPONENTS.md`: the error summary is shown with the field that it leads to, and `hm-dot--hollow` is described
 
 ## 4.1.0 – 2026-12-28
