@@ -63,6 +63,12 @@ export function ticks(low, high, count = 4, zero = true) {
 /** A bar from the baseline to its value. */
 const barPath = (x, width, base, end) => `M${x} ${base}V${end}H${x + width}V${base}Z`;
 
+/** Drawn for text of the usual size. The browser then enlarges all of it, when its text is larger. */
+function plot(table, figure, width) {
+  const larger = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+  return drawPlot(table, figure, width / larger);
+}
+
 /** Bars, or lines whose axis covers the values without reaching for zero. */
 function drawPlot(table, figure, width) {
   const lines = figure.dataset.hmChart === "line";
@@ -246,13 +252,13 @@ export function initCharts(root) {
     }
     if (data) data.open = false;
     let drawn = Math.round(graphic.getBoundingClientRect().width);
-    if (drawn > 0) graphic.replaceChildren(...drawPlot(table, figure, drawn));
+    if (drawn > 0) graphic.replaceChildren(...plot(table, figure, drawn));
     new ResizeObserver(([entry]) => {
       const width = Math.round(entry.contentRect.width);
       if (width === 0 || width === drawn) return;
       drawn = width;
       // Drawing changes the height, which must wait until the observer is done.
-      requestAnimationFrame(() => graphic.replaceChildren(...drawPlot(table, figure, width)));
+      requestAnimationFrame(() => graphic.replaceChildren(...plot(table, figure, width)));
     }).observe(graphic);
   }
 }

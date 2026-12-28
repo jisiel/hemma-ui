@@ -1,4 +1,4 @@
-# Hemma UI 4.0.0: components
+# Hemma UI 4.0.1: components
 
 The HTML of every component. Addresses assume that Hemma UI is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 
@@ -1593,7 +1593,7 @@ Apple: Chart. Google: none.
 - `data-hm-disc` draws a donut in a [disc](#summary) instead of in the figure.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
 
-The table is the accessible version of the chart, for screen readers and for large text. The drawing is hidden from screen readers and its texts keep their size when only the text of the browser is made larger. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ, as with Swedish amounts on a page in English. Use at most five slices and collect the rest as "Other".
+The table is the accessible version of the chart, and the drawing is hidden from screen readers. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ, as with Swedish amounts on a page in English. Use at most five slices and collect the rest as "Other".
 
 ## Key figure
 
