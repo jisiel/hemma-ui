@@ -51,7 +51,7 @@ menu?.addEventListener("toggle", () => {
   const current = menu.querySelector(".cat-nav [aria-current]");
   if (!current) return;
   const [place, frame] = [current.getBoundingClientRect(), menu.getBoundingClientRect()];
-  if (place.top < frame.top + 56 || place.bottom > frame.bottom) current.scrollIntoView({ block: "center" });
+  if (place.top < frame.top + 56 || place.bottom > Math.min(frame.bottom, innerHeight)) current.scrollIntoView({ block: "center" });
 });
 
 /* The next page takes the place of the open menu at once. Fading one into the other looks like a flash. */
