@@ -653,7 +653,7 @@ Apple: Menu, opened with a pull-down button. Google: Menu.
 </details>
 ```
 
-The panel lines up with the right edge of the button. Add `hm-menu__panel--start` to line it up with the left edge. Name the row in the hidden text, so that each menu button is unique.
+The panel lines up with the right edge of the button, or moves sideways when there is no room. Add `hm-menu__panel--start` to line it up with the left edge. Name the row in the hidden text, so that each menu button is unique.
 
 An action that changes something is a form in the item: `<li><form method="post" action="/tasks/2/copy"><button class="hm-menu__item">Duplicate</button></form></li>`.
 
