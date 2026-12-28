@@ -64,10 +64,10 @@ window.addEventListener("pageswap", ({ viewTransition }) => {
 /* Going back leads to the page, not to its open menu. */
 window.addEventListener("pagehide", () => menu && (menu.open = false));
 
-/* A preview of a page is as high as the page in it. The narrow and wide ones keep a fixed height, like a screen.
+/* A preview of a page is as high as the page in it. The others keep a fixed height, like a screen.
    The height is remembered, so that the text below does not move the next time. */
 const heightKey = (frame) => `catalogue-height ${frame.clientWidth} ${frame.getAttribute("src")}`;
-for (const frame of document.querySelectorAll(".cat-frame:not(.cat-frame--narrow, .cat-frame--wide)")) {
+for (const frame of document.querySelectorAll(".cat-frame:not(.cat-frame--narrow, .cat-frame--computer)")) {
   let width = 0;
   try {
     const height = Number(sessionStorage.getItem(heightKey(frame)));
@@ -87,11 +87,22 @@ for (const frame of document.querySelectorAll(".cat-frame:not(.cat-frame--narrow
       // Storage can be turned off.
     }
   };
+  // More content after a press, as when a card moves on a board.
+  const grow = () => {
+    const page = frame.contentDocument.documentElement;
+    new MutationObserver(() => {
+      if (page.scrollHeight > page.clientHeight) frame.style.height = `${page.scrollHeight}px`;
+    }).observe(page, { childList: true, subtree: true });
+  };
   frame.addEventListener("load", () => {
     fit();
     frame.contentDocument.fonts.ready.then(fit);
+    grow();
   });
-  if (frame.contentDocument?.readyState === "complete") fit();
+  if (frame.contentDocument?.readyState === "complete" && frame.contentDocument.URL !== "about:blank") {
+    fit();
+    grow();
+  }
   new ResizeObserver(() => {
     if (frame.clientWidth === width) return;
     width = frame.clientWidth;

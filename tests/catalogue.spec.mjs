@@ -1,4 +1,5 @@
-import { test, expect } from "./helpers.mjs";
+import { readFileSync } from "node:fs";
+import { test, expect, pages } from "./helpers.mjs";
 
 const search = (page, text) => page.getByRole("searchbox", { name: "Search the catalogue" }).fill(text);
 const results = (page) => page.locator("[data-cat-search] li a:visible");
@@ -296,6 +297,41 @@ test("nothing in an example leads to a page that is missing", async ({ page }) =
   await page.getByRole("link", { name: "Enter a quantity greater than 0." }).click();
   await expect(page.getByLabel("Quantity")).toBeFocused();
 });
+
+/* How the parts of a page are placed: beside or below each other, and in how many columns. */
+const placing = (frame) =>
+  frame.locator("body").evaluate((body) =>
+    [...body.querySelectorAll('[class*="hm-"]:not(.hm-icon)')].map((element) => {
+      const { display, flexDirection, gridTemplateColumns, gridAutoFlow } = getComputedStyle(element);
+      const columns = display === "grid" && element.checkVisibility() ? gridTemplateColumns.split(" ").length : "";
+      return `${element.className} ${display} ${flexDirection} ${gridAutoFlow} ${columns}`;
+    }),
+  );
+
+for (const width of [390, 768]) {
+  test(`examples look the same in the catalogue as on their own page at ${width} px`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const alone = await context.newPage();
+    await alone.setViewportSize({ width, height: 900 });
+    let count = 0;
+    for (const name of pages.filter((one) => /<!-- example: .+ \| (frame|wide|narrow) -->/.test(readFileSync(`catalogue/components/${one}.html`, "utf8")))) {
+      await page.goto(`/${name}.html`);
+      // The sidebar is only for computers, and a narrow example is as wide as a phone at every width.
+      const skip = width === 390 ? ".cat-frame--computer" : ".cat-frame--computer, .cat-frame--narrow";
+      for (const preview of await page.locator(`.cat-frame:not(${skip})`).all()) {
+        await preview.scrollIntoViewIfNeeded();
+        const frame = preview.contentFrame();
+        await expect(frame.locator("main")).toBeVisible();
+        const box = await preview.boundingBox();
+        expect(box.x + box.width, name).toBeLessThanOrEqual(width);
+        await alone.goto(await preview.getAttribute("src"));
+        expect(await placing(frame), await preview.getAttribute("title")).toEqual(await placing(alone));
+        count += 1;
+      }
+    }
+    expect(count).toBeGreaterThan(5);
+  });
+}
 
 test("the whole sidebar is in sight in its example", async ({ page }) => {
   await page.goto("/sidebar.html");
