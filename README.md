@@ -30,7 +30,7 @@ my-app/
 
 4. Choose how the app writes the HTML:
 
-- **Any framework, or none:** copy the HTML from `COMPONENTS.md` into the templates of the app. "In any framework" in [GUIDE.md](src/GUIDE.md) lists the few things the framework has to do.
+- **Any framework, or none:** copy the HTML from [COMPONENTS.md](dist/COMPONENTS.md) into the templates of the app. "In any framework" in [GUIDE.md](dist/GUIDE.md) lists the few things the framework has to do.
 - **Flask:** ready Jinja macros and a base template, see [Hemma UI in Flask](jinja/flask.md).
 - **Django:** the same macros and base template, see [Hemma UI in Django](jinja/django.md).
 
@@ -79,15 +79,13 @@ A component that only one tool needs belongs in that tool. Move it to Hemma UI w
 
 https://hemma-ui.sirenelwing.se shows the latest release, and https://hemma-ui.sirenelwing.se/preview/ what is being made for the next one.
 
-The catalogue has an overview of every component by category, a page on getting started, and a page for each component with its variants, states, HTML, attributes and keyboard use. It needs Node.js 20.12 or later but no packages and no internet access.
+The catalogue has an overview of every component by category, a page on getting started, and a page for each component with its variants, states, HTML, attributes and keyboard use. The examples can be tried as in an app. It needs Node.js 20.12 or later but no packages and no internet access.
 
 ```
 npm run catalogue
 ```
 
 Open http://localhost:4173. It also has an example app for a family, with invented data. The catalogue is not part of `dist/`.
-
-It is published at https://hemma-ui.sirenelwing.se.
 
 ## Develop
 
@@ -101,12 +99,14 @@ It is published at https://hemma-ui.sirenelwing.se.
 
 ```
 npm ci
-npx playwright install
+npx playwright install chromium
 npm run build
-npm test
+npx playwright test --project=chromium
 ```
 
-GitHub runs the tests for every pull request, and in Chromium, Firefox and WebKit before a release, see [docs/releasing.md](docs/releasing.md#tests). They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, difficult content in every component, text of twice the size, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server.
+[AGENTS.md](AGENTS.md) has the rules for a change, for people as well as coding agents. Faults and wishes are welcome as [issues](https://github.com/sirenelwing/hemma-ui/issues).
+
+GitHub runs the tests for every pull request, and in Chromium, Firefox and WebKit before a release, see [docs/releasing.md](docs/releasing.md#tests). They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, difficult content in every component, that every control in the examples does something, text of twice the size, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server.
 
 Names say what a component is, not which tool it was made for. A new component gets a stylesheet in `src/css/`, a page in `catalogue/components/` and, if it has behaviour, a script in `src/js/` and a test. Script reads its settings and texts from the HTML.
 
