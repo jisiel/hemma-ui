@@ -27,6 +27,13 @@ export function initTheme(root) {
 
 delegate("change", CONTROL, (event, input) => setTheme(input.value));
 
+/* To the other theme. When that is the one of the device, nothing is saved, so the page follows the device again. */
+delegate("click", "[data-hm-theme-toggle]", () => {
+  const device = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const next = (document.documentElement.dataset.theme ?? device) === "dark" ? "light" : "dark";
+  setTheme(next === device ? "system" : next);
+});
+
 window.addEventListener("storage", (event) => {
   if (event.key !== STORAGE_KEY) return;
   applyTheme(readTheme());

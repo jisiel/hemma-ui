@@ -9,6 +9,7 @@ The HTML of every component. Addresses assume that Hemma UI is in `/static/vendo
 - [Sidebar](#sidebar)
 - [Tab bar](#tab-bar)
 - [Theme setting](#theme-setting)
+- [Theme toggle](#theme-toggle)
 - [Button](#button)
 - [Chip](#chip)
 - [Menu](#menu)
@@ -435,7 +436,7 @@ Apple: none. Google: none. Both describe dark mode, but not as a component. It i
 </fieldset>
 ```
 
-It always has these three choices, in this order and with these icons. The icons go above the words by themselves when it is narrow.
+It always has these three choices, in this order and with these icons. The icons go above the words by themselves when it is narrow. Where there is only room for an icon, use the [theme toggle](#theme-toggle).
 
 Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`. The choice applies at once and is kept in this browser. Every page needs `hemma-ui-theme.min.js`. Without script the setting is hidden and the app follows the device.
 
@@ -456,6 +457,31 @@ Each radio button has `data-hm-theme` and the value `system`, `light` or `dark`.
 ```
 
 To let the setting work without script, or follow a person to other devices, use an ordinary form without `data-hm-theme`. Save the choice on the server and write `data-theme="light"` or `data-theme="dark"` on the html element, or nothing for the theme of the device. Keep `hemma-ui-theme.min.js`, which also places the sidebar. It changes the theme only when a control with `data-hm-theme` has saved a choice in the browser, so use only one of the two ways in an app.
+
+## Theme toggle
+
+A button that changes between the light and the dark theme, where there is little room.
+
+Apple: none. Google: none. Neither has it as a component. It is the common name on the web.
+
+### Theme toggle
+
+```html
+<button class="hm-button hm-button--tertiary hm-button--icon hm-theme-toggle hm-js-only" type="button" data-hm-theme-toggle>
+  <span class="hm-theme-toggle__dark"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#moon"/></svg><span class="hm-visually-hidden">Change to the dark theme</span></span>
+  <span class="hm-theme-toggle__light"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sun"/></svg><span class="hm-visually-hidden">Change to the light theme</span></span>
+</button>
+```
+
+The icon and the hidden text say what a press does. Only one of the two is in sight, so write both.
+
+From the start the app follows the device. The first press chooses the other theme, and the next one goes back to following the device. The choice is kept in this browser, in the same place as for the [theme setting](#theme-setting), and the two follow each other. Every page needs `hemma-ui-theme.min.js`. Without script the button is hidden.
+
+### Which one to use
+
+- The toggle suits a top app bar or the foot of a sidebar, where there is room for one icon.
+- The [theme setting](#theme-setting) suits a page with settings. It shows all three choices and says which one is chosen.
+- An app can have both. An app that keeps the theme on the server has only the setting.
 
 ## Button
 

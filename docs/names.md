@@ -10,6 +10,7 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Sidebar | Sidebar | Navigation drawer |  |
 | Tab bar | Tab bar | Navigation bar | The name from Apple, like the sidebar. For Apple a navigation bar is at the top. |
 | Theme setting | – | – | Both describe dark mode, but not as a component. It is a segmented control. |
+| Theme toggle | – | – | Neither has it as a component. It is the common name on the web. |
 | Button | Button | Button |  |
 | Chip | – | Chip |  |
 | Menu | Menu, opened with a pull-down button | Menu |  |

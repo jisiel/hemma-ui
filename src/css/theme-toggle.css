@@ -1,0 +1,24 @@
+/* A button that says what a press does. Which half is in sight follows the theme, so it is right before script has run. */
+.hm-theme-toggle {
+  --hm-button-text: var(--hm-color-text);
+}
+
+.hm-theme-toggle > span {
+  display: grid;
+  place-items: center;
+}
+
+:root:not([data-theme="dark"]) .hm-theme-toggle > .hm-theme-toggle__light,
+:root[data-theme="dark"] .hm-theme-toggle > .hm-theme-toggle__dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hm-theme-toggle > .hm-theme-toggle__light {
+    display: grid;
+  }
+
+  :root:not([data-theme]) .hm-theme-toggle > .hm-theme-toggle__dark {
+    display: none;
+  }
+}

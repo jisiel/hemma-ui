@@ -1,0 +1,23 @@
+<!--
+title: Theme toggle
+group: Layout and navigation
+summary: A button that changes between the light and the dark theme, where there is little room.
+also: dark mode button
+apple: none
+google: none
+naming: Neither has it as a component. It is the common name on the web.
+-->
+<!-- example: Theme toggle -->
+<button class="hm-button hm-button--tertiary hm-button--icon hm-theme-toggle hm-js-only" type="button" data-hm-theme-toggle>
+  <span class="hm-theme-toggle__dark">{{icon moon}}<span class="hm-visually-hidden">Change to the dark theme</span></span>
+  <span class="hm-theme-toggle__light">{{icon sun}}<span class="hm-visually-hidden">Change to the light theme</span></span>
+</button>
+<!-- /example -->
+<p>The icon and the hidden text say what a press does. Only one of the two is in sight, so write both.</p>
+<p>From the start the app follows the device. The first press chooses the other theme, and the next one goes back to following the device. The choice is kept in this browser, in the same place as for the <a class="hm-link" href="/theme-setting.html">theme setting</a>, and the two follow each other. Every page needs <code>hemma-ui-theme.min.js</code>. Without script the button is hidden.</p>
+<h2>Which one to use</h2>
+<ul>
+<li>The toggle suits a top app bar or the foot of a sidebar, where there is room for one icon.</li>
+<li>The <a class="hm-link" href="/theme-setting.html">theme setting</a> suits a page with settings. It shows all three choices and says which one is chosen.</li>
+<li>An app can have both. An app that keeps the theme on the server has only the setting.</li>
+</ul>

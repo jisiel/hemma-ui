@@ -139,7 +139,7 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | Things with a picture | Cards that open a page, in an `hm-grid` |
 | A rating or a small number | Segmented control, or a select. There are no stars and no stepper |
 | Actions for one row | One action: a list item with a button. Two or more: a menu, since buttons side by side leave no room for the text on a phone |
-| Let people choose the light or dark theme | Theme setting |
+| Let people choose the light or dark theme | Theme setting on a page with settings, and theme toggle where there is only room for an icon |
 | Confirm a deletion | Dialog, one for the whole page |
 | Confirm something else, such as an approval | The same dialog with `hm-button--primary` |
 | A form with a row for each person or thing | `hm-form__row--items` in a `fieldset` for each row, see "Text field" |

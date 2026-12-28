@@ -106,6 +106,14 @@
 </fieldset>
 {% endmacro %}
 
+{# Changes between light and dark. The choice is kept in the browser. #}
+{% macro theme_toggle() %}
+<button class="hm-button hm-button--tertiary hm-button--icon hm-theme-toggle hm-js-only" type="button" data-hm-theme-toggle>
+  <span class="hm-theme-toggle__dark">{{ icon("moon") }}<span class="hm-visually-hidden">{{ hemma_text("Change to the dark theme") }}</span></span>
+  <span class="hm-theme-toggle__light">{{ icon("sun") }}<span class="hm-visually-hidden">{{ hemma_text("Change to the light theme") }}</span></span>
+</button>
+{% endmacro %}
+
 {# The form needs enctype="multipart/form-data". #}
 {% macro file_upload(name, label, hint=None, accept=None, error=None, attrs={}) %}
 <div class="hm-field">

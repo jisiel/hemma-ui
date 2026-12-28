@@ -22,6 +22,7 @@ export const previews = {
   "page-header": `<div class="hm-inline"><p class="hm-title">Meals</p>${button("Add", { icon: "plus", attributes: 'type="button"' })}</div>`,
   sidebar: `<ul class="hm-nav">${row("home", "Home")}${row("food", "Meals", true)}</ul>`,
   "tab-bar": `<div class="hm-tab-bar"><ul>${tab("home", "Home", true)}${tab("food", "Meals")}${tab("pie", "Budget")}</ul></div>`,
+  "theme-toggle": `<span class="hm-inline">{{icon moon hm-icon--large}}{{icon sun hm-icon--large}}</span>`,
   "theme-setting": `<div class="hm-segmented-control">${segment(icon("sun"), true)}${segment(icon("moon"))}</div>`,
   button: `<div class="hm-inline">${button("Save", { attributes: 'type="button"' })}${button("Cancel", { variant: "secondary", attributes: 'type="button"' })}</div>`,
   chip: `<div class="hm-inline">${chip("All", true)}${chip("Food")}${chip("Home")}</div>`,
