@@ -166,8 +166,8 @@ print(page.text)
 """
 
 
-def make_flask_app(static_folder):
-    app = Flask(__name__, template_folder=HERE / "templates", static_folder=static_folder, static_url_path="/static")
+def make_flask_app(static_folder, templates=HERE / "templates"):
+    app = Flask(__name__, template_folder=templates, static_folder=static_folder, static_url_path="/static")
     app.config["SECRET_KEY"] = "test"
     hemma_ui.init_app(app)
 
@@ -196,7 +196,7 @@ class MacroTest(unittest.TestCase):
         defined = set()
         for path in (HERE / "templates" / "hemma").glob("*.html"):
             defined |= set(re.findall(r"{% macro (\w+)", path.read_text("utf-8")))
-        internal = {"nav_link", "select_option", "described", "label_text", "messages", "month_step", "page_step"}
+        internal = {"nav_link", "select_option", "described", "label_text", "messages", "month_step", "page_step", "hemma_text", "month_text"}
         self.assertEqual(defined - internal, set(re.findall(r"\w+", IMPORTS)) & defined)
         self.assertEqual(self.client.get("/").status_code, 200)
 
@@ -256,6 +256,27 @@ class MacroTest(unittest.TestCase):
         self.assertIn('<body class="hm-body hm-hue-clay">', self.client.get("/").text)
         self.assertNotIn("hm-hue-", self.client.get("/missing").text)
 
+    def test_the_app_translates_the_texts(self):
+        texts = (HERE / "templates" / "hemma_texts.html").read_text("utf-8")
+        keys = re.findall(r'^  "(.+?)": ', texts, re.M)
+        used = set()
+        for path in (HERE / "templates").rglob("*.html"):
+            used |= set(re.findall(r'hemma_text\("([^"]+)"\)', path.read_text("utf-8")))
+        self.assertLessEqual(used, set(keys))
+        django_errors = re.findall(r'"([A-Z][^"]+)", "([A-Z][^"]+)"$', (HERE / "hemma_ui_django.py").read_text("utf-8"), re.M)
+        self.assertLessEqual({text for pair in django_errors for text in pair}, set(keys))
+
+        with tempfile.TemporaryDirectory() as folder:
+            shutil.copytree(HERE / "templates", folder, dirs_exist_ok=True)
+            texts = re.sub(r'^(  "(.+?)": ").+(",)$', r"\1[\2]\3", texts, flags=re.M).replace('"December"', '"[December]"')
+            (Path(folder) / "hemma_texts.html").write_text(texts, "utf-8")
+            app = make_flask_app(self.app.static_folder, folder)
+            html = app.test_client().get("/").text
+            for key in used - {"Go to the start page"}:
+                self.assertIn(f"[{key}]", html)
+            self.assertIn("[December] 2026", html)
+            self.assertIn("[Not Found]", app.test_client().get("/missing").text)
+
     def test_library_files_are_found(self):
         for tag, attrs in Elements(self.client.get("/").text).found:
             address = attrs.get("src") or (attrs.get("href") if tag == "link" else None)
@@ -275,6 +296,7 @@ class MacroTest(unittest.TestCase):
             self.assertEqual(response.status_code, status)
             self.assertEqual(response.headers["Content-Security-Policy"], hemma_ui.CSP)
         self.assertIn("Go to the start page", response.text)
+        self.assertIn("Page not found", response.text)
 
 
 if __name__ == "__main__":

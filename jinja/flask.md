@@ -63,6 +63,7 @@ my-app/
   templates/
     base.html
     error.html
+    hemma_texts.html
     overview.html
     hemma/
 ```
@@ -84,7 +85,7 @@ python3 -m flask run
 ```
 
 6. Open http://127.0.0.1:5000.
-7. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items`. Pages must not use these names for values of their own, nor `home`, `section` or `hue`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`.
+7. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items`. Pages must not use these names for values of their own, nor `home`, `section` or `hue`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`. For another language than English, change `lang` and "Skip to content" in `base.html`, and the texts in `hemma_texts.html`, which are all that the macros and the error page write by themselves.
 
 What is missing is shown at the field before the form is sent. The server checks it too, and gives its errors to the macros with `error`, where they look the same. After saving, call `flash` with a text and a tone, and redirect.
 
@@ -94,7 +95,7 @@ What is missing is shown at the field before the form is sent. The server checks
 | --- | --- | --- |
 | `hemma_asset(name)` | `icon`, `brand`, `base.html` | Address of a Hemma UI file, with the version from `manifest.json` |
 | `csrf_token()` | `csrf_field`, `confirm_dialog` | The secret that protects forms |
-| `month_name` (filter) | `month_picker` | `"2026-12"` as `December 2026` |
+| `month_name` (filter) | Your own pages | `"2026-12"` as `December 2026`, in English |
 
 It also
 
@@ -102,4 +103,4 @@ It also
 - sends a content security policy that only allows files from the app itself
 - shows errors with `error.html`
 
-An app that already has its own form protection or headers can leave those parts out, as long as the three names above exist. `csrf_token()` from Flask-WTF works too.
+An app that already has its own form protection or headers can leave those parts out, as long as `hemma_asset` and `csrf_token` exist. `csrf_token()` from Flask-WTF works too.

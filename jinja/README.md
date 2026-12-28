@@ -7,7 +7,11 @@ Thin macros that write the HTML of the components, and a base template with the 
 
 In the zip file of a release this text is `MACROS.md`, and the two guides are `FLASK.md` and `DJANGO.md`. In the source code they are all in `jinja/`.
 
-For another framework, the templates need `hemma_asset`, `csrf_token`, `url_for`, `get_flashed_messages` and the filter `month_name`, and `csrf_field_name` if the form protection expects another name than `csrf_token`. `hemma_ui_django.py` shows how to add them.
+For another framework, the templates need `hemma_asset`, `csrf_token`, `url_for` and `get_flashed_messages`, and `csrf_field_name` if the form protection expects another name than `csrf_token`. `hemma_ui_django.py` shows how to add them.
+
+## Other languages
+
+Every text that the macros write by themselves, such as "(optional)" and "Previous month", is in `templates/hemma_texts.html`, in English. Change the right side of each row. The file belongs to the app, like `base.html`, and is kept when Hemma UI is updated. A text that is not in it is written in English.
 
 ## Macros
 
