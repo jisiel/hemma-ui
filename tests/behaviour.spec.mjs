@@ -222,6 +222,22 @@ test("form is sent once and its button turns busy", async ({ page }) => {
   expect(repeated).toBe(true);
 });
 
+test("a switch sends its form at once", async ({ page }) => {
+  await page.goto("/switch.html");
+  const sent = page.evaluate(
+    () => new Promise((resolve) => document.addEventListener("submit", ({ target }) => resolve(new URLSearchParams(new FormData(target)).toString()), { once: true })),
+  );
+  await page.getByLabel("Email the plan each morning").click();
+  expect(await sent).toBe("late=1&morning=1");
+});
+
+test("chips for a choice are all in sight on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/chip.html");
+  const last = await page.locator(".hm-chips--wrap > .hm-chip").last().boundingBox();
+  expect(last.x + last.width).toBeLessThanOrEqual(320);
+});
+
 test("banner is dismissed without losing focus", async ({ page }) => {
   await page.goto("/banner.html");
   await page.getByRole("button", { name: "Dismiss" }).click();

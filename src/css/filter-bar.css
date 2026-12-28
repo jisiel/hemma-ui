@@ -47,7 +47,7 @@
   }
 
   /* With script the fields move into a sheet that this button opens. */
-  .hm-js .hm-filter-bar[data-hm-filter-bar] {
+  .hm-js .hm-filter-bar[data-hm-filter-bar]:has(> .hm-input-group) {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 

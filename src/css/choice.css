@@ -157,10 +157,16 @@
   display: block;
 }
 
-/* A tick, the word, a line through the text and the colour of the row all say it. The row stays where it is. */
+/* A tick, the word, a line through the task and the colour of the row all say it. The row stays where it is. */
 .hm-choice--task:has(:checked) > :not(input, .hm-choice__done) {
   color: var(--hm-color-text-muted);
   text-decoration: line-through;
+}
+
+/* Who did it and when is still true, so only the task is crossed out. A line does not reach into an inline block. */
+.hm-choice--task .hm-choice__hint {
+  display: inline-block;
+  width: 100%;
 }
 
 /* A long list with a search field scrolls by itself, so that the rest of the form stays near. */

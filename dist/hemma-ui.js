@@ -285,6 +285,9 @@ var Hemma = (() => {
     button.setAttribute("aria-busy", "true");
     if (button.dataset.hmBusyLabel) label.textContent = button.dataset.hmBusyLabel;
   });
+  document.addEventListener("change", (event) => {
+    if (event.target.matches("form[data-hm-submit-on-switch] .hm-switch")) event.target.form.requestSubmit();
+  });
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
     for (const reset2 of sent.values()) reset2?.();
