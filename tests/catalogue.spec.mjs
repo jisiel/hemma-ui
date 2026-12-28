@@ -89,10 +89,27 @@ test("the menu, the version and the theme setting are in reach on a phone", asyn
   await page.evaluate(() => window.scrollTo(0, 1500));
   const menu = page.locator(".cat-mobile-nav > summary");
   await expect(menu).toBeInViewport();
-  await expect(menu).toContainText(/\d+\.\d+\.\d+/);
-  await menu.click();
-  await page.locator(".cat-mobile-nav").getByText("Dark", { exact: true }).click();
+  const bar = page.locator(".cat-bar");
+  await bar.getByText("Theme", { exact: true }).click();
+  await bar.getByRole("button", { name: "Dark" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await menu.click();
+  const version = page.locator(".cat-mobile-nav .cat-version");
+  await version.scrollIntoViewIfNeeded();
+  await expect(version).toHaveText(/\d+\.\d+\.\d+/);
+});
+
+test("the theme menu shows what is chosen, also when it is chosen on the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/theme-setting.html");
+  const theme = page.locator(".cat-sidebar .cat-theme");
+  await page.locator("main").getByText("Light", { exact: true }).first().click();
+  await theme.locator("summary").click();
+  await expect(theme.locator('[aria-pressed="true"]')).toHaveText("Light");
+  await expect(theme.locator(".hm-menu__panel")).toBeInViewport({ ratio: 1 });
+  await theme.getByRole("button", { name: "System" }).click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+  await expect(theme.locator("summary .hm-icon:visible")).toHaveCount(1);
 });
 
 test("the theme setting is the same everywhere", async ({ page }) => {
@@ -231,6 +248,6 @@ test("the overview has every page, and the example app is not in the menu", asyn
   const menu = await addresses(page.locator(".cat-sidebar .cat-nav details a"));
   expect(await addresses(page.locator(".cat-overview a"))).toEqual(menu);
   await expect(page.locator('.cat-nav a[href^="/app/"]')).toHaveCount(0);
-  await page.locator(".cat-sidebar").getByRole("link", { name: "Open example app" }).click();
+  await page.locator(".cat-sidebar").getByRole("link", { name: "Example app" }).click();
   await expect(page).toHaveURL(/\/app\/$/);
 });
