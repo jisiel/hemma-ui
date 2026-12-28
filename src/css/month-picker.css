@@ -40,8 +40,14 @@
   padding-inline: var(--hm-space-2);
 }
 
+/* A week or a day has no menu, only its name. */
+span.hm-month-picker__trigger {
+  min-width: 0;
+  cursor: default;
+}
+
 .hm-month-picker__step:hover,
-.hm-month-picker__trigger:hover {
+summary.hm-month-picker__trigger:hover {
   background: var(--hm-color-surface-raised);
 }
 

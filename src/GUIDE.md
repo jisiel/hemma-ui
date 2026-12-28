@@ -116,8 +116,9 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | Rows on a small screen, or links to pages | List |
 | What has happened, day by day | List with the history row, and chips that filter it |
 | Facts about one thing | Description list |
-| A setting that is on or off | Checkbox in a form that is saved. Switch when it applies at once, in a form with `data-hm-submit-on-switch` |
-| Tick things off | Checkboxes with `hm-choice--task` in an `hm-list`, see "Checkbox" |
+| A setting that is on or off | Checkbox in a form that is saved. Switch when it applies at once, in a form with `data-hm-submit-on-change` |
+| Tick things off | Checkboxes with `hm-choice--task` in an `hm-list`. With `data-hm-submit-on-change` on the form each tick is saved at once, otherwise it has a Save button. See "Checkbox" |
+| Go from month to month, week to week or day to day | Month picker |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
 | Choose several short ones where some are taken, such as seats | Checkboxes as chips in `hm-chips hm-chips--wrap`, the taken ones `disabled` |

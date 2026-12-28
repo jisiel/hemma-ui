@@ -127,7 +127,7 @@ test("filter fields move into the sheet and back", async ({ page }) => {
 
 test("month picker shows one year and moves by row", async ({ page }) => {
   await page.goto("/month-picker.html");
-  await page.locator("main .hm-month-picker__trigger").focus();
+  await page.locator("main summary.hm-month-picker__trigger").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByLabel("December 2026")).toBeFocused();
   await expect(page.getByLabel("December 2025")).toBeHidden();
@@ -144,7 +144,7 @@ test("month picker passes months without data and stays on screen", async ({ pag
   await page.evaluate(() => {
     for (const name of ["August 2026", "April 2026"]) document.querySelector(`[aria-label="${name}"]`).removeAttribute("href");
   });
-  await page.locator("main .hm-month-picker__trigger").focus();
+  await page.locator("main summary.hm-month-picker__trigger").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByLabel("December 2026")).toBeInViewport({ ratio: 1 });
   await page.keyboard.press("ArrowLeft");
@@ -229,6 +229,28 @@ test("a switch sends its form at once", async ({ page }) => {
   );
   await page.getByLabel("Email the plan each morning").click();
   expect(await sent).toBe("late=1&morning=1");
+});
+
+test("a tick is saved at once and the page stands where it was", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto("/checkbox.html");
+  const form = page.locator("form[data-hm-submit-on-change]");
+  // The catalogue has no server and stops its forms, so this one leads back to the page itself.
+  await form.evaluate((element) => {
+    element.method = "get";
+    element.action = "/checkbox.html";
+    element.addEventListener("submit", () => element.submit());
+  });
+  const box = form.getByRole("checkbox", { name: "Read chapter 4" });
+  await box.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  expect(before).toBeGreaterThan(0);
+  await box.click();
+  await expect(page).toHaveURL(/done=1&done=2/);
+  await expect(box).toBeFocused();
+  expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThanOrEqual(1);
+  await page.goto("/checkbox.html");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
 test("chips for a choice are all in sight on a phone", async ({ page }) => {
@@ -374,7 +396,7 @@ test.describe("without JavaScript", () => {
     await page.goto("/chart.html");
     await expect(page.locator("table").first()).toBeVisible();
     await page.goto("/month-picker.html");
-    await page.locator("main .hm-month-picker__trigger").click();
+    await page.locator("main summary.hm-month-picker__trigger").click();
     await expect(page.getByLabel("December 2025")).toBeVisible();
     await page.goto("/dialog.html");
     await expect(page.locator("a[data-hm-dialog-open]")).toHaveAttribute("href", "/tasks/2/delete");

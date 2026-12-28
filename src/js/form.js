@@ -27,10 +27,36 @@ document.addEventListener("submit", (event) => {
   if (button.dataset.hmBusyLabel) label.textContent = button.dataset.hmBusyLabel;
 });
 
-/* A switch applies at once, so form[data-hm-submit-on-switch] is sent when one in it changes. */
-document.addEventListener("change", (event) => {
-  if (event.target.matches("form[data-hm-submit-on-switch] .hm-switch")) event.target.form.requestSubmit();
+/*
+ * form[data-hm-submit-on-change] is sent when a switch or a task in it changes. When
+ * the server sends the person back to the same page, it stands where it was left.
+ */
+const PLACE = "hm-place";
+
+document.addEventListener("change", ({ target }) => {
+  if (!target.matches("form[data-hm-submit-on-change] :is(.hm-switch, .hm-choice--task > .hm-checkbox)")) return;
+  try {
+    sessionStorage.setItem(PLACE, JSON.stringify({ path: location.pathname, top: scrollY, name: target.name, value: target.value }));
+  } catch {
+    // Without storage the page opens at the top.
+  }
+  target.form.requestSubmit();
 });
+
+/** Runs when the charts and the rest have their size. */
+export function returnToPlace() {
+  let place;
+  try {
+    place = JSON.parse(sessionStorage.getItem(PLACE));
+    sessionStorage.removeItem(PLACE);
+  } catch {
+    return;
+  }
+  if (place?.path !== location.pathname) return;
+  scrollTo({ top: place.top, behavior: "instant" });
+  const controls = document.querySelectorAll("form[data-hm-submit-on-change] input");
+  [...controls].find(({ name, value }) => name === place.name && value === place.value)?.focus({ preventScroll: true });
+}
 
 /* The back button can bring the page back exactly as it was left. */
 window.addEventListener("pageshow", (event) => {

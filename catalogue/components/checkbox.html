@@ -22,3 +22,17 @@ parts: task list, to do
 </ul>
 <!-- /example -->
 <p>With <code>hm-choice--task</code> the name of a thing to do is crossed out. The row gets another background and shows the word "Done" when it is ticked. It stays where it is, so nobody loses sight of it and a tick by mistake is easy to undo. Keep the same order when the page is opened again. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.</p>
+<!-- example: Ticks that are saved at once -->
+<form method="post" action="/chores/ticks" data-hm-submit-on-change>
+  <ul class="hm-list" aria-label="Before bedtime">
+    <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" name="done" value="1" checked><span>Pack the bag</span><span class="hm-choice__done">Done</span></label></li>
+    <li>
+      <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" name="done" value="2"><span>Read chapter 4<span class="hm-choice__hint">Swedish, for Friday</span></span><span class="hm-choice__done">Done</span></label>
+      <details class="hm-disclosure hm-choice__more"><summary>Instructions {{icon chevron-down hm-icon--small}}</summary><p>Write down five words that are new to you.</p></details>
+    </li>
+  </ul>
+  <noscript><button class="hm-button hm-button--secondary" type="submit">Save</button></noscript>
+</form>
+<!-- /example -->
+<p>With <code>data-hm-submit-on-change</code> the form is sent when something is ticked. Let the server answer with a redirect to the same page, which then stands where the person left it. A box that is not ticked is not sent, so save every task in the form. Without the attribute, end the form with a Save button.</p>
+<p>What belongs to a task, such as instructions or a file, comes after its label in an element with <code>hm-choice__more</code>.</p>
