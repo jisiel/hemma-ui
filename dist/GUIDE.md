@@ -1,4 +1,4 @@
-# Hemma UI 4.1.0: guide for building pages
+# Hemma UI 4.1.1: guide for building pages
 
 For people and coding agents who build an app with Hemma UI. It is copied into the app together with Hemma UI, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 

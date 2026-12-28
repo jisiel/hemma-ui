@@ -1,4 +1,4 @@
-# Hemma UI 4.1.0: components
+# Hemma UI 4.1.1: components
 
 The HTML of every component. Addresses assume that Hemma UI is in `/static/vendor/hemma-ui/`. See [GUIDE.md](GUIDE.md) for the rules.
 
@@ -809,9 +809,16 @@ Apple: none. Google: none. Neither has this component. The name comes from the G
     <li><a href="#quantity">Enter a quantity greater than 0.</a></li>
   </ul>
 </div>
+<div class="hm-form">
+  <div class="hm-field">
+    <label class="hm-field__label" for="quantity">Quantity</label>
+    <input class="hm-input" id="quantity" name="quantity" value="0" inputmode="decimal" aria-invalid="true" aria-describedby="quantity-error">
+    <p class="hm-field__error" id="quantity-error"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> Enter a quantity greater than 0.</p>
+  </div>
+</div>
 ```
 
-Place the summary first in the form when it has several fields. It is for errors from the server. What the browser finds is shown at the fields only, see [Text field](#text-field).
+Place the summary first in the form when it has several fields. Each error is a link to its field, by the `id` of the control. It is for errors from the server. What the browser finds is shown at the fields only, see [Text field](#text-field).
 
 ## File upload
 
@@ -2064,6 +2071,8 @@ The classes `hm-tone-positive`, `-negative`, `-info`, `-accent`, `-violet` and `
 ```
 
 A hue says which area something belongs to, never whether it is good or bad. The classes `hm-hue-rose`, `-clay`, `-violet`, `-blue`, `-teal` and `-green` colour the summary of a page, dots, progress indicators and chart series. Rose is for the start page. Give each tool one hue in the whole app and write its name beside it. With more than five tools the hues repeat.
+
+With `hm-dot--hollow` a dot is only an outline, for example where nothing waits. Say that in words too.
 
 ## Icons
 

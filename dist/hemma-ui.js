@@ -1,4 +1,4 @@
-/*! hemma-ui 4.1.0 */
+/*! hemma-ui 4.1.1 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -961,7 +961,7 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "4.1.0";
+  var version = "4.1.1";
   function init(root = document) {
     initTables(root);
     initMonthPickers(root);
