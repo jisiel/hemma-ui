@@ -13,14 +13,16 @@ Versions follow [Semantic Versioning](https://semver.org/). The public interface
 3. Run `npm run build` and `npm test`.
 4. Run the test of the Jinja macros: `python -m unittest discover -s jinja`. It needs `pip install flask django`.
 5. Commit on a branch and merge it with a pull request. `main` takes no direct pushes.
-6. Tag the merged commit and push the tag:
+6. Tag the merged commit. Push the tag, and set the branch `stable` to the same commit:
 
 ```
 git switch main
 git pull
 git tag -a v1.2.0 -m "Hemma UI 1.2.0"
-git push origin v1.2.0
+git push --atomic origin v1.2.0 +HEAD:stable
 ```
+
+`stable` publishes the new version as the main site, see "Publish the catalogue". The `+` replaces the text fixes from the version before, which are in `main` too.
 
 7. The tag starts `.github/workflows/release.yml`, which makes a release on GitHub with the text from the changelog and a zip file. The text begins with which file to download, since GitHub always adds "Source code" too. `scripts/package.mjs` decides what is in it: `dist/` as `hemma-ui/`, the files and guides for Flask and Django, and the licence. Check that it is there.
 
@@ -28,7 +30,30 @@ git push origin v1.2.0
 
 ## Publish the catalogue
 
-A pull request that is merged into `main` publishes the catalogue at https://hemma-ui.sirenelwing.se with GitHub Pages. The workflow is in `.github/workflows/catalogue.yml`. It uses the committed `dist/`, so changes in `src/` show after the next build is committed.
+GitHub Pages publishes two versions of the catalogue:
+
+| Address | Shows | Comes from |
+| --- | --- | --- |
+| https://hemma-ui.sirenelwing.se | The latest release | `stable` |
+| https://hemma-ui.sirenelwing.se/preview/ | What is being made for the next release, with a bar that says so | `main` |
+
+A push to either branch publishes both, with `.github/workflows/catalogue.yml`. A merge into `main` therefore only changes the preview. The catalogue uses the committed `dist/`, so changes in `src/` show after the next build is committed. Search engines are asked to leave out the preview. Older versions are not published, since every zip file has the guide and the components of its version.
+
+`npm run catalogue -- --preview` shows both on this computer, with the preview at http://localhost:4173/preview/. Both are then made from the files you have.
+
+### Correct a text on the main site
+
+A correction that is also true for the latest release does not have to wait for the next one. Merge it into `main` as usual, with the text in one commit and the built files in another. Then copy the commit with the text:
+
+```
+git fetch origin
+git switch stable
+git reset --hard origin/stable
+git cherry-pick -x <commit>
+git push origin stable
+```
+
+Do not copy the commit with the built files. `dist/` in `stable` has to be the same as in the release, so that the site never shows something that cannot be downloaded. The workflow stops if it is not.
 
 ## Update an app
 
