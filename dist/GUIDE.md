@@ -1,4 +1,4 @@
-# Hemma UI 4.0.1: guide for building pages
+# Hemma UI 4.1.0: guide for building pages
 
 For people and coding agents who build an app with Hemma UI. It is copied into the app together with Hemma UI, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
@@ -38,7 +38,7 @@ The hue is the colour of the tool that the page belongs to. The start page and s
 
 The theme script comes without `defer`, so a saved theme and the parts that need script are in place before the page is painted. Keep it also when the app saves the theme on the server, see "Theme setting" in COMPONENTS.md.
 
-Nothing should move when someone goes from page to page. The two fonts are preloaded, `blocking="render"` lets the script place everything before the first paint, and browsers that can keep the old page until the new one is ready. Let the server allow the files in this folder to be cached, for example for a year, and add the version to the addresses, as in `hemma-ui.min.css?v=4.0.1`, so that browsers fetch the new files after an update. Do not add it to the two fonts, since the stylesheet asks for them without it.
+Nothing should move when someone goes from page to page. The two fonts are preloaded, `blocking="render"` lets the script place everything before the first paint, and browsers that can keep the old page until the new one is ready. Let the server allow the files in this folder to be cached, for example for a year, and add the start of the checksum in `manifest.json` to the addresses, as in `hemma-ui.min.css?v=1a2b3c4d5e6f`, so that browsers fetch a file as soon as its content is another. The version works too, as long as the files never change without a new one. Do not add it to the two fonts, since the stylesheet asks for them without it.
 
 ## In any framework
 
