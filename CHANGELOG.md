@@ -51,6 +51,10 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - New: a guide and helpers for Django, with the same Jinja macros and base template as Flask. The documentation no longer assumes a framework, and "In any framework" in the guide lists what Hemma UI needs from one
 - The zip file of a release has all that an app needs: `hemma-ui/` for `static/vendor/`, `flask/` and `django/` with the files for those frameworks, and the licence, which is also in `dist/`
 - A chart with one series has the main colour on a page without a hue, and the values on the axis have a real minus sign
+- The figure in a disc is smaller and keeps its distance from the line and the edge
+- New: `hm-disc--share`, a ring for a fact that is a share of a whole, such as how much of a budget is used. `summary` in Jinja has `share` for it
+- New: `hm-main--small` for a page with one small form, such as sign-in. A shell without a sidebar no longer squeezes the content into the column of the sidebar
+- The icon and the word stay on one line in a theme setting on wide screens
 - The guide says how a page should look
 - The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 

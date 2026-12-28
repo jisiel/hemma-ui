@@ -24,6 +24,13 @@
   outline: none;
 }
 
+/* A page with one small form and no menu, such as sign-in. It stands in the middle of the window. */
+.hm-main--small {
+  box-sizing: border-box;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
 .hm-brand {
   display: inline-flex;
   align-items: center;
@@ -185,7 +192,7 @@
 }
 
 @media (width >= 1024px) {
-  .hm-shell {
+  .hm-shell:has(> .hm-sidebar) {
     --hm-sidebar-now: var(--hm-sidebar-width);
     grid-template-columns: var(--hm-sidebar-now) minmax(0, 1fr);
   }
@@ -193,6 +200,11 @@
   .hm-main {
     --hm-main-padding: max(2.25rem, calc((100vw - var(--hm-sidebar-now, 0px) - var(--hm-content-width)) / 2));
     --hm-main-padding-block: 2.25rem;
+  }
+
+  .hm-main--small {
+    --hm-main-padding: var(--hm-space-6);
+    --hm-main-padding-block: clamp(2.25rem, 14dvh, 9rem);
   }
 
   .hm-sidebar {
@@ -313,6 +325,11 @@
   .hm-top-app-bar,
   .hm-tab-bar {
     display: none;
+  }
+
+  /* Without a sidebar the top app bar is the only place that has the name. */
+  .hm-shell:not(:has(> .hm-sidebar)) .hm-top-app-bar {
+    display: flex;
   }
 }
 

@@ -170,11 +170,12 @@
 
 .hm-disc__fact {
   align-self: end;
-  padding-bottom: 0.08em;
+  padding-bottom: 0.24em;
   color: var(--hm-color-on-disc);
   font-family: var(--hm-font-family-heading);
-  font-size: calc(var(--hm-disc, var(--hm-disc-size)) * 0.3);
-  letter-spacing: -0.03em;
+  font-size: calc(var(--hm-disc, var(--hm-disc-size)) * 0.24);
+  font-weight: var(--hm-font-weight-medium);
+  letter-spacing: -0.02em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -206,6 +207,7 @@
 
 .hm-disc--chart .hm-disc__label {
   padding: 0.1em 20% 0;
+  font-size: max(0.75rem, calc(var(--hm-disc, var(--hm-disc-size)) * 0.08));
   font-weight: var(--hm-font-weight-regular);
 }
 
@@ -214,6 +216,30 @@
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* A share of a whole, as a ring around the figure. The share is the first number of stroke-dasharray. */
+.hm-disc--share .hm-disc__fact {
+  font-size: calc(var(--hm-disc, var(--hm-disc-size)) * 0.2);
+}
+
+.hm-disc--share > svg {
+  transform: rotate(-90deg);
+}
+
+.hm-disc__track,
+.hm-disc__share {
+  fill: none;
+  stroke: var(--hm-hue-field, var(--hm-hue-rose-field));
+  stroke-width: 9;
+}
+
+.hm-disc__share {
+  stroke: var(--hm-hue, var(--hm-color-control));
+}
+
+.hm-disc--over .hm-disc__share {
+  stroke: var(--hm-color-negative);
 }
 
 @media (forced-colors: active) {
@@ -228,6 +254,14 @@
 
   .hm-disc--chart > svg {
     forced-color-adjust: none;
+  }
+
+  .hm-disc__track {
+    stroke: GrayText;
+  }
+
+  .hm-disc__share {
+    stroke: CanvasText;
   }
 }
 

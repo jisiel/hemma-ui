@@ -20,6 +20,17 @@ naming: Neither has this component. It is what makes a page of Hemma easy to rec
   </div>
 </section>
 <!-- /example -->
+<!-- example: Summary with a share -->
+<section class="hm-summary hm-hue-green" aria-label="Reading">
+  <div class="hm-summary__text">
+    <h2 class="hm-summary__value"><span class="hm-summary__label">Books this year</span> 3 left to read</h2>
+  </div>
+  <p class="hm-disc hm-disc--chart hm-disc--share"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="hm-disc__track" cx="50" cy="50" r="44"/><circle class="hm-disc__share" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="75 100"/></svg><span class="hm-disc__fact">75 %</span> <span class="hm-disc__label">of the goal</span></p>
+  <div class="hm-summary__more">
+    <p>9 of 12 books are read.</p>
+  </div>
+</section>
+<!-- /example -->
 <!-- example: Summary with a donut -->
 <div class="hm-stack hm-hue-clay">
   <section class="hm-summary" aria-label="Energy">
@@ -63,5 +74,6 @@ naming: Neither has this component. It is what makes a page of Hemma easy to rec
 <li>Above the line is the answer. Below it is what explains it, or the next step. If the header of the page has the main action, a button here is secondary.</li>
 <li>It is ordinary text that is read after the heading of the page. The page has to make sense without the picture.</li>
 <li>It has the hue of the page. Without one it is rose, the colour of the start page.</li>
+<li>A share of a whole, such as how much of a budget is used, has <code>hm-disc--chart hm-disc--share</code> and a ring. The first number in <code>stroke-dasharray</code> is the share, at most 100. Add <code>hm-disc--over</code> when it is over the whole.</li>
 <li>With <code>hm-disc--chart</code> a donut is drawn around the total. <code>data-hm-disc</code> on the figure is the <code>id</code> of the disc, and the values stay in a list in the figure. Without script the total stands alone and the figure shows its table.</li>
 </ul>

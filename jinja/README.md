@@ -26,7 +26,7 @@ For another framework, the templates need `hemma_asset`, `csrf_token`, `url_for`
 - `theme_setting()` keeps the choice in the browser. To keep it on the server, write `data-theme` on the html element in `base.html` and put `theme_setting(current)` in a form.
 - A page starts with `page_header` in `{% block header %}`, so that messages come after it. An overview has `summary` first in `{% block content %}`, see "Two kinds of page" in `GUIDE.md`.
 - `page_header("Budget", action=button("Add expense", "plus", href=…))`, or `page_header("42 purchases to sort", text="136 of 178 were sorted by themselves", back=("Budget", url_for("budget")))` on a page under another one.
-- `summary("2 595 kr left", "17 905", "kr spent", label="December")` has the fact of the disc as its second and third argument. Put `calculation([("Limit", …), ("Spent", …), ("Left", …)])` in a `{% call %}` to show how the answer was worked out.
+- `summary("2 595 kr left", "17 905", "kr spent", label="December")` has the fact of the disc as its second and third argument. Add `share=91` when the fact is a share of a whole, for a ring around it. Put `calculation([("Limit", …), ("Spent", …), ("Left", …)])` in a `{% call %}` to show how the answer was worked out.
 - `{% set hue = "clay" %}` in a page gives it the colour of its tool. Write it outside the blocks, like `section`.
 - `progress_row(label, value, max, text, detail="", hue="blue")` goes in a `<ul class="hm-progress-list">`. The text is required and says the same as the bar, for example "3 of 5 done". A lone `progress(value, max)` needs such a text beside it, and an element around it with a class such as `hm-hue-blue`.
 - `tool_item(name, icon_name, hue, fact, detail, href)` goes in a `<ul class="hm-tool-list">` on the start page.
