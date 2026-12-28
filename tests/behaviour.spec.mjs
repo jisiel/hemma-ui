@@ -312,6 +312,24 @@ test("banner is dismissed without losing focus", async ({ page }) => {
   expect(await focusIn(page, "main")).toBe(true);
 });
 
+test("an option list keeps its width when a search takes the scrollbar away", async ({ browserName, baseURL, playwright }) => {
+  test.skip(browserName !== "chromium", "Only Chromium can be told to show scrollbars that take room");
+  const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
+  const page = await browser.newPage({ baseURL });
+  await page.goto("/radio-button.html");
+  const [long, short] = await page.locator("#room-options").evaluate((list) => {
+    const row = list.firstElementChild;
+    const look = () => ({ scrolls: list.scrollHeight > list.clientHeight, width: row.offsetWidth });
+    while (list.children.length < 12) list.append(row.cloneNode(true));
+    const long = look();
+    for (const other of [...list.children].slice(3)) other.hidden = true;
+    return [long, look()];
+  });
+  expect([long.scrolls, short.scrolls]).toEqual([true, false]);
+  expect(short.width).toBe(long.width);
+  await browser.close();
+});
+
 test("option list is searched", async ({ page }) => {
   await page.goto("/radio-button.html");
   const search = page.getByLabel("Search room");
