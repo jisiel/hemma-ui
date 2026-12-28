@@ -11,7 +11,14 @@ Versions follow [Semantic Versioning](https://semver.org/). The public interface
 1. Set the version: `npm version 1.2.0 --no-git-tag-version`
 2. Describe the changes in `CHANGELOG.md`. For a major version, say what an app has to change. While you work, the heading is `## 1.2.0 – Unreleased`, and the catalogue shows the version as unreleased. Put the date there when you release.
 3. Run `npm run build`, and commit the files it makes.
-4. Push a branch and merge it with a pull request. `main` takes no direct pushes.
+4. Take in the corrections of the main site, so that `stable` can move on to the new version. They are in `main` already, so this changes no file:
+
+```
+git fetch origin
+git merge -s ours origin/stable -m "Take in the history of stable"
+```
+
+   Then push the branch and merge it with a pull request, as a merge commit and not squashed. `main` takes no direct pushes.
 5. Run all tests in the three browsers on GitHub: `gh workflow run tests.yml --ref main`. Go on when they have passed.
 6. Tag the merged commit. Push the tag, and set the branch `stable` to the same commit:
 
@@ -19,10 +26,10 @@ Versions follow [Semantic Versioning](https://semver.org/). The public interface
 git switch main
 git pull
 git tag -a v1.2.0 -m "Hemma UI 1.2.0"
-git push --atomic origin v1.2.0 +HEAD:stable
+git push --atomic origin v1.2.0 HEAD:stable
 ```
 
-`stable` publishes the new version as the main site, see "Publish the catalogue". The `+` replaces the text fixes from the version before, which are in `main` too.
+`stable` publishes the new version as the main site, see "Publish the catalogue". GitHub refuses the push if the tests have not passed for that commit, or if step 4 was left out. Then neither the tag nor `stable` is changed. Do not force it.
 
 7. The tag starts `.github/workflows/release.yml`, which makes a release on GitHub with the text from the changelog and a zip file. The text begins with which file to download, since GitHub always adds "Source code" too. `scripts/package.mjs` decides what is in it: `dist/` as `hemma-ui/`, the files and guides for Flask and Django, and the licence. Check that it is there.
 
@@ -30,7 +37,7 @@ git push --atomic origin v1.2.0 +HEAD:stable
 
 ## Tests
 
-GitHub runs the tests with `.github/workflows/tests.yml`: the browser tests in Chromium, the Jinja macros, and that `dist/` is built from the sources. They run for every pull request, which cannot be merged until they have passed. That rule for `main` names the jobs "Browser tests (chromium)" and "Jinja macros", so change it in the settings of the repository too if a job gets another name. Started by hand, they run in Firefox and WebKit too, which is enough before a release.
+GitHub runs the tests with `.github/workflows/tests.yml`: the browser tests in Chromium, the Jinja macros, and that `dist/` is built from the sources. They run for every pull request, which cannot be merged until they have passed. The rules for `main` and `stable` name the jobs "Browser tests (chromium)" and "Jinja macros", so change them in the settings of the repository too if a job gets another name. Started by hand, they run in Firefox and WebKit too, which is enough before a release.
 
 While you work, run only what covers the change, for example `npx playwright test --project=chromium -g banner`. Add another browser when the change is likely to differ there. For the macros, run `python -m unittest discover -s jinja`, which needs `pip install flask django`.
 
@@ -53,13 +60,25 @@ A correction that is also true for the latest release does not have to wait for 
 
 ```
 git fetch origin
-git switch stable
-git reset --hard origin/stable
+git switch -c correct-a-text origin/stable
 git cherry-pick -x <commit>
-git push origin stable
+git push -u origin correct-a-text
+gh pr create --base stable
 ```
 
+Merge the pull request when the tests have passed.
+
 Do not copy the commit with the built files. `dist/` in `stable` has to be the same as in the release, so that the site never shows something that cannot be downloaded. The workflow stops if it is not.
+
+### What is protected
+
+| | Cannot be |
+| --- | --- |
+| `main` | Deleted, overwritten, or changed without a pull request with passed tests |
+| `stable` | Deleted, overwritten, or moved to a commit without passed tests |
+| Tags that begin with `v` | Moved or deleted |
+
+The rules are in the settings of the repository and hold for its owner too. If the main site is wrong anyway, take back the change with `git revert` on a branch from `stable`, and a pull request to `stable`. The files of a release are not affected.
 
 ## Update an app
 
