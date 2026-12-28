@@ -40,6 +40,21 @@ The theme script comes without `defer`, so a saved theme and the parts that need
 
 Nothing should move when someone goes from page to page. The two fonts are preloaded, `blocking="render"` lets the script place everything before the first paint, and browsers that can keep the old page until the new one is ready. Let the server allow the files in this folder to be cached, for example for a year, and add the version to the addresses, as in `hemma-ui.min.css?v=4.0.0`, so that browsers fetch the new files after an update. Do not add it to the two fonts, since the stylesheet asks for them without it.
 
+## In any framework
+
+Hemma UI needs the same things from every framework, whatever its language. Look up how yours does each of them. An app that only shows pages needs the first three.
+
+1. **Static files.** Serve this folder from the app itself, cached as above. The version is in `manifest.json`.
+2. **One layout.** Put the page above and the frame from "App layout" in one base template that every page fills in. Each page gives it a title, its content, its hue and which row in the menu is the current one.
+3. **Partials for what is repeated.** Begin with the icon, the button and the field with its label, hint and error. They write the HTML from COMPONENTS.md and have no CSS of their own. Escape every value that comes from people or data.
+4. **Form protection.** Put the hidden field of the framework in every form with `method="post"`, also in dialogs.
+5. **Errors in forms.** Show the page again with status 422, what was entered and a text at each field, see "Forms".
+6. **A message after saving.** Redirect, and show the message once as a banner on the next page, right after the page header.
+7. **Error pages.** Show a page that does not exist, and a form that has expired, as an empty state in the same layout with a link to the start page.
+8. **Headers.** This content security policy is enough: `default-src 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`.
+
+For Flask and Django there are ready files for all of this in the zip file of Hemma UI.
+
 ## Three layers
 
 Every app in the home is built from the same three layers, and only the last two are chosen.
