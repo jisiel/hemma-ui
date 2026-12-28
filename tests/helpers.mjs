@@ -14,8 +14,8 @@ export const test = base.extend({
       const url = request.url();
       if (!url.startsWith(baseURL) && !url.startsWith("blob:")) problems.push(`External request: ${url}`);
     });
-    // Chromium reports a transition to a page that is left at once, and Firefox one in a window that is hidden.
-    const transition = /Transition was (aborted|skipped)|Skipped ViewTransition/;
+    // Chromium reports a transition to a page that is left at once, and Firefox one in a window that is hidden or changes size.
+    const transition = /Transition was (aborted|skipped)|Skipped view ?transition/i;
     page.on("console", (message) => {
       if (message.type() === "error" && !transition.test(message.text())) problems.push(message.text());
     });

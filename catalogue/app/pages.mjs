@@ -3,7 +3,7 @@
  * its own menu and one colour. The frame is the same in all of them.
  * Every page belongs to the same day, so they always look the same.
  */
-import { banner, button, group, icon, input, listItem, mark, menu, pageHeader, progress, progressRow, section, select, summary, taskList, toolMark } from "./parts.mjs";
+import { button, group, icon, input, listItem, mark, menu, pageHeader, progress, progressRow, section, select, summary, taskList, toolMark } from "./parts.mjs";
 
 const PEOPLE = ["Kim", "Robin", "Maja", "Leo"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -526,6 +526,10 @@ ${one.pages.slice(1).map(([to, label]) => `<li>${link("hm-nav__link", to, label)
 ${app.pages.map(([to, label]) => link("hm-segmented-control__item", to, label)).join("\n")}
 </nav>` : "";
   return `<a class="hm-skip-link" href="#main">Skip to content</a>
+<aside class="app-note hm-no-print" aria-label="About this app">
+<p><strong>Example app</strong> <span>The family is invented, and nothing you enter is saved.</span></p>
+<a class="hm-link" href="/">Back to the catalogue</a>
+</aside>
 <div class="hm-shell">
 <header class="hm-top-app-bar">
 ${brand(library)}
@@ -548,7 +552,6 @@ ${row(SETTINGS)}
 <main class="hm-main hm-stack" id="main" tabindex="-1" data-app-content>
 ${pages}
 ${content}
-${banner("This is a demo", "The family is invented, and nothing you enter is saved.", "info", "info", button("Back to the catalogue", { variant: "secondary", href: "/" }))}
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
 <ul>
@@ -560,7 +563,7 @@ ${dialogs}
 <template data-app-message>
 <div class="hm-banner hm-tone-info" role="status" tabindex="-1">
 ${icon("info")}
-<div class="hm-banner__body"><p class="hm-banner__title">Nothing is saved in the demo</p><p>In a real app this is where the change would be stored.</p></div>
+<div class="hm-banner__body"><p class="hm-banner__title">Nothing is saved in the example app</p><p>In a real app this is where the change would be stored.</p></div>
 <button class="hm-banner__dismiss" type="button" data-hm-dismiss>${icon("close")}<span class="hm-visually-hidden">Dismiss</span></button>
 </div>
 </template>`;

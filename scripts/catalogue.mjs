@@ -316,7 +316,7 @@ export async function buildCatalogue() {
   }
   for (const [name, html] of frames) await writeFile(join(site, "frames", name), html);
   for (const { name, title, hue, body } of appPages(LIBRARY)) {
-    const html = `${head(`${title} – Hemma`)}\n<script src="/example-app.js" defer></script>\n</head>\n<body class="hm-body hm-hue-${hue}">\n${expandIcons(body)}\n</body>\n</html>\n`;
+    const html = `${head(`${title} – Hemma`)}\n<link rel="stylesheet" href="/example-app.css">\n<script src="/example-app.js" defer></script>\n</head>\n<body class="hm-body hm-hue-${hue}">\n${expandIcons(body)}\n</body>\n</html>\n`;
     await writeFile(join(site, "app", `${name}.html`), html);
   }
   return pages.map((page) => page.name);

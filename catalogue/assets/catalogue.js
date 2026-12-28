@@ -49,6 +49,16 @@ menu?.addEventListener("toggle", () => {
   if (place.top < frame.top + 56 || place.bottom > frame.bottom) current.scrollIntoView({ block: "center" });
 });
 
+/* The next page takes the place of the open menu at once. Fading one into the other looks like a flash. */
+window.addEventListener("pageswap", ({ viewTransition }) => {
+  if (!menu?.open || !viewTransition) return;
+  viewTransition.ready.catch(() => {}); // Safari reports a skipped transition as an error.
+  viewTransition.skipTransition();
+});
+
+/* Going back leads to the page, not to its open menu. */
+window.addEventListener("pagehide", () => menu && (menu.open = false));
+
 /* A preview of a page is as high as the page in it. The narrow and wide ones keep a fixed height, like a screen.
    The height is remembered, so that the text below does not move the next time. */
 const heightKey = (frame) => `catalogue-height ${frame.clientWidth} ${frame.getAttribute("src")}`;

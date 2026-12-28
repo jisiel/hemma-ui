@@ -21,7 +21,7 @@ test("a form says that nothing is saved and sends nothing", async ({ page }) => 
   await page.getByLabel("Chore", { exact: true }).fill("Wash the car");
   await page.getByLabel("Person").selectOption("Kim");
   await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByRole("status")).toContainText("Nothing is saved in the demo");
+  await expect(page.getByRole("status")).toContainText("Nothing is saved in the example app");
   await expect(page.getByRole("status")).toBeFocused();
   await expect(page).toHaveURL(/\/app\/chore\.html$/);
 });
@@ -129,8 +129,9 @@ test("the pages of an app are at the top when the sidebar does not show them", a
   await expect(pages.locator("[aria-current]")).toHaveText("Import");
   const colour = (name) => page.locator(".hm-nav > li > a", { hasText: name }).evaluate((link) => getComputedStyle(link).backgroundColor);
   expect(await colour("Budget")).not.toBe(await colour("Meals"));
-  // WebKit on Windows crashes when the window changes size in the middle of a transition between pages.
+  // WebKit and Firefox can stop when the window changes size near a transition between pages.
   await page.waitForTimeout(500);
+  await page.goto("about:blank");
   await page.setViewportSize({ width: 320, height: 700 });
   const tabs = page.locator(".hm-tab-bar a");
   for (const name of ["index", "budget", "budget-import", "chore", "settings"]) {
@@ -139,3 +140,14 @@ test("the pages of an app are at the top when the sidebar does not show them", a
     await expect(pages).toHaveCount(name.startsWith("budget") ? 1 : 0);
   }
 });
+
+for (const width of [320, 1280]) {
+  test(`the bar at the top says that it is an example and leads back at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/app/budget.html");
+    const bar = page.getByRole("complementary", { name: "About this app" });
+    await expect(bar.getByText("Example app", { exact: true })).toBeInViewport();
+    await bar.getByRole("link", { name: "Back to the catalogue" }).click();
+    await expect(page).toHaveURL(/:\d+\/$/);
+  });
+}
