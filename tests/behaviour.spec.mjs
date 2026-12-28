@@ -517,7 +517,7 @@ test("a line chart covers its values and breaks at an empty cell", async ({ page
 
 test("a donut fits in a narrow card", async ({ page }) => {
   await page.goto("/chart.html");
-  const donut = page.locator('[data-hm-chart="donut"]');
+  const donut = page.locator('[aria-labelledby="donut-title"][data-hm-chart]');
   for (const width of [240, 300, 420, 520]) {
     await donut.evaluate((figure, size) => { figure.style.width = `${size}px`; }, width);
     expect(await donut.evaluate((figure) => figure.scrollWidth - figure.clientWidth), `${width} px`).toBeLessThanOrEqual(0);
