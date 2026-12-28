@@ -103,6 +103,13 @@
   }
 }
 
+/* A title with a text under it needs more room, or it gets tall and narrow. The icon stays beside it. */
+@media (17em <= width < 37.5em) {
+  .hm-banner:has(> :is(.hm-button, form)) > .hm-banner__body:has(> :nth-child(2)) {
+    flex-basis: min(13rem, 100% - 3.5rem);
+  }
+}
+
 @media (width < 17em) {
   .hm-banner {
     flex-wrap: wrap;

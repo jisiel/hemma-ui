@@ -725,7 +725,7 @@ Apple: Segmented control. Google: Segmented button.
 </main>
 ```
 
-With `hm-segmented-control--pages` it has the pages of the open app, first in `main`. It is shown below 1024 px and when the [sidebar](#sidebar) is collapsed, since the sidebar shows them otherwise. Use two to four pages with short names, and leave it out on a page with a link back.
+With `hm-segmented-control--pages` it has the pages of the open app, first in `main`. It is shown below 1024 px and when the [sidebar](#sidebar) is collapsed, since the sidebar shows them otherwise. Use two to five pages, and leave it out on a page with a link back. Five have room at 390 px when their names are short, about nine letters on average. On a smaller phone, or with longer names, the row scrolls and the open page is in sight.
 
 To save a choice at once, put `data-hm-submit-on-change` on its form, see [Switch](#switch).
 

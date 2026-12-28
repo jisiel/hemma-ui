@@ -528,6 +528,17 @@ var Hemma = (() => {
     document.querySelectorAll("[data-hm-selection]").forEach(updateSelection);
   });
 
+  // src/js/page-nav.js
+  function initPageNavs(root) {
+    for (const current of findAll(root, ".hm-segmented-control--pages > [aria-current]")) {
+      const nav = current.parentElement;
+      const [outer, inner] = [nav, current].map((element) => element.getBoundingClientRect());
+      const room = 24;
+      if (inner.right > outer.right) nav.scrollLeft += inner.right - outer.right + room;
+      else if (inner.left < outer.left) nav.scrollLeft -= outer.left - inner.left + room;
+    }
+  }
+
   // src/js/month-picker.js
   function initMonthPickers(root) {
     for (const panel of findAll(root, ".hm-month-picker__panel")) {
@@ -939,6 +950,7 @@ var Hemma = (() => {
     initDiscs(root);
     initTheme(root);
     initSidebar(root);
+    initPageNavs(root);
   }
   document.documentElement.classList.add("hm-js");
   function start() {

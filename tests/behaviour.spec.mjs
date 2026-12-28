@@ -728,3 +728,53 @@ test("a banner on a phone has its button below a text that needs the room", asyn
   expect(await below("Undo")).toBe(false);
   expect(await below("Show the itinerary")).toBe(true);
 });
+
+test("five pages of an app have room on a phone, and the open one is in sight on a smaller one", async ({ page }) => {
+  const names = ["Overview", "Expenses", "Budget", "Savings", "Analysis"];
+  const open = async (width, current) => {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto("/frames/segmented-control-pages-of-an-app.html");
+    return page.locator(".hm-segmented-control--pages").evaluate(
+      (nav, { names, current }) => {
+        nav.innerHTML = names.map((name) => `<a class="hm-segmented-control__item" href="#"${name === current ? ' aria-current="page"' : ""}>${name}</a>`).join("");
+        window.Hemma.init();
+        const [outer, inner] = [nav, nav.querySelector("[aria-current]")].map((one) => one.getBoundingClientRect());
+        const items = [...nav.children].map((one) => one.getBoundingClientRect());
+        return {
+          scrolls: nav.scrollWidth > nav.clientWidth,
+          inSight: inner.left >= outer.left - 1 && inner.right <= outer.right + 1,
+          narrowest: Math.min(...items.map(({ width }) => width)),
+          height: outer.height,
+          edges: [outer.top + 1, outer.bottom - 1].every((y) => document.elementFromPoint(inner.left + inner.width / 2, y) === nav.querySelector("[aria-current]")),
+          overflows: nav.scrollHeight > nav.clientHeight,
+          page: document.documentElement.scrollWidth <= innerWidth,
+        };
+      },
+      { names, current },
+    );
+  };
+  const phone = await open(390, "Analysis");
+  expect(phone).toMatchObject({ scrolls: false, inSight: true, page: true, edges: true, overflows: false });
+  expect(phone.narrowest).toBeGreaterThanOrEqual(44);
+  expect(phone.height).toBeGreaterThanOrEqual(44);
+  for (const current of names) expect(await open(280, current)).toMatchObject({ scrolls: true, inSight: true, page: true });
+});
+
+test("a banner with a text and a button puts the button below on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/banner.html");
+  const below = (text, action) =>
+    page.evaluate(
+      ([text, action]) => {
+        document.querySelector("main").innerHTML = `<div class="hm-banner"><span class="hm-icon"></span><div class="hm-banner__body"><p class="hm-banner__title">Rows to sort</p>${text}</div>${action}</div>`;
+        const [body, button] = [".hm-banner__body", ".hm-button"].map((one) => document.querySelector(`main ${one}`).getBoundingClientRect());
+        return button.top >= body.bottom;
+      },
+      [text, action],
+    );
+  const button = '<button class="hm-button hm-button--secondary">Sort</button>';
+  const text = "<p>Twelve rows from the latest file have no category yet, so the amounts are not complete.</p>";
+  expect(await below(text, button)).toBe(true);
+  expect(await below(text, `<form>${button}</form>`)).toBe(true);
+  expect(await below("", button)).toBe(false);
+});

@@ -61,24 +61,37 @@
 </nav>
 {% endmacro %}
 
-{# Months are "2026-12" strings in order, all from one year. #}
-{% macro month_picker(months, current, endpoint) %}
-{% set position = months.index(current) %}
-{% set year = current[:4] %}
+{# Months are "2026-12", from one year or several, and endpoint is the view that gets the chosen one as month. For
+   other addresses, give a dictionary with the address of each month instead, and leave out endpoint. previous and next
+   are addresses, for months that are not in the grid. #}
+{% macro month_picker(months, current, endpoint=None, previous=None, next=None) %}
+{% set found = namespace(order=months|sort, years=[], address={}) %}
+{% for month in found.order|reverse %}
+{% if month[:4] not in found.years %}{% set found.years = found.years + [month[:4]] %}{% endif %}
+{% set found.address = dict(found.address, **{month: months[month] if months is mapping else url_for(endpoint, month=month)}) %}
+{% endfor %}
+{% set position = found.order.index(current) if current in found.order else None %}
+{% if position %}{% set previous = previous or found.address[found.order[position - 1]] %}{% endif %}
+{% if position is not none and position + 1 < found.order|length %}{% set next = next or found.address[found.order[position + 1]] %}{% endif %}
 <nav class="hm-month-picker" aria-label="{{ hemma_text("Month") }}">
-  {{ month_step(months[position - 1] if position else None, endpoint, hemma_text("Previous month"), "chevron-left") }}
+  {{ month_step(previous, hemma_text("Previous month"), "chevron-left") }}
   <details class="hm-menu">
     <summary class="hm-month-picker__trigger">{{ icon("calendar") }}{{ month_text(current) }}{{ icon("chevron-down", "hm-icon--small") }}</summary>
     <div class="hm-menu__panel hm-menu__panel--start hm-month-picker__panel">
+      {% for year in found.years or [current[:4]] %}
       <div class="hm-month-picker__year">
-        <div class="hm-month-picker__year-header"><span>{{ year }}</span></div>
+        <div class="hm-month-picker__year-header">
+          {% if found.years|length > 1 %}{{ year_step(-1, hemma_text("Previous year"), "chevron-left") }}{% endif %}
+          <span>{{ year }}</span>
+          {% if found.years|length > 1 %}{{ year_step(1, hemma_text("Next year"), "chevron-right") }}{% endif %}
+        </div>
         <ul class="hm-month-picker__months">
           {% for number in range(1, 13) %}
           {% set month = "%s-%02d"|format(year, number) %}
           {% set name = month_text(month) %}
           <li>
-            {% if month in months %}
-            <a class="hm-month-picker__month" href="{{ url_for(endpoint, month=month) }}" aria-label="{{ name }}" {% if month == current %}aria-current="date"{% endif %}>{{ name[:3] }}</a>
+            {% if month in found.address %}
+            <a class="hm-month-picker__month" href="{{ found.address[month] }}" aria-label="{{ name }}" {% if month == current %}aria-current="date"{% endif %}>{{ name[:3] }}</a>
             {% else %}
             <span class="hm-month-picker__month" aria-disabled="true">{{ name[:3] }}</span>
             {% endif %}
@@ -86,9 +99,10 @@
           {% endfor %}
         </ul>
       </div>
+      {% endfor %}
     </div>
   </details>
-  {{ month_step(months[position + 1] if position + 1 < months|length else None, endpoint, hemma_text("Next month"), "chevron-right") }}
+  {{ month_step(next, hemma_text("Next month"), "chevron-right") }}
 </nav>
 {% endmacro %}
 
@@ -109,9 +123,13 @@
 {%- endif %}
 {%- endmacro %}
 
-{% macro month_step(month, endpoint, label, icon_name) -%}
-{% set tag = "a" if month else "span" %}
-<{{ tag }} class="hm-month-picker__step" {% if month %}href="{{ url_for(endpoint, month=month) }}"{% else %}aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></{{ tag }}>
+{% macro month_step(href, label, icon_name) -%}
+{% set tag = "a" if href else "span" %}
+<{{ tag }} class="hm-month-picker__step" {% if href %}href="{{ href }}"{% else %}aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></{{ tag }}>
+{%- endmacro %}
+
+{% macro year_step(step, label, icon_name) -%}
+<button class="hm-js-only" type="button" data-hm-year-step="{{ step }}">{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></button>
 {%- endmacro %}
 
 {# Call it with the items as the content. #}

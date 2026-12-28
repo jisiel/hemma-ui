@@ -45,6 +45,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 <ul>{{ progress_row("Heating", 5, 4, "1 over", "5 of 4", "green") }}{{ progress_row("Empty", 0, 0, "Nothing yet") }}</ul>
 <ul class="hm-tool-list">{{ tool_item("Meals", "food", "clay", "Pasta", "Robin cooks", "/") }}</ul>
 {{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
+{{ month_picker({"2025-12": "/a", "2026-01": "/b"}, "2026-01", next="/c") }}
 {{ step_picker("Week", "Week 53", previous=("Previous week", "/?week=52")) }}
 {% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
 {{ pagination(1, 10, 21, next="/?page=2") }}
@@ -214,7 +215,7 @@ class MacroTest(unittest.TestCase):
         defined = set()
         for path in (HERE / "templates" / "hemma").glob("*.html"):
             defined |= set(re.findall(r"{% macro (\w+)", path.read_text("utf-8")))
-        internal = {"nav_link", "select_option", "described", "label_text", "messages", "month_step", "picker_step", "page_step", "hemma_text", "month_text"}
+        internal = {"nav_link", "select_option", "described", "label_text", "messages", "month_step", "year_step", "picker_step", "page_step", "hemma_text", "month_text"}
         self.assertEqual(defined - internal, set(re.findall(r"\w+", IMPORTS)) & defined)
         self.assertEqual(self.client.get("/").status_code, 200)
 
@@ -263,6 +264,25 @@ class MacroTest(unittest.TestCase):
         html = self.client.get("/").text
         self.assertNotIn("aria-current", html.split("</aside>")[0])
         self.assertNotIn("aria-current", html.split('class="hm-tab-bar"')[1].split("</nav>")[0])
+
+    def render(self, source):
+        with self.app.test_request_context():
+            return render_template_string('{% from "hemma/navigation.html" import month_picker %}' + source)
+
+    def test_the_month_picker_has_one_year_or_several(self):
+        one = self.render('{{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}')
+        self.assertNotIn("data-hm-year-step", one)
+        self.assertEqual(re.findall(r'step" href="([^"]+)', one), ["/?month=2026-11"])
+        several = self.render('{{ month_picker(["2025-12", "2027-01", "2026-03"], "2026-03", "overview") }}')
+        self.assertEqual(re.findall(r"<span>(\d{4})</span>", several), ["2027", "2026", "2025"])
+        self.assertEqual(several.count("data-hm-year-step"), 6)
+        self.assertEqual(re.findall(r'step" href="([^"]+)', several), ["/?month=2025-12", "/?month=2027-01"])
+        self.assertEqual(several.count('aria-current="date"'), 1)
+
+    def test_the_month_picker_takes_addresses(self):
+        own = self.render('{{ month_picker({"2025-12": "/a?m=1&n=2", "2026-01": "/b"}, "2026-01", next="/c") }}')
+        self.assertEqual(re.findall(r'step" href="([^"]+)', own), ["/a?m=1&amp;n=2", "/c"])
+        self.assertIn('href="/b" aria-label="January 2026" aria-current="date"', own)
 
     def test_a_separator_is_left_out_of_the_tab_bar(self):
         base = (HERE / "templates" / "base.html").read_text("utf-8")
