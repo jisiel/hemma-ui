@@ -110,5 +110,6 @@ for (const search of document.querySelectorAll("[data-cat-search]")) {
 
 /* A result on the same page only moves to the example, so the menu is closed. */
 document.addEventListener("click", (event) => {
-  if (event.target.closest(".cat-mobile-nav a")) event.target.closest("details").open = false;
+  const link = event.target.closest(".cat-mobile-nav a");
+  if (link?.hash && link.pathname === location.pathname) link.closest(".cat-mobile-nav").open = false;
 });

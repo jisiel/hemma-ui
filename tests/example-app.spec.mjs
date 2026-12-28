@@ -129,8 +129,9 @@ test("the pages of an app are at the top when the sidebar does not show them", a
   await expect(pages.locator("[aria-current]")).toHaveText("Import");
   const colour = (name) => page.locator(".hm-nav > li > a", { hasText: name }).evaluate((link) => getComputedStyle(link).backgroundColor);
   expect(await colour("Budget")).not.toBe(await colour("Meals"));
-  // WebKit on Windows crashes when the window changes size in the middle of a transition between pages.
+  // WebKit and Firefox can stop when the window changes size near a transition between pages.
   await page.waitForTimeout(500);
+  await page.goto("about:blank");
   await page.setViewportSize({ width: 320, height: 700 });
   const tabs = page.locator(".hm-tab-bar a");
   for (const name of ["index", "budget", "budget-import", "chore", "settings"]) {
