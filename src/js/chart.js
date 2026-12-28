@@ -54,10 +54,11 @@ function drawPlot(table, figure, width) {
   const rows = [...table.tBodies[0].rows];
   const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf)).filter(Number.isFinite);
   const steps = values.length ? ticks(Math.min(...values), Math.max(...values), 4, !lines) : [0, 1];
-  const format = new Intl.NumberFormat(localeOf(figure));
+  const number = new Intl.NumberFormat(localeOf(figure));
+  const format = (value) => number.format(value).replace("-", "\u2212");
 
   const labels = rows.map((row) => textOf(row.cells[0]));
-  const longest = Math.max(...steps.map((step) => format.format(step).length));
+  const longest = Math.max(...steps.map((step) => format(step).length));
   const left = longest * 9 + 8;
   const top = 8;
   const band = (width - left) / rows.length;
@@ -75,7 +76,7 @@ function drawPlot(table, figure, width) {
   for (const step of steps) {
     chart.append(
       svg("line", { class: step === 0 ? "hm-chart__axis" : "hm-chart__grid", x1: left, x2: width, y1: y(step), y2: y(step) }),
-      svg("text", { x: left - 8, y: y(step) + 4, "text-anchor": "end" }, format.format(step)),
+      svg("text", { x: left - 8, y: y(step) + 4, "text-anchor": "end" }, format(step)),
     );
   }
 

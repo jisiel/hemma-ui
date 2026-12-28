@@ -36,7 +36,7 @@ For people and coding agents who build an app with Hemma UI. It is copied into t
 
 The hue is the colour of the tool that the page belongs to. The start page and shared pages such as settings have none.
 
-The theme script comes without `defer`, so a saved theme and the parts that need script are in place before the page is painted. Leave it out if the app keeps the theme on the server, see "Theme setting" in COMPONENTS.md.
+The theme script comes without `defer`, so a saved theme and the parts that need script are in place before the page is painted. Keep it also when the app saves the theme on the server, see "Theme setting" in COMPONENTS.md.
 
 Nothing should move when someone goes from page to page. The two fonts are preloaded, `blocking="render"` lets the script place everything before the first paint, and browsers that can keep the old page until the new one is ready. Let the server allow the files in this folder to be cached, for example for a year, and add the version to the addresses, as in `hemma-ui.min.css?v=4.0.0`, so that browsers fetch the new files after an update. Do not add it to the two fonts, since the stylesheet asks for them without it.
 
@@ -76,7 +76,7 @@ Can you say in one number, or in one or two words, how things are going? Then th
 
 - Every page starts with the same `hm-page-header`: the heading and the main action. Nothing else goes above it, so they are in the same place on all pages.
 - At most one summary on a page, always with a fact in the disc: at most five characters, and three words below.
-- The start page has a summary without a hue and a tool list that has every tool with one fact. The button in the summary leads to the one thing that is most in turn.
+- The start page of a home with several apps has a summary without a hue and a tool list that has every tool with one fact. In a single app the first page is an ordinary overview, and the menu is enough. The button in the summary leads to the one thing that is most in turn.
 - A page under another page has a link back above its heading.
 
 See "Page header", "Summary" and "Tool list" in COMPONENTS.md.
@@ -87,7 +87,7 @@ A start page often leads to several apps. They feel like one home when the frame
 
 - The sidebar has the same rows on every page: Home, the apps, then settings. An app with several pages has the others in an `hm-nav__sub` below it, as text without icons, always in sight. Collapsed, the sidebar has only the first level.
 - Each app keeps its one hue on all its pages.
-- The tab bar has Home and the apps used most, at most five in all, and is the same on every page.
+- The tab bar has Home and the apps used most, at most five in all, and is the same on every page. What does not fit there, such as settings, is reached from the top app bar, see "App layout".
 - The pages of the open app are also in an `hm-segmented-control--pages`, first in `main`. It is shown only without a sidebar or when the sidebar is collapsed. A page with a link back has none.
 
 ## How a page looks
@@ -200,7 +200,7 @@ Set the variables on `:root` in the app's stylesheet. Colours take a value for e
 A new main colour also needs the backgrounds, text and lines, since the default ones are warm. This theme has it all, with the contrast checked in both themes. Start from it and change the hue:
 
 ```css
-/* Dark red and compact. Every variable that a new hue needs is here. */
+/* Dark red and compact. Every variable that a new main colour needs is here. */
 :root {
   /* Main colour */
   --hm-color-primary: light-dark(#7c1d2c, #a83244);
@@ -273,6 +273,8 @@ Large controls, for a tablet on the wall or for children, look like this:
 ```
 
 For an app that is used with both a mouse and fingers, put the larger sizes in `@media (pointer: coarse)`.
+
+A theme that may have no other colours at all, such as one for night vision, also needs the disc, the charts, the tones and the hues from the table, and `--hm-color-negative`, `--hm-color-danger`, `--hm-color-danger-hover`, `--hm-color-on-danger` and `--hm-color-backdrop`.
 
 With a red main colour a button that deletes looks much like any other. Let the icon and the word say what it does.
 

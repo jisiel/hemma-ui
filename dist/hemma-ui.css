@@ -3187,7 +3187,7 @@ a.hm-month-picker__month:hover {
   fill: var(--hm-hue-chart, var(--hm-chart-neutral));
 }
 .hm-chart__mark--page {
-  --hm-hue-chart: var(--hm-hue, var(--hm-color-text));
+  --hm-hue-chart: var(--hm-hue, var(--hm-color-brand));
 }
 .hm-chart__mark--other {
   opacity: 0.6;
