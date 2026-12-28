@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build the released version and the preview
     # Skipped until GitHub Pages is turned on for the repository.
     if: github.event.repository.has_pages
     runs-on: ubuntu-latest
@@ -36,15 +37,19 @@ jobs:
       - name: Check that the library files are those of the release
         working-directory: stable
         run: git diff --exit-code --stat "v$(jq -r .version dist/manifest.json)" HEAD -- dist
-      - run: node stable/scripts/catalogue.mjs
-      - run: node main/scripts/catalogue.mjs --preview
-      - run: mv main/catalogue/site/preview stable/catalogue/site/preview
+      - name: Build the released version
+        run: node stable/scripts/catalogue.mjs
+      - name: Build the preview
+        run: node main/scripts/catalogue.mjs --preview
+      - name: Put the preview in the site
+        run: mv main/catalogue/site/preview stable/catalogue/site/preview
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: stable/catalogue/site
   # A job of its own, since the uploaded files are not always found in the same second.
   publish:
+    name: Publish on GitHub Pages
     needs: build
     runs-on: ubuntu-latest
     environment:
