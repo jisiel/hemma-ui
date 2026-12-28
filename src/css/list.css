@@ -106,7 +106,7 @@ summary.hm-list-item__row:hover {
 .hm-list-item__text {
   display: grid;
   flex: 1 1 0;
-  min-width: 5.5rem;
+  min-width: min(5.5rem, 100% - 2 * (var(--hm-icon-size) + var(--hm-space-3)));
 }
 
 .hm-list-item__text > .hm-status-label {

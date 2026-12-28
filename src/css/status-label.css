@@ -171,9 +171,12 @@
   height: 2rem;
   border: 1px solid var(--hm-color-control-border);
   border-radius: 50%;
+  overflow: hidden;
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 @media (forced-colors: active) {

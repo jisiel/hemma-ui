@@ -60,6 +60,28 @@
   }
 }
 
+/* A search of one word is seen whole beside the button. */
+@media (width < 22.5em) {
+  .hm-filter-bar > .hm-input-group > .hm-icon {
+    left: 0.625rem;
+  }
+
+  .hm-filter-bar > .hm-input-group > .hm-icon ~ .hm-input {
+    padding-right: 0.5rem;
+    padding-left: calc(1rem + var(--hm-icon-size));
+  }
+
+  .hm-filter-bar > .hm-filter-bar__open {
+    padding-inline: var(--hm-space-3);
+  }
+}
+
+@media (width < 17em) {
+  .hm-js .hm-filter-bar[data-hm-filter-bar]:has(> .hm-input-group) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .hm-dialog .hm-filter-bar__fields {
   display: grid;
   gap: var(--hm-space-4);

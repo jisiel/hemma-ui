@@ -336,7 +336,7 @@
 @media (width < 22.5em) {
   .cat-mobile-nav > summary {
     gap: var(--hm-space-1);
-    font-size: var(--hm-font-size-small);
+    font-size: min(var(--hm-font-size-small), 4.5vw);
   }
 }
 
