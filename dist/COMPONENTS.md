@@ -147,13 +147,13 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
 
 Only one of the two navigations is shown at a time. The hidden one is also hidden from screen readers.
 
-The top app bar is shown only together with the tab bar. It is the way on a phone to what has no place in the tab bar. One such page, for example settings or the account, is a button with an icon as above. Several pages, and signing out, go in a <a class="hm-link" href="/menu.html">menu</a> with `hm-menu__trigger--outlined` in the same place. On wide screens the same pages are last in the sidebar.
+The top app bar is shown only together with the tab bar. It is the way on a phone to what has no place in the tab bar. One such page, for example settings or the account, is a button with an icon as above. Several pages, and signing out, go in a [menu](#menu) with `hm-menu__trigger--outlined` in the same place. On wide screens the same pages are last in the sidebar.
 
-Every page starts with a <a class="hm-link" href="/page-header.html">page header</a>. Put the hue of the tool on the `body`, as in `class="hm-body hm-hue-clay"`. The summary, checkboxes, switches and charts then get it. The frame has the same colours in every tool, so that only the content changes.
+Every page starts with a [page header](#page-header). Put the hue of the tool on the `body`, as in `class="hm-body hm-hue-clay"`. The summary, checkboxes, switches and charts then get it. The frame has the same colours in every tool, so that only the content changes.
 
 ### Several apps
 
-A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in both menus on every page. The other pages of an app are below it in the <a class="hm-link" href="/sidebar.html">sidebar</a>, and at the top of the page when there is no sidebar or it is collapsed.
+A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in both menus on every page. The other pages of an app are below it in the [sidebar](#sidebar), and at the top of the page when there is no sidebar or it is collapsed.
 
 ### From page to page
 
@@ -275,7 +275,7 @@ The heading of a page and its main action, in the same place on every page.
 
 Apple: Title in a toolbar. Google: Top app bar. A header inside the page. The bar at the top of a small screen is the top app bar.
 
-There are two kinds of page. Can you say in one number, or in one or two words, how things are going? Then it is an <strong>overview</strong>, with a <a class="hm-link" href="/summary.html">summary</a> after the header. Otherwise it is a <strong>working page</strong>, and the work comes straight after the header. When in doubt, choose a working page.
+There are two kinds of page. Can you say in one number, or in one or two words, how things are going? Then it is an <strong>overview</strong>, with a [summary](#summary) after the header. Otherwise it is a <strong>working page</strong>, and the work comes straight after the header. When in doubt, choose a working page.
 
 ### Overview
 
@@ -365,7 +365,7 @@ Below 1024 px the sidebar is hidden and the tab bar takes over. A long sidebar s
 
 The current page is a filled row, in the same colour in every tool. The rows are the same on every page. An app with several pages has the others in an `hm-nav__sub`, always in sight, and its own row leads to its first page. Only Home, the apps and settings have icons, so that they stand out from the pages below them. Two levels is the most.
 
-The button collapses the sidebar to a narrow strip, with each name below its icon, and expands it again. The strip has only the first level, at most seven rows, and marks the app while one of its other pages is open. Those pages are then at the top of the page, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>. The choice is kept in the browser and applies on the next page. Keep the names short. Leave the button out if the sidebar should always be open.
+The button collapses the sidebar to a narrow strip, with each name below its icon, and expands it again. The strip has only the first level, at most seven rows, and marks the app while one of its other pages is open. Those pages are then at the top of the page, see [Segmented control](#segmented-control). The choice is kept in the browser and applies on the next page. Keep the names short. Leave the button out if the sidebar should always be open.
 
 Who is signed in, or something else that is not a page, can be last in the sidebar in a `<div class="hm-sidebar__footer">`. It is hidden while the sidebar is collapsed, so nothing may be only there.
 
@@ -396,7 +396,7 @@ Apple: Tab bar. Google: Navigation bar. The name from Apple, like the sidebar. F
 </nav>
 ```
 
-Three to five links, each with an icon and one short word. They are Home and the apps used most, and the same on every page. The start page lists every app, see <a class="hm-link" href="/tool-list.html">Tool list</a>. On another page of an app, mark the app with `aria-current="true"`. The pages of an app are at the top of the page, see <a class="hm-link" href="/segmented-control.html">Segmented control</a>. Never hide or disable a link.
+Three to five links, each with an icon and one short word. They are Home and the apps used most, and the same on every page. The start page lists every app, see [Tool list](#tool-list). On another page of an app, mark the app with `aria-current="true"`. The pages of an app are at the top of the page, see [Segmented control](#segmented-control). Never hide or disable a link.
 
 ## Theme setting
 
@@ -560,6 +560,8 @@ Use checkboxes instead of radio buttons when several can be chosen. Below 600 px
 
 With `hm-chips--wrap` they go on several rows instead, for a choice in a form where everything must be in sight. Say above the first row what a pale chip means.
 
+When a choice is missing, put the chips in an `hm-field` with an `hm-field__error` last, as for [radio buttons](#radio-button).
+
 ### Chips as links
 
 ```html
@@ -607,6 +609,8 @@ Apple: Menu, opened with a pull-down button. Google: Menu.
 
 The panel lines up with the right edge of the button. Add `hm-menu__panel--start` to line it up with the left edge. Name the row in the hidden text, so that each menu button is unique.
 
+An action that changes something is a form in the item: `<li><form method="post" action="/tasks/2/copy"><button class="hm-menu__item">Duplicate</button></form></li>`.
+
 ### Keyboard
 
 - Enter or Space opens and closes the menu. Arrow down opens it and moves to the first item.
@@ -653,9 +657,9 @@ Apple: Segmented control. Google: Segmented button.
 </main>
 ```
 
-With `hm-segmented-control--pages` it has the pages of the open app, first in `main`. It is shown below 1024 px and when the <a class="hm-link" href="/sidebar.html">sidebar</a> is collapsed, since the sidebar shows them otherwise. Use two to four pages with short names, and leave it out on a page with a link back.
+With `hm-segmented-control--pages` it has the pages of the open app, first in `main`. It is shown below 1024 px and when the [sidebar](#sidebar) is collapsed, since the sidebar shows them otherwise. Use two to four pages with short names, and leave it out on a page with a link back.
 
-To save a choice at once, put `data-hm-submit-on-change` on its form, see <a class="hm-link" href="/switch.html">Switch</a>.
+To save a choice at once, put `data-hm-submit-on-change` on its form, see [Switch](#switch).
 
 Arrow keys move between radio buttons. Links are reached with Tab.
 
@@ -686,7 +690,7 @@ Apple: Checkbox, a style of toggle. Google: Checkbox.
 </ul>
 ```
 
-With `hm-choice--task` the name of a thing to do is crossed out. The row gets another background and shows the word "Done" when it is ticked. It stays where it is, so nobody loses sight of it and a tick by mistake is easy to undo. Keep the same order when the page is opened again. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.
+With `hm-choice--task` the name of a thing to do is crossed out. The row gets another background and shows the word "Done" when it is ticked. It stays where it is, so nobody loses sight of it and a tick by mistake is easy to undo. Keep the same order when the page is opened again. Leave the class out for a setting. A setting that applies at once is a [switch](#switch).
 
 ### Ticks that are saved at once
 
@@ -739,7 +743,7 @@ Apple: none. Google: none. Neither has this component. The name comes from the G
 </div>
 ```
 
-Place the summary first in the form when it has several fields. It is for errors from the server. What the browser finds is shown at the fields only, see <a class="hm-link" href="/text-field.html">Text field</a>.
+Place the summary first in the form when it has several fields. It is for errors from the server. What the browser finds is shown at the fields only, see [Text field](#text-field).
 
 ## File upload
 
@@ -816,7 +820,7 @@ The page shows the filter in its address, so a filtered list can be bookmarked a
 </form>
 ```
 
-The search field can be left out. A search without other fields is a <a class="hm-link" href="/search-field.html">search field</a> in a form of its own.
+The search field can be left out. A search without other fields is a [search field](#search-field) in a form of its own.
 
 The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted, and neither is "Sort by" with the usual order, so give that option `value=""`. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in `aria-label`.
 
@@ -938,7 +942,7 @@ When there is no room for a visible label, use `aria-label` on the input instead
 </form>
 ```
 
-With more fields it is a <a class="hm-link" href="/filter-bar.html">filter bar</a>.
+With more fields it is a [filter bar](#filter-bar).
 
 ## Select
 
@@ -972,7 +976,7 @@ Apple: Pop-up button. Google: Exposed dropdown menu. Named after the HTML elemen
 
 This is the browser's own select element. Browsers that can style the open list show it in the design of Hemma UI, others show their own.
 
-To save a choice at once, put `data-hm-submit-on-change` on its form, see <a class="hm-link" href="/switch.html">Switch</a>.
+To save a choice at once, put `data-hm-submit-on-change` on its form, see [Switch](#switch).
 
 ## Step list
 
@@ -1009,7 +1013,7 @@ Apple: Switch, a style of toggle. Google: Switch.
 </div>
 ```
 
-Only for a setting that applies at once, without a button that saves it. In a form with a save button, use a <a class="hm-link" href="/checkbox.html">checkbox</a>.
+Only for a setting that applies at once, without a button that saves it. In a form with a save button, use a [checkbox](#checkbox).
 
 ### Saved at once
 
@@ -1144,7 +1148,7 @@ One thing that can be opened, moved or chosen as a whole.
 
 Apple: Box. Google: Card. Card is the common name on the web.
 
-Use a card only for a unit, such as a dish with a photo or a task on a board. Rows, tables and charts have a surface of their own and need no card, see <a class="hm-link" href="/list.html">List</a> and <a class="hm-link" href="/table.html">Table</a>. Cards do not go inside cards.
+Use a card only for a unit, such as a dish with a photo or a task on a board. Rows, tables and charts have a surface of their own and need no card, see [List](#list) and [Table](#table). Cards do not go inside cards.
 
 ### Cards that open a page
 
@@ -1186,7 +1190,7 @@ Apple: none. Google: none. Named after the HTML element.
 </dl>
 ```
 
-For how an amount was worked out, add `hm-description-list--calculation`. See <a class="hm-link" href="/key-figure.html">Key figure</a>.
+For how an amount was worked out, add `hm-description-list--calculation`. See [Key figure](#key-figure).
 
 ## List
 
@@ -1292,7 +1296,7 @@ The history of a tool is a list for each day, with chips that filter it. The chi
 </ul>
 ```
 
-The row is a form with one button. The hidden text names the item, so that the buttons can be told apart.
+The row is a form with one button. The hidden text names the item, so that the buttons can be told apart. For two actions or more, use a [menu](#menu), which leaves room for the text on a phone.
 
 ## Summary
 
@@ -1355,9 +1359,9 @@ Apple: none. Google: none. Neither has this component. It is what makes a page o
 </div>
 ```
 
-- At most one on a page, straight after the <a class="hm-link" href="/page-header.html">page header</a>, and only on an overview. A page to get something done on has none.
+- At most one on a page, straight after the [page header](#page-header), and only on an overview. A page to get something done on has none.
 - The disc always holds a fact, never a decoration. At most five characters above and three words below. If the fact does not fit, leave out the summary.
-- Above the line is the answer. Below it is what explains it, or the next step. If the header of the page has the main action, a button here is secondary.
+- Above the line is the answer, in about four words. A sentence goes below the line. Below it is what explains it, or the next step. If the header of the page has the main action, a button here is secondary.
 - It is ordinary text that is read after the heading of the page. The page has to make sense without the picture.
 - It has the hue of the page. Without one it is rose, the colour of the start page.
 - With `hm-disc--chart` a donut is drawn around the total. `data-hm-disc` on the figure is the `id` of the disc, and the values stay in a list in the figure. Without script the total stands alone and the figure shows its table.
@@ -1399,7 +1403,7 @@ Apple: none. Google: none. Neither has this component. The nearest is a widget o
 </ul>
 ```
 
-- It comes after the <a class="hm-link" href="/summary.html">summary</a> on the start page, and always shows every tool.
+- It comes after the [summary](#summary) on the start page, and always shows every tool.
 - The fact is at most three words or one amount. "1 overdue" and "Tomato pasta" are good. "Cleaning tool" and "12 items" say nothing about how it is going.
 - `hm-tool-mark` is the mark of a tool, with its icon and its hue.
 
@@ -1489,7 +1493,7 @@ Apple: Chart. Google: none.
 - `data-hm-value` holds the number behind a formatted cell. Write it with a decimal point.
 - The legend of a donut works out the percent of each slice, so do not write it in the cells.
 - `data-hm-selected` on a row draws its bar in full and the others paler, for example the chosen month.
-- `data-hm-disc` draws a donut in a <a class="hm-link" href="/summary.html">disc</a> instead of in the figure.
+- `data-hm-disc` draws a donut in a [disc](#summary) instead of in the figure.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
 
 The table is the accessible version of the chart and the drawing is hidden from screen readers. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ. Use at most five slices and collect the rest as "Other".
@@ -1516,7 +1520,7 @@ Apple: none. Google: none. Neither has this component.
 </div>
 ```
 
-The answer of the whole page is in the <a class="hm-link" href="/summary.html">summary</a> instead.
+The answer of the whole page is in the [summary](#summary) instead.
 
 ### Figures side by side
 
@@ -1713,7 +1717,7 @@ Use `role="status"` for the result of an action and `role="alert"` for errors. A
 </div>
 ```
 
-After something that can be undone, say what happened and offer to undo it, instead of asking first. It stays until the person leaves the page. A <a class="hm-link" href="/dialog.html">dialog</a> is for what cannot be undone.
+After something that can be undone, say what happened and offer to undo it, instead of asking first. It stays until the person leaves the page. A [dialog](#dialog) is for what cannot be undone.
 
 ### Next step
 
@@ -1897,7 +1901,7 @@ One to three words, such as "Late". A name or a date is ordinary text beside it.
 </div>
 ```
 
-Use `hm-status-mark` wherever something is done or not done. The four differ in shape and fill, not only in colour. In a list the mark comes first in the row, see <a class="hm-link" href="/list.html">List</a>. What the person ticks in the page is a <a class="hm-link" href="/checkbox.html">checkbox</a>.
+Use `hm-status-mark` wherever something is done or not done. The four differ in shape and fill, not only in colour. In a list the mark comes first in the row, see [List](#list). What the person ticks in the page is a [checkbox](#checkbox).
 
 ### Tones
 
