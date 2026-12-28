@@ -1,4 +1,4 @@
-name: Test
+name: Tests
 
 # Chromium for every pull request. All three browsers when it is started by hand, which is done before a release.
 on:
@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   browsers:
+    name: Browser tests (${{ matrix.browser }})
     strategy:
       fail-fast: false
       matrix:
@@ -26,15 +27,19 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: Install the packages
+        run: npm ci
       - name: Check that dist/ is built from these sources
         run: |
           npm run build
           git diff --exit-code --stat -- dist
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npx playwright test --project=${{ matrix.browser }}
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run the tests
+        run: npx playwright test --project=${{ matrix.browser }}
 
   macros:
+    name: Jinja macros
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -42,5 +47,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install flask django
-      - run: python -m unittest discover -s jinja
+      - name: Install Flask and Django
+        run: pip install flask django
+      - name: Run the tests
+        run: python -m unittest discover -s jinja
