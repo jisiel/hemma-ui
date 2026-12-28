@@ -1,4 +1,4 @@
-# Hemma UI 4.1.1: guide for building pages
+# Hemma UI 4.1.2: guide for building pages
 
 For people and coding agents who build an app with Hemma UI. It is copied into the app together with Hemma UI, so it always describes the version in use. The HTML of every component is in [COMPONENTS.md](COMPONENTS.md). Search there for the component instead of reading it all.
 
@@ -97,6 +97,8 @@ When one thing has several pages of its own, such as a journey with an itinerary
 One app with many sections works the same way. Its sections take the place of the apps: each has a row with an icon, at most seven rows in all, and sections that belong together are pages below one of them. The first row is the overview, the tab bar has the four or five sections used most, and the rest is in the top app bar.
 
 ## How a page looks
+
+A page should feel calm, warm, modern and safe. The components already do, so most of it is to add little of your own. In the parts that the app makes itself, leave out large gradients, glass effects, decorative shadows, floating action buttons and animation without a purpose.
 
 These rules are what makes apps with Hemma UI look and feel the same. Use what is here before making something of your own: the components in COMPONENTS.md, and the icons in `icons.svg` as they are, without drawings or shapes in CSS.
 
