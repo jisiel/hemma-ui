@@ -134,18 +134,21 @@
 
 /* Something to do, in a list of its own. The word "Done" comes with the tick. */
 .hm-choice--task {
+  flex-wrap: wrap;
+  row-gap: 0;
   min-height: var(--hm-row-height);
   padding: var(--hm-space-2) var(--hm-list-padding, 0px);
 }
 
 .hm-choice--task > :not(input, .hm-choice__done) {
-  flex: 1;
+  flex: 1 1 4rem;
   min-width: 0;
 }
 
 .hm-choice__done {
   display: none;
   flex: none;
+  margin-inline-start: auto;
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-semibold);
 }
@@ -197,6 +200,24 @@
 .hm-option:has(:disabled) {
   color: var(--hm-color-text-disabled);
   cursor: not-allowed;
+}
+
+.hm-option > .hm-status-label {
+  max-width: 50%;
+}
+
+@media (width < 17em) {
+  .hm-option {
+    flex-wrap: wrap;
+  }
+
+  .hm-option__label {
+    flex-basis: 4rem;
+  }
+
+  .hm-option > .hm-status-label {
+    max-width: 100%;
+  }
 }
 
 /* A second line that explains the choice. */

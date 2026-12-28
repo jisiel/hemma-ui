@@ -114,7 +114,7 @@ summary.hm-list-item__row:hover {
 }
 
 /* On the smallest screens a value or status goes below the text, and the arrow stays beside it. */
-@media (width < 360px) {
+@media (width < 22.5em) {
   .hm-list-item__row:has(> .hm-list-item__text + :not(:last-child)):has(> .hm-icon:last-child):not(:has(> .hm-list-item__time)) > .hm-list-item__text {
     min-width: calc(100% - 2 * (var(--hm-icon-size) + var(--hm-space-3)));
 
@@ -134,7 +134,6 @@ summary.hm-list-item__row:hover {
 
 .hm-list-item__title {
   font-weight: var(--hm-font-weight-semibold);
-  overflow-wrap: anywhere;
 }
 
 .hm-list-item__meta {
@@ -161,7 +160,7 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 }
 
 /* Below the title of a row that starts with a time and a dot. */
-@media (width >= 600px) {
+@media (width >= 37.5em) {
   .hm-list-item:has(.hm-list-item__time) > .hm-list-item__details {
     padding-left: calc(var(--hm-list-padding, 0px) + 4rem + 2 * var(--hm-space-3));
   }
@@ -174,7 +173,7 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 /* Label and value pairs. */
 .hm-description-list {
   display: grid;
-  grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   column-gap: var(--hm-space-3);
   margin: 0;
 }
@@ -201,21 +200,37 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 
 .hm-description-list dd {
   margin: 0;
-  overflow-wrap: anywhere;
+}
+
+/* The labels get the room they need, up to a little more than half. */
+@media (width < 37.5em) {
+  .hm-description-list:not(.hm-description-list--calculation) {
+    grid-template-columns: fit-content(55%) minmax(0, 1fr);
+  }
+}
+
+@media (width < 17em) {
+  .hm-description-list:not(.hm-description-list--calculation) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* How an amount was worked out. The last line is the result. */
 .hm-description-list--calculation {
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: block;
   max-width: 27.5rem;
   font-variant-numeric: tabular-nums;
 }
 
 .hm-description-list--calculation > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--hm-space-3);
   min-height: 1.625rem;
 }
 
 .hm-description-list--calculation dd {
+  margin-inline-start: auto;
   text-align: right;
 }
 

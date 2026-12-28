@@ -95,8 +95,11 @@
   font-size: var(--hm-font-size-caption);
   font-weight: var(--hm-font-weight-semibold);
   line-height: 1.5;
-  white-space: nowrap;
   vertical-align: middle;
+}
+
+.hm-table .hm-status-label {
+  white-space: nowrap;
 }
 
 .hm-status-label.hm-tone-negative {

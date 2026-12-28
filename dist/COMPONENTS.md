@@ -167,6 +167,7 @@ Where the browser can, the old page stays until the new one is ready and the nav
 - `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens, with lines between.
 - `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
+- The widths in these pages are for ordinary text. With larger text in the browser the layouts for small screens come sooner. Write the media queries of the app in `em` too, 37.5em for 600 px and 64em for 1024 px.
 
 ### Board
 
