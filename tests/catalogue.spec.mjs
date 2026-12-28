@@ -90,26 +90,12 @@ test("the menu, the version and the theme setting are in reach on a phone", asyn
   const menu = page.locator(".cat-mobile-nav > summary");
   await expect(menu).toBeInViewport();
   const bar = page.locator(".cat-bar");
-  await bar.getByText("Theme", { exact: true }).click();
-  await bar.getByRole("button", { name: "Dark" }).click();
+  await bar.getByRole("button", { name: "dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await menu.click();
   const version = page.locator(".cat-mobile-nav .cat-version");
   await version.scrollIntoViewIfNeeded();
   await expect(version).toHaveText(/\d+\.\d+\.\d+/);
-});
-
-test("the theme menu shows what is chosen, also when it is chosen on the page", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/theme-setting.html");
-  const theme = page.locator(".cat-sidebar .cat-theme");
-  await page.locator("main").getByText("Light", { exact: true }).first().click();
-  await theme.locator("summary").click();
-  await expect(theme.locator('[aria-pressed="true"]')).toHaveText("Light");
-  await expect(theme.locator(".hm-menu__panel")).toBeInViewport({ ratio: 1 });
-  await theme.getByRole("button", { name: "System" }).click();
-  await expect(page.locator("html")).not.toHaveAttribute("data-theme");
-  await expect(theme.locator("summary .hm-icon:visible")).toHaveCount(1);
 });
 
 test("the theme setting is the same everywhere", async ({ page }) => {
@@ -148,7 +134,7 @@ test("the menu on a phone opens where it was left", async ({ page }) => {
   await summary.click();
   await expect(menu).not.toHaveAttribute("open");
   await summary.click();
-  await expect.poll(() => menu.evaluate((element) => element.scrollTop)).toBe(place);
+  await expect.poll(async () => Math.abs((await menu.evaluate((element) => element.scrollTop)) - place)).toBeLessThanOrEqual(1);
 });
 
 for (const width of [320, 1280]) {

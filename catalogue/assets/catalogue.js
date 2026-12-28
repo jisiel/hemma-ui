@@ -83,12 +83,3 @@ for (const frame of document.querySelectorAll(".cat-frame:not(.cat-frame--narrow
     requestAnimationFrame(fit); // Not at once, since a height set while measuring is an error in Safari.
   }).observe(frame);
 }
-
-/* The theme menu. The theme can also change on the page for the theme setting, or in another tab. */
-const themeItems = document.querySelectorAll("[data-cat-theme]");
-const markTheme = () => {
-  for (const item of themeItems) item.setAttribute("aria-pressed", String(item.dataset.catTheme === Hemma.getTheme()));
-};
-for (const item of themeItems) item.addEventListener("click", () => Hemma.setTheme(item.dataset.catTheme));
-new MutationObserver(markTheme).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-markTheme();

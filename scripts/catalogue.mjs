@@ -212,22 +212,15 @@ ${names(pages)
 const nameNote = (page) =>
   [page].filter(hasNames).map(({ apple, google, naming }) => `<p class="hm-text hm-text--small hm-text--muted">Apple: ${apple}. Google: ${google}.${naming ? ` ${naming}` : ""}</p>`).join("");
 
-/* A small menu, since the catalogue has little room. An app has the theme setting on its page for settings. */
-const themes = [["system", "monitor", "System"], ["light", "sun", "Light"], ["dark", "moon", "Dark"]];
-const themeMenu = `<details class="hm-menu cat-theme hm-js-only">
-<summary class="hm-menu__trigger">${themes.map(([theme, icon]) => `{{icon ${icon} cat-theme__${theme}}}`).join("")}<span class="hm-visually-hidden">Theme</span></summary>
-<ul class="hm-menu__panel">
-${themes.map(([theme, icon, name]) => `<li><button class="hm-menu__item" type="button" data-cat-theme="${theme}" aria-pressed="false">{{icon ${icon}}} ${name}{{icon check}}</button></li>`).join("\n")}
-</ul>
-</details>`;
+/* The example on the page for the theme toggle, so that the catalogue uses what it shows. */
+const themeToggle = (pages) => expandIcons(pages.find((page) => page.name === "theme-toggle").body.match(/<button.*?<\/button>/s)[0]);
 
 /* The mark belongs to GitHub, which allows it unchanged in black or white as a link to a project. It is not one of our icons. */
 const githubLink = `<a class="cat-github" href="https://github.com/sirenelwing/hemma-ui"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span class="hm-visually-hidden">Hemma UI on GitHub</span></a>`;
 
-const tools = `<div class="cat-tools">${expandIcons(themeMenu)}${githubLink}</div>`;
-
 function renderPage(page, pages, version, versionLabel, frames) {
   const nav = expandIcons(renderNav(pages, page));
+  const tools = `<div class="cat-tools">${themeToggle(pages)}${githubLink}</div>`;
   return `${head(`${page.title} · Hemma UI`)}
 <link rel="stylesheet" href="/catalogue.css">
 <link rel="stylesheet" href="/tokens.css">

@@ -345,7 +345,7 @@ for (const device of ["light", "dark"]) {
 test("theme choice is kept on the next page", async ({ page }) => {
   await page.goto("/theme-setting.html");
   await page.locator('main input[data-hm-theme][value="dark"]').check();
-  await expect(page.locator('.hm-sidebar input[value="dark"]')).toBeChecked();
+  await expect(page.locator(".hm-sidebar .hm-theme-toggle")).toHaveAccessibleName("Change to the light theme");
   await page.goto("/button.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(31, 27, 26)");

@@ -123,22 +123,11 @@
   display: flex;
 }
 
-/* The button shows the theme that is chosen. */
-.cat-theme > .hm-menu__trigger {
+/* As large as the link to GitHub beside it. */
+.cat-tools > .hm-theme-toggle {
   width: 2.75rem;
-  height: 2.75rem;
+  min-height: 2.75rem;
   border-radius: 50%;
-}
-
-html:is([data-theme="light"], [data-theme="dark"]) .cat-theme__system,
-html:not([data-theme="light"]) .cat-theme__light,
-html:not([data-theme="dark"]) .cat-theme__dark,
-.cat-theme [aria-pressed="false"] > .hm-icon:last-child {
-  display: none;
-}
-
-.cat-theme [aria-pressed] > .hm-icon:last-child {
-  margin-left: auto;
 }
 
 .cat-overview {
