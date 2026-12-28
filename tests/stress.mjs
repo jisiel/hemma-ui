@@ -118,8 +118,9 @@ export function findProblems() {
   for (let i = 0; i < texts.length; i += 1) {
     for (let j = i + 1; j < Math.min(texts.length, i + 25); j += 1) {
       if (texts[i].layer !== texts[j].layer || texts[i].element === texts[j].element) continue;
-      const hit = texts[i].rects.some((a) => texts[j].rects.some((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
-      if (hit) found.add(`on each other: ${describe(texts[i].element)} and ${describe(texts[j].element)}`);
+      const pairs = texts[i].rects.flatMap((a) => texts[j].rects.map((b) => [Math.min(a.right, b.right) - Math.max(a.left, b.left), Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)]));
+      const hit = pairs.find(([across, down]) => across > 1 && down > 1);
+      if (hit) found.add(`on each other, ${hit.map(Math.round).join(" by ")} px: ${describe(texts[i].element)} and ${describe(texts[j].element)}`);
     }
   }
   return [...found];
