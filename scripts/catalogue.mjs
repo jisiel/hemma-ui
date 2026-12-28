@@ -41,7 +41,8 @@ export function parse(file, text) {
   return { ...page, name: file.replace(/\.html$/, ""), body };
 }
 
-const head = (title) => `<!doctype html>
+/* The stylesheet of a page comes before the scripts, which measure what it says. */
+const head = (title, stylesheet) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -50,7 +51,7 @@ const head = (title) => `<!doctype html>
 <link rel="icon" href="${LIBRARY}/images/logo-mark.svg" type="image/svg+xml">
 <link rel="preload" href="${LIBRARY}/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${LIBRARY}/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${LIBRARY}/hemma-ui.min.css">
+<link rel="stylesheet" href="${LIBRARY}/hemma-ui.min.css">${stylesheet ? `\n<link rel="stylesheet" href="${stylesheet}">` : ""}
 <script src="${LIBRARY}/hemma-ui-theme.min.js"></script>
 <script src="${LIBRARY}/hemma-ui.min.js" defer blocking="render"></script>`;
 
@@ -327,7 +328,7 @@ export async function buildCatalogue() {
   }
   for (const [name, html] of frames) await writeFile(join(site, "frames", name), html);
   for (const { name, title, hue, body } of appPages(LIBRARY)) {
-    const html = `${head(`${title} – Hemma`)}\n<link rel="stylesheet" href="/example-app.css">\n<script src="/example-app.js" defer></script>\n</head>\n<body class="hm-body hm-hue-${hue}">\n${expandIcons(body)}\n</body>\n</html>\n`;
+    const html = `${head(`${title} – Hemma`, "/example-app.css")}\n<script src="/example-app.js" defer></script>\n</head>\n<body class="hm-body hm-hue-${hue}">\n${expandIcons(body)}\n</body>\n</html>\n`;
     await writeFile(join(site, "app", `${name}.html`), html);
   }
   return pages.map((page) => page.name);

@@ -100,7 +100,7 @@ What is missing is shown at the field before the form is sent. The server checks
 It also
 
 - refuses a request that changes something without the right `csrf_token`, so every form with `method="post"` needs `{{ csrf_field() }}`
-- sends a content security policy that only allows files from the app itself
+- sends a content security policy that only allows files from the app itself. It starts from `'none'` and lists each kind of file, which is a little stricter than the policy in `GUIDE.md`. Both work
 - shows errors with `error.html`
 
 An app that already has its own form protection or headers can leave those parts out, as long as `hemma_asset` and `csrf_token` exist. `csrf_token()` from Flask-WTF works too.

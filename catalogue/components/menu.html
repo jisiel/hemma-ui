@@ -20,6 +20,24 @@ google: Menu
 <!-- /example -->
 <p>The panel lines up with the right edge of the button. Add <code>hm-menu__panel--start</code> to line it up with the left edge. Name the row in the hidden text, so that each menu button is unique.</p>
 <p>An action that changes something is a form in the item: <code>&lt;li&gt;&lt;form method="post" action="/tasks/2/copy"&gt;&lt;button class="hm-menu__item"&gt;Duplicate&lt;/button&gt;&lt;/form&gt;&lt;/li&gt;</code>.</p>
+<!-- example: In the top app bar | narrow -->
+<header class="hm-top-app-bar">
+  <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+  <details class="hm-menu">
+    <summary class="hm-menu__trigger hm-menu__trigger--outlined">{{icon menu}}<span class="hm-visually-hidden">More</span></summary>
+    <ul class="hm-menu__panel">
+      <li><a class="hm-menu__item" href="#">{{icon user}} Account</a></li>
+      <li><a class="hm-menu__item" href="#">{{icon settings}} Settings</a></li>
+      <li class="hm-menu__separator" aria-hidden="true"></li>
+      <li><form method="post" action="/sign-out"><button class="hm-menu__item" type="submit">{{icon logout}} Sign out</button></form></li>
+    </ul>
+  </details>
+</header>
+<main class="hm-main hm-stack">
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Today</h1></div></header>
+</main>
+<!-- /example -->
+<p>The pages that have no place in the tab bar, see <a class="hm-link" href="/app-layout.html">App layout</a>.</p>
 <h2>Keyboard</h2>
 <ul>
 <li>Enter or Space opens and closes the menu. Arrow down opens it and moves to the first item.</li>

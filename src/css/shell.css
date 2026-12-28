@@ -366,6 +366,7 @@
     print-color-adjust: exact;
   }
 
+  [data-hm-print],
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
