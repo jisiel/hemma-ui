@@ -325,6 +325,7 @@
 }
 
 .cat-mobile-nav {
+  box-sizing: border-box;
   max-height: 100dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
