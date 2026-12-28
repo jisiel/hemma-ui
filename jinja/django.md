@@ -129,6 +129,7 @@ python manage.py runserver
 
 9. Open http://127.0.0.1:8000.
 10. Make it your own: at the top of `base.html`, set `app_name` and `logo`, and add the pages of the app to `nav_items`. Pages must not use these names for values of their own, nor `home`, `section` or `hue`. The theme goes in `static/app.css`, see "Make a theme" in `GUIDE.md`.
+11. For sign-in, read who it is from `request.user` in `base.html`, as in `{% if request.user.is_authenticated %}`. Jinja in Django does not run context processors, so there is no `user` of its own. With `request` the error pages know it too.
 
 What is missing is shown at the field before the form is sent. The form in Django checks it too, and its errors look the same. Before others can reach the app, go through [Django's checklist](https://docs.djangoproject.com/en/stable/howto/deployment/checklist/), which covers the secret key, `DEBUG` and the static files.
 
