@@ -102,7 +102,7 @@ const addCopyButtons = (html) =>
 const withoutAddresses = (html) => html.replace(/(<a\b[^>]*? href=")\/[^"]*"/g, '$1#"');
 
 function renderBody(page, frames) {
-  const pattern = /<!-- example: (.+?)(?: \| (frame|narrow|wide))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
+  const pattern = /<!-- example: (.+?)(?: \| (frame|narrow|wide|computer))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
   const body = page.body.replace(pattern, (_, title, kind, raw) => {
     const code = expandIcons(raw);
     const live = withoutAddresses(code);
@@ -111,8 +111,8 @@ function renderBody(page, frames) {
     if (kind) {
       const name = `${page.name}-${slug(title)}.html`;
       frames.push([name, `${head(title, "/examples.css")}\n<script src="/examples.js" defer></script>\n</head>\n<body class="hm-body">\n${live}\n</body>\n</html>\n`]);
-      preview = `<div class="cat-example__preview cat-example__preview--frame"${kind === "wide" ? ` tabindex="0" role="region" aria-label="${escape(title)}, preview"` : ""}><iframe class="cat-frame${kind === "frame" ? "" : ` cat-frame--${kind}`}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
-<p class="cat-example__open"><a class="hm-link" href="/frames/${name}">Open on its own page</a></p>`;
+      preview = `<div class="cat-example__preview cat-example__preview--frame"${["wide", "computer"].includes(kind) ? ` tabindex="0" role="region" aria-label="${escape(title)}, preview"` : ""}><iframe class="cat-frame${kind === "frame" ? "" : ` cat-frame--${kind}`}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
+<p class="cat-example__open"><a class="hm-link" href="/frames/${name}">Open on its own page</a>${kind === "computer" ? " Shown here as on a computer, at every width." : ""}</p>`;
     }
     return `<section class="cat-example" aria-labelledby="${id}">
 <h2 class="hm-card-title" id="${id}">${escape(title)}</h2>

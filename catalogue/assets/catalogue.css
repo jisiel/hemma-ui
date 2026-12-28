@@ -583,15 +583,23 @@
   }
 }
 
-/* Wide enough for the sidebar. The preview scrolls sideways when it does not fit. */
-.cat-example__preview:has(> .cat-frame--wide) {
+/* As wide as a computer, where the preview scrolls sideways when it does not fit. A wide example has the width
+   of the preview on a small screen, to look as it does there. The sidebar is only for computers, so it stays wide. */
+.cat-example__preview:has(> :is(.cat-frame--wide, .cat-frame--computer)) {
   overflow-x: auto;
 }
 
-.cat-frame--wide {
+.cat-frame--computer {
   width: 64rem;
   max-width: none;
   height: 33rem;
+}
+
+@media (width >= 64em) {
+  .cat-frame--wide {
+    width: max(100%, 64rem);
+    max-width: none;
+  }
 }
 
 @media (width < 17em) {
