@@ -1,0 +1,34 @@
+/* The bar belongs to the catalogue and not to the app below it, so it is dark in both themes. Not part of Hemma UI. */
+.app-note {
+  color-scheme: dark;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hm-space-4);
+  padding: var(--hm-space-1) var(--hm-space-4);
+  background: var(--hm-color-surface-raised);
+  color: var(--hm-color-text);
+  font-size: var(--hm-font-size-small);
+
+  & > p {
+    margin: 0;
+  }
+
+  & span {
+    margin-inline-start: var(--hm-space-2);
+    color: var(--hm-color-text-muted);
+  }
+
+  & > .hm-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    color: inherit;
+  }
+}
+
+@media (width < 43.75em) {
+  .app-note span {
+    display: none;
+  }
+}
