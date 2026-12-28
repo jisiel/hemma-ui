@@ -715,3 +715,16 @@ test("the text of a chart is as large as the browser asks for", async ({ page })
   await page.reload();
   expect((await size()) / usual).toBeGreaterThan(1.8);
 });
+
+test("a banner on a phone has its button below a text that needs the room", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/banner.html");
+  const below = (label) =>
+    page.locator(".hm-banner").filter({ hasText: "Undo" }).first().evaluate((banner, text) => {
+      const button = banner.querySelector(".hm-button");
+      button.textContent = text;
+      return button.getBoundingClientRect().top >= banner.querySelector(".hm-banner__body").getBoundingClientRect().bottom;
+    }, label);
+  expect(await below("Undo")).toBe(false);
+  expect(await below("Show the itinerary")).toBe(true);
+});

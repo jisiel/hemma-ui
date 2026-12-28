@@ -60,10 +60,13 @@
   font-size: var(--hm-font-size-card-title);
   font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
+  hyphens: auto;
+  hyphenate-limit-chars: 10;
 }
 
 .hm-progress-row__value {
   display: grid;
+  grid-column: -2 / -1;
   font-size: var(--hm-font-size-small);
   font-variant-numeric: tabular-nums;
 }

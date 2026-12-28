@@ -40,6 +40,15 @@ Every text that the macros write by themselves, such as "(optional)" and "Previo
 - `task(name, value, label, checked, hint=…)` goes in a `<li>` of an `hm-list`. See "Things to do" under Checkbox in `COMPONENTS.md`.
 - `switch(name, label, checked)` is for a setting that applies at once. Put `data-hm-submit-on-change` on its form, which then sends it.
 - `field`, `menu` and `banner` can be used with `{% call %}` to put content inside them.
+- A message from `flash` or `messages` is only a text. To offer Undo, keep what was deleted in the session instead, give it to the page once, and show it first in `{% block content %}`:
+
+```html
+{% if deleted %}
+{% call banner(deleted, tone="positive", icon_name="success", attrs={"role": "status"}) %}
+<form method="post" action="/bookings/undo">{{ csrf_field() }}{{ button("Undo", variant="secondary") }}</form>
+{% endcall %}
+{% endif %}
+```
 - `confirm_dialog(id, title, text, confirm, dismiss="Cancel", icon_name="trash")` is opened by a link with `data-hm-dialog-open`, `data-hm-action` and `data-hm-slot-name`. Without script the link leads to a page that asks the same question.
 
 The other components have no macro: copy their HTML from `COMPONENTS.md`. A macro is worth writing when an app repeats the same HTML.
