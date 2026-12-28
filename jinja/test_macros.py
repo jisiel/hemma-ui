@@ -26,7 +26,7 @@ IMPORTS = "".join(
         "core": "icon, button, status_label, status_mark, dot, banner",
         "forms": "csrf_field, field, input, textarea, select, checkbox, switch, task, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
         "figures": "page_header, summary, calculation, key_figures, progress, progress_row, tool_item",
-        "navigation": "brand, nav, page_nav, sidebar_toggle, tab_bar, month_picker, menu, menu_link, pagination, sort_heading",
+        "navigation": "brand, nav, page_nav, sidebar_toggle, tab_bar, month_picker, step_picker, menu, menu_link, pagination, sort_heading",
     }.items()
 )
 
@@ -43,6 +43,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 <ul>{{ progress_row("Heating", 5, 4, "1 over", "5 of 4", "green") }}{{ progress_row("Empty", 0, 0, "Nothing yet") }}</ul>
 <ul class="hm-tool-list">{{ tool_item("Meals", "food", "clay", "Pasta", "Robin cooks", "/") }}</ul>
 {{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
+{{ step_picker("Week", "Week 53", previous=("Previous week", "/?week=52")) }}
 {% call menu("Actions") %}{{ menu_link("Delete", "trash", "/", danger=True) }}{% endcall %}
 {{ pagination(1, 10, 21, next="/?page=2") }}
 <table><tr>{{ sort_heading("due", "Due", "due-asc", list_url) }}</tr></table>
@@ -196,7 +197,7 @@ class MacroTest(unittest.TestCase):
         defined = set()
         for path in (HERE / "templates" / "hemma").glob("*.html"):
             defined |= set(re.findall(r"{% macro (\w+)", path.read_text("utf-8")))
-        internal = {"nav_link", "select_option", "described", "label_text", "messages", "month_step", "page_step", "hemma_text", "month_text"}
+        internal = {"nav_link", "select_option", "described", "label_text", "messages", "month_step", "picker_step", "page_step", "hemma_text", "month_text"}
         self.assertEqual(defined - internal, set(re.findall(r"\w+", IMPORTS)) & defined)
         self.assertEqual(self.client.get("/").status_code, 200)
 
