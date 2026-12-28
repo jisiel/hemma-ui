@@ -4,6 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## 4.1.1 – Unreleased
 
+- Filter bar: a search with only a button has the button beside it on phones and tablets too, instead of below at full width
 - `COMPONENTS.md`: the error summary is shown with the field that it leads to, and `hm-dot--hollow` is described
 
 ## 4.1.0 – 2026-12-28

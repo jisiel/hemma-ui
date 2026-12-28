@@ -515,6 +515,17 @@ test("a line chart covers its values and breaks at an empty cell", async ({ page
   expect(labels).not.toContain("0");
 });
 
+test("a search has its button beside it", async ({ page }) => {
+  for (const width of [390, 800, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/search-field.html");
+    const field = await page.getByRole("searchbox", { name: "Search people" }).boundingBox();
+    const button = await page.locator("main").getByRole("button", { name: "Search", exact: true }).boundingBox();
+    expect(Math.abs(field.y - button.y), `${width} px`).toBeLessThan(4);
+    expect(button.x, `${width} px`).toBeGreaterThan(field.x + field.width);
+  }
+});
+
 test("a donut fits in a narrow card", async ({ page }) => {
   await page.goto("/chart.html");
   const donut = page.locator('[aria-labelledby="donut-title"][data-hm-chart]');
