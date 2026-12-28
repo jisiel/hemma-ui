@@ -30,7 +30,7 @@ git push --atomic origin v1.2.0 +HEAD:stable
 
 ## Tests
 
-GitHub runs the tests with `.github/workflows/tests.yml`: the browser tests in Chromium, the Jinja macros, and that `dist/` is built from the sources. They run for every pull request. Started by hand, they run in Firefox and WebKit too, which is enough before a release.
+GitHub runs the tests with `.github/workflows/tests.yml`: the browser tests in Chromium, the Jinja macros, and that `dist/` is built from the sources. They run for every pull request, which cannot be merged until they have passed. That rule for `main` names the jobs "Browser tests (chromium)" and "Jinja macros", so change it in the settings of the repository too if a job gets another name. Started by hand, they run in Firefox and WebKit too, which is enough before a release.
 
 While you work, run only what covers the change, for example `npx playwright test --project=chromium -g banner`. Add another browser when the change is likely to differ there. For the macros, run `python -m unittest discover -s jinja`, which needs `pip install flask django`.
 
