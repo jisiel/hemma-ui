@@ -138,6 +138,23 @@ test("the menu on a phone opens where it was left", async ({ page }) => {
   await expect.poll(async () => Math.abs((await menu.evaluate((element) => element.scrollTop)) - place)).toBeLessThanOrEqual(1);
 });
 
+test("the menu on a phone is no higher than the screen, and the current page is never cut off in it", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 600 });
+  await page.goto("/text-field.html");
+  const menu = page.locator(".cat-mobile-nav");
+  const current = menu.locator(".cat-nav [aria-current]");
+  await menu.locator("> summary").click();
+  expect(await menu.evaluate((element) => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(600);
+  // Left where the link is just below the edge, a few pixels at a time.
+  const edge = await current.evaluate((link) => link.getBoundingClientRect().top + link.closest(".cat-mobile-nav").scrollTop - 600);
+  for (const seen of [5, 15, 30, 40]) {
+    await page.evaluate((place) => sessionStorage.setItem("catalogue-menu", place), Math.round(edge + seen));
+    await page.reload();
+    await menu.locator("> summary").click();
+    await expect(current).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("the menu on a phone stands still until the next page is there", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 600 });
   await page.goto("/select.html");
