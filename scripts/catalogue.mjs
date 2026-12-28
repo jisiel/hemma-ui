@@ -104,7 +104,7 @@ function renderBody(page, frames) {
     let preview = `<div class="cat-example__preview">\n${code}\n</div>`;
     if (kind) {
       const name = `${page.name}-${slug(title)}.html`;
-      frames.push([name, `${head(title)}\n</head>\n<body class="hm-body">\n${code}\n</body>\n</html>\n`]);
+      frames.push([name, `${head(title)}\n<script src="/frame.js" defer></script>\n</head>\n<body class="hm-body">\n${code}\n</body>\n</html>\n`]);
       preview = `<div class="cat-example__preview cat-example__preview--frame"${kind === "wide" ? ` tabindex="0" role="region" aria-label="${escape(title)}, preview"` : ""}><iframe class="cat-frame${kind === "frame" ? "" : ` cat-frame--${kind}`}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
 <p class="cat-example__open"><a class="hm-link" href="/frames/${name}">Open on its own page</a></p>`;
     }

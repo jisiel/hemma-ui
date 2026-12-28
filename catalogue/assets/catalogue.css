@@ -573,7 +573,7 @@
 .cat-frame--wide {
   width: 64rem;
   max-width: none;
-  height: 24rem;
+  height: 28rem;
 }
 
 @media (width < 17em) {

@@ -13,5 +13,12 @@ naming: Neither has this component. The name comes from the GOV.UK Design System
     <li><a href="#quantity">Enter a quantity greater than 0.</a></li>
   </ul>
 </div>
+<div class="hm-form">
+  <div class="hm-field">
+    <label class="hm-field__label" for="quantity">Quantity</label>
+    <input class="hm-input" id="quantity" name="quantity" value="0" inputmode="decimal" aria-invalid="true" aria-describedby="quantity-error">
+    <p class="hm-field__error" id="quantity-error">{{icon error}} Enter a quantity greater than 0.</p>
+  </div>
+</div>
 <!-- /example -->
-<p>Place the summary first in the form when it has several fields. It is for errors from the server. What the browser finds is shown at the fields only, see <a class="hm-link" href="/text-field.html">Text field</a>.</p>
+<p>Place the summary first in the form when it has several fields. Each error is a link to its field, by the <code>id</code> of the control. It is for errors from the server. What the browser finds is shown at the fields only, see <a class="hm-link" href="/text-field.html">Text field</a>.</p>
