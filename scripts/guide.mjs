@@ -10,8 +10,12 @@ import { byPlace, expandIcons, names, parse } from "./catalogue.mjs";
 const SKIP = ["index.html", "getting-started.html", "icons.html", "names.html", "theming.html"];
 const EXAMPLE = /<!-- example: (.+?)(?: \| \w+)? -->\n([\s\S]*?)\n<!-- \/example -->/g;
 
-const toMarkdown = (html) =>
+const anchor = (title) => `#${title.toLowerCase().replaceAll(" ", "-")}`;
+
+// Links between the pages of the catalogue lead to the headings of the one file.
+const toMarkdown = (html, titles) =>
   html
+    .replace(/<a class="hm-link" href="\/([\w-]+\.html)">(.*?)<\/a>/g, (_, file, text) => (titles[file] ? `[${text}](${anchor(titles[file])})` : text))
     .replace(/<h2>(.*?)<\/h2>/g, "\n### $1\n")
     .replace(/<li>(.*?)<\/li>/g, "- $1")
     .replace(/<\/?ul>\n?/g, "")
@@ -21,15 +25,15 @@ const toMarkdown = (html) =>
     .replaceAll("&gt;", ">")
     .replaceAll("&amp;", "&");
 
-function component({ title, summary, apple, google, naming, body }) {
+function component({ title, summary, apple, google, naming, body }, titles) {
   let text = "";
   let end = 0;
   for (const match of body.matchAll(EXAMPLE)) {
-    text += toMarkdown(body.slice(end, match.index));
+    text += toMarkdown(body.slice(end, match.index), titles);
     text += `\n### ${match[1]}\n\n\`\`\`html\n${expandIcons(match[2])}\n\`\`\`\n`;
     end = match.index + match[0].length;
   }
-  return `## ${title}\n\n${summary}\n${apple ? `\nApple: ${apple}. Google: ${google}.${naming ? ` ${naming}` : ""}\n` : ""}${text}${toMarkdown(body.slice(end))}`;
+  return `## ${title}\n\n${summary}\n${apple ? `\nApple: ${apple}. Google: ${google}.${naming ? ` ${naming}` : ""}\n` : ""}${text}${toMarkdown(body.slice(end), titles)}`;
 }
 
 export async function writeGuides(root, version) {
@@ -37,14 +41,15 @@ export async function writeGuides(root, version) {
   const read = async (path) => (await readFile(join(root, path), "utf8")).replaceAll("\r\n", "\n");
   const files = (await readdir(folder)).filter((file) => !SKIP.includes(file));
   const pages = await Promise.all(files.map(async (file) => parse(file, await read(`catalogue/components/${file}`))));
+  const titles = Object.fromEntries(files.map((file, index) => [file, pages[index].title]));
   pages.sort(byPlace);
 
   const icons = (await readdir(join(root, "src/icons"))).map((file) => file.replace(".svg", "")).sort();
   const components = [
     `# Hemma UI ${version}: components`,
     `The HTML of every component. Addresses assume that Hemma UI is in \`/static/vendor/hemma-ui/\`. See [GUIDE.md](GUIDE.md) for the rules.`,
-    pages.map(({ title }) => `- [${title}](#${title.toLowerCase().replaceAll(" ", "-")})`).join("\n"),
-    ...pages.map(component),
+    pages.map(({ title }) => `- [${title}](${anchor(title)})`).join("\n"),
+    ...pages.map((page) => component(page, titles)),
     `## Icons\n\n${icons.map((name) => `\`${name}\``).join(", ")}`,
   ];
   await writeFile(join(root, "dist/COMPONENTS.md"), `${components.join("\n\n").replace(/\n{3,}/g, "\n\n").trim()}\n`);

@@ -86,13 +86,15 @@ def environment(**options):
 
 
 def show_error(request, exception=None, reason=""):
-    """Shows error.html, for handler400, handler403, handler404 and CSRF_FAILURE_VIEW."""
+    """Shows error.html, for handler400, handler403, handler404, handler500 and CSRF_FAILURE_VIEW."""
     if reason:
         status, name, text = 403, "The form has expired", "Go back, reload the page and try again."
     elif isinstance(exception, Http404):
         status, name, text = 404, "Page not found", "Check the address, or start from the start page."
     elif isinstance(exception, PermissionDenied):
         status, name, text = 403, "No access", "You do not have access to this page."
+    elif exception is None:
+        status, name, text = 500, "Something went wrong", "It is not your fault. Try again in a while."
     else:
         status, name, text = 400, "Something was wrong in the request", "Go back and try again."
     return render(request, "error.html", {"error": {"name": name, "description": text}}, status=status)

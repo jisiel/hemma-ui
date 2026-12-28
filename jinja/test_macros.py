@@ -116,9 +116,10 @@ class StartTest(unittest.TestCase):
 
         shutil.copy(HERE / "hemma_ui_django.py", self.root)
         run("-m", "django", "startproject", "config", ".")
-        settings, views, urls = code_blocks("django.md", "python")
+        settings, views, urls, filters = code_blocks("django.md", "python")
         with (self.root / "config/settings.py").open("a", encoding="utf-8") as file:
-            file.write(settings)
+            file.write(settings.replace("hemma_ui_django.environment", "config.jinja.environment"))
+        (self.root / "config/jinja.py").write_text(filters, "utf-8")
         (self.root / "config/views.py").write_text(views, "utf-8")
         (self.root / "config/urls.py").write_text(urls, "utf-8")
         (self.root / "templates/overview.html").write_text(code_blocks("django.md", "html")[0], "utf-8")
@@ -159,6 +160,15 @@ expired = send("Fern", "wrong")
 assert expired.status_code == 403 and "The form has expired" in expired.text
 missing = client.get("/missing/")
 assert missing.status_code == 404 and "Page not found" in missing.text
+from config import urls
+from django.urls import path
+from django.template import engines
+from datetime import date
+urls.urlpatterns.append(path("broken/", lambda request: 1 / 0))
+client.raise_request_exception = False
+broken = client.get("/broken/")
+assert broken.status_code == 500 and "Something went wrong" in broken.text, broken.text
+assert engines["jinja2"].from_string("{{ day|date }}").render({"day": date(2026, 12, 28)}) == "28 December 2026"
 assert client.get("/admin/login/").status_code == 200
 values = {"name": "<b>Name</b>", "list_url": lambda **values: "/?" + "&".join(values.values())}
 page = hemma_ui_django.middleware(lambda request: render(request, "everything.html", values))(RequestFactory().get("/"))
