@@ -14,11 +14,12 @@ export const test = base.extend({
       const url = request.url();
       if (!url.startsWith(baseURL) && !url.startsWith("blob:")) problems.push(`External request: ${url}`);
     });
+    // Chromium reports a transition to a page that is left at once, and Firefox one in a window that is hidden.
+    const transition = /Transition was (aborted|skipped)|Skipped ViewTransition/;
     page.on("console", (message) => {
-      if (message.type() === "error") problems.push(message.text());
+      if (message.type() === "error" && !transition.test(message.text())) problems.push(message.text());
     });
-    // A page that is left at once stops the transition to it, which Chromium reports as an error.
-    page.on("pageerror", (error) => /^Transition was (aborted|skipped)/.test(error.message) || problems.push(error.message));
+    page.on("pageerror", (error) => transition.test(error.message) || problems.push(error.message));
     await use(page);
     expect(problems).toEqual([]);
   },
