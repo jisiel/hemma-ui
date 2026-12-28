@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL: `http://localhost:${port}` },
   webServer: {
-    command: "node scripts/serve.mjs",
+    command: "node scripts/serve.mjs --preview",
     env: { PORT: String(port) },
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
