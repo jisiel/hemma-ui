@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## 4.0.1 – Unreleased
+## 4.0.1 – 2026-12-28
 
 - The text of a chart follows a larger text size in the browser
 - A banner puts its button below the text on a phone when there is no room beside it, and a heading in it has the size of the text
