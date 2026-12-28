@@ -1266,6 +1266,11 @@ legend.hm-field__label {
   overflow-x: auto;
   scrollbar-width: none;
 }
+.hm-segmented-control--pages > .hm-segmented-control__item::after {
+  position: absolute;
+  inset: calc(-0.25rem - 1px) 0;
+  content: "";
+}
 @media (width < 37.5em) {
   .hm-segmented-control--pages {
     align-self: stretch;
@@ -1273,6 +1278,10 @@ legend.hm-field__label {
   .hm-segmented-control--pages > .hm-segmented-control__item {
     flex: 1 0 auto;
     padding-inline: var(--hm-space-2);
+  }
+  .hm-segmented-control--pages:has(> :nth-child(5)) > .hm-segmented-control__item {
+    padding-inline: 0.1875rem;
+    font-size: var(--hm-font-size-tiny);
   }
 }
 .hm-field > .hm-segmented-control {
@@ -1738,6 +1747,11 @@ legend.hm-field__label {
   }
   .hm-banner--prominent > .hm-button {
     flex: 1 1 100%;
+  }
+}
+@media (17em <= width < 37.5em) {
+  .hm-banner:has(> :is(.hm-button, form)) > .hm-banner__body:has(> :nth-child(2)) {
+    flex-basis: min(13rem, 100% - 3.5rem);
   }
 }
 @media (width < 17em) {
