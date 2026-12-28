@@ -45,7 +45,7 @@
 {% endmacro %}
 
 {# Options are (value, text) pairs. Groups are (label, options) pairs. #}
-{% macro select_option(option, value) %}{% set key, text = (option, option) if option is string else option %}<option value="{{ key }}" {{ "selected" if key == value }}>{{ text }}</option>{% endmacro %}
+{% macro select_option(option, value) %}{% set key, text = (option, option) if option is string else option %}<option value="{{ key }}" {{ "selected" if key|string == value|string }}>{{ text }}</option>{% endmacro %}
 
 {# An option is a (value, text) pair, or only a text. #}
 {% macro select(name, label, value="", options=[], groups=[], hint=None, error=None, optional=False, attrs={}) %}
@@ -87,7 +87,7 @@
   <legend class="hm-field__label">{{ label }}</legend>
   <div class="hm-segmented-control">
     {% for key, text in options %}
-    <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ {"id": name if loop.first else None}|xmlattr }} {{ "checked" if key == value }} {{ attrs|xmlattr }}>{{ text }}</label>
+    <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ {"id": name if loop.first else None}|xmlattr }} {{ "checked" if key|string == value|string }} {{ attrs|xmlattr }}>{{ text }}</label>
     {% endfor %}
   </div>
   {{ messages(name, None, error) }}

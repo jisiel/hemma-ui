@@ -50,6 +50,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - New: what the browser finds wrong in a form is shown as text at the field and no longer in the browser's bubble. `data-hm-error` has the text, see "Text field". A file field can check type and size
 - New: a guide and helpers for Django, with the same Jinja macros and base template as Flask. The documentation no longer assumes a framework, and "In any framework" in the guide lists what Hemma UI needs from one
 - The zip file of a release has all that an app needs: `hemma-ui/` for `static/vendor/`, `flask/` and `django/` with the files for those frameworks, and the licence, which is also in `dist/`
+- A chart with one series has the main colour on a page without a hue, and the values on the axis have a real minus sign
 - The guide says how a page should look
 - The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 

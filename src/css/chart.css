@@ -53,9 +53,9 @@
   fill: var(--hm-hue-chart, var(--hm-chart-neutral));
 }
 
-/* The only series has the hue of the page. */
+/* The only series has the hue of the page, or the main colour on a page without one. */
 .hm-chart__mark--page {
-  --hm-hue-chart: var(--hm-hue, var(--hm-color-text));
+  --hm-hue-chart: var(--hm-hue, var(--hm-color-brand));
 }
 
 /* Beside the one that is chosen. */

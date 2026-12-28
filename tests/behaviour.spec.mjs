@@ -474,6 +474,25 @@ test("something that is ticked is marked as done and stays where it is", async (
   await expect(rows.first().getByText("Done")).toBeHidden();
 });
 
+test("a line below zero has a minus sign on the axis and the main colour", async ({ page }) => {
+  await page.route("**/chart.html", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/(data-hm-chart="line"[\s\S]*?<th scope="col" class="hm-table__number") data-hm-hue="blue"/, "$1")
+      .replace(/(data-hm-chart="line"[\s\S]*?<td class="hm-table__number")[^>]*>[^<]*/, '$1 data-hm-value="-15">\u221215');
+    await route.fulfill({ response, body });
+  });
+  await page.goto("/chart.html");
+  const chart = page.locator('[data-hm-chart="line"]').first().locator("svg");
+  await expect(chart.locator("text", { hasText: /^\u2212\d/ }).first()).toBeAttached();
+  await expect(chart.locator("text", { hasText: "-" })).toHaveCount(0);
+  const [line, brand] = await chart.locator(".hm-chart__line").evaluate((path) => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.color = "var(--hm-color-brand)";
+    return [getComputedStyle(path).stroke, getComputedStyle(probe).color];
+  });
+  expect(line).toBe(brand);
+});
+
 test("a donut is drawn in the disc of the page", async ({ page }) => {
   await page.goto("/summary.html");
   await expect(page.locator("#energy-disc svg .hm-chart__mark")).toHaveCount(4);
