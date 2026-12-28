@@ -130,6 +130,10 @@ legend.hm-field__label {
   left: 0.875rem;
 }
 
+.hm-input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
 .hm-input-group > .hm-icon ~ .hm-input {
   padding-left: calc(1.5rem + var(--hm-icon-size));
 }

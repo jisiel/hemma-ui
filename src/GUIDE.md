@@ -55,7 +55,7 @@ Hemma UI needs the same things from every framework, whatever its language. Look
 
 For Flask and Django there are ready files for all of this in the zip file of Hemma UI.
 
-Long names, long words, other scripts and larger text are handled by the components. Do not shorten texts in the app or write rules for them.
+Long names, long words, other scripts and larger text are handled by the components. Do not shorten texts in the app or write rules for them. What people have written can be in a script that runs from right to left, and then it moves the numbers beside it. Put it in a `<bdi>` when it shares a line with something else, such as `<bdi>{name}</bdi> · 118 m²`, and give a longer text of its own `dir="auto"`.
 
 ## Three layers
 
@@ -90,7 +90,9 @@ A start page often leads to several apps. They feel like one home when the frame
 - The sidebar has the same rows on every page: Home, the apps, then settings. An app with several pages has the others in an `hm-nav__sub` below it, as text without icons, always in sight. Collapsed, the sidebar has only the first level.
 - Each app keeps its one hue on all its pages.
 - The tab bar has Home and the apps used most, at most five in all, and is the same on every page. What does not fit there, such as settings, is reached from the top app bar, see "App layout".
-- The pages of the open app are also in an `hm-segmented-control--pages`, first in `main`. It is shown only without a sidebar or when the sidebar is collapsed. A page with a link back has none.
+- The pages of the open app are also in an `hm-segmented-control--pages`, first in `main`. It is shown only without a sidebar or when the sidebar is collapsed. A page with a link back has none. It has all the pages of the app, also the first one, which `hm-nav__sub` leaves out since the row of the app leads there.
+
+One app with many sections works the same way. Its sections take the place of the apps: each has a row with an icon, at most seven rows in all, and sections that belong together are pages below one of them. The first row is the overview, the tab bar has the four or five sections used most, and the rest is in the top app bar.
 
 ## How a page looks
 
@@ -135,7 +137,7 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | A status in words | Status label |
 | Whether something is done | `hm-status-mark` with its word: filled with a tick, a half-filled circle when it is started, an empty ring, or red when it is late. A row that is done keeps its place and has `hm-list-item--done` or `hm-table__row--done`. See "Status label" and "List" |
 | A count on a link or button | Badge |
-| Who did or owns something | Avatar with initials, `<span class="hm-avatar" aria-hidden="true">KA</span>`, beside the name |
+| Who did or owns something | Avatar with initials, `<span class="hm-avatar" aria-hidden="true">KA</span>`, beside the name. One character is enough in Chinese, Japanese and Korean, and for an emoji |
 | Things with a picture | Cards that open a page, in an `hm-grid` |
 | A rating or a small number | Segmented control, or a select. There are no stars and no stepper |
 | Actions for one row | One action: a list item with a button. Two or more: a menu, since buttons side by side leave no room for the text on a phone |

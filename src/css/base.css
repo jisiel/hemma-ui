@@ -16,6 +16,7 @@
   font-size: var(--hm-font-size-body);
   line-height: var(--hm-line-height);
   overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--hm-color-text) 8%, transparent);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

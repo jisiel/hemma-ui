@@ -59,6 +59,8 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - The breakpoints are in `em`, so larger text in the browser gets the layouts for small screens, and text of twice the size fits on a phone, also on the narrowest
 - `hm-image` keeps its own size in a stack instead of filling the width
 - New: `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-change` for a form where switches, tasks and other choices are saved at once. The page stands where it was left
+- A tap on a phone shows a calm shade of the text colour instead of the blue of the browser
+- Very large text keeps the names in the tab bar whole and the arrow of a row beside its text. The link back is not printed, and an avatar keeps wide characters inside
 - New: `hm-theme-toggle`, a button that changes between light and dark where the theme setting has no room, in Jinja `theme_toggle`
 - New: icons for the weather: `cloud`, `cloud-sun`, `cloud-rain`, `cloud-snow`, `cloud-lightning`, `cloud-fog`, `snowflake`, `thermometer` and `wind`
 - New: `hm-choice__more` for what belongs to a task, and the month picker for a week or a day, in Jinja `step_picker`

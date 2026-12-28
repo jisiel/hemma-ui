@@ -109,6 +109,11 @@ summary.hm-list-item__row:hover {
   min-width: 5.5rem;
 }
 
+/* Very large text gives way, so that the arrow stays beside it. */
+.hm-list-item__text:has(+ .hm-icon:last-child) {
+  min-width: min(5.5rem, 100% - 2 * (var(--hm-icon-size) + var(--hm-space-3)));
+}
+
 .hm-list-item__text > .hm-status-label {
   justify-self: start;
 }
