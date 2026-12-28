@@ -6,6 +6,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 A look of its own, with warm paper, soft colours and a horizon with a disc. The frame is the same on every page and in every tool, and each tool has one colour in its content. An app has to change the HTML below.
 
+### What to change in an app
+
 | Before | Now |
 | --- | --- |
 | A tone on `hm-progress` | A hue, and `hm-progress--over` for more than the limit, see "Progress indicator" |
@@ -27,47 +29,58 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 | Jinja: `tile`, `key_figure`, `hero`, `progress_card`, `percent` | `dot`, `key_figures`, `summary`, `progress_row` |
 | Jinja: `progress(label, value, max)` and `progress_row(label, icon_name, …)` | `progress(value, max)` and `progress_row(label, value, max, text, detail, hue)` |
 
-- New: `hm-summary`, the answer of an overview, with an `hm-disc` that holds the most important fact or a donut chart with `data-hm-disc`. The guide says when to use it
+### New
+
+- `hm-summary`, the answer of an overview, with an `hm-disc` that holds the most important fact or a donut chart with `data-hm-disc`. The guide says when to use it
+- `hm-tool-mark`, the mark of a tool with its icon and hue, and `hm-nav__sub` for the other pages of an app in the sidebar. `hm-segmented-control--pages` has them at the top of the page when the sidebar is collapsed or not there
+- `hm-tool-list` for the start page, with one fact for each tool
+- `hm-switch` for a setting that applies at once
+- A sixth hue, rose, for the start page and shared pages
+- A button in the sidebar collapses it to a narrow strip with the first level and the names below the icons, see "Sidebar"
+- `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, started, left and late in the same way everywhere. Started is a half-filled circle, the new icon `circle-half`
+- A history row in the list, with a time, a dot and an explanation
+- `hm-disclosure`, `hm-description-list--calculation` and `hm-choice--task`
+- What the browser finds wrong in a form is shown as text at the field and no longer in the browser's bubble. `data-hm-error` has the text, see "Text field". A file field can check type and size
+- `hm-disc--share`, a ring for a fact that is a share of a whole, such as how much of a budget is used. `summary` in Jinja has `share` for it
+- `hm-main--small` for a page with one small form, such as sign-in. A shell without a sidebar no longer squeezes the content into the column of the sidebar
+- `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-change` for a form where switches, tasks and other choices are saved at once. The page stands where it was left
+- `hm-theme-toggle`, a button that changes between light and dark where the theme setting has no room, in Jinja `theme_toggle`
+- Icons for the weather: `cloud`, `cloud-sun`, `cloud-rain`, `cloud-snow`, `cloud-lightning`, `cloud-fog`, `snowflake`, `thermometer` and `wind`
+- `hm-choice__more` for what belongs to a task, and the month picker for a week or a day, in Jinja `step_picker`
+
+### Changed
+
 - `hm-form` is as wide as the page, so that it lines up with what is above and below it. The steps of `hm-step-list` are joined by a line
-- New: `hm-tool-mark`, the mark of a tool with its icon and hue, and `hm-nav__sub` for the other pages of an app in the sidebar. `hm-segmented-control--pages` has them at the top of the page when the sidebar is collapsed or not there
 - Going from page to page no longer moves the menu or repaints the text. The guide has a new head with two preloaded fonts, and browsers that can keep the old page until the new one is ready
-- New: `hm-tool-list` for the start page, with one fact for each tool
-- New: `hm-switch` for a setting that applies at once
-- New: a sixth hue, rose, for the start page and shared pages
 - The selected row in the sidebar and the tab bar has the same colour in every tool. A segmented control raises the chosen segment
 - Something that is done keeps its place, with a tick, a line through it and another background
 - Buttons, chips and small controls are all 48 pixels high
-- New: a button in the sidebar collapses it to a narrow strip with the first level and the names below the icons, see "Sidebar"
 - `hm-main` leaves room at the bottom only when the page has a tab bar
-- New: `hm-status-mark`, `hm-list-item--done` and `hm-table__row--done` show what is done, started, left and late in the same way everywhere. Started is a half-filled circle, the new icon `circle-half`
 - Progress is a plain bar, has the colour of its tool, and is red when something is over a limit
-- New: a history row in the list, with a time, a dot and an explanation
-- New: `hm-disclosure`, `hm-description-list--calculation` and `hm-choice--task`
 - Headings and large figures are set in Familjen Grotesk, which is included
 - What is chosen has the hue of the page, or is dark on a page without one, instead of green and yellow. Badges are dark
 - `--hm-color-control` and `--hm-color-selected` follow `--hm-color-brand` until an app sets them
 - Error summaries have an icon, status labels have no tint, and the actions of a page stay beside a title that fits on one line
-- New: what the browser finds wrong in a form is shown as text at the field and no longer in the browser's bubble. `data-hm-error` has the text, see "Text field". A file field can check type and size
-- New: a guide and helpers for Django, with the same Jinja macros and base template as Flask. The documentation no longer assumes a framework, and "In any framework" in the guide lists what Hemma UI needs from one
-- The zip file of a release has all that an app needs: `hemma-ui/` for `static/vendor/`, `flask/` and `django/` with the files for those frameworks, and the licence, which is also in `dist/`
 - A chart with one series has the main colour on a page without a hue, and the values on the axis have a real minus sign
 - The figure in a disc is smaller and keeps its distance from the line and the edge
-- New: `hm-disc--share`, a ring for a fact that is a share of a whole, such as how much of a budget is used. `summary` in Jinja has `share` for it
-- New: `hm-main--small` for a page with one small form, such as sign-in. A shell without a sidebar no longer squeezes the content into the column of the sidebar
 - The icon and the word stay on one line in a theme setting on wide screens
 - Long words, large amounts, hundreds of rows and other scripts stay inside every component. Status labels wrap outside tables, charts shorten labels and amounts that do not fit, and the fact in a disc gets smaller
 - The breakpoints are in `em`, so larger text in the browser gets the layouts for small screens, and text of twice the size fits on a phone, also on the narrowest
 - `hm-image` keeps its own size in a stack instead of filling the width
-- New: `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-change` for a form where switches, tasks and other choices are saved at once. The page stands where it was left
 - A tap on a phone shows a calm shade of the text colour instead of the blue of the browser
 - Very large text keeps the names in the tab bar whole and the arrow of a row beside its text. The link back is not printed, and an avatar keeps wide characters inside
-- New: `hm-theme-toggle`, a button that changes between light and dark where the theme setting has no room, in Jinja `theme_toggle`
-- New: icons for the weather: `cloud`, `cloud-sun`, `cloud-rain`, `cloud-snow`, `cloud-lightning`, `cloud-fog`, `snowflake`, `thermometer` and `wind`
-- New: `hm-choice__more` for what belongs to a task, and the month picker for a week or a day, in Jinja `step_picker`
 - Only the name of a finished task is crossed out, not the text below it
 - A long text in a table goes on several lines before it pushes the other columns out of sight
+
+### Flask, Django and the files
+
+- A guide and helpers for Django, with the same Jinja macros and base template as Flask. The documentation no longer assumes a framework, and "In any framework" in the guide lists what Hemma UI needs from one
 - The texts that the Jinja macros write by themselves are in `templates/hemma_texts.html`, which belongs to the app, so that they can be in any language. Copy the file when you update. The month picker takes the names of the months from it
 - Jinja: every error in Flask and Django has its own text, also when something goes wrong on the server
+- The zip file of a release has all that an app needs: `hemma-ui/` for `static/vendor/`, `flask/` and `django/` with the files for those frameworks, and the licence, which is also in `dist/`
+
+### Documentation
+
 - The guide says how a page should look
 - The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 
