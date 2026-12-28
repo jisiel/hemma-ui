@@ -56,6 +56,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - New: `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-switch` for a form with switches
 - Only the name of a finished task is crossed out, not the text below it
 - A long text in a table goes on several lines before it pushes the other columns out of sight
+- The texts that the Jinja macros write by themselves are in `templates/hemma_texts.html`, which belongs to the app, so that they can be in any language. Copy the file when you update. The month picker takes the names of the months from it
 - The guide says how a page should look
 - The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 

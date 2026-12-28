@@ -1,0 +1,7 @@
+{# A text in the language of the app, from hemma_texts.html. One that is missing there is written as it is. #}
+{% from "hemma_texts.html" import texts, months %}
+
+{% macro hemma_text(key) -%}{{ texts.get(key, key) }}{%- endmacro %}
+
+{# "2026-12" as December 2026. #}
+{% macro month_text(month) -%}{{ months[month[5:]|int - 1] }} {{ month[:4] }}{%- endmacro %}
