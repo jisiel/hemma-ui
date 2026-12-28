@@ -1,6 +1,7 @@
 /*
  * Generates the catalogue in catalogue/site/ from catalogue/components/,
  * catalogue/app/ and dist/. Needs only Node.js, so it runs without installing any packages.
+ * With --preview it goes to catalogue/site/preview/ instead, for the address /preview/ beside the released version.
  */
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -13,6 +14,7 @@ import { markdownSection } from "./markdown.mjs";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const source = join(root, "catalogue");
 export const site = join(source, "site");
+const PREVIEW = "/preview";
 const LIBRARY = "/static/vendor/hemma-ui";
 export const GROUPS = ["Start", "Foundations", "Layout and navigation", "Actions", "Forms", "Content", "Data", "Feedback"];
 
@@ -41,8 +43,8 @@ export function parse(file, text) {
   return { ...page, name: file.replace(/\.html$/, ""), body };
 }
 
-/* The stylesheet of a page comes before the scripts, which measure what it says. */
-const head = (title, stylesheet) => `<!doctype html>
+/* The stylesheets of a page come before the scripts, which measure what it says. */
+const head = (title, ...stylesheets) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -51,7 +53,7 @@ const head = (title, stylesheet) => `<!doctype html>
 <link rel="icon" href="${LIBRARY}/images/logo-mark.svg" type="image/svg+xml">
 <link rel="preload" href="${LIBRARY}/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${LIBRARY}/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${LIBRARY}/hemma-ui.min.css">${stylesheet ? `\n<link rel="stylesheet" href="${stylesheet}">` : ""}
+<link rel="stylesheet" href="${LIBRARY}/hemma-ui.min.css">${stylesheets.map((address) => `\n<link rel="stylesheet" href="${address}">`).join("")}
 <script src="${LIBRARY}/hemma-ui-theme.min.js"></script>
 <script src="${LIBRARY}/hemma-ui.min.js" defer blocking="render"></script>`;
 
@@ -176,10 +178,10 @@ const listOf = (text = "") => text.split(", ").filter((name) => name && name !==
  * (`also` in its header), the parts it describes (`parts`), its examples and
  * the classes and attributes in its HTML.
  */
-function searchIndex(pages) {
+function searchIndex(pages, folder) {
   const entries = pages.map(({ name, title, apple, google, also, parts, body }) => ({
     title,
-    href: address({ name }),
+    href: folder + address({ name }),
     names: [
       ...listOf(also).map((other) => ({ from: "Common name", name: other })),
       ...listOf(apple).slice(0, 1).map((other) => ({ from: "Apple", name: other })),
@@ -189,7 +191,7 @@ function searchIndex(pages) {
     examples: [...body.matchAll(/<!-- example: (.+?)(?: \| \w+)? -->/g)].map(([, example]) => ({ title: example, id: `example-${slug(example)}` })),
     code: [...new Set(body.match(/\b(?:data-hm|hm)-[\w-]+/g))],
   }));
-  entries.push({ title: "Example app", href: "/app/", names: [{ from: "Common name", name: "demo" }], parts: [], examples: [], code: [] });
+  entries.push({ title: "Example app", href: `${folder}/app/`, names: [{ from: "Common name", name: "demo" }], parts: [], examples: [], code: [] });
   return `window.catalogueIndex = ${JSON.stringify(entries)};\n`;
 }
 
@@ -230,11 +232,25 @@ const themeToggle = (pages) => expandIcons(pages.find((page) => page.name === "t
 /* The mark belongs to GitHub, which allows it unchanged in black or white as a link to a project. It is not one of our icons. */
 const githubLink = `<a class="cat-github" href="https://github.com/sirenelwing/hemma-ui"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span class="hm-visually-hidden">Hemma UI on GitHub</span></a>`;
 
+/* Every address in the preview gets its folder in front. The HTML that is shown as code is escaped, so it is left as it is. */
+const inPreview = (html) =>
+  html
+    .replaceAll(/ (href|src)="\//g, ` $1="${PREVIEW}/`)
+    .replace('<meta charset="utf-8">', '$&\n<meta name="robots" content="noindex">');
+
+/* In the content and not above the menu, which then has the same place and height as in the released version. */
+const previewBar = (text, released) => `<aside class="site-note hm-no-print" aria-label="About this version">
+<p><strong>${escape(text)}</strong></p>
+<a class="hm-link" href="/">Go to version ${escape(released)}</a>
+</aside>
+`;
+
 function renderPage(page, pages, version, versionLabel, frames) {
   const nav = expandIcons(renderNav(pages, page));
   const tools = `<div class="cat-tools">${themeToggle(pages)}${githubLink}</div>`;
   return `${head(`${page.title} · Hemma UI`)}
 <link rel="stylesheet" href="/catalogue.css">
+<link rel="stylesheet" href="/note.css">
 <link rel="stylesheet" href="/tokens.css">
 <script src="/catalogue.js" defer></script>
 <script src="/search-index.js" defer></script>
@@ -253,7 +269,7 @@ ${nav}
 <div class="cat-foot"><p class="cat-version">${escape(versionLabel)}</p>${tools}</div></div>
 </aside>
 <div>
-<header class="cat-bar">
+{{note}}<header class="cat-bar">
 <details class="cat-mobile-nav">
 <summary>{{menu}} Menu and search</summary>
 ${expandIcons(search("search-small"))}
@@ -281,11 +297,17 @@ ${renderBody(page, frames).replaceAll("{{version}}", version).replace("{{names}}
 `.replace("{{menu}}", expandIcons("{{icon menu}}"));
 }
 
-export async function buildCatalogue() {
+export async function buildCatalogue({ preview = false } = {}) {
+  const folder = preview ? join(site, PREVIEW) : site;
   const { version } = JSON.parse(await readFile(join(root, "dist/manifest.json"), "utf8"));
   // Work after the last release is marked, so that nobody looks for a release that does not exist yet.
   const changes = await readFile(join(root, "CHANGELOG.md"), "utf8");
-  const versionLabel = changes.includes(`## ${version} – Unreleased`) ? `${version} unreleased` : `Version ${version}`;
+  const unreleased = changes.includes(`## ${version} – Unreleased`);
+  const versionLabel = unreleased ? `${version} unreleased` : `Version ${version}`;
+  const [, released] = changes.match(/^## (\S+) – \d{4}-/m);
+  const previewLabel = unreleased ? `Preview of ${version}, not released yet` : `Preview, with nothing new since version ${released}`;
+  const note = preview ? previewBar(previewLabel, released) : "";
+  const save = (name, html) => writeFile(join(folder, name), (preview ? inPreview(html) : html).replace("{{note}}", () => note));
   const files = (await readdir(join(source, "components"))).filter((file) => file.endsWith(".html"));
   const pages = await Promise.all(
     files.map(async (file) =>
@@ -294,11 +316,11 @@ export async function buildCatalogue() {
   );
   pages.sort(byPlace);
 
-  await rm(site, { recursive: true, force: true });
-  await mkdir(join(site, "frames"), { recursive: true });
-  await mkdir(join(site, "app"));
-  await cp(join(root, "dist"), join(site, LIBRARY), { recursive: true });
-  await cp(join(source, "assets"), site, { recursive: true });
+  await rm(folder, { recursive: true, force: true });
+  await mkdir(join(folder, "frames"), { recursive: true });
+  await mkdir(join(folder, "app"));
+  await cp(join(root, "dist"), join(folder, LIBRARY), { recursive: true });
+  await cp(join(source, "assets"), folder, { recursive: true });
 
   const icons = [...(await readFile(join(root, "dist/icons.svg"), "utf8")).matchAll(/<symbol id="([^"]+)"/g)];
   const iconList = icons.map(([, name]) => `<li>{{icon ${name}}}<code>${name}</code></li>`).join("\n");
@@ -317,24 +339,24 @@ export async function buildCatalogue() {
       generated[mark] = markdownSection(await readFile(join(root, file), "utf8"), file, heading);
     }
   }
-  await writeFile(join(site, "tokens.css"), tokens.css);
+  await writeFile(join(folder, "tokens.css"), tokens.css);
 
-  await writeFile(join(site, "search-index.js"), searchIndex(pages));
+  await writeFile(join(folder, "search-index.js"), searchIndex(pages, preview ? PREVIEW : ""));
 
   const frames = [];
   for (const page of pages) {
     for (const [mark, html] of Object.entries(generated)) page.body = page.body.replace(mark, () => html);
-    await writeFile(join(site, `${page.name}.html`), renderPage(page, pages, version, versionLabel, frames));
+    await save(`${page.name}.html`, renderPage(page, pages, version, versionLabel, frames));
   }
-  for (const [name, html] of frames) await writeFile(join(site, "frames", name), html);
+  for (const [name, html] of frames) await save(join("frames", name), html);
   for (const { name, title, hue, body } of appPages(LIBRARY)) {
-    const html = `${head(`${title} – Hemma`, "/example-app.css")}\n<script src="/example-app.js" defer></script>\n</head>\n<body class="hm-body hm-hue-${hue}">\n${expandIcons(body)}\n</body>\n</html>\n`;
-    await writeFile(join(site, "app", `${name}.html`), html);
+    const html = `${head(`${title} – Hemma`, "/example-app.css", "/note.css")}\n<script src="/example-app.js" defer></script>\n</head>\n<body class="hm-body hm-hue-${hue}">\n${expandIcons(body)}\n</body>\n</html>\n`;
+    await save(join("app", `${name}.html`), preview ? html.replace("<strong>Example app</strong>", `<strong>Example app. ${escape(previewLabel)}</strong>`) : html);
   }
   return pages.map((page) => page.name);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const names = await buildCatalogue();
+  const names = await buildCatalogue({ preview: process.argv.includes("--preview") });
   console.log(`Built the catalogue: ${names.length} pages`);
 }

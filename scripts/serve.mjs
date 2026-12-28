@@ -28,6 +28,8 @@ const POLICY = [
 
 const port = Number(process.env.PORT ?? 4173);
 await buildCatalogue();
+// The preview as on the site, to look at and to test.
+if (process.argv.includes("--preview")) await buildCatalogue({ preview: true });
 
 createServer(async (request, response) => {
   response.setHeader("Content-Security-Policy", POLICY);

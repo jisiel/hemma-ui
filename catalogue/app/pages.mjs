@@ -526,7 +526,7 @@ ${one.pages.slice(1).map(([to, label]) => `<li>${link("hm-nav__link", to, label)
 ${app.pages.map(([to, label]) => link("hm-segmented-control__item", to, label)).join("\n")}
 </nav>` : "";
   return `<a class="hm-skip-link" href="#main">Skip to content</a>
-<aside class="app-note hm-no-print" aria-label="About this app">
+<aside class="site-note hm-no-print" aria-label="About this app">
 <p><strong>Example app</strong> <span>The family is invented, and nothing you enter is saved.</span></p>
 <a class="hm-link" href="/">Back to the catalogue</a>
 </aside>

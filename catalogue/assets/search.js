@@ -38,7 +38,7 @@ function findNames(query) {
 
 /* A class leads to the component it belongs to, or else to the pages that use it. */
 function findCode(query) {
-  const own = index.filter(({ href }) => `hm-${href.slice(1, -5)}`.startsWith(query));
+  const own = index.filter(({ href }) => `hm-${href.split("/").pop().slice(0, -5)}`.startsWith(query));
   const using = index.filter(({ code }) => code.some((name) => name.startsWith(query)));
   return (own.length ? own : using).map(({ title, href, code }) => ({ title, href, note: code.find((name) => name.startsWith(query)) }));
 }
