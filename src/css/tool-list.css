@@ -66,7 +66,17 @@
   font-size: var(--hm-font-size-section-title);
   font-weight: var(--hm-font-weight-medium);
   line-height: 1.25;
-  overflow-wrap: break-word;
+}
+
+@media (width < 17em) {
+  .hm-tool-list a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-tool-list :is(.hm-tool-mark, .hm-tool-list__name, .hm-tool-list__fact, .hm-tool-list__detail) {
+    grid-row: auto;
+    grid-column: 1;
+  }
 }
 
 @media (forced-colors: active) {

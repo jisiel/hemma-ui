@@ -29,6 +29,23 @@ function valueOf(cell) {
   return value === "" ? NaN : Number(value);
 }
 
+let pen;
+/** How wide a text is in the chart. A little generous, so that labels keep a distance. */
+function widthOf(text) {
+  pen ??= document.createElement("canvas").getContext("2d");
+  if (!pen) return text.length * 7;
+  pen.font = `13px ${getComputedStyle(document.body).fontFamily}`;
+  return Math.max(Math.min(text.length, 40) * 7, pen.measureText(text).width * 1.05);
+}
+
+/** Cuts a text that is too wide. The table and the tooltip have all of it. */
+function shorten(text, width) {
+  if (widthOf(text) <= width) return text;
+  const signs = [...text];
+  while (signs.length > 1 && widthOf(`${signs.join("")}\u2026`) > width) signs.pop();
+  return `${signs.join("").trimEnd()}\u2026`;
+}
+
 /** Round axis steps that cover the values. They include zero unless told otherwise. */
 export function ticks(low, high, count = 4, zero = true) {
   let min = zero ? Math.min(0, low) : low;
@@ -54,17 +71,24 @@ function drawPlot(table, figure, width) {
   const rows = [...table.tBodies[0].rows];
   const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf)).filter(Number.isFinite);
   const steps = values.length ? ticks(Math.min(...values), Math.max(...values), 4, !lines) : [0, 1];
-  const number = new Intl.NumberFormat(localeOf(figure));
+  let number = new Intl.NumberFormat(localeOf(figure));
   const format = (value) => number.format(value).replace("-", "\u2212");
+  // Millions and billions are written short when they would take the room from the chart.
+  if (Math.max(...steps.map((step) => format(step).length)) * 9 > width / 4) {
+    const short = new Intl.NumberFormat(localeOf(figure), { notation: "compact" });
+    // Not when several steps would read the same.
+    if (new Set(steps.map((step) => short.format(step))).size === steps.length) number = short;
+  }
 
-  const labels = rows.map((row) => textOf(row.cells[0]));
+  const names = rows.map((row) => textOf(row.cells[0]));
   const longest = Math.max(...steps.map((step) => format(step).length));
   const left = longest * 9 + 8;
   const top = 8;
   const band = (width - left) / rows.length;
+  const labels = names.map((name) => shorten(name, Math.max(band - 8, Math.min(140, (width - left) / 2))));
   // Labels that would run into each other take turns on lines below each other. With many
   // values, such as the days of a month, some are left out instead.
-  const every = Math.ceil((Math.max(...labels.map((label) => label.length)) * 7 + 8) / band);
+  const every = Math.ceil((Math.max(...labels.map(widthOf)) + 8) / band);
   const labelRows = !lines && rows.length <= 8 ? Math.min(every, rows.length) : 1;
   const height = HEIGHT + (labelRows - 1) * 16;
   const bottom = HEIGHT - 28;
@@ -108,15 +132,15 @@ function drawPlot(table, figure, width) {
     const centre = centreOf(rowIndex);
     const label = labels[rowIndex];
     const selected = "hmSelected" in row.dataset;
-    if (labelRows > 1 || rowIndex % every === 0) {
-      const half = label.length * 3.5;
+    if (labelRows > 1 || (rowIndex % every === 0 && (rowIndex === 0 || centre + widthOf(label) / 2 <= width + 1))) {
+      const half = widthOf(label) / 2;
       const x = labelRows > 1 ? Math.max(half, Math.min(centre, width - half)) : centre;
       chart.append(svg("text", { x, y: HEIGHT - 8 + (rowIndex % labelRows) * 16, "text-anchor": "middle", class: selected ? "hm-chart__selected" : "" }, label));
     }
     series.forEach((heading, index) => {
       const cell = row.cells[index + 1];
       if (!Number.isFinite(valueOf(cell))) return;
-      const title = svg("title", {}, `${label}, ${textOf(heading)}: ${textOf(cell)}`);
+      const title = svg("title", {}, `${names[rowIndex]}, ${textOf(heading)}: ${textOf(cell)}`);
       if (lines) {
         chart.append(svg("circle", { class: "hm-chart__point", cx: centre, cy: y(valueOf(cell)), r: 10 }, title));
         return;
@@ -174,12 +198,13 @@ function drawDonut(table, figure, disc) {
 
   const { hmTotal, hmTotalLabel } = figure.dataset;
   if (hmTotal && !disc) {
-    chart.append(
-      svg("text", { class: "hm-chart__total", x: size / 2, y: size / 2 + (hmTotalLabel ? 0 : 7), "text-anchor": "middle" }, hmTotal),
-    );
+    const text = svg("text", { class: "hm-chart__total", x: size / 2, y: size / 2 + (hmTotalLabel ? 0 : 7), "text-anchor": "middle" }, hmTotal);
+    const room = (inner * 1.7) / (widthOf(hmTotal) * 1.6);
+    if (room < 1) text.style.fontSize = `${Math.max(10, 20 * room)}px`;
+    chart.append(text);
   }
   if (hmTotalLabel && !disc) {
-    chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, hmTotalLabel));
+    chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, shorten(hmTotalLabel, inner * 1.6)));
   }
 
   const legend = rows.map(({ row, label, text, value }) =>

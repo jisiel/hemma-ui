@@ -15,6 +15,7 @@
   font-family: var(--hm-font-family);
   font-size: var(--hm-font-size-body);
   line-height: var(--hm-line-height);
+  overflow-wrap: anywhere;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -34,7 +35,6 @@
   font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
   text-wrap: balance;
-  overflow-wrap: break-word;
 }
 
 .hm-title {

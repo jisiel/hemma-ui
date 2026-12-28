@@ -22,6 +22,10 @@
   min-width: 0;
 }
 
+.hm-banner:not(.hm-banner--prominent) > :is(.hm-button, form) {
+  max-width: 50%;
+}
+
 .hm-banner__body p {
   margin: 0;
 }
@@ -66,7 +70,13 @@
   font-size: var(--hm-font-size-card-title);
 }
 
-@media (width < 600px) {
+@media (width >= 37.5em) {
+  .hm-banner--prominent > .hm-button {
+    max-width: 50%;
+  }
+}
+
+@media (width < 37.5em) {
   .hm-banner--prominent {
     flex-wrap: wrap;
     gap: var(--hm-space-3);
@@ -75,5 +85,20 @@
 
   .hm-banner--prominent > .hm-button {
     flex: 1 1 100%;
+  }
+}
+
+@media (width < 17em) {
+  .hm-banner {
+    flex-wrap: wrap;
+    padding-inline: var(--hm-space-3);
+  }
+
+  .hm-banner__body {
+    flex-basis: 5rem;
+  }
+
+  .hm-banner:not(.hm-banner--prominent) > :is(.hm-button, form) {
+    max-width: 100%;
   }
 }

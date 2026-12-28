@@ -36,7 +36,6 @@
   line-height: 1.1;
   letter-spacing: -0.015em;
   margin: 0;
-  overflow-wrap: break-word;
 }
 
 .hm-key-figure__detail {
@@ -64,7 +63,7 @@
   border-width: 1px 0 0 1px;
 }
 
-@media (width >= 600px) {
+@media (width >= 37.5em) {
   .hm-key-figures {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   }
@@ -90,7 +89,7 @@
   color: var(--hm-color-text-muted);
 }
 
-@media (width < 600px) {
+@media (width < 37.5em) {
   .hm-card {
     --hm-card-padding: var(--hm-space-4);
   }

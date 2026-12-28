@@ -11,6 +11,7 @@ import "./print.js";
 import { initTables } from "./table.js";
 import { initMonthPickers } from "./month-picker.js";
 import { initCharts } from "./chart.js";
+import { initDiscs } from "./disc.js";
 import { initSidebar } from "./sidebar.js";
 import { initTheme, setTheme, getTheme } from "./theme.js";
 
@@ -25,6 +26,7 @@ export function init(root = document) {
   initTables(root);
   initMonthPickers(root);
   initCharts(root);
+  initDiscs(root);
   initTheme(root);
   initSidebar(root);
 }

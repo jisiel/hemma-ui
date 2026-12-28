@@ -113,7 +113,6 @@
   font-weight: var(--hm-font-weight-medium);
   letter-spacing: -0.02em;
   line-height: 1.1;
-  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
@@ -129,6 +128,12 @@
   padding: var(--hm-summary-padding);
 }
 
+@media (width < 22.5em) {
+  .hm-summary__more > .hm-button {
+    padding-inline: var(--hm-space-2);
+  }
+}
+
 .hm-summary__more > .hm-progress {
   justify-self: stretch;
 }
@@ -140,7 +145,7 @@
   margin: var(--hm-summary-padding) var(--hm-summary-padding) calc(var(--hm-disc) / -2) 0;
 }
 
-@media (width >= 700px) {
+@media (width >= 43.75em) {
   .hm-summary {
     --hm-disc: var(--hm-disc-size);
     --hm-summary-padding: var(--hm-space-6);
@@ -148,6 +153,27 @@
 
   .hm-summary > .hm-disc {
     margin-right: var(--hm-space-8);
+  }
+}
+
+/* With very large text there is no room beside the disc. */
+@media (width < 17em) {
+  .hm-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-summary > .hm-disc {
+    grid-area: 3 / 1;
+    margin-block: 0 var(--hm-summary-padding);
+    margin-inline: var(--hm-summary-padding);
+  }
+
+  .hm-summary::before {
+    grid-area: 1 / 1;
+  }
+
+  .hm-summary :is(.hm-summary__text, .hm-summary__more) {
+    min-height: 0;
   }
 }
 
@@ -180,7 +206,12 @@
 }
 
 .hm-disc__label {
-  padding: 0.5em 14% 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  align-self: start;
+  margin: 0.5em 14% 0;
+  overflow: hidden;
   color: var(--hm-color-on-disc-lower);
   font-size: max(0.8125rem, calc(var(--hm-disc, var(--hm-disc-size)) * 0.08));
   font-weight: var(--hm-font-weight-medium);
@@ -205,7 +236,7 @@
 }
 
 .hm-disc--chart .hm-disc__label {
-  padding: 0.1em 20% 0;
+  margin: 0.1em 20% 0;
   font-weight: var(--hm-font-weight-regular);
 }
 

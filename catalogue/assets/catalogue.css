@@ -314,7 +314,7 @@
   white-space: nowrap;
 }
 
-@media (width < 360px) {
+@media (width < 22.5em) {
   .cat-mobile-nav > summary {
     gap: var(--hm-space-1);
     font-size: var(--hm-font-size-small);
@@ -472,7 +472,7 @@
   background: var(--hm-color-control-border);
 }
 
-@media (width >= 1024px) {
+@media (width >= 64em) {
   .cat-bar {
     display: none;
   }
@@ -501,7 +501,7 @@
   }
 }
 
-@media (width < 600px) {
+@media (width < 37.5em) {
   .cat-example__preview:not(.cat-example__preview--frame) {
     --hm-main-padding: var(--hm-space-3);
     padding: var(--hm-space-3);
@@ -517,4 +517,10 @@
   width: 64rem;
   max-width: none;
   height: 24rem;
+}
+
+@media (width < 17em) {
+  .cat-version {
+    display: none;
+  }
 }
