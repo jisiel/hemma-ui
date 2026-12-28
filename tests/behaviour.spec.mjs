@@ -703,3 +703,15 @@ test.describe("errors that the browser finds", () => {
     await expect(errors(page)).toHaveCount(0);
   });
 });
+
+test("the text of a chart is as large as the browser asks for", async ({ page }) => {
+  await page.goto("/chart.html");
+  const size = () => page.locator(".hm-chart__graphic text").first().evaluate((text) => text.getBoundingClientRect().height);
+  const usual = await size();
+  await page.route("**/hemma-ui.min.css", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: `${await response.text()} html { font-size: 32px }` });
+  });
+  await page.reload();
+  expect((await size()) / usual).toBeGreaterThan(1.8);
+});
