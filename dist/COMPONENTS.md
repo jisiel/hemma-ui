@@ -803,13 +803,13 @@ Apple: none. Google: none. Neither has this component. The name comes from the G
 ### Error summary
 
 ```html
-<div class="hm-error-summary" role="alert" tabindex="-1">
-  <h2 class="hm-card-title"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> Check the form</h2>
-  <ul>
-    <li><a href="#quantity">Enter a quantity greater than 0.</a></li>
-  </ul>
-</div>
 <div class="hm-form">
+  <div class="hm-error-summary" role="alert" tabindex="-1">
+    <h2 class="hm-card-title"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> Check the form</h2>
+    <ul>
+      <li><a href="#quantity">Enter a quantity greater than 0.</a></li>
+    </ul>
+  </div>
   <div class="hm-field">
     <label class="hm-field__label" for="quantity">Quantity</label>
     <input class="hm-input" id="quantity" name="quantity" value="0" inputmode="decimal" aria-invalid="true" aria-describedby="quantity-error">
