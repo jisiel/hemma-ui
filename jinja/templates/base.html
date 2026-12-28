@@ -12,7 +12,7 @@
   ("overview", "Home", "home", home),
 ] %}
 {% set section = section|default("") %}
-{# At most five, for the tab bar, with labels of about seven letters. Longer ones are cut off on a phone.
+{# At most five, for the tab bar, with labels of about seven letters. Longer ones, and larger text, are cut off on a phone.
    Write the list out here if a page needs a shorter label than in the sidebar, or if there are more than five.
    The others then go in a menu in hm-top-app-bar, see "App layout" in COMPONENTS.md. #}
 {% set tab_items = nav_items|select|list %}

@@ -53,7 +53,8 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - A chart with one series has the main colour on a page without a hue, and the values on the axis have a real minus sign
 - Long words, large amounts, hundreds of rows and other scripts stay inside every component. Status labels wrap outside tables, charts shorten labels and amounts that do not fit, and the fact in a disc gets smaller
 - The breakpoints are in `em`, so larger text in the browser gets the layouts for small screens, and text of twice the size fits on a phone
-- New: `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-switch` for a form with switches
+- New: `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-change` for a form with switches or tasks that are saved at once. The page stands where it was left
+- New: `hm-choice__more` for what belongs to a task, and the month picker for a week or a day
 - Only the name of a finished task is crossed out, not the text below it
 - A long text in a table goes on several lines before it pushes the other columns out of sight
 - The texts that the Jinja macros write by themselves are in `templates/hemma_texts.html`, which belongs to the app, so that they can be in any language. Copy the file when you update. The month picker takes the names of the months from it

@@ -201,7 +201,7 @@ Where the browser can, the old page stays until the new one is ready and the nav
 
 ## Month picker
 
-Previous, next and a grid of months, made of links.
+Previous, next and a grid of months, made of links. Also for a week or a day.
 
 Apple: none. Google: none. Neither has a picker for whole months. Not called a date picker, because no day is chosen.
 
@@ -254,6 +254,18 @@ Apple: none. Google: none. Neither has a picker for whole months. Not called a d
 With script one year is shown at a time. Without it every year is listed, so put the newest first. The current month has `aria-current="date"`. A month without data is a `span` with `aria-disabled="true"`.
 
 In the grid the arrow keys move by month and by row, and Home and End go to the first and last month.
+
+### A week at a time
+
+```html
+<nav class="hm-month-picker" aria-label="Week">
+  <a class="hm-month-picker__step" href="#" rel="prev"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous week</span></a>
+  <span class="hm-month-picker__trigger">Week 53, 28 Dec – 3 Jan</span>
+  <a class="hm-month-picker__step" href="#" rel="next"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next week</span></a>
+</nav>
+```
+
+A week or a day has the same two steps, with a text between them instead of the menu.
 
 To choose a whole year, use a segmented control with links, or a select when there are more than five.
 
@@ -674,6 +686,25 @@ Apple: Checkbox, a style of toggle. Google: Checkbox.
 
 With `hm-choice--task` the name of a thing to do is crossed out. The row gets another background and shows the word "Done" when it is ticked. It stays where it is, so nobody loses sight of it and a tick by mistake is easy to undo. Keep the same order when the page is opened again. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.
 
+### Ticks that are saved at once
+
+```html
+<form method="post" action="/chores/ticks" data-hm-submit-on-change>
+  <ul class="hm-list" aria-label="Before bedtime">
+    <li><label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" name="done" value="1" checked><span>Pack the bag</span><span class="hm-choice__done">Done</span></label></li>
+    <li>
+      <label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" name="done" value="2"><span>Read chapter 4<span class="hm-choice__hint">Swedish, for Friday</span></span><span class="hm-choice__done">Done</span></label>
+      <details class="hm-disclosure hm-choice__more"><summary>Instructions <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary><p>Write down five words that are new to you.</p></details>
+    </li>
+  </ul>
+  <noscript><button class="hm-button hm-button--secondary" type="submit">Save</button></noscript>
+</form>
+```
+
+With `data-hm-submit-on-change` the form is sent when something is ticked. Let the server answer with a redirect to the same page, which then stands where the person left it. A box that is not ticked is not sent, so save every task in the form. Without the attribute, end the form with a Save button.
+
+What belongs to a task, such as instructions or a file, comes after its label in an element with `hm-choice__more`.
+
 ## Date picker
 
 Choose a day. The browser shows its own calendar.
@@ -979,14 +1010,14 @@ Only for a setting that applies at once, without a button that saves it. In a fo
 ### Saved at once
 
 ```html
-<form method="post" action="/settings/notices" id="notices" data-hm-submit-on-switch>
+<form method="post" action="/settings/notices" data-hm-submit-on-change>
   <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" name="late" value="1" checked>Warn when a loan is late</label>
   <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" name="morning" value="1">Email the plan each morning</label>
   <noscript><button class="hm-button hm-button--secondary" type="submit">Save</button></noscript>
 </form>
 ```
 
-With `data-hm-submit-on-switch` the form is sent when a switch in it changes. Without script the button in `noscript` does it. Let the server answer with a redirect to the same page and the `id` of the form, such as `/settings#notices`, so that the person stays in the same place. Save every switch in the form, since one that is off is not sent.
+With `data-hm-submit-on-change` the form is sent when a switch in it changes. Without script the button in `noscript` does it. Let the server answer with a redirect to the same page, which then stands where the person left it. Save every switch in the form, since one that is off is not sent.
 
 ## Text field
 

@@ -1,7 +1,7 @@
 <!--
 title: Month picker
 group: Layout and navigation
-summary: Previous, next and a grid of months, made of links.
+summary: Previous, next and a grid of months, made of links. Also for a week or a day.
 apple: none
 google: none
 naming: Neither has a picker for whole months. Not called a date picker, because no day is chosen.
@@ -51,4 +51,12 @@ naming: Neither has a picker for whole months. Not called a date picker, because
 <!-- /example -->
 <p>With script one year is shown at a time. Without it every year is listed, so put the newest first. The current month has <code>aria-current="date"</code>. A month without data is a <code>span</code> with <code>aria-disabled="true"</code>.</p>
 <p>In the grid the arrow keys move by month and by row, and Home and End go to the first and last month.</p>
+<!-- example: A week at a time -->
+<nav class="hm-month-picker" aria-label="Week">
+  <a class="hm-month-picker__step" href="#" rel="prev">{{icon chevron-left}}<span class="hm-visually-hidden">Previous week</span></a>
+  <span class="hm-month-picker__trigger">Week 53, 28 Dec – 3 Jan</span>
+  <a class="hm-month-picker__step" href="#" rel="next">{{icon chevron-right}}<span class="hm-visually-hidden">Next week</span></a>
+</nav>
+<!-- /example -->
+<p>A week or a day has the same two steps, with a text between them instead of the menu.</p>
 <p>To choose a whole year, use a segmented control with links, or a select when there are more than five.</p>

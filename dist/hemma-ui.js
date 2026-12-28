@@ -69,8 +69,8 @@ var Hemma = (() => {
     Object.assign(panel.style, { position: "fixed", right: "auto", bottom: "auto" });
     const { width, height } = panel.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
-    const start = panel.classList.contains("hm-menu__panel--start");
-    const left = start ? trigger.left : trigger.right - width;
+    const start2 = panel.classList.contains("hm-menu__panel--start");
+    const left = start2 ? trigger.left : trigger.right - width;
     const below = trigger.bottom + GAP;
     const above = trigger.top - GAP - height;
     const lowest = window.innerHeight - MARGIN - height;
@@ -285,9 +285,28 @@ var Hemma = (() => {
     button.setAttribute("aria-busy", "true");
     if (button.dataset.hmBusyLabel) label.textContent = button.dataset.hmBusyLabel;
   });
-  document.addEventListener("change", (event) => {
-    if (event.target.matches("form[data-hm-submit-on-switch] .hm-switch")) event.target.form.requestSubmit();
+  var PLACE = "hm-place";
+  document.addEventListener("change", ({ target }) => {
+    if (!target.matches("form[data-hm-submit-on-change] :is(.hm-switch, .hm-choice--task > .hm-checkbox)")) return;
+    try {
+      sessionStorage.setItem(PLACE, JSON.stringify({ path: location.pathname, top: scrollY, name: target.name, value: target.value }));
+    } catch {
+    }
+    target.form.requestSubmit();
   });
+  function returnToPlace() {
+    let place2;
+    try {
+      place2 = JSON.parse(sessionStorage.getItem(PLACE));
+      sessionStorage.removeItem(PLACE);
+    } catch {
+      return;
+    }
+    if (place2?.path !== location.pathname) return;
+    scrollTo({ top: place2.top, behavior: "instant" });
+    const controls = document.querySelectorAll("form[data-hm-submit-on-change] input");
+    [...controls].find(({ name, value }) => name === place2.name && value === place2.value)?.focus({ preventScroll: true });
+  }
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
     for (const reset2 of sent.values()) reset2?.();
@@ -809,8 +828,8 @@ var Hemma = (() => {
     }
     return null;
   }
-  function restore2(start, current) {
-    const scroller = scrollerOf(start);
+  function restore2(start2, current) {
+    const scroller = scrollerOf(start2);
     if (!scroller) return null;
     scroller.scrollTop = readPosition();
     if (current) {
@@ -830,12 +849,12 @@ var Hemma = (() => {
       const nav = sidebar.querySelector("nav") ?? sidebar;
       let current = nav.querySelector('[aria-current]:not([aria-current="false"])');
       if (current && !current.getClientRects().length) current = current.closest(".hm-nav__sub")?.previousElementSibling ?? current;
-      const start = current ?? nav;
-      const scroller = restore2(start, current);
+      const start2 = current ?? nav;
+      const scroller = restore2(start2, current);
       if (document.readyState !== "complete") {
-        addEventListener("load", () => scrollerOf(start) !== scroller && restore2(start, current), { once: true });
+        addEventListener("load", () => scrollerOf(start2) !== scroller && restore2(start2, current), { once: true });
       }
-      addEventListener("pagehide", () => savePosition(scrollerOf(start)?.scrollTop ?? 0));
+      addEventListener("pagehide", () => savePosition(scrollerOf(start2)?.scrollTop ?? 0));
     }
   }
   function syncToggles(root, collapsed = readCollapsed()) {
@@ -908,10 +927,14 @@ var Hemma = (() => {
     initSidebar(root);
   }
   document.documentElement.classList.add("hm-js");
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => init());
-  } else {
+  function start() {
     init();
+    returnToPlace();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
   }
   return __toCommonJS(index_exports);
 })();
