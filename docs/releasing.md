@@ -46,4 +46,4 @@ This is for those who develop Hemma UI and want to try a change in an app. It ne
 npm run vendor -- ../my-app/static/vendor/hemma-ui
 ```
 
-The files for Flask and Django are in `jinja/`.
+The files for Flask and Django are in `jinja/`. Another framework gets a guide of its own only if there are files for it here and a test that follows the steps. Until then "In any framework" in `src/GUIDE.md` covers it.
