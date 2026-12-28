@@ -30,8 +30,8 @@ my-app/
 
 4. Choose how the app writes the HTML:
 
-- **Any framework, or none:** copy the HTML from `COMPONENTS.md` into the templates of the app, see "Load the files" below.
-- **Flask:** Jinja macros and a base template, see [Hemma UI in Flask](jinja/flask.md).
+- **Any framework, or none:** copy the HTML from `COMPONENTS.md` into the templates of the app. "In any framework" in [GUIDE.md](src/GUIDE.md) lists the few things the framework has to do.
+- **Flask:** ready Jinja macros and a base template, see [Hemma UI in Flask](jinja/flask.md).
 - **Django:** the same macros and base template, see [Hemma UI in Django](jinja/django.md).
 
 All three give the same HTML, so the app looks and works the same. The look and the behaviour are only in `hemma-ui/`, and never in the files for a framework.
