@@ -655,6 +655,8 @@ Apple: Segmented control. Google: Segmented button.
 
 With `hm-segmented-control--pages` it has the pages of the open app, first in `main`. It is shown below 1024 px and when the <a class="hm-link" href="/sidebar.html">sidebar</a> is collapsed, since the sidebar shows them otherwise. Use two to four pages with short names, and leave it out on a page with a link back.
 
+To save a choice at once, put `data-hm-submit-on-change` on its form, see <a class="hm-link" href="/switch.html">Switch</a>.
+
 Arrow keys move between radio buttons. Links are reached with Tab.
 
 ## Checkbox
@@ -970,6 +972,8 @@ Apple: Pop-up button. Google: Exposed dropdown menu. Named after the HTML elemen
 
 This is the browser's own select element. Browsers that can style the open list show it in the design of Hemma UI, others show their own.
 
+To save a choice at once, put `data-hm-submit-on-change` on its form, see <a class="hm-link" href="/switch.html">Switch</a>.
+
 ## Step list
 
 Shows how far a task or a case has come.
@@ -1017,7 +1021,7 @@ Only for a setting that applies at once, without a button that saves it. In a fo
 </form>
 ```
 
-With `data-hm-submit-on-change` the form is sent when a switch in it changes. Without script the button in `noscript` does it. Let the server answer with a redirect to the same page, which then stands where the person left it. Save every switch in the form, since one that is off is not sent.
+With `data-hm-submit-on-change` the form is sent when a switch in it changes, and also a checkbox, a radio button or a select. Text fields wait for the button. Without script the button in `noscript` does it. Let the server answer with a redirect to the same page, which then stands where the person left it. Save every switch in the form, since one that is off is not sent.
 
 ## Text field
 
