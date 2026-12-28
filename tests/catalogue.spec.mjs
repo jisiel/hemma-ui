@@ -39,7 +39,7 @@ test("search says why something is found and is used with the keyboard", async (
   await search(page, "exposed");
   await expect(results(page)).toHaveText(["SelectGoogle: Exposed dropdown menu"]);
   await search(page, "zzz");
-  await expect(page.locator("[role=status]:visible")).toHaveText("Nothing here is called “zzz”.");
+  await expect(page.locator(".cat-search__status:visible")).toHaveText("Nothing here is called “zzz”.");
   await expect(page.locator("[data-cat-names]:visible")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".cat-sidebar nav")).toBeVisible();
@@ -258,4 +258,30 @@ test("the overview has every page, and the example app is not in the menu", asyn
   await expect(page.locator('.cat-nav a[href^="/app/"]')).toHaveCount(0);
   await page.locator(".cat-sidebar").getByRole("link", { name: "Example app" }).click();
   await expect(page).toHaveURL(/\/app\/$/);
+});
+
+test("the button for copying never lies on the code, and says that it is done", async ({ page }) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const address of ["/getting-started.html", "/theming.html", "/table.html"]) {
+      await page.goto(address);
+      await page.evaluate(() => document.querySelectorAll(".cat-code").forEach((one) => (one.open = true)));
+      expect(await page.locator(".cat-main pre").count()).toBe(await page.locator("[data-copy]").count());
+      const covered = await page.evaluate(() =>
+        [...document.querySelectorAll(".cat-block")].filter((block) => {
+          const [code, button] = [block.querySelector("pre"), block.querySelector("[data-copy]")].map((one) => one.getBoundingClientRect());
+          return button.width < 44 || button.height < 44 || (button.bottom > code.top + 1 && button.left < code.right - 1 && button.top < code.bottom);
+        }).length,
+      );
+      expect(covered).toBe(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+  }
+  // The same without access to the clipboard, as without https.
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  const button = page.getByRole("button", { name: "Copy code" }).first();
+  await button.press("Enter");
+  await expect(page.getByRole("status").filter({ hasText: "Copied" })).toHaveCount(1);
+  await expect(button).toHaveAttribute("data-copied");
+  await expect(button).not.toHaveAttribute("data-copied");
 });

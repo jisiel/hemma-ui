@@ -401,10 +401,55 @@
   cursor: pointer;
 }
 
-.cat-code > .hm-button {
-  position: absolute;
-  top: 2.25rem;
-  right: var(--hm-space-2);
+.cat-block {
+  min-width: 0;
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
+}
+
+.cat-block__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--hm-space-4);
+  border-bottom: 1px solid var(--hm-color-border);
+  color: var(--hm-color-text-muted);
+  font-size: var(--hm-font-size-small);
+}
+
+.cat-block--short {
+  display: flex;
+  align-items: start;
+
+  & > pre {
+    flex: 1;
+  }
+}
+
+/* On the same line as the text that opens the code. */
+.cat-block--folded {
+  margin-top: var(--hm-space-3);
+
+  & > .cat-copy {
+    position: absolute;
+    top: -0.625rem;
+    right: 0;
+  }
+}
+
+.cat-copy {
+  --hm-button-text: var(--hm-color-text-muted);
+  width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.cat-copy[data-copied] {
+  --hm-button-text: var(--hm-color-positive);
+}
+
+.cat-copy:not([data-copied]) > .hm-icon:nth-of-type(2),
+.cat-copy[data-copied] > .hm-icon:nth-of-type(1) {
+  display: none;
 }
 
 .cat-main pre {
@@ -417,11 +462,6 @@
   background: var(--hm-color-surface);
   font-size: var(--hm-font-size-small);
   line-height: 1.6;
-}
-
-.cat-code pre {
-  margin-top: var(--hm-space-2);
-  padding-right: 6rem;
 }
 
 .cat-main pre code {

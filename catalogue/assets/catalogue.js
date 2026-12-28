@@ -1,16 +1,32 @@
 /* Behaviour for the catalogue itself. Not part of Hemma UI. */
+const spoken = document.createElement("p");
+spoken.className = "hm-visually-hidden";
+spoken.setAttribute("role", "status");
+document.body.append(spoken);
+
+async function copy(code) {
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    return true;
+  } catch {
+    // Without https the clipboard is closed, as on a phone that opens the catalogue on a computer at home.
+    getSelection().selectAllChildren(code);
+    const copied = document.execCommand("copy");
+    if (copied) getSelection().removeAllRanges();
+    return copied;
+  }
+}
+
 document.addEventListener("click", async (event) => {
   const button = event.target.closest("[data-copy]");
   if (!button) return;
-  const code = button.parentElement.querySelector("code");
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    button.textContent = "Copied";
-  } catch {
-    getSelection().selectAllChildren(code);
-    button.textContent = "Selected";
-  }
-  setTimeout(() => (button.textContent = "Copy"), 2000);
+  const copied = await copy(button.closest(".cat-block").querySelector("code"));
+  spoken.textContent = copied ? "Copied" : "The code is selected, so that you can copy it";
+  button.toggleAttribute("data-copied", copied);
+  setTimeout(() => {
+    button.removeAttribute("data-copied");
+    spoken.textContent = "";
+  }, 2000);
 });
 
 /* Forms in the examples have nowhere to go. */
