@@ -4,6 +4,7 @@ import importlib.util
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -71,31 +72,112 @@ class Elements(HTMLParser):
         self.found.append((tag, dict(attrs)))
 
 
-class StartTest(unittest.TestCase):
-    """Follows "Start an app" in the README."""
+def code_blocks(guide, language=""):
+    return re.findall(rf"^```{language}\n(.*?)^```", (HERE / guide).read_text("utf-8"), re.S | re.M)
 
-    def test_the_steps_give_an_app_that_works(self):
+
+def token_in(html):
+    return re.search(r'name="(?:csrf_token|csrfmiddlewaretoken)" value="([^"]+)"', html)[1]
+
+
+class StartTest(unittest.TestCase):
+    """Follows the steps in the guides."""
+
+    def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        root = Path(folder.name)
-        shutil.copytree(DIST, root / "static" / "vendor" / "hemma-ui")
+        self.root = Path(folder.name)
+        shutil.copytree(DIST, self.root / "static" / "vendor" / "hemma-ui")
         for name in ("static", "templates"):
-            shutil.copytree(HERE / name, root / name, dirs_exist_ok=True)
-        readme = (HERE / "README.md").read_text("utf-8")
-        for name, language in (("app.py", "python"), ("templates/overview.html", "html")):
-            (root / name).write_text(re.search(rf"```{language}\n(.*?)```", readme, re.S)[1], "utf-8")
+            shutil.copytree(HERE / name, self.root / name, dirs_exist_ok=True)
 
-        spec = importlib.util.spec_from_file_location("started_app", root / "app.py")
+    def test_flask(self):
+        (self.root / "app.py").write_text(code_blocks("flask.md", "python")[0], "utf-8")
+        (self.root / "templates/overview.html").write_text(code_blocks("flask.md", "html")[0], "utf-8")
+        spec = importlib.util.spec_from_file_location("started_app", self.root / "app.py")
         module = importlib.util.module_from_spec(spec)
         with mock.patch.dict(sys.modules, started_app=module), mock.patch.dict(os.environ, SECRET_KEY="test"):
             spec.loader.exec_module(module)
         client = module.app.test_client()
-        token = re.search(r'name="csrf_token" value="([^"]+)"', client.get("/").text)[1]
+        token = token_in(client.get("/").text)
         empty = client.post("/", data={"csrf_token": token, "name": " "})
         self.assertEqual(empty.status_code, 422)
         self.assertIn('id="name-error"', empty.text)
         saved = client.post("/", data={"csrf_token": token, "name": "Fern"}, follow_redirects=True)
         self.assertIn("The plant was saved.", saved.text)
+
+    @unittest.skipUnless(importlib.util.find_spec("django"), "Django is not installed")
+    def test_django(self):
+        def run(*command):
+            done = subprocess.run([sys.executable, *command], cwd=self.root, capture_output=True, encoding="utf-8")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            return done.stdout
+
+        shutil.copy(HERE / "hemma_ui_django.py", self.root)
+        run("-m", "django", "startproject", "config", ".")
+        settings, views, urls = code_blocks("django.md", "python")
+        with (self.root / "config/settings.py").open("a", encoding="utf-8") as file:
+            file.write(settings)
+        (self.root / "config/views.py").write_text(views, "utf-8")
+        (self.root / "config/urls.py").write_text(urls, "utf-8")
+        (self.root / "templates/overview.html").write_text(code_blocks("django.md", "html")[0], "utf-8")
+        (self.root / "templates/everything.html").write_text(PAGE, "utf-8")
+        run("manage.py", "check", "--fail-level", "WARNING")
+        run("manage.py", "migrate")
+        (self.root / "try_it.py").write_text(DJANGO_CHECKS, "utf-8")
+        everything = run("try_it.py")
+
+        # Every macro gives the same HTML as in Flask.
+        app = make_flask_app(self.root / "static")
+        same = lambda html: re.sub(r'name="(csrf\w+)" value="[^"]+"', 'name="csrf"', html).strip()  # noqa: E731
+        self.assertEqual(same(everything), same(app.test_client().get("/").text))
+
+
+DJANGO_CHECKS = """
+import os, re, sys
+import django
+os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
+django.setup()
+from django.conf import settings
+from django.shortcuts import render
+from django.test import Client, RequestFactory
+import hemma_ui_django
+
+settings.ALLOWED_HOSTS = ["testserver"]
+settings.DEBUG = False
+client = Client(enforce_csrf_checks=True)
+first = client.get("/")
+assert "default-src 'self'" in first.headers["Content-Security-Policy"]
+token = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', first.text)[1]
+send = lambda name, token: client.post("/", {"csrfmiddlewaretoken": token, "name": name}, follow=True)
+empty = send(" ", token)
+assert empty.status_code == 422 and 'id="name-error"' in empty.text, empty.text
+saved = send("Fern", token)
+assert "The plant was saved." in saved.text and "hm-tone-positive" in saved.text, saved.text
+expired = send("Fern", "wrong")
+assert expired.status_code == 403 and "The form has expired" in expired.text
+missing = client.get("/missing/")
+assert missing.status_code == 404 and "Page not found" in missing.text
+assert client.get("/admin/login/").status_code == 200
+values = {"name": "<b>Name</b>", "list_url": lambda **values: "/?" + "&".join(values.values())}
+page = hemma_ui_django.middleware(lambda request: render(request, "everything.html", values))(RequestFactory().get("/"))
+sys.stdout.reconfigure(encoding="utf-8", newline="\\n")
+print(page.text)
+"""
+
+
+def make_flask_app(static_folder):
+    app = Flask(__name__, template_folder=HERE / "templates", static_folder=static_folder, static_url_path="/static")
+    app.config["SECRET_KEY"] = "test"
+    hemma_ui.init_app(app)
+
+    @app.route("/", methods=["GET", "POST"])
+    def overview():
+        return render_template_string(
+            PAGE, name="<b>Name</b>", list_url=lambda **values: "/?" + "&".join(values.values()),
+        )
+
+    return app
 
 
 class MacroTest(unittest.TestCase):
@@ -105,17 +187,7 @@ class MacroTest(unittest.TestCase):
         cls.addClassCleanup(folder.cleanup)
         shutil.copytree(DIST, Path(folder.name) / "vendor" / "hemma-ui")
         shutil.copy(HERE / "static" / "app.css", folder.name)
-        app = Flask(__name__, template_folder=HERE / "templates", static_folder=folder.name, static_url_path="/static")
-        app.config["SECRET_KEY"] = "test"
-        hemma_ui.init_app(app)
-
-        @app.route("/", methods=["GET", "POST"])
-        def overview():
-            return render_template_string(
-                PAGE, name="<b>Name</b>", list_url=lambda **values: "/?" + "&".join(values.values()),
-            )
-
-        cls.app = app
+        cls.app = make_flask_app(folder.name)
 
     def setUp(self):
         self.client = self.app.test_client()

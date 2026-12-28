@@ -1,7 +1,7 @@
 {% from "hemma/core.html" import icon, button %}
 
 {% macro csrf_field() -%}
-<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="{{ csrf_field_name|default("csrf_token") }}" value="{{ csrf_token() }}">
 {%- endmacro %}
 
 {# The attributes that connect a control to its hint and its error message. #}
