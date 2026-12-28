@@ -2,7 +2,7 @@
   "name": "hemma-ui",
   "version": "4.0.0",
   "files": {
-    "COMPONENTS.md": "73f120720f303b1b2985d4a42a2c1eb69fc989ec88f740ace7c24f34cf49a777",
+    "COMPONENTS.md": "61d9232ec8dccf8b638ff55025454b753910c8d4ed900a0a129e188a0a72a322",
     "GUIDE.md": "a64af0b46661722e733cd52c5b84b1fe21a29c8d9bcc4ce7aa392a92c6940b02",
     "LICENSE": "5201320531ac8eac29b7ff08fe9bf2dcbbbfd63a0c09380af916326f5f9e0472",
     "fonts/familjen-grotesk-latin-ext.woff2": "af44f860742c82a386eed28891658d139679082fcec394b9617d00efb3c5b3aa",
@@ -14,7 +14,7 @@
     "hemma-ui.js": "7c92a7977e487e9390ecaf14941beff97ef10465133548b5bd1ef03f89e1f64e",
     "hemma-ui.min.css": "570aed67bc5d40475878b07208eeef89111fdbe6840c237d77e2db6c0a0b9356",
     "hemma-ui.min.js": "584b0646a5e93b11d9fabea2a5482cd1d8834f6f4ed5005e5a39763533466d07",
-    "icons.svg": "a04c847408ea7d29738ba800aa35fd0b9e7149f499be995582ca0623fc2a4e18",
+    "icons.svg": "ca7941bdd5e18cf232acec705ae0c171afa9a3ccc339b6e90f371e20ef0ebf76",
     "images/logo-mark.svg": "c8e17f84b682fe19a90415cf2daed576d2cafd005666a18f09b92d220f1bf49c",
     "images/mask-arrow-up.svg": "0a9d859fa85c089c545db58a887506402b3f1d608b386cbc169abd222400578f",
     "images/mask-check.svg": "6c32387510d229e2ad58df4a12b8dc41c3f22e9cf20d0b109c48ed40e537ae5b",
