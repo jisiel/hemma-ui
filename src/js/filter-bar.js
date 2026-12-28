@@ -2,7 +2,7 @@
  * On small screens the filter fields move into a dialog inside the same form,
  * so they are the same controls and are submitted the same way.
  */
-const narrow = window.matchMedia("(width < 600px)");
+const narrow = window.matchMedia("(width < 37.5em)");
 const FIELDS = ".hm-filter-bar__fields";
 
 document.addEventListener("hm:dialog-open", (event) => {

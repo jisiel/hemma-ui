@@ -76,7 +76,7 @@ Can you say in one number, or in one or two words, how things are going? Then th
 
 - Every page starts with the same `hm-page-header`: the heading and the main action. Nothing else goes above it, so they are in the same place on all pages.
 - At most one summary on a page, always with a fact in the disc: at most five characters, and three words below.
-- The start page of a home with several apps has a summary without a hue and a tool list that has every tool with one fact. In a single app the first page is an ordinary overview, and the menu is enough. The button in the summary leads to the one thing that is most in turn.
+- The start page of a home with several apps has a summary without a hue and a tool list that has every tool with one fact. In a single app the first page is an ordinary overview, and the menu is enough. A single app has one hue on all its pages, also when it has many sections. The button in the summary leads to the one thing that is most in turn.
 - A page under another page has a link back above its heading.
 
 See "Page header", "Summary" and "Tool list" in COMPONENTS.md.
@@ -116,10 +116,11 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | Rows on a small screen, or links to pages | List |
 | What has happened, day by day | List with the history row, and chips that filter it |
 | Facts about one thing | Description list |
-| A setting that is on or off | Checkbox in a form that is saved. Switch when it applies at once |
+| A setting that is on or off | Checkbox in a form that is saved. Switch when it applies at once, in a form with `data-hm-submit-on-switch` |
 | Tick things off | Checkboxes with `hm-choice--task` in an `hm-list`, see "Checkbox" |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
+| Choose several short ones where some are taken, such as seats | Checkboxes as chips in `hm-chips hm-chips--wrap`, the taken ones `disabled` |
 | How far a task or a case has come | Step list |
 | Groups side by side, such as states | `hm-grid hm-grid--board`, see "Board" in COMPONENTS.md |
 | News and other short texts | List, with items that expand |

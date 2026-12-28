@@ -60,7 +60,6 @@
   font-size: var(--hm-font-size-card-title);
   font-weight: var(--hm-font-weight-medium);
   line-height: var(--hm-line-height-tight);
-  overflow-wrap: break-word;
 }
 
 .hm-progress-row__value {
@@ -87,7 +86,8 @@
   }
 
   .hm-progress-row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(4.5rem, 1fr) minmax(0, auto);
+    column-gap: var(--hm-space-3);
     min-height: 0;
     padding-block: var(--hm-space-4);
   }
@@ -99,6 +99,24 @@
 
   .hm-progress-row__value {
     text-align: right;
+  }
+}
+
+@container (width < 12rem) {
+  .hm-progress-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-progress-row > .hm-progress {
+    grid-row: auto;
+  }
+
+  .hm-progress-row__value {
+    text-align: start;
+  }
+
+  .hm-progress-row__value > .hm-number--negative {
+    justify-self: start;
   }
 }
 

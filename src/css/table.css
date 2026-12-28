@@ -21,6 +21,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--hm-font-size-small);
+  overflow-wrap: break-word;
   text-align: left;
 }
 
@@ -38,7 +39,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   padding: var(--hm-space-1) var(--hm-space-4);
 }
 
-@media (width < 1024px) {
+@media (width < 64em) {
   .hm-table :is(th, td) {
     padding-inline: var(--hm-space-2);
   }
@@ -177,7 +178,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   scroll-padding-bottom: 6rem;
 }
 
-@media (width < 1024px) {
+@media (width < 64em) {
   .hm-js:has(.hm-tab-bar) [data-hm-selection] > :is(.hm-toolbar, .hm-table__footer):has([data-hm-selection-actions]:not([hidden])) {
     bottom: calc(var(--hm-tab-bar-height) + env(safe-area-inset-bottom) + var(--hm-space-6));
   }
@@ -202,6 +203,8 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
 
 .hm-pagination {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--hm-space-3);
   margin-left: auto;

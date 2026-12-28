@@ -17,6 +17,7 @@
   align-items: center;
   gap: var(--hm-space-2);
   min-height: var(--hm-chip-height);
+  max-width: 100%;
   margin: 0;
   padding: var(--hm-space-1) var(--hm-space-4);
   border: 1px solid var(--hm-color-control-border);
@@ -25,7 +26,6 @@
   color: var(--hm-color-text);
   font: var(--hm-font-weight-medium) var(--hm-font-size-small) / 1.43 var(--hm-font-family);
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -75,8 +75,8 @@
 }
 
 /* On a phone the choices stay on one row that scrolls sideways. The space is for the focus ring. */
-@media (width < 600px) {
-  .hm-chips:not(:has(> .hm-chip--removable, > * > .hm-chip--removable)) {
+@media (width < 37.5em) {
+  .hm-chips:not(.hm-chips--wrap, :has(> .hm-chip--removable, > * > .hm-chip--removable)) {
     flex-wrap: nowrap;
     margin: -0.375rem;
     padding: 0.375rem;
@@ -86,6 +86,7 @@
 
   .hm-chips > * {
     flex: none;
+    max-width: 100%;
   }
 }
 
@@ -131,6 +132,22 @@
   background: var(--hm-color-surface-raised);
 }
 
+@media (width < 22.5em) {
+  .hm-segmented-control > .hm-segmented-control__item {
+    padding-inline: var(--hm-space-2);
+  }
+}
+
+@media (width < 17em) {
+  .hm-segmented-control.hm-theme-setting > .hm-segmented-control__item {
+    flex-basis: 100%;
+  }
+
+  .hm-segmented-control:not(.hm-segmented-control--pages) {
+    flex-wrap: wrap;
+  }
+}
+
 .hm-segmented-control[aria-invalid="true"],
 [aria-invalid="true"] > .hm-segmented-control {
   outline: 2px solid var(--hm-color-negative);
@@ -142,7 +159,7 @@
   scrollbar-width: none;
 }
 
-@media (width < 600px) {
+@media (width < 37.5em) {
   .hm-segmented-control--pages {
     align-self: stretch;
   }
@@ -226,6 +243,7 @@
   gap: 0 var(--hm-space-2);
   min-width: 0;
   padding-inline: var(--hm-space-2);
+  overflow-wrap: normal;
 }
 
 .hm-sidebar .hm-theme-setting > .hm-segmented-control__item {

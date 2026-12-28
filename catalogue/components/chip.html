@@ -14,7 +14,21 @@ google: Chip
   <label class="hm-chip"><input type="radio" name="chip-status" value="archived" disabled>Archived</label>
 </fieldset>
 <!-- /example -->
-<p>Use checkboxes instead of radio buttons when several can be chosen.</p>
+<p>Use checkboxes instead of radio buttons when several can be chosen. Below 600 px the chips stay on one row that scrolls sideways, which suits a filter.</p>
+<!-- example: Choices that are all in sight -->
+<fieldset class="hm-chips hm-chips--wrap">
+  <legend class="hm-field__label">Seats in row A</legend>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A1">1</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A2" checked>2</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A3" checked>3</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A4" disabled>4<span class="hm-visually-hidden">, taken</span></label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A5">5</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A6">6</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A7">7</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A8">8</label>
+</fieldset>
+<!-- /example -->
+<p>With <code>hm-chips--wrap</code> they go on several rows instead, for a choice in a form where everything must be in sight. Say above the first row what a pale chip means.</p>
 <!-- example: Chips as links -->
 <nav aria-label="Quick filters">
   <ul class="hm-chips">

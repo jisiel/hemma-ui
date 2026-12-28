@@ -13,4 +13,12 @@ google: Switch
   <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" disabled>Not available</label>
 </div>
 <!-- /example -->
-<p>Only for a setting that applies at once, without a button that saves it. The app sends the change with a script of its own. In a form with a save button, and wherever the page has to work without script, use a <a class="hm-link" href="/checkbox.html">checkbox</a>.</p>
+<p>Only for a setting that applies at once, without a button that saves it. In a form with a save button, use a <a class="hm-link" href="/checkbox.html">checkbox</a>.</p>
+<!-- example: Saved at once -->
+<form method="post" action="/settings/notices" id="notices" data-hm-submit-on-switch>
+  <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" name="late" value="1" checked>Warn when a loan is late</label>
+  <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" name="morning" value="1">Email the plan each morning</label>
+  <noscript><button class="hm-button hm-button--secondary" type="submit">Save</button></noscript>
+</form>
+<!-- /example -->
+<p>With <code>data-hm-submit-on-switch</code> the form is sent when a switch in it changes. Without script the button in <code>noscript</code> does it. Let the server answer with a redirect to the same page and the <code>id</code> of the form, such as <code>/settings#notices</code>, so that the person stays in the same place. Save every switch in the form, since one that is off is not sent.</p>

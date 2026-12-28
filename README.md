@@ -104,7 +104,7 @@ npm run build
 npm test
 ```
 
-The tests run in Chromium, Firefox and WebKit. They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server.
+The tests run in Chromium, Firefox and WebKit. They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, difficult content in every component, text of twice the size, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server.
 
 Names say what a component is, not which tool it was made for. A new component gets a stylesheet in `src/css/`, a page in `catalogue/components/` and, if it has behaviour, a script in `src/js/` and a test. Script reads its settings and texts from the HTML.
 

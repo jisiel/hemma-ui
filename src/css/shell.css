@@ -153,7 +153,7 @@
 }
 
 /* Five tabs fit on the smallest phones too. */
-@media (width < 360px) {
+@media (width < 22.5em) {
   .hm-tab-bar__link {
     letter-spacing: -0.03em;
   }
@@ -171,7 +171,7 @@
 }
 
 /* Room for the fixed navigation, and scrolling to a focused control stops above it. */
-@media (width < 1024px) {
+@media (width < 64em) {
   html:has(.hm-tab-bar) .hm-main {
     padding-bottom: calc(var(--hm-tab-bar-height) + 2rem + env(safe-area-inset-bottom));
   }
@@ -181,7 +181,7 @@
   }
 }
 
-@media (width >= 600px) {
+@media (width >= 37.5em) {
   .hm-main {
     --hm-main-padding: var(--hm-space-6);
   }
@@ -191,7 +191,7 @@
   }
 }
 
-@media (width >= 1024px) {
+@media (width >= 64em) {
   .hm-shell:has(> .hm-sidebar) {
     --hm-sidebar-now: var(--hm-sidebar-width);
     grid-template-columns: var(--hm-sidebar-now) minmax(0, 1fr);

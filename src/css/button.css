@@ -7,6 +7,7 @@
   justify-content: center;
   gap: var(--hm-space-2);
   min-height: var(--hm-control-height);
+  max-width: 100%;
   margin: 0;
   padding: var(--hm-space-2) 1.25rem;
   border: 1px solid var(--hm-button-border);
@@ -142,5 +143,12 @@
 
   .hm-button--secondary:is(:hover, :active) {
     --hm-button-text: Highlight;
+  }
+}
+
+/* Very large text, where the words need the room. */
+@media (width < 17em) {
+  .hm-button:not(.hm-button--icon) {
+    padding-inline: var(--hm-space-2);
   }
 }

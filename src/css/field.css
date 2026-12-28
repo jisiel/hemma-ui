@@ -119,14 +119,14 @@ legend.hm-field__label {
 
 .hm-input-group > .hm-icon,
 .hm-input-group__suffix {
-  position: absolute;
-  top: calc(var(--hm-control-height) / 2);
-  transform: translateY(-50%);
   color: var(--hm-color-text-muted);
   pointer-events: none;
 }
 
 .hm-input-group > .hm-icon {
+  position: absolute;
+  top: calc(var(--hm-control-height) / 2);
+  transform: translateY(-50%);
   left: 0.875rem;
 }
 
@@ -134,12 +134,51 @@ legend.hm-field__label {
   padding-left: calc(1.5rem + var(--hm-icon-size));
 }
 
-.hm-input-group__suffix {
-  right: var(--hm-control-padding);
+/* The border is around both, so the text never runs under the unit. */
+.hm-input-group:has(> .hm-input-group__suffix) {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--hm-color-control-border);
+  border-radius: var(--hm-radius-control);
+  background: var(--hm-color-surface);
+
+  &:hover {
+    border-color: var(--hm-color-text);
+  }
+
+  &:has(> .hm-input[aria-invalid="true"]) {
+    border-color: var(--hm-color-negative);
+    box-shadow: inset 0 0 0 1px var(--hm-color-negative);
+  }
+
+  &:has(> .hm-input:focus-visible) {
+    border-color: var(--hm-color-focus);
+    outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  }
+
+  &:has(> .hm-input:read-only) {
+    background: transparent;
+  }
+
+  &:has(> .hm-input:disabled) {
+    border-color: var(--hm-color-border);
+    background: var(--hm-color-disabled);
+  }
+
+  & > .hm-input {
+    flex: 1;
+    min-height: calc(var(--hm-control-height) - 2px);
+    padding-inline-end: var(--hm-space-2);
+    border: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+  }
 }
 
-.hm-input-group:has(.hm-input-group__suffix) > .hm-input {
-  padding-right: 3.25rem;
+.hm-input-group__suffix {
+  max-width: 50%;
+  padding-inline-end: var(--hm-control-padding);
 }
 
 /* Select. The arrow is a mask so that it follows the text colour. */

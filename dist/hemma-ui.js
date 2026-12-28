@@ -234,7 +234,7 @@ var Hemma = (() => {
   });
 
   // src/js/filter-bar.js
-  var narrow = window.matchMedia("(width < 600px)");
+  var narrow = window.matchMedia("(width < 37.5em)");
   var FIELDS = ".hm-filter-bar__fields";
   document.addEventListener("hm:dialog-open", (event) => {
     const dialog = event.target;
@@ -284,6 +284,9 @@ var Hemma = (() => {
     });
     button.setAttribute("aria-busy", "true");
     if (button.dataset.hmBusyLabel) label.textContent = button.dataset.hmBusyLabel;
+  });
+  document.addEventListener("change", (event) => {
+    if (event.target.matches("form[data-hm-submit-on-switch] .hm-switch")) event.target.form.requestSubmit();
   });
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
@@ -558,6 +561,19 @@ var Hemma = (() => {
     const value = cell?.dataset.hmValue ?? textOf(cell);
     return value === "" ? NaN : Number(value);
   }
+  var pen;
+  function widthOf(text2) {
+    pen ??= document.createElement("canvas").getContext("2d");
+    if (!pen) return text2.length * 7;
+    pen.font = `13px ${getComputedStyle(document.body).fontFamily}`;
+    return Math.max(Math.min(text2.length, 40) * 7, pen.measureText(text2).width * 1.05);
+  }
+  function shorten(text2, width) {
+    if (widthOf(text2) <= width) return text2;
+    const signs = [...text2];
+    while (signs.length > 1 && widthOf(`${signs.join("")}…`) > width) signs.pop();
+    return `${signs.join("").trimEnd()}…`;
+  }
   function ticks(low, high, count2 = 4, zero = true) {
     let min = zero ? Math.min(0, low) : low;
     let max = zero ? Math.max(0, high) : high;
@@ -578,14 +594,19 @@ var Hemma = (() => {
     const rows = [...table.tBodies[0].rows];
     const values = rows.flatMap((row) => [...row.cells].slice(1).map(valueOf)).filter(Number.isFinite);
     const steps = values.length ? ticks(Math.min(...values), Math.max(...values), 4, !lines) : [0, 1];
-    const number = new Intl.NumberFormat(localeOf(figure));
+    let number = new Intl.NumberFormat(localeOf(figure));
     const format = (value) => number.format(value).replace("-", "−");
-    const labels = rows.map((row) => textOf(row.cells[0]));
+    if (Math.max(...steps.map((step) => format(step).length)) * 9 > width / 4) {
+      const short = new Intl.NumberFormat(localeOf(figure), { notation: "compact" });
+      if (new Set(steps.map((step) => short.format(step))).size === steps.length) number = short;
+    }
+    const names = rows.map((row) => textOf(row.cells[0]));
     const longest = Math.max(...steps.map((step) => format(step).length));
     const left = longest * 9 + 8;
     const top = 8;
     const band = (width - left) / rows.length;
-    const every = Math.ceil((Math.max(...labels.map((label) => label.length)) * 7 + 8) / band);
+    const labels = names.map((name) => shorten(name, Math.max(band - 8, Math.min(140, (width - left) / 2))));
+    const every = Math.ceil((Math.max(...labels.map(widthOf)) + 8) / band);
     const labelRows = !lines && rows.length <= 8 ? Math.min(every, rows.length) : 1;
     const height = HEIGHT + (labelRows - 1) * 16;
     const bottom = HEIGHT - 28;
@@ -622,15 +643,15 @@ var Hemma = (() => {
       const centre = centreOf(rowIndex);
       const label = labels[rowIndex];
       const selected = "hmSelected" in row.dataset;
-      if (labelRows > 1 || rowIndex % every === 0) {
-        const half = label.length * 3.5;
+      if (labelRows > 1 || rowIndex % every === 0 && (rowIndex === 0 || centre + widthOf(label) / 2 <= width + 1)) {
+        const half = widthOf(label) / 2;
         const x = labelRows > 1 ? Math.max(half, Math.min(centre, width - half)) : centre;
         chart.append(svg("text", { x, y: HEIGHT - 8 + rowIndex % labelRows * 16, "text-anchor": "middle", class: selected ? "hm-chart__selected" : "" }, label));
       }
       series.forEach((heading, index) => {
         const cell = row.cells[index + 1];
         if (!Number.isFinite(valueOf(cell))) return;
-        const title = svg("title", {}, `${label}, ${textOf(heading)}: ${textOf(cell)}`);
+        const title = svg("title", {}, `${names[rowIndex]}, ${textOf(heading)}: ${textOf(cell)}`);
         if (lines) {
           chart.append(svg("circle", { class: "hm-chart__point", cx: centre, cy: y(valueOf(cell)), r: 10 }, title));
           return;
@@ -681,12 +702,13 @@ var Hemma = (() => {
     }
     const { hmTotal, hmTotalLabel } = figure.dataset;
     if (hmTotal && !disc) {
-      chart.append(
-        svg("text", { class: "hm-chart__total", x: size / 2, y: size / 2 + (hmTotalLabel ? 0 : 7), "text-anchor": "middle" }, hmTotal)
-      );
+      const text2 = svg("text", { class: "hm-chart__total", x: size / 2, y: size / 2 + (hmTotalLabel ? 0 : 7), "text-anchor": "middle" }, hmTotal);
+      const room = inner * 1.7 / (widthOf(hmTotal) * 1.6);
+      if (room < 1) text2.style.fontSize = `${Math.max(10, 20 * room)}px`;
+      chart.append(text2);
     }
     if (hmTotalLabel && !disc) {
-      chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, hmTotalLabel));
+      chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, shorten(hmTotalLabel, inner * 1.6)));
     }
     const legend = rows.map(
       ({ row, label, text: text2, value }) => html(
@@ -730,6 +752,24 @@ var Hemma = (() => {
         drawn = width;
         requestAnimationFrame(() => graphic.replaceChildren(...drawPlot(table, figure, width)));
       }).observe(graphic);
+    }
+  }
+
+  // src/js/disc.js
+  function fit(disc, fact) {
+    fact.style.fontSize = "";
+    const room = disc.clientWidth * (disc.classList.contains("hm-disc--chart") ? 0.6 : 0.88);
+    const range = document.createRange();
+    range.selectNodeContents(fact);
+    const { width } = range.getBoundingClientRect();
+    if (width > room) fact.style.fontSize = `${parseFloat(getComputedStyle(fact).fontSize) * room / width}px`;
+  }
+  function initDiscs(root) {
+    for (const disc of findAll(root, ".hm-disc")) {
+      const fact = disc.querySelector(".hm-disc__fact");
+      if (!fact || !once(disc, "disc")) continue;
+      new ResizeObserver(() => fit(disc, fact)).observe(disc);
+      document.fonts.ready.then(() => fit(disc, fact));
     }
   }
 
@@ -863,6 +903,7 @@ var Hemma = (() => {
     initTables(root);
     initMonthPickers(root);
     initCharts(root);
+    initDiscs(root);
     initTheme(root);
     initSidebar(root);
   }

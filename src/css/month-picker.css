@@ -132,3 +132,14 @@ a.hm-month-picker__month:hover {
 .hm-month-picker__month[aria-disabled="true"] {
   color: var(--hm-color-text-disabled);
 }
+
+@media (width < 17em) {
+  .hm-month-picker__trigger > .hm-icon:first-child {
+    display: none;
+  }
+
+  .hm-month-picker :is(.hm-month-picker__step, .hm-month-picker__trigger) {
+    min-width: 0;
+    padding-inline: 0;
+  }
+}
