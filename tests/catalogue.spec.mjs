@@ -84,7 +84,7 @@ for (const selector of [".cat-sidebar", ".hm-sidebar"]) {
   });
 }
 
-test("the menu, the version and the theme setting are in reach on a phone", async ({ page }) => {
+test("the menu, the version and the theme toggle are in reach on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
   await page.goto("/table.html");
   await page.evaluate(() => window.scrollTo(0, 1500));
@@ -110,7 +110,7 @@ test("the theme setting is the same everywhere", async ({ page }) => {
   }
 });
 
-test("the whole card opens the page", async ({ page }) => {
+test("the whole card can be pressed", async ({ page }) => {
   await page.goto("/card.html");
   await page.locator(".hm-card--link").first().click({ position: { x: 60, y: 60 } });
   await expect(page.locator(".cat-answer")).toContainText("“Tomato pasta” opens a page");
@@ -287,7 +287,7 @@ test("the button for copying never lies on the code, and says that it is done", 
   await expect(button).not.toHaveAttribute("data-copied");
 });
 
-test("nothing in an example leads to a page that is missing", async ({ page }) => {
+test("a form in an example stays on its page, and a link in an error summary leads to its field", async ({ page }) => {
   await page.goto("/frames/board-board.html");
   await page.getByRole("button", { name: "Start" }).first().click();
   await expect(page).toHaveURL(/board-board/);
