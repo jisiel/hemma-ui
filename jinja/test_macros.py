@@ -42,7 +42,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 {{ banner("Saved", "All is well.", dismissible=True) }}
 {% call banner("Next", prominent=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
 {{ key_figures([("Left", 5)]) }}
-<ul>{{ progress_row("Heating", 5, 4, "1 over", "5 of 4", "green") }}{{ progress_row("Empty", 0, 0, "Nothing yet") }}</ul>
+<ul>{{ progress_row("Heating", 5, 4, "1 over", "5 of 4", "green") }}{{ progress_row("Empty", 0, 0, "Nothing yet") }}{{ progress_row("Food", 1, 2, "1 left", href="/food?a=1&b=2") }}</ul>
 <ul class="hm-tool-list">{{ tool_item("Meals", "food", "clay", "Pasta", "Robin cooks", "/") }}</ul>
 {{ month_picker(["2026-11", "2026-12"], "2026-12", "overview") }}
 {{ month_picker({"2025-12": "/a", "2026-01": "/b"}, "2026-01", next="/c") }}

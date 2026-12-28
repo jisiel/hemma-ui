@@ -71,6 +71,26 @@ google: none
   </details>
 </figure>
 <!-- /example -->
+<!-- example: Names that are links -->
+<figure class="hm-chart hm-chart--donut" data-hm-chart="donut" data-hm-total="19" data-hm-total-label="Tasks" aria-labelledby="links-title">
+  <figcaption class="hm-card-title" id="links-title">Tasks by kind</figcaption>
+  <details class="hm-chart__data" open>
+    <summary>Figures as a table</summary>
+    <div class="hm-table-wrap">
+      <table class="hm-table" aria-labelledby="links-title">
+        <thead><tr><th scope="col">Kind</th><th scope="col" class="hm-table__number">Tasks</th></tr></thead>
+        <tbody>
+          <tr data-hm-hue="blue"><th scope="row"><a class="hm-link" href="#">Water</a></th><td class="hm-table__number">9</td></tr>
+          <tr data-hm-hue="clay"><th scope="row"><a class="hm-link" href="#">Tidy</a></th><td class="hm-table__number">5</td></tr>
+          <tr data-hm-hue="violet"><th scope="row"><a class="hm-link" href="#">Repair</a></th><td class="hm-table__number">3</td></tr>
+          <tr><th scope="row">Other</th><td class="hm-table__number">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+<!-- /example -->
+<p>Put a link around a name in the table, and the same name in the legend becomes a link too. In a donut that is the first cell of a row, and in the other charts the heading of a series. Names without a link stay as they are.</p>
 <h2>Attributes</h2>
 <ul>
 <li><code>data-hm-chart</code> on the figure is <code>bar</code>, <code>line</code> or <code>donut</code>. Bars compare amounts and start at zero. Lines show how a value changes over time, such as a temperature, and an empty cell breaks the line.</li>
@@ -81,4 +101,4 @@ google: none
 <li><code>data-hm-disc</code> draws a donut in a <a class="hm-link" href="/summary.html">disc</a> instead of in the figure.</li>
 <li><code>data-hm-total</code> and <code>data-hm-total-label</code> are written in the middle of a donut.</li>
 </ul>
-<p>The table is the accessible version of the chart, and the drawing is hidden from screen readers. Leave the <code>details</code> element open in the HTML. Script closes it when the chart is drawn. Number format follows the <code>lang</code> attribute of the page, or <code>data-hm-locale</code> on the figure when they differ, as with Swedish amounts on a page in English. Use at most five slices and collect the rest as "Other".</p>
+<p>The table is the accessible version of the chart, and the drawing is hidden from screen readers. A legend with links is not, since the links must be reached. Leave the <code>details</code> element open in the HTML. Script closes it when the chart is drawn. Number format follows the <code>lang</code> attribute of the page, or <code>data-hm-locale</code> on the figure when they differ, as with Swedish amounts on a page in English. Use at most five slices and collect the rest as "Other".</p>

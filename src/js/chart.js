@@ -23,6 +23,22 @@ const hueClass = ({ dataset }) => (dataset.hmHue ? `hm-hue-${dataset.hmHue}` : "
 const seriesClass = (heading, series) => (series.length === 1 && !heading.dataset.hmHue ? "hm-chart__mark--page" : hueClass(heading));
 const textOf = (cell) => cell?.textContent.trim() ?? "";
 
+/** The name of a series or a slice in the legend, as a link where it is one in the table. */
+function nameOf(cell) {
+  const link = cell.querySelector("a[href]");
+  if (!link) return textOf(cell);
+  const copy = html("a", "hm-link", textOf(cell));
+  copy.href = link.getAttribute("href");
+  return copy;
+}
+
+/* The drawing is hidden from assistive technology, since the table says the same. A legend with links is not. */
+function hideDrawing(graphic) {
+  const links = graphic.querySelector(".hm-chart__legend a");
+  graphic.toggleAttribute("aria-hidden", false);
+  for (const element of links ? graphic.querySelectorAll("svg") : [graphic]) element.setAttribute("aria-hidden", "true");
+}
+
 /** NaN for a cell that is missing, empty or not a number. */
 function valueOf(cell) {
   const value = cell?.dataset.hmValue ?? textOf(cell);
@@ -159,7 +175,7 @@ function drawPlot(table, figure, width) {
   });
 
   const legend = series.map((heading) =>
-    html("li", "", html("span", `hm-chart__swatch ${hueClass(heading)}`), textOf(heading)),
+    html("li", "", html("span", `hm-chart__swatch ${hueClass(heading)}`), nameOf(heading)),
   );
   return series.length > 1 ? [html("ul", "hm-chart__legend", ...legend), chart] : [chart];
 }
@@ -171,6 +187,7 @@ function drawDonut(table, figure, disc) {
   const inner = 64;
   const rows = [...table.tBodies[0].rows].map((row) => ({
     row,
+    name: nameOf(row.cells[0]),
     label: textOf(row.cells[0]),
     text: textOf(row.cells[1]),
     value: Math.max(0, valueOf(row.cells[1]) || 0),
@@ -213,12 +230,12 @@ function drawDonut(table, figure, disc) {
     chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, shorten(hmTotalLabel, inner * 1.6)));
   }
 
-  const legend = rows.map(({ row, label, text, value }) =>
+  const legend = rows.map(({ row, name, text, value }) =>
     html(
       "li",
       "",
       html("span", `hm-chart__swatch ${hueClass(row)}`),
-      html("span", "hm-chart__legend-label", label),
+      html("span", "hm-chart__legend-label", name),
       html("span", "hm-number", text),
       html("span", "hm-chart__percent", total ? percent.format(value / total) : "–"),
     ),
@@ -231,9 +248,7 @@ export function initCharts(root) {
     const table = figure.querySelector("table");
     if (!table?.tHead || !table.tBodies[0]?.rows.length || !once(figure, "chart")) continue;
 
-    // The table below carries the same information for assistive technology.
     const graphic = html("div", "hm-chart__graphic");
-    graphic.setAttribute("aria-hidden", "true");
     const data = figure.querySelector(".hm-chart__data");
     (data ?? table).before(graphic);
 
@@ -247,18 +262,25 @@ export function initCharts(root) {
       } else {
         graphic.append(chart, legend);
       }
+      hideDrawing(graphic);
       if (data) data.open = false;
       continue;
     }
     if (data) data.open = false;
+    const draw = (width) => {
+      const focused = [...graphic.querySelectorAll("a")].indexOf(document.activeElement);
+      graphic.replaceChildren(...plot(table, figure, width));
+      hideDrawing(graphic);
+      if (focused >= 0) graphic.querySelectorAll("a")[focused].focus({ preventScroll: true });
+    };
     let drawn = Math.round(graphic.getBoundingClientRect().width);
-    if (drawn > 0) graphic.replaceChildren(...plot(table, figure, drawn));
+    if (drawn > 0) draw(drawn);
     new ResizeObserver(([entry]) => {
       const width = Math.round(entry.contentRect.width);
       if (width === 0 || width === drawn) return;
       drawn = width;
       // Drawing changes the height, which must wait until the observer is done.
-      requestAnimationFrame(() => graphic.replaceChildren(...plot(table, figure, width)));
+      requestAnimationFrame(() => draw(width));
     }).observe(graphic);
   }
 }

@@ -156,6 +156,28 @@
   text-align: right;
 }
 
+/* A name that is a link has its whole row to press. */
+.hm-chart__legend li:has(a) {
+  position: relative;
+  min-height: 2.75rem;
+}
+
+.hm-chart__legend a::after {
+  position: absolute;
+  inset: 0 calc(-1 * var(--hm-space-2));
+  border-radius: var(--hm-radius-small);
+  content: "";
+}
+
+.hm-chart__legend a:focus-visible {
+  outline: 0;
+}
+
+.hm-chart__legend a:focus-visible::after {
+  outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  outline-offset: calc(-1 * var(--hm-focus-width));
+}
+
 .hm-chart__percent {
   min-width: 2.75rem;
   color: var(--hm-color-text-muted);
