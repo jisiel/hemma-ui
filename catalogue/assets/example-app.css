@@ -32,3 +32,9 @@
     display: none;
   }
 }
+
+/* The bar moves the sidebar down, so its last rows need as much room to come into view. */
+.app-note ~ .hm-shell > .hm-sidebar {
+  padding-bottom: calc(2.75rem + var(--hm-space-4));
+  scroll-padding-bottom: 2.75rem;
+}

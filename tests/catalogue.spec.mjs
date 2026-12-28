@@ -137,6 +137,28 @@ test("the menu on a phone opens where it was left", async ({ page }) => {
   await expect.poll(async () => Math.abs((await menu.evaluate((element) => element.scrollTop)) - place)).toBeLessThanOrEqual(1);
 });
 
+test("the menu on a phone stands still until the next page is there", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 600 });
+  await page.goto("/select.html");
+  const menu = page.locator(".cat-mobile-nav");
+  await menu.locator("> summary").click();
+  // What the menu looks like when it is tapped, and when the page is about to be left.
+  await page.evaluate(() => {
+    const look = () => {
+      const menu = document.querySelector(".cat-mobile-nav");
+      return JSON.stringify([menu.open, menu.scrollTop, [...menu.querySelectorAll("details[open]")].map((one) => one.dataset.catGroup)]);
+    };
+    document.addEventListener("click", () => sessionStorage.setItem("before", look()), { capture: true, once: true });
+    window.addEventListener("beforeunload", () => sessionStorage.setItem("after", look()));
+  });
+  await menu.locator(".cat-nav a").filter({ hasText: "Text field" }).click();
+  await expect(page).toHaveURL(/text-field/);
+  const [before, after] = await page.evaluate(() => ["before", "after"].map((key) => sessionStorage.getItem(key)));
+  expect(before).toContain("forms");
+  expect(after).toBe(before);
+  await expect(menu).not.toHaveAttribute("open");
+});
+
 for (const width of [320, 1280]) {
   test(`the link to GitHub is in reach at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
