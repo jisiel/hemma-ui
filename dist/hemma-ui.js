@@ -653,7 +653,14 @@ var Hemma = (() => {
     const band = (width - left) / rows.length;
     const labels = names.map((name) => shorten(name, Math.max(band - 8, Math.min(140, (width - left) / 2))));
     const every = Math.ceil((Math.max(...labels.map(widthOf)) + 8) / band);
-    const labelRows = !lines && rows.length <= 8 ? Math.min(every, rows.length) : 1;
+    const centreOf = (rowIndex) => left + band * (rowIndex + 0.5);
+    const placeOf = (rowIndex) => {
+      const half = widthOf(labels[rowIndex]) / 2;
+      return Math.max(half, Math.min(centreOf(rowIndex), width - half));
+    };
+    const apart = (one, other) => placeOf(other) - placeOf(one) >= (widthOf(labels[one]) + widthOf(labels[other])) / 2 + 8;
+    let labelRows = !lines && rows.length <= 8 ? Math.min(every, rows.length) : 1;
+    while (labelRows > 1 && labelRows < rows.length && !rows.every((_, index) => index + labelRows >= rows.length || apart(index, index + labelRows))) labelRows += 1;
     const height = HEIGHT + (labelRows - 1) * 16;
     const bottom = HEIGHT - 28;
     const low = steps[0];
@@ -670,7 +677,6 @@ var Hemma = (() => {
     const bar = Math.max(2, Math.min(24, (band * 0.7 - gap * (series.length - 1)) / series.length));
     const group = bar * series.length + gap * (series.length - 1);
     const chosen = rows.some((row) => "hmSelected" in row.dataset);
-    const centreOf = (rowIndex) => left + band * (rowIndex + 0.5);
     if (lines) {
       series.forEach((heading, index) => {
         let path = "";
@@ -690,8 +696,7 @@ var Hemma = (() => {
       const label = labels[rowIndex];
       const selected = "hmSelected" in row.dataset;
       if (labelRows > 1 || rowIndex % every === 0 && (rowIndex === 0 || centre + widthOf(label) / 2 <= width + 1)) {
-        const half = widthOf(label) / 2;
-        const x = labelRows > 1 ? Math.max(half, Math.min(centre, width - half)) : centre;
+        const x = labelRows > 1 ? placeOf(rowIndex) : centre;
         chart.append(svg("text", { x, y: HEIGHT - 8 + rowIndex % labelRows * 16, "text-anchor": "middle", class: selected ? "hm-chart__selected" : "" }, label));
       }
       series.forEach((heading, index) => {

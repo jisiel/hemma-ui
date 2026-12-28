@@ -10,6 +10,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Progress indicator: `hm-progress-row--link` lets a whole row open a page, and the macro `progress_row` takes `href`
 - Chart: a name that is a link in the table is a link in the legend too
 - Flask and Django: `hemma_asset` follows the content of the file instead of the version, so a browser never keeps an old file. To get it, replace `hemma_ui.py` or `hemma_ui_django.py`
+- Chart: labels at the edges of a narrow bar chart keep a distance from the ones beside them, also in fonts wider than Inter
 
 ## 4.0.1 – 2026-12-28
 
