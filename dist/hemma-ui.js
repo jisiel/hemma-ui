@@ -910,6 +910,11 @@ var Hemma = (() => {
     if (findAll(root, CONTROL).length > 0) syncControls(root);
   }
   delegate("change", CONTROL, (event, input) => setTheme(input.value));
+  delegate("click", "[data-hm-theme-toggle]", () => {
+    const device = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    const next = (document.documentElement.dataset.theme ?? device) === "dark" ? "light" : "dark";
+    setTheme(next === device ? "system" : next);
+  });
   window.addEventListener("storage", (event) => {
     if (event.key !== STORAGE_KEY) return;
     applyTheme(readTheme());
