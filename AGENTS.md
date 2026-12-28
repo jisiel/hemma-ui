@@ -46,7 +46,7 @@ To see where things stand, read the top of [CHANGELOG.md](CHANGELOG.md), where t
 `src/GUIDE.md` has the rules for a page. These are settled, so do not change them on the way to something else:
 
 - Calm and warm: a quiet neutral frame that is the same everywhere, soft corners, one hue for each app. Stronger colours, the horizon and the disc belong to the summary of an overview and the marks of the apps.
-- No large gradients, glass effects, decorative shadows, floating action buttons or animation without a purpose.
+- The feeling, and what to leave out, are first under "How a page looks" in the guide. They hold for the components too.
 - Red only means an error, deletion or over a limit. A number below zero is not red.
 - What is done is obvious by more than colour, and is ticked in its place. It never moves.
 - Progress is always the solid bar of the progress indicator.

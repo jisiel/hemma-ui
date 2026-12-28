@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 4.1.2 – Unreleased
+
+- `GUIDE.md`: how a page should feel, and what to leave out in the parts that an app makes itself
+
 ## 4.1.1 – 2026-12-28
 
 - Filter bar: a search with only a button has the button beside it on phones and tablets too, instead of below at full width
