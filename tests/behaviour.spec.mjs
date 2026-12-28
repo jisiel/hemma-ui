@@ -231,6 +231,25 @@ test("a switch sends its form at once", async ({ page }) => {
   expect(await sent).toBe("late=1&morning=1");
 });
 
+test("a radio button and a select send a form that asks for it, and a text field does not", async ({ page }) => {
+  await page.goto("/select.html");
+  const sent = await page.evaluate(() => {
+    const names = [];
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<form data-hm-submit-on-change><input name="text"><input name="place" type="radio" value="1"><select name="home"><option>1</option></select></form>`,
+    );
+    const form = document.body.lastElementChild;
+    form.requestSubmit = () => names.push(form.dataset.now);
+    for (const control of form.elements) {
+      form.dataset.now = control.name;
+      control.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return names;
+  });
+  expect(sent).toEqual(["place", "home"]);
+});
+
 test("a tick is saved at once and the page stands where it was", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 500 });
   await page.goto("/checkbox.html");

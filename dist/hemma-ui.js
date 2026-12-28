@@ -287,7 +287,7 @@ var Hemma = (() => {
   });
   var PLACE = "hm-place";
   document.addEventListener("change", ({ target }) => {
-    if (!target.matches("form[data-hm-submit-on-change] :is(.hm-switch, .hm-choice--task > .hm-checkbox)")) return;
+    if (!target.matches("form[data-hm-submit-on-change] :is([type=checkbox], [type=radio], select)")) return;
     try {
       sessionStorage.setItem(PLACE, JSON.stringify({ path: location.pathname, top: scrollY, name: target.name, value: target.value }));
     } catch {
@@ -304,7 +304,7 @@ var Hemma = (() => {
     }
     if (place2?.path !== location.pathname) return;
     scrollTo({ top: place2.top, behavior: "instant" });
-    const controls = document.querySelectorAll("form[data-hm-submit-on-change] input");
+    const controls = document.querySelectorAll("form[data-hm-submit-on-change] :is(input, select)");
     [...controls].find(({ name, value }) => name === place2.name && value === place2.value)?.focus({ preventScroll: true });
   }
   window.addEventListener("pageshow", (event) => {

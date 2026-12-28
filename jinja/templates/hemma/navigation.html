@@ -92,6 +92,23 @@
 </nav>
 {% endmacro %}
 
+{# A week or a day at a time. previous and next are (label, address), or None at an end. #}
+{% macro step_picker(label, text, previous=None, next=None) %}
+<nav class="hm-month-picker" aria-label="{{ label }}">
+  {{ picker_step(previous, "chevron-left") }}
+  <span class="hm-month-picker__trigger">{{ text }}</span>
+  {{ picker_step(next, "chevron-right") }}
+</nav>
+{% endmacro %}
+
+{% macro picker_step(step, icon_name) -%}
+{% if step -%}
+<a class="hm-month-picker__step" href="{{ step[1] }}">{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ step[0] }}</span></a>
+{%- else -%}
+<span class="hm-month-picker__step" aria-disabled="true">{{ icon(icon_name) }}</span>
+{%- endif %}
+{%- endmacro %}
+
 {% macro month_step(month, endpoint, label, icon_name) -%}
 {% set tag = "a" if month else "span" %}
 <{{ tag }} class="hm-month-picker__step" {% if month %}href="{{ url_for(endpoint, month=month) }}"{% else %}aria-disabled="true"{% endif %}>{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ label }}</span></{{ tag }}>

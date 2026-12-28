@@ -28,13 +28,13 @@ document.addEventListener("submit", (event) => {
 });
 
 /*
- * form[data-hm-submit-on-change] is sent when a switch or a task in it changes. When
+ * form[data-hm-submit-on-change] is sent when a checkbox, a radio button or a select in it changes. When
  * the server sends the person back to the same page, it stands where it was left.
  */
 const PLACE = "hm-place";
 
 document.addEventListener("change", ({ target }) => {
-  if (!target.matches("form[data-hm-submit-on-change] :is(.hm-switch, .hm-choice--task > .hm-checkbox)")) return;
+  if (!target.matches("form[data-hm-submit-on-change] :is([type=checkbox], [type=radio], select)")) return;
   try {
     sessionStorage.setItem(PLACE, JSON.stringify({ path: location.pathname, top: scrollY, name: target.name, value: target.value }));
   } catch {
@@ -54,7 +54,7 @@ export function returnToPlace() {
   }
   if (place?.path !== location.pathname) return;
   scrollTo({ top: place.top, behavior: "instant" });
-  const controls = document.querySelectorAll("form[data-hm-submit-on-change] input");
+  const controls = document.querySelectorAll("form[data-hm-submit-on-change] :is(input, select)");
   [...controls].find(({ name, value }) => name === place.name && value === place.value)?.focus({ preventScroll: true });
 }
 
