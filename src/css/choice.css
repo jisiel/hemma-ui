@@ -163,9 +163,9 @@
   text-decoration: line-through;
 }
 
-/* Who did it and when is still true, so only the task is crossed out. A line does not reach into an inline block. */
+/* Who did it and when is still true, so only the task is crossed out. A line does not reach into a float. */
 .hm-choice--task .hm-choice__hint {
-  display: inline-block;
+  float: inline-start;
   width: 100%;
 }
 

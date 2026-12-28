@@ -238,6 +238,32 @@ test("chips for a choice are all in sight on a phone", async ({ page }) => {
   expect(last.x + last.width).toBeLessThanOrEqual(320);
 });
 
+test("long content leaves a tick, a title and the other columns alone", async ({ page }) => {
+  const long = "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz";
+  await page.setViewportSize({ width: 340, height: 900 });
+  await page.goto("/chip.html");
+  const tick = await page.locator(".hm-chip[aria-current]").first().evaluate((chip, text) => {
+    chip.textContent = `${text} ${text}`;
+    return getComputedStyle(chip, "::before").width;
+  }, long);
+  expect(tick).toBe("16px");
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/checkbox.html");
+  const lines = await page.locator(".hm-choice--task > span").first().evaluate((label) => {
+    label.firstChild.replaceWith(Object.assign(document.createElement("bdi"), { textContent: "Read chapter four and write down five words" }));
+    return label.querySelector("bdi").getClientRects().length;
+  });
+  expect(lines).toBe(1);
+
+  await page.goto("/table.html");
+  const wide = await page.locator(".hm-table-wrap").first().evaluate((wrap, text) => {
+    wrap.querySelector("tbody tr :is(th, td):nth-child(3)").textContent = text;
+    return wrap.scrollWidth - wrap.clientWidth;
+  }, long);
+  expect(wide).toBeLessThanOrEqual(1);
+});
+
 test("banner is dismissed without losing focus", async ({ page }) => {
   await page.goto("/banner.html");
   await page.getByRole("button", { name: "Dismiss" }).click();

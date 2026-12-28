@@ -21,7 +21,7 @@
   margin: 0;
   padding: var(--hm-space-1) var(--hm-space-4);
   border: 1px solid var(--hm-color-control-border);
-  border-radius: var(--hm-radius-round);
+  border-radius: min(var(--hm-radius-round), var(--hm-chip-height) / 2);
   background: var(--hm-color-surface);
   color: var(--hm-color-text);
   font: var(--hm-font-weight-medium) var(--hm-font-size-small) / 1.43 var(--hm-font-family);
@@ -60,6 +60,7 @@
 .hm-chip[aria-current]:not([aria-current="false"])::before,
 .hm-chip[aria-pressed="true"]::before {
   content: "";
+  flex: none;
   width: 1rem;
   height: 1rem;
   background: currentcolor;

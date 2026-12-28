@@ -55,6 +55,7 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - The breakpoints are in `em`, so larger text in the browser gets the layouts for small screens, and text of twice the size fits on a phone
 - New: `hm-chips--wrap` for choices that must all be in sight, and `data-hm-submit-on-switch` for a form with switches
 - Only the name of a finished task is crossed out, not the text below it
+- A long text in a table goes on several lines before it pushes the other columns out of sight
 - The guide says how a page should look
 - The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 
