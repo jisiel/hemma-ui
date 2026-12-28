@@ -55,6 +55,8 @@ Hemma UI needs the same things from every framework, whatever its language. Look
 
 For Flask and Django there are ready files for all of this in the zip file of Hemma UI.
 
+Long names, long words, other scripts and larger text are handled by the components. Do not shorten texts in the app or write rules for them.
+
 ## Three layers
 
 Every app in the home is built from the same three layers, and only the last two are chosen.
@@ -94,7 +96,7 @@ A start page often leads to several apps. They feel like one home when the frame
 
 These rules are what makes apps with Hemma UI look and feel the same. Use what is here before making something of your own: the components in COMPONENTS.md, and the icons in `icons.svg` as they are, without drawings or shapes in CSS.
 
-1. **Open with the answer.** An overview says what people came for, large and in a few words: "2 595 kr left", "1 chore is overdue". Not a description of the page.
+1. **Open with the answer.** An overview says what people came for, large and in a few words: "2 595 kr left", "1 chore is overdue". Four words are enough, and a sentence goes in `hm-summary__more`. Not a description of the page.
 2. **Details on demand.** Hide what few need in a `details` element: how an amount was calculated, what a row counts towards. One level only, never one inside another.
 3. **One surface for what belongs together.** A list, a table, a chart and a form in a card each lie on one surface, with lines between rows. No surface inside another one, and no card around a list or a table.
 4. **One primary button in each view**, for the main action, in its place on the kind of page. An open dialog is a view of its own. Everything else is secondary or tertiary. A page without a main action has none.
@@ -116,8 +118,9 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | Rows on a small screen, or links to pages | List |
 | What has happened, day by day | List with the history row, and chips that filter it |
 | Facts about one thing | Description list |
-| A setting that is on or off | Checkbox in a form that is saved. Switch when it applies at once, in a form with `data-hm-submit-on-switch` |
-| Tick things off | Checkboxes with `hm-choice--task` in an `hm-list`, see "Checkbox" |
+| A setting that is on or off | Checkbox in a form that is saved. Switch when it applies at once, in a form with `data-hm-submit-on-change` |
+| Tick things off | Checkboxes with `hm-choice--task` in an `hm-list`. With `data-hm-submit-on-change` on the form each tick is saved at once, otherwise it has a Save button. See "Checkbox" |
+| Go from month to month, week to week or day to day | Month picker |
 | Choose one of a few | Radio buttons, when the options have longer texts or none is chosen from the start |
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
 | Choose several short ones where some are taken, such as seats | Checkboxes as chips in `hm-chips hm-chips--wrap`, the taken ones `disabled` |
@@ -128,14 +131,14 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | How much of something is done or used | Progress indicator. It is the only way to show progress and limits |
 | Choose one of two to five short options | Segmented control. More options: select |
 | Filter what is shown | Chips for one filter, or the filter bar for several filters |
-| Feedback after saving, or a warning inside the page | Banner |
+| Feedback after saving, or a warning inside the page | Banner. A warning about the whole page comes right after the page header, before the summary, with `hm-tone-accent`. Red is for what went wrong |
 | A status in words | Status label |
 | Whether something is done | `hm-status-mark` with its word: filled with a tick, a half-filled circle when it is started, an empty ring, or red when it is late. A row that is done keeps its place and has `hm-list-item--done` or `hm-table__row--done`. See "Status label" and "List" |
 | A count on a link or button | Badge |
 | Who did or owns something | Avatar with initials, `<span class="hm-avatar" aria-hidden="true">KA</span>`, beside the name |
 | Things with a picture | Cards that open a page, in an `hm-grid` |
 | A rating or a small number | Segmented control, or a select. There are no stars and no stepper |
-| Actions for one row | Menu. One action: a list item with a button |
+| Actions for one row | One action: a list item with a button. Two or more: a menu, since buttons side by side leave no room for the text on a phone |
 | Let people choose the light or dark theme | Theme setting |
 | Confirm a deletion | Dialog, one for the whole page |
 | Confirm something else, such as an approval | The same dialog with `hm-button--primary` |
@@ -293,4 +296,4 @@ Most behaviour works at once. Call `Hemma.init(element)` when the added HTML has
 4. Go through the page with only the keyboard.
 5. Look at it at 320, 700, 1000 and 1440 pixels, in the light and the dark theme.
 6. Turn JavaScript off and try the forms.
-7. Check that the console shows no errors, except the browser's note about a page with status 422, and that nothing is loaded from another server.
+7. Check that the console shows no errors, except the browser's notes about a page with status 422 and about a view transition that was skipped, and that nothing is loaded from another server.

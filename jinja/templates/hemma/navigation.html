@@ -1,18 +1,19 @@
 {% from "hemma/core.html" import icon %}
+{% from "hemma/text.html" import hemma_text, month_text %}
 
 {% macro brand(href, name="Hemma", logo=None) -%}
 <a class="hm-brand" href="{{ href }}"><img src="{{ logo or hemma_asset('images/logo-mark.svg') }}" alt="" width="32" height="32">{{ name }}</a>
 {%- endmacro %}
 
 {# Collapses the sidebar to a narrow strip. Place it beside the brand in hm-sidebar__header. #}
-{% macro sidebar_toggle(label="Sidebar") -%}
-<button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{ icon("sidebar") }}<span class="hm-visually-hidden">{{ label }}</span></button>
+{% macro sidebar_toggle(label=None) -%}
+<button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{ icon("sidebar") }}<span class="hm-visually-hidden">{{ label or hemma_text("Sidebar") }}</span></button>
 {%- endmacro %}
 
 {# Items are (key, label, icon, address), or (key, label, icon, address, pages) for an app with several pages. Its pages
    are (key, label, address), and the first is the app itself under the same key. None draws a separator. #}
 {% macro nav(items, current) %}
-<nav aria-label="Main">
+<nav aria-label="{{ hemma_text("Main") }}">
   <ul class="hm-nav">
     {% for item in items %}
     {% if item %}
@@ -51,7 +52,7 @@
 
 {# The app is marked on all its pages. A page that is not in the items marks none. #}
 {% macro tab_bar(items, current) %}
-<nav class="hm-tab-bar" aria-label="Main">
+<nav class="hm-tab-bar" aria-label="{{ hemma_text("Main") }}">
   <ul>
     {% for item in items %}
     <li><a class="hm-tab-bar__link" href="{{ item[3] }}" {% if item[0] == current %}aria-current="page"{% elif current in item[4]|default([])|map(attribute=0) %}aria-current="true"{% endif %}>{{ icon(item[2]) }}<span>{{ item[1] }}</span></a></li>
@@ -64,17 +65,17 @@
 {% macro month_picker(months, current, endpoint) %}
 {% set position = months.index(current) %}
 {% set year = current[:4] %}
-<nav class="hm-month-picker" aria-label="Month">
-  {{ month_step(months[position - 1] if position else None, endpoint, "Previous month", "chevron-left") }}
+<nav class="hm-month-picker" aria-label="{{ hemma_text("Month") }}">
+  {{ month_step(months[position - 1] if position else None, endpoint, hemma_text("Previous month"), "chevron-left") }}
   <details class="hm-menu">
-    <summary class="hm-month-picker__trigger">{{ icon("calendar") }}{{ current|month_name }}{{ icon("chevron-down", "hm-icon--small") }}</summary>
+    <summary class="hm-month-picker__trigger">{{ icon("calendar") }}{{ month_text(current) }}{{ icon("chevron-down", "hm-icon--small") }}</summary>
     <div class="hm-menu__panel hm-menu__panel--start hm-month-picker__panel">
       <div class="hm-month-picker__year">
         <div class="hm-month-picker__year-header"><span>{{ year }}</span></div>
         <ul class="hm-month-picker__months">
           {% for number in range(1, 13) %}
           {% set month = "%s-%02d"|format(year, number) %}
-          {% set name = month|month_name %}
+          {% set name = month_text(month) %}
           <li>
             {% if month in months %}
             <a class="hm-month-picker__month" href="{{ url_for(endpoint, month=month) }}" aria-label="{{ name }}" {% if month == current %}aria-current="date"{% endif %}>{{ name[:3] }}</a>
@@ -87,9 +88,26 @@
       </div>
     </div>
   </details>
-  {{ month_step(months[position + 1] if position + 1 < months|length else None, endpoint, "Next month", "chevron-right") }}
+  {{ month_step(months[position + 1] if position + 1 < months|length else None, endpoint, hemma_text("Next month"), "chevron-right") }}
 </nav>
 {% endmacro %}
+
+{# A week or a day at a time. previous and next are (label, address), or None at an end. #}
+{% macro step_picker(label, text, previous=None, next=None) %}
+<nav class="hm-month-picker" aria-label="{{ label }}">
+  {{ picker_step(previous, "chevron-left") }}
+  <span class="hm-month-picker__trigger">{{ text }}</span>
+  {{ picker_step(next, "chevron-right") }}
+</nav>
+{% endmacro %}
+
+{% macro picker_step(step, icon_name) -%}
+{% if step -%}
+<a class="hm-month-picker__step" href="{{ step[1] }}">{{ icon(icon_name) }}<span class="hm-visually-hidden">{{ step[0] }}</span></a>
+{%- else -%}
+<span class="hm-month-picker__step" aria-disabled="true">{{ icon(icon_name) }}</span>
+{%- endif %}
+{%- endmacro %}
 
 {% macro month_step(month, endpoint, label, icon_name) -%}
 {% set tag = "a" if month else "span" %}
@@ -109,11 +127,11 @@
 {%- endmacro %}
 
 {% macro pagination(first, last, total, previous=None, next=None) %}
-<nav class="hm-pagination" aria-label="Pages">
-  <span>{{ first }}–{{ last }} of {{ total }}</span>
+<nav class="hm-pagination" aria-label="{{ hemma_text("Pages") }}">
+  <span>{{ first }}–{{ last }} {{ hemma_text("of") }} {{ total }}</span>
   <span class="hm-pagination__buttons">
-    {{ page_step(previous, "Previous page", "chevron-left") }}
-    {{ page_step(next, "Next page", "chevron-right") }}
+    {{ page_step(previous, hemma_text("Previous page"), "chevron-left") }}
+    {{ page_step(next, hemma_text("Next page"), "chevron-right") }}
   </span>
 </nav>
 {% endmacro %}

@@ -127,7 +127,7 @@ test("filter fields move into the sheet and back", async ({ page }) => {
 
 test("month picker shows one year and moves by row", async ({ page }) => {
   await page.goto("/month-picker.html");
-  await page.locator("main .hm-month-picker__trigger").focus();
+  await page.locator("main summary.hm-month-picker__trigger").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByLabel("December 2026")).toBeFocused();
   await expect(page.getByLabel("December 2025")).toBeHidden();
@@ -144,7 +144,7 @@ test("month picker passes months without data and stays on screen", async ({ pag
   await page.evaluate(() => {
     for (const name of ["August 2026", "April 2026"]) document.querySelector(`[aria-label="${name}"]`).removeAttribute("href");
   });
-  await page.locator("main .hm-month-picker__trigger").focus();
+  await page.locator("main summary.hm-month-picker__trigger").focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByLabel("December 2026")).toBeInViewport({ ratio: 1 });
   await page.keyboard.press("ArrowLeft");
@@ -231,11 +231,78 @@ test("a switch sends its form at once", async ({ page }) => {
   expect(await sent).toBe("late=1&morning=1");
 });
 
+test("a radio button and a select send a form that asks for it, and a text field does not", async ({ page }) => {
+  await page.goto("/select.html");
+  const sent = await page.evaluate(() => {
+    const names = [];
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<form data-hm-submit-on-change><input name="text"><input name="place" type="radio" value="1"><select name="home"><option>1</option></select></form>`,
+    );
+    const form = document.body.lastElementChild;
+    form.requestSubmit = () => names.push(form.dataset.now);
+    for (const control of form.elements) {
+      form.dataset.now = control.name;
+      control.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    return names;
+  });
+  expect(sent).toEqual(["place", "home"]);
+});
+
+test("a tick is saved at once and the page stands where it was", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto("/checkbox.html");
+  const form = page.locator("form[data-hm-submit-on-change]");
+  // The catalogue has no server and stops its forms, so this one leads back to the page itself.
+  await form.evaluate((element) => {
+    element.method = "get";
+    element.action = "/checkbox.html";
+    element.addEventListener("submit", () => element.submit());
+  });
+  const box = form.getByRole("checkbox", { name: "Read chapter 4" });
+  await box.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  expect(before).toBeGreaterThan(0);
+  await box.click();
+  await expect(page).toHaveURL(/done=1&done=2/);
+  await expect(box).toBeFocused();
+  expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThanOrEqual(1);
+  await page.goto("/checkbox.html");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
 test("chips for a choice are all in sight on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/chip.html");
   const last = await page.locator(".hm-chips--wrap > .hm-chip").last().boundingBox();
   expect(last.x + last.width).toBeLessThanOrEqual(320);
+});
+
+test("long content leaves a tick, a title and the other columns alone", async ({ page }) => {
+  const long = "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz";
+  await page.setViewportSize({ width: 340, height: 900 });
+  await page.goto("/chip.html");
+  const tick = await page.locator(".hm-chip[aria-current]").first().evaluate((chip, text) => {
+    chip.textContent = `${text} ${text}`;
+    return getComputedStyle(chip, "::before").width;
+  }, long);
+  expect(tick).toBe("16px");
+
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/checkbox.html");
+  const lines = await page.locator(".hm-choice--task > span").first().evaluate((label) => {
+    label.firstChild.replaceWith(Object.assign(document.createElement("bdi"), { textContent: "Read chapter four and write down five words" }));
+    return label.querySelector("bdi").getClientRects().length;
+  });
+  expect(lines).toBe(1);
+
+  await page.goto("/table.html");
+  const wide = await page.locator(".hm-table-wrap").first().evaluate((wrap, text) => {
+    wrap.querySelector("tbody tr :is(th, td):nth-child(3)").textContent = text;
+    return wrap.scrollWidth - wrap.clientWidth;
+  }, long);
+  expect(wide).toBeLessThanOrEqual(1);
 });
 
 test("banner is dismissed without losing focus", async ({ page }) => {
@@ -348,7 +415,7 @@ test.describe("without JavaScript", () => {
     await page.goto("/chart.html");
     await expect(page.locator("table").first()).toBeVisible();
     await page.goto("/month-picker.html");
-    await page.locator("main .hm-month-picker__trigger").click();
+    await page.locator("main summary.hm-month-picker__trigger").click();
     await expect(page.getByLabel("December 2025")).toBeVisible();
     await page.goto("/dialog.html");
     await expect(page.locator("a[data-hm-dialog-open]")).toHaveAttribute("href", "/tasks/2/delete");

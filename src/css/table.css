@@ -39,7 +39,16 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   padding: var(--hm-space-1) var(--hm-space-4);
 }
 
+/* A long text goes on several lines before it pushes the other columns out of sight. */
+.hm-table tbody :is(th, td):not(.hm-table__number, .hm-table__date, :has(.hm-status-label)) {
+  max-width: 22rem;
+}
+
 @media (width < 64em) {
+  .hm-table tbody :is(th, td):not(.hm-table__number, .hm-table__date, :has(.hm-status-label)) {
+    max-width: 14rem;
+  }
+
   .hm-table :is(th, td) {
     padding-inline: var(--hm-space-2);
   }

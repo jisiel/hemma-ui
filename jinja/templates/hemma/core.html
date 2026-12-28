@@ -1,4 +1,5 @@
 {# Small parts that the other macros and the pages share. #}
+{% from "hemma/text.html" import hemma_text %}
 
 {% macro icon(name, class="") -%}
 <svg class="hm-icon {{ class }}" aria-hidden="true"><use href="{{ hemma_asset('icons.svg') }}#{{ name }}"></use></svg>
@@ -37,7 +38,7 @@
   </div>
   {% if caller %}{{ caller() }}{% endif %}
   {% if dismissible %}
-  <button class="hm-banner__dismiss hm-js-only" type="button" data-hm-dismiss>{{ icon("close") }}<span class="hm-visually-hidden">Dismiss</span></button>
+  <button class="hm-banner__dismiss hm-js-only" type="button" data-hm-dismiss>{{ icon("close") }}<span class="hm-visually-hidden">{{ hemma_text("Dismiss") }}</span></button>
   {% endif %}
 </div>
 {%- endmacro %}

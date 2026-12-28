@@ -1,4 +1,5 @@
 {% from "hemma/core.html" import icon %}
+{% from "hemma/text.html" import hemma_text %}
 
 {# Opens every page. back is the (label, address) of the page above it. #}
 {% macro page_header(title, text="", action="", back=None) %}
@@ -16,8 +17,8 @@
    five characters, and three words below it. With a call block, what explains the answer or the next step.
    disc_id is for a donut that is drawn in the disc, and share, from 0 to 100, for a ring that shows how much of a
    whole the fact is. Over 100 the ring is full and red. #}
-{% macro summary(value, fact, fact_label, label="", text="", disc_id=None, name="Summary", share=None) %}
-<section class="hm-summary" aria-label="{{ name }}">
+{% macro summary(value, fact, fact_label, label="", text="", disc_id=None, name=None, share=None) %}
+<section class="hm-summary" aria-label="{{ name or hemma_text("Summary") }}">
   <div class="hm-summary__text">
     <h2 class="hm-summary__value">{% if label %}<span class="hm-summary__label">{{ label }}</span> {% endif %}{{ value }}</h2>
   </div>

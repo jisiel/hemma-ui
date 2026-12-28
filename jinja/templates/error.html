@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% from "hemma/core.html" import button %}
-{% block title %}{{ error.name }}{% endblock %}
+{% from "hemma/text.html" import hemma_text %}
+{% block title %}{{ hemma_text(error.name) }}{% endblock %}
 {% block content %}
 <div class="hm-empty-state">
-  <h1 class="hm-title">{{ error.name }}</h1>
-  <p>{{ error.description }}</p>
-  {{ button("Go to the start page", variant="secondary", href=home) }}
+  <h1 class="hm-title">{{ hemma_text(error.name) }}</h1>
+  <p>{{ hemma_text(error.description) }}</p>
+  {{ button(hemma_text("Go to the start page"), variant="secondary", href=home) }}
 </div>
 {% endblock %}

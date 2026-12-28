@@ -1,4 +1,5 @@
 {% from "hemma/core.html" import icon, button %}
+{% from "hemma/text.html" import hemma_text %}
 
 {% macro csrf_field() -%}
 <input type="hidden" name="{{ csrf_field_name|default("csrf_token") }}" value="{{ csrf_token() }}">
@@ -11,7 +12,7 @@
 {%- endmacro %}
 
 {% macro label_text(label, optional) -%}
-{{ label }}{% if optional %} <span class="hm-field__optional">(optional)</span>{% endif %}
+{{ label }}{% if optional %} <span class="hm-field__optional">{{ hemma_text("(optional)") }}</span>{% endif %}
 {%- endmacro %}
 
 {% macro messages(name, hint, error) %}
@@ -77,8 +78,8 @@
 {% endmacro %}
 
 {# Something to tick off. It goes in a li of an hm-list. #}
-{% macro task(name, value, label, checked=False, hint=None, done="Done", attrs={}) %}
-<label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" name="{{ name }}" value="{{ value }}" {{ "checked" if checked }} {{ attrs|xmlattr }}><span>{{ label }}{% if hint %}<span class="hm-choice__hint">{{ hint }}</span>{% endif %}</span><span class="hm-choice__done">{{ done }}</span></label>
+{% macro task(name, value, label, checked=False, hint=None, done=None, attrs={}) %}
+<label class="hm-choice hm-choice--task"><input class="hm-checkbox" type="checkbox" name="{{ name }}" value="{{ value }}" {{ "checked" if checked }} {{ attrs|xmlattr }}><span>{{ label }}{% if hint %}<span class="hm-choice__hint">{{ hint }}</span>{% endif %}</span><span class="hm-choice__done">{{ done or hemma_text("Done") }}</span></label>
 {% endmacro %}
 
 {# Radio buttons drawn as one segmented control. #}
@@ -96,11 +97,11 @@
 
 {# The theme of the device, light or dark. Kept in the browser with script. With "current" it is an
    ordinary field of a form, for an app that keeps the theme on the server. #}
-{% macro theme_setting(current=None, name="theme", label="Theme") %}
+{% macro theme_setting(current=None, name="theme", label=None) %}
 <fieldset class="hm-segmented-control hm-theme-setting {{ "hm-js-only" if current is none }}">
-  <legend class="hm-visually-hidden">{{ label }}</legend>
-  {% for key, text, icon_name in [("system", "System", "monitor"), ("light", "Light", "sun"), ("dark", "Dark", "moon")] %}
-  <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ "data-hm-theme" if current is none }} {{ "checked" if key == current }}>{{ icon(icon_name) }} {{ text }}</label>
+  <legend class="hm-visually-hidden">{{ label or hemma_text("Theme") }}</legend>
+  {% for key, english, icon_name in [("system", "System", "monitor"), ("light", "Light", "sun"), ("dark", "Dark", "moon")] %}
+  <label class="hm-segmented-control__item"><input type="radio" name="{{ name }}" value="{{ key }}" {{ "data-hm-theme" if current is none }} {{ "checked" if key == current }}>{{ icon(icon_name) }} {{ hemma_text(english) }}</label>
   {% endfor %}
 </fieldset>
 {% endmacro %}
@@ -120,7 +121,7 @@
 
 {% macro error_summary(errors) %}
 <div class="hm-error-summary" role="alert" tabindex="-1" autofocus>
-  <h2 class="hm-card-title">{{ icon("error") }} Check the form</h2>
+  <h2 class="hm-card-title">{{ icon("error") }} {{ hemma_text("Check the form") }}</h2>
   <ul>
     {% for name, message in errors.items() %}<li><a href="#{{ name }}">{{ message }}</a></li>{% endfor %}
   </ul>
@@ -128,14 +129,14 @@
 {% endmacro %}
 
 {# One dialog for the page. Whatever opens it sets the name and the form action. #}
-{% macro confirm_dialog(id, title, text, confirm, dismiss="Cancel", icon_name="trash") %}
+{% macro confirm_dialog(id, title, text, confirm, dismiss=None, icon_name="trash") %}
 <dialog class="hm-dialog" id="{{ id }}" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-text">
   <form class="hm-dialog__content" method="post" data-hm-dialog-form data-hm-submit-once>
     {{ csrf_field() }}
     <h2 class="hm-card-title" id="{{ id }}-title">{{ title }}</h2>
     <p id="{{ id }}-text"><strong data-hm-slot="name"></strong> {{ text }}</p>
     <div class="hm-button-group">
-      {{ button(dismiss, variant="secondary", type="button", attrs={"data-hm-dialog-close": "", "autofocus": ""}) }}
+      {{ button(dismiss or hemma_text("Cancel"), variant="secondary", type="button", attrs={"data-hm-dialog-close": "", "autofocus": ""}) }}
       {{ button(confirm, icon_name, "danger-solid") }}
     </div>
   </form>

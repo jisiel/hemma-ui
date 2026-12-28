@@ -2,7 +2,7 @@ import "./menu.js";
 import "./dialog.js";
 import "./tab-bar.js";
 import "./filter-bar.js";
-import "./form.js";
+import { returnToPlace } from "./form.js";
 import "./validate.js";
 import "./banner.js";
 import "./file.js";
@@ -35,8 +35,13 @@ export { setTheme, getTheme };
 
 document.documentElement.classList.add("hm-js");
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => init());
-} else {
+function start() {
   init();
+  returnToPlace();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start);
+} else {
+  start();
 }

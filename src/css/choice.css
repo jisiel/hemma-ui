@@ -163,10 +163,15 @@
   text-decoration: line-through;
 }
 
-/* Who did it and when is still true, so only the task is crossed out. A line does not reach into an inline block. */
+/* Who did it and when is still true, so only the task is crossed out. A line does not reach into a float. */
 .hm-choice--task .hm-choice__hint {
-  display: inline-block;
+  float: inline-start;
   width: 100%;
+}
+
+/* Below the text of the task, not below the box. */
+.hm-choice__more {
+  padding: 0 var(--hm-list-padding, 0px) var(--hm-space-3) calc(var(--hm-list-padding, 0px) + var(--hm-checkbox-size) + var(--hm-space-3));
 }
 
 /* A long list with a search field scrolls by itself, so that the rest of the form stays near. */

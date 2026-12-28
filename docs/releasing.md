@@ -35,7 +35,7 @@ A pull request that is merged into `main` publishes the catalogue at https://hem
 1. Read the changelog from the version in the app's `manifest.json` to the new one.
 2. Download the zip file of the new version from [Releases](https://github.com/sirenelwing/hemma-ui/releases) and unpack it.
 3. Delete the folder `static/vendor/hemma-ui/` in the app and put the new `hemma-ui` folder in its place.
-4. In an app that uses the macros, also replace `templates/hemma/` and `hemma_ui.py` or `hemma_ui_django.py` with the new ones in `flask/` or `django/`. If you have changed them, move your changes over. Keep `base.html`, `error.html` and `app.css`, which are the app's own. The changelog says if they need a change.
+4. In an app that uses the macros, also replace `templates/hemma/` and `hemma_ui.py` or `hemma_ui_django.py` with the new ones in `flask/` or `django/`. If you have changed them, move your changes over. Keep `base.html`, `error.html`, `hemma_texts.html` and `app.css`, which are the app's own. The changelog says if they need a change.
 5. Look through the app in both themes and on a small screen, then commit the new copy.
 
 ## Copy from the source code
