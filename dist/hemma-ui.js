@@ -566,7 +566,7 @@ var Hemma = (() => {
     pen ??= document.createElement("canvas").getContext("2d");
     if (!pen) return text2.length * 7;
     pen.font = `13px ${getComputedStyle(document.body).fontFamily}`;
-    return Math.max(Math.min(text2.length, 40) * 7, pen.measureText(text2).width * 1.05);
+    return Math.max(Math.min(text2.length, 40) * 7, pen.measureText(text2).width * 1.1);
   }
   function shorten(text2, width) {
     if (widthOf(text2) <= width) return text2;
