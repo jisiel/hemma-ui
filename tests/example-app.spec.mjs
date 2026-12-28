@@ -21,7 +21,7 @@ test("a form says that nothing is saved and sends nothing", async ({ page }) => 
   await page.getByLabel("Chore", { exact: true }).fill("Wash the car");
   await page.getByLabel("Person").selectOption("Kim");
   await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByRole("status")).toContainText("Nothing is saved in the demo");
+  await expect(page.getByRole("status")).toContainText("Nothing is saved in the example app");
   await expect(page.getByRole("status")).toBeFocused();
   await expect(page).toHaveURL(/\/app\/chore\.html$/);
 });
@@ -139,3 +139,14 @@ test("the pages of an app are at the top when the sidebar does not show them", a
     await expect(pages).toHaveCount(name.startsWith("budget") ? 1 : 0);
   }
 });
+
+for (const width of [320, 1280]) {
+  test(`the bar at the top says that it is an example and leads back at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/app/budget.html");
+    const bar = page.getByRole("complementary", { name: "About this app" });
+    await expect(bar.getByText("Example app", { exact: true })).toBeInViewport();
+    await bar.getByRole("link", { name: "Back to the catalogue" }).click();
+    await expect(page).toHaveURL(/:\d+\/$/);
+  });
+}
