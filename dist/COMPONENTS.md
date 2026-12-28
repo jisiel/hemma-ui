@@ -1342,7 +1342,7 @@ The history of a tool is a list for each day, with chips that filter it. The chi
 </ul>
 ```
 
-The row is a form with one button. The hidden text names the item, so that the buttons can be told apart. For two actions or more, use a [menu](#menu), which leaves room for the text on a phone.
+The row is a form with one button. The hidden text names the item, so that the buttons can be told apart. For two actions or more, use a [menu](#menu), which leaves room for the text on a phone. A disclosure that belongs to such a row comes after `hm-list-item__row`, in a `<div class="hm-list-item__details">`.
 
 ## Summary
 

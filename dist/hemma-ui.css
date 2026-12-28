@@ -717,6 +717,9 @@ legend.hm-field__label {
   transform: translateY(-50%);
   left: 0.875rem;
 }
+.hm-input:placeholder-shown {
+  text-overflow: ellipsis;
+}
 .hm-input-group > .hm-icon ~ .hm-input {
   padding-left: calc(1.5rem + var(--hm-icon-size));
 }
@@ -1501,9 +1504,12 @@ legend.hm-field__label {
   height: 2rem;
   border: 1px solid var(--hm-color-control-border);
   border-radius: 50%;
+  overflow: hidden;
   color: var(--hm-color-text);
   font-size: var(--hm-font-size-small);
   font-weight: var(--hm-font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
 }
 @media (forced-colors: active) {
   .hm-status-mark:is(.hm-status-mark--done, .hm-status-mark--late) {
@@ -1930,7 +1936,7 @@ summary.hm-list-item__row:hover {
 .hm-list-item__text {
   display: grid;
   flex: 1 1 0;
-  min-width: 5.5rem;
+  min-width: min(5.5rem, 100% - 2 * (var(--hm-icon-size) + var(--hm-space-3)));
 }
 .hm-list-item__text > .hm-status-label {
   justify-self: start;
@@ -2829,6 +2835,23 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
     display: inline-flex;
   }
 }
+@media (width < 22.5em) {
+  .hm-filter-bar > .hm-input-group > .hm-icon {
+    left: 0.625rem;
+  }
+  .hm-filter-bar > .hm-input-group > .hm-icon ~ .hm-input {
+    padding-right: 0.5rem;
+    padding-left: calc(1rem + var(--hm-icon-size));
+  }
+  .hm-filter-bar > .hm-filter-bar__open {
+    padding-inline: var(--hm-space-3);
+  }
+}
+@media (width < 17em) {
+  .hm-js .hm-filter-bar[data-hm-filter-bar]:has(> .hm-input-group) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .hm-dialog .hm-filter-bar__fields {
   display: grid;
   gap: var(--hm-space-4);
@@ -3111,6 +3134,11 @@ a.hm-month-picker__month:hover {
     letter-spacing: -0.03em;
   }
 }
+@media (width < 17em) {
+  .hm-tab-bar__link {
+    font-size: min(var(--hm-font-size-tiny), 4.5vw);
+  }
+}
 .hm-tab-bar__link > span {
   max-width: 100%;
   overflow: hidden;
@@ -3262,6 +3290,7 @@ a.hm-month-picker__month:hover {
   .hm-sidebar,
   .hm-top-app-bar,
   .hm-tab-bar,
+  .hm-page-header__back,
   .hm-segmented-control.hm-segmented-control--pages,
   .hm-no-print {
     display: none;
