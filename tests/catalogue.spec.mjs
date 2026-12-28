@@ -243,6 +243,35 @@ test("a preview is as high as the page in it", async ({ page }) => {
   }
 });
 
+for (const width of [390, 800, 1280]) {
+  test(`nothing in the menu moves when a category opens and a scrollbar appears at ${width} px`, async ({ browserName, baseURL, playwright }) => {
+    test.skip(browserName !== "chromium", "Only Chromium can be told to show scrollbars that take room");
+    const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
+    const page = await browser.newPage({ baseURL, viewport: { width, height: 700 } });
+    await page.goto("/");
+    if (width < 1024) await page.getByText("Menu and search").click();
+    const nav = page.locator(".cat-nav:visible");
+    const look = () => nav.evaluate((element) => {
+      const scroller = element.closest(".cat-mobile-nav") ?? element;
+      return {
+        scrolls: scroller.scrollHeight > scroller.clientHeight,
+        rows: [...element.querySelectorAll("summary")].map((row) => [row.offsetWidth, row.offsetHeight, row.lastElementChild.getBoundingClientRect().left]),
+      };
+    });
+    const open = (yes) => nav.locator("details").evaluateAll((groups, yes) => groups.forEach((group) => { group.open = yes; }), yes);
+    // As high as the closed menu needs, so that the scrollbar comes when the categories open.
+    await open(false);
+    await page.setViewportSize({ width, height: 1000 });
+    const before = await look();
+    await open(true);
+    const after = await look();
+    expect([before.scrolls, after.scrolls]).toEqual([false, true]);
+    expect(after.rows).toEqual(before.rows);
+    expect(new Set(after.rows.map(([, height]) => height)).size).toBe(1);
+    await browser.close();
+  });
+}
+
 for (const width of [390, 1280]) {
   test(`the categories stay as they were left at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

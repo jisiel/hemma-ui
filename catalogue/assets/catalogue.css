@@ -328,6 +328,10 @@
   box-sizing: border-box;
   max-height: 100dvh;
   overflow-y: auto;
+  /* The room for the scrollbar is always there, so that nothing moves when a category opens. */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hm-color-control-border) transparent;
   overscroll-behavior: contain;
   background: var(--hm-color-bg);
   padding: var(--hm-space-2) var(--hm-space-4);
@@ -548,6 +552,11 @@
   background: var(--hm-color-control-border);
 }
 
+/* Wide enough for the longest category on one line beside a scrollbar. */
+.hm-shell:has(> .cat-sidebar) {
+  --hm-sidebar-width: 15rem;
+}
+
 @media (width >= 64em) {
   .cat-bar {
     display: none;
@@ -574,6 +583,9 @@
 
   .cat-sidebar :is(.cat-nav, .cat-search > div:last-child) {
     overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--hm-color-control-border) transparent;
   }
 }
 
