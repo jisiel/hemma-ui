@@ -5,6 +5,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## 4.1.2 – Unreleased
 
 - `GUIDE.md`: how a page should feel, and what to leave out in the parts that an app makes itself
+- Radio buttons in a long list with a search field: the rows keep their width when the search leaves so few that the scrollbar goes away
 
 ## 4.1.1 – 2026-12-28
 
