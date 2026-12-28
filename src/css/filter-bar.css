@@ -41,6 +41,13 @@
   }
 }
 
+/* Only a search and its button have room beside each other. */
+@media (22.5em <= width < 64em) {
+  .hm-filter-bar:has(> .hm-input-group + .hm-button:last-child) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
 @media (width < 37.5em) {
   .hm-filter-bar__fields {
     display: grid;
