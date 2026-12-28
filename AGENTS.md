@@ -1,6 +1,6 @@
 # Working on Hemma UI
 
-For coding agents, and people, who change this repository. If you are building an app with Hemma UI, read [src/GUIDE.md](src/GUIDE.md) instead.
+For coding agents, and people, who change this repository. If you are building an app with Hemma UI, read [dist/GUIDE.md](dist/GUIDE.md) instead.
 
 Hemma UI is a library of components in plain HTML, CSS and JavaScript for apps that render their pages on the server. This file has the rules and habits that the other documents do not. Read those when the work touches them:
 
@@ -105,6 +105,7 @@ Do not run everything in three browsers on your own computer time after time. It
 - Status marks are decoration for screen readers. The word has to stand beside them.
 - At 320 pixels, a tab bar with five items only just fits.
 - The sidebar and the theme are remembered in the browser. The catalogue, the previews and the example app share them, so clear the storage when something looks odd.
+- Links in the examples have addresses as in an app, such as `/tasks/new`. In the catalogue `catalogue/assets/examples.js` answers instead of a server, and a test presses every control. A new kind of control may need an answer there.
 - There are guides only for Flask and Django, since those have files and tests here. Do not add a guide for another framework without both.
 
 ## Keep this file short

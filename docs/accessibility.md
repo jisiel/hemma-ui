@@ -31,4 +31,4 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 3. Try it with JavaScript off.
 4. Try both themes and forced colours.
 5. Listen to it with a screen reader.
-6. Run `npm test`, which checks every catalogue page against the axe rules.
+6. Run `npx playwright test tests/pages.spec.mjs --project=chromium`, which checks every catalogue page against the axe rules.
