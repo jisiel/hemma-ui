@@ -24,7 +24,7 @@ IMPORTS = "".join(
     f'{{% from "hemma/{file}.html" import {names} %}}'
     for file, names in {
         "core": "icon, button, status_label, status_mark, dot, banner",
-        "forms": "csrf_field, field, input, textarea, select, checkbox, switch, task, segmented_control, theme_setting, file_upload, error_summary, confirm_dialog",
+        "forms": "csrf_field, field, input, textarea, select, checkbox, switch, task, segmented_control, theme_setting, theme_toggle, file_upload, error_summary, confirm_dialog",
         "figures": "page_header, summary, calculation, key_figures, progress, progress_row, tool_item",
         "navigation": "brand, nav, page_nav, sidebar_toggle, tab_bar, month_picker, step_picker, menu, menu_link, pagination, sort_heading",
     }.items()
@@ -56,7 +56,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
   {{ select("room", "Room", "b", [("a", "A"), ("b", "B")], groups=[("More", ["C", "D"])], optional=True, attrs={"required": ""}) }}
   {{ checkbox("insured", "Insured", True, hint="Against theft") }}
   {{ switch("remind", "Remind me", True) }}{{ task("done", 7, "Water the plants", True, hint=name) }}
-  {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}{{ theme_setting("dark", "saved_theme") }}
+  {{ segmented_control("status", "Status", [("x", "X"), ("y", "Y")], "x") }}{{ theme_setting() }}{{ theme_toggle() }}{{ theme_setting("dark", "saved_theme") }}
   {{ file_upload("photo", "Photo", hint="At most 5 MB", accept="image/*", error="Too big") }}
 </form>
 {% endblock %}
