@@ -1,4 +1,4 @@
-/*! hemma-ui 4.0.0 */
+/*! hemma-ui 4.0.1 */
 var Hemma = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -606,6 +606,10 @@ var Hemma = (() => {
     return Array.from({ length: last - first + 1 }, (_, index) => (first + index) * step);
   }
   var barPath = (x, width, base, end) => `M${x} ${base}V${end}H${x + width}V${base}Z`;
+  function plot(table, figure, width) {
+    const larger = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+    return drawPlot(table, figure, width / larger);
+  }
   function drawPlot(table, figure, width) {
     const lines = figure.dataset.hmChart === "line";
     const [head] = table.tHead.rows;
@@ -764,12 +768,12 @@ var Hemma = (() => {
       }
       if (data) data.open = false;
       let drawn = Math.round(graphic.getBoundingClientRect().width);
-      if (drawn > 0) graphic.replaceChildren(...drawPlot(table, figure, drawn));
+      if (drawn > 0) graphic.replaceChildren(...plot(table, figure, drawn));
       new ResizeObserver(([entry]) => {
         const width = Math.round(entry.contentRect.width);
         if (width === 0 || width === drawn) return;
         drawn = width;
-        requestAnimationFrame(() => graphic.replaceChildren(...drawPlot(table, figure, width)));
+        requestAnimationFrame(() => graphic.replaceChildren(...plot(table, figure, width)));
       }).observe(graphic);
     }
   }
@@ -922,7 +926,7 @@ var Hemma = (() => {
   });
 
   // src/js/index.js
-  var version = "4.0.0";
+  var version = "4.0.1";
   function init(root = document) {
     initTables(root);
     initMonthPickers(root);
