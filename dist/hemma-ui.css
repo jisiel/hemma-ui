@@ -1596,6 +1596,11 @@ legend.hm-field__label {
   border-radius: var(--hm-radius-card);
   background: var(--hm-color-surface);
 }
+@media (width < 17em) {
+  .hm-empty-state {
+    padding-inline: var(--hm-space-2);
+  }
+}
 .hm-empty-state p {
   max-width: 28rem;
   margin: 0;
@@ -1611,6 +1616,8 @@ legend.hm-field__label {
 }
 .hm-image {
   display: block;
+  align-self: start;
+  justify-self: start;
   max-width: 100%;
   height: auto;
 }
@@ -2183,9 +2190,11 @@ details.hm-list-item[open] .hm-list-item__row > .hm-icon:last-child {
 }
 @media (width < 17em) {
   .hm-summary {
+    container-type: inline-size;
     grid-template-columns: minmax(0, 1fr);
   }
   .hm-summary > .hm-disc {
+    --hm-disc: min(var(--hm-disc-size-small), 100cqi - 2 * var(--hm-summary-padding));
     grid-area: 3 / 1;
     margin-block: 0 var(--hm-summary-padding);
     margin-inline: var(--hm-summary-padding);
@@ -2905,6 +2914,10 @@ a.hm-month-picker__month:hover {
     min-width: 0;
     padding-inline: 0;
   }
+  .hm-month-picker .hm-month-picker__trigger {
+    gap: var(--hm-space-1);
+    font-size: var(--hm-font-size-small);
+  }
 }
 
 /* src/css/shell.css */
@@ -2952,6 +2965,17 @@ a.hm-month-picker__month:hover {
   justify-content: space-between;
   gap: var(--hm-space-4);
   padding: var(--hm-space-2) 1.125rem;
+}
+@media (width < 17em) {
+  .hm-top-app-bar {
+    gap: var(--hm-space-2);
+  }
+  .hm-top-app-bar .hm-brand {
+    font-size: 1.125rem;
+  }
+  .hm-top-app-bar .hm-brand img[alt=""] {
+    display: none;
+  }
 }
 .hm-sidebar {
   display: none;

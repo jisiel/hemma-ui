@@ -45,7 +45,7 @@ for (const name of pages) {
     const session = await page.context().newCDPSession(page);
     await session.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
     const problems = [];
-    for (const width of [390, 1280]) {
+    for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/${name}.html`);
       problems.push(...(await problemsOf(page)).map((problem) => `${width} px: ${problem}`));
