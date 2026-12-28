@@ -976,7 +976,7 @@ Apple: Switch, a style of toggle. Google: Switch.
 
 Only for a setting that applies at once, without a button that saves it. In a form with a save button, use a <a class="hm-link" href="/checkbox.html">checkbox</a>.
 
-### Switches that are saved
+### Saved at once
 
 ```html
 <form method="post" action="/settings/notices" id="notices" data-hm-submit-on-switch>
