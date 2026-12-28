@@ -6,7 +6,9 @@ export default defineConfig({
   testDir: "tests",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  reporter: "list",
+  // A test that only passes the second time is listed as flaky.
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [["dot"], ["github"]] : "list",
   use: { baseURL: `http://localhost:${port}` },
   webServer: {
     command: "node scripts/serve.mjs --preview",

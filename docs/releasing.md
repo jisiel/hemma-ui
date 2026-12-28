@@ -10,9 +10,9 @@ Versions follow [Semantic Versioning](https://semver.org/). The public interface
 
 1. Set the version: `npm version 1.2.0 --no-git-tag-version`
 2. Describe the changes in `CHANGELOG.md`. For a major version, say what an app has to change. While you work, the heading is `## 1.2.0 – Unreleased`, and the catalogue shows the version as unreleased. Put the date there when you release.
-3. Run `npm run build` and `npm test`.
-4. Run the test of the Jinja macros: `python -m unittest discover -s jinja`. It needs `pip install flask django`.
-5. Commit on a branch and merge it with a pull request. `main` takes no direct pushes.
+3. Run `npm run build`, and commit the files it makes.
+4. Push a branch and merge it with a pull request. `main` takes no direct pushes.
+5. Run all tests in the three browsers on GitHub: `gh workflow run tests.yml --ref main`. Go on when they have passed.
 6. Tag the merged commit. Push the tag, and set the branch `stable` to the same commit:
 
 ```
@@ -27,6 +27,12 @@ git push --atomic origin v1.2.0 +HEAD:stable
 7. The tag starts `.github/workflows/release.yml`, which makes a release on GitHub with the text from the changelog and a zip file. The text begins with which file to download, since GitHub always adds "Source code" too. `scripts/package.mjs` decides what is in it: `dist/` as `hemma-ui/`, the files and guides for Flask and Django, and the licence. Check that it is there.
 
 `dist/` is committed so that a tag holds everything an app needs. The build gives the same files every time from the same sources. A published version is never changed.
+
+## Tests
+
+GitHub runs the tests with `.github/workflows/tests.yml`: the browser tests in Chromium, the Jinja macros, and that `dist/` is built from the sources. They run for every pull request. Started by hand, they run in Firefox and WebKit too, which is enough before a release.
+
+While you work, run only what covers the change, for example `npx playwright test --project=chromium -g banner`. Add another browser when the change is likely to differ there. For the macros, run `python -m unittest discover -s jinja`, which needs `pip install flask django`.
 
 ## Publish the catalogue
 
