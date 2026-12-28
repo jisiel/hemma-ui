@@ -528,7 +528,25 @@ Apple: none. Google: Chip.
 </fieldset>
 ```
 
-Use checkboxes instead of radio buttons when several can be chosen.
+Use checkboxes instead of radio buttons when several can be chosen. Below 600 px the chips stay on one row that scrolls sideways, which suits a filter.
+
+### Choices that are all in sight
+
+```html
+<fieldset class="hm-chips hm-chips--wrap">
+  <legend class="hm-field__label">Seats in row A</legend>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A1">1</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A2" checked>2</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A3" checked>3</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A4" disabled>4<span class="hm-visually-hidden">, taken</span></label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A5">5</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A6">6</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A7">7</label>
+  <label class="hm-chip"><input type="checkbox" name="seat" value="A8">8</label>
+</fieldset>
+```
+
+With `hm-chips--wrap` they go on several rows instead, for a choice in a form where everything must be in sight. Say above the first row what a pale chip means.
 
 ### Chips as links
 
@@ -654,7 +672,7 @@ Apple: Checkbox, a style of toggle. Google: Checkbox.
 </ul>
 ```
 
-With `hm-choice--task` a thing to do is crossed out, gets another background and shows the word "Done" when it is ticked. It stays where it is, so nobody loses sight of it and a tick by mistake is easy to undo. Keep the same order when the page is opened again. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.
+With `hm-choice--task` the name of a thing to do is crossed out. The row gets another background and shows the word "Done" when it is ticked. It stays where it is, so nobody loses sight of it and a tick by mistake is easy to undo. Keep the same order when the page is opened again. Leave the class out for a setting. A setting that applies at once is a <a class="hm-link" href="/switch.html">switch</a>.
 
 ## Date picker
 
@@ -765,9 +783,9 @@ The page shows the filter in its address, so a filtered list can be bookmarked a
 </form>
 ```
 
-The search field can be left out.
+The search field can be left out. A search without other fields is a <a class="hm-link" href="/search-field.html">search field</a> in a form of its own.
 
-The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in `aria-label`.
+The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted, and neither is "Sort by" with the usual order, so give that option `value=""`. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in `aria-label`.
 
 ### On a small screen
 
@@ -878,6 +896,17 @@ Apple: Search field. Google: Search bar.
 
 When there is no room for a visible label, use `aria-label` on the input instead.
 
+### With a button
+
+```html
+<form class="hm-filter-bar" method="get" action="/people" role="search">
+  <div class="hm-input-group"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#search"/></svg><input class="hm-input" type="search" name="q" aria-label="Search people" placeholder="Search people"></div>
+  <button class="hm-button hm-button--secondary" type="submit">Search</button>
+</form>
+```
+
+With more fields it is a <a class="hm-link" href="/filter-bar.html">filter bar</a>.
+
 ## Select
 
 Choose one of many options from a list that opens.
@@ -945,7 +974,19 @@ Apple: Switch, a style of toggle. Google: Switch.
 </div>
 ```
 
-Only for a setting that applies at once, without a button that saves it. The app sends the change with a script of its own. In a form with a save button, and wherever the page has to work without script, use a <a class="hm-link" href="/checkbox.html">checkbox</a>.
+Only for a setting that applies at once, without a button that saves it. In a form with a save button, use a <a class="hm-link" href="/checkbox.html">checkbox</a>.
+
+### Switches that are saved
+
+```html
+<form method="post" action="/settings/notices" id="notices" data-hm-submit-on-switch>
+  <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" name="late" value="1" checked>Warn when a loan is late</label>
+  <label class="hm-choice"><input class="hm-switch" type="checkbox" role="switch" name="morning" value="1">Email the plan each morning</label>
+  <noscript><button class="hm-button hm-button--secondary" type="submit">Save</button></noscript>
+</form>
+```
+
+With `data-hm-submit-on-switch` the form is sent when a switch in it changes. Without script the button in `noscript` does it. Let the server answer with a redirect to the same page and the `id` of the form, such as `/settings#notices`, so that the person stays in the same place. Save every switch in the form, since one that is off is not sent.
 
 ## Text field
 
@@ -1575,7 +1616,7 @@ For a table that is complete on one page, `data-hm-sort="text"` or `"number"` on
 
 A wide table scrolls sideways inside `hm-table-wrap`. If nothing in the table can take focus, add `tabindex="0"`, `role="region"` and `aria-label` to the wrapper, so that it can be scrolled with the keyboard.
 
-On small screens, show the same rows as a list. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar, or a form of its own when there is no filter bar. It is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as `sort=due-desc`, in both the select and the headings.
+On small screens, show the same rows as a list. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar, or a form of its own when there is no filter bar. The usual order has `value=""`, so that the filter button does not count it. The select is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as `sort=due-desc`, in both the select and the headings.
 
 ## Badge
 
@@ -1807,6 +1848,8 @@ Apple: Label. Google: none. Not called a badge. For both, a badge is a count or 
   <span class="hm-status-label">Imported</span>
 </div>
 ```
+
+One to three words, such as "Late". A name or a date is ordinary text beside it. In a table the label stays on one line.
 
 ### Done or not done
 

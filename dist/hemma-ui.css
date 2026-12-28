@@ -1019,6 +1019,10 @@ legend.hm-field__label {
   color: var(--hm-color-text-muted);
   text-decoration: line-through;
 }
+.hm-choice--task .hm-choice__hint {
+  display: inline-block;
+  width: 100%;
+}
 .hm-input-group:has([data-hm-filter-list]) ~ * > .hm-option-list {
   max-height: 24rem;
   overflow-y: auto;
@@ -1185,7 +1189,7 @@ legend.hm-field__label {
   cursor: not-allowed;
 }
 @media (width < 37.5em) {
-  .hm-chips:not(:has(> .hm-chip--removable, > * > .hm-chip--removable)) {
+  .hm-chips:not(.hm-chips--wrap, :has(> .hm-chip--removable, > * > .hm-chip--removable)) {
     flex-wrap: nowrap;
     margin: -0.375rem;
     padding: 0.375rem;
@@ -2749,7 +2753,7 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   .hm-filter-bar__fields {
     display: grid;
   }
-  .hm-js .hm-filter-bar[data-hm-filter-bar] {
+  .hm-js .hm-filter-bar[data-hm-filter-bar]:has(> .hm-input-group) {
     grid-template-columns: minmax(0, 1fr) auto;
   }
   .hm-js .hm-filter-bar[data-hm-filter-bar] > .hm-filter-bar__fields {
