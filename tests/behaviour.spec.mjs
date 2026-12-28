@@ -321,6 +321,27 @@ test("option list is searched", async ({ page }) => {
   await expect(page.getByRole("status")).toBeVisible();
 });
 
+for (const device of ["light", "dark"]) {
+  test(`the theme toggle changes theme and goes back to following a ${device} device`, async ({ page }) => {
+    const other = device === "dark" ? "light" : "dark";
+    await page.emulateMedia({ colorScheme: device });
+    await page.goto("/theme-toggle.html");
+    const html = page.locator("html");
+    const toggle = page.locator("main .hm-theme-toggle");
+    await expect(html).not.toHaveAttribute("data-theme");
+    await expect(toggle).toHaveAccessibleName(`Change to the ${other} theme`);
+    await toggle.press("Enter");
+    await expect(html).toHaveAttribute("data-theme", other);
+    await expect(toggle).toHaveAccessibleName(`Change to the ${device} theme`);
+    await page.goto("/theme-setting.html");
+    await expect(page.locator(`main input[data-hm-theme][value="${other}"]`)).toBeChecked();
+    await page.goto("/theme-toggle.html");
+    await toggle.click();
+    await expect(html).not.toHaveAttribute("data-theme");
+    expect(await page.evaluate(() => localStorage.getItem("hemma-ui-theme"))).toBeNull();
+  });
+}
+
 test("theme choice is kept on the next page", async ({ page }) => {
   await page.goto("/theme-setting.html");
   await page.locator('main input[data-hm-theme][value="dark"]').check();

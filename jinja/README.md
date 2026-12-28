@@ -18,7 +18,7 @@ Every text that the macros write by themselves, such as "(optional)" and "Previo
 | File | Macros |
 | --- | --- |
 | `hemma/core.html` | `icon`, `button`, `status_label`, `status_mark`, `dot`, `banner` |
-| `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `switch`, `task`, `segmented_control`, `theme_setting`, `file_upload`, `error_summary`, `confirm_dialog` |
+| `hemma/forms.html` | `csrf_field`, `field`, `input`, `textarea`, `select`, `checkbox`, `switch`, `task`, `segmented_control`, `theme_setting`, `theme_toggle`, `file_upload`, `error_summary`, `confirm_dialog` |
 | `hemma/figures.html` | `page_header`, `summary`, `calculation`, `key_figures`, `progress`, `progress_row`, `tool_item` |
 | `hemma/navigation.html` | `brand`, `nav`, `page_nav`, `sidebar_toggle`, `tab_bar`, `month_picker`, `step_picker`, `menu`, `menu_link`, `pagination`, `sort_heading` |
 
@@ -30,6 +30,7 @@ Every text that the macros write by themselves, such as "(optional)" and "Previo
 - `checkbox(name, label, checked, hint=…)` suits a setting that is on or off. The browser sends nothing for a box that is not ticked.
 - `sort_heading(key, label, sort, list_url)` takes the current order as one value, such as `"due-desc"`, and calls `list_url(sort="due-asc")` for the address of the sorted list. In a Django view that is `"list_url": lambda **query: f"{request.path}?{urlencode(query)}"`, with `urlencode` from `urllib.parse`. Add the filters that are in use to `query`.
 - `theme_setting()` keeps the choice in the browser. To keep it on the server, write `data-theme` on the html element in `base.html` and put `theme_setting(current)` in a form.
+- `theme_toggle()` is one icon button for the top app bar or the sidebar. It keeps the choice in the browser.
 - A page starts with `page_header` in `{% block header %}`, so that messages come after it. An overview has `summary` first in `{% block content %}`, see "Two kinds of page" in `GUIDE.md`.
 - `page_header("Budget", action=button("Add expense", "plus", href=…))`, or `page_header("42 purchases to sort", text="136 of 178 were sorted by themselves", back=("Budget", url_for("budget")))` on a page under another one.
 - `summary("2 595 kr left", "17 905", "kr spent", label="December")` has the fact of the disc as its second and third argument. Add `share=91` when the fact is a share of a whole, for a ring around it. Put `calculation([("Limit", …), ("Spent", …), ("Left", …)])` in a `{% call %}` to show how the answer was worked out.

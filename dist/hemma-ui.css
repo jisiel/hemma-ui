@@ -2696,6 +2696,27 @@ html:not(.hm-js) .hm-table-wrap:has(.hm-menu[open]) {
   background: var(--hm-color-border);
 }
 
+/* src/css/theme-toggle.css */
+.hm-theme-toggle {
+  --hm-button-text: var(--hm-color-text);
+}
+.hm-theme-toggle > span {
+  display: grid;
+  place-items: center;
+}
+:root:not([data-theme=dark]) .hm-theme-toggle > .hm-theme-toggle__light,
+:root[data-theme=dark] .hm-theme-toggle > .hm-theme-toggle__dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hm-theme-toggle > .hm-theme-toggle__light {
+    display: grid;
+  }
+  :root:not([data-theme]) .hm-theme-toggle > .hm-theme-toggle__dark {
+    display: none;
+  }
+}
+
 /* src/css/dialog.css */
 .hm-dialog {
   width: min(27.5rem, calc(100vw - 2 * var(--hm-space-4)));
