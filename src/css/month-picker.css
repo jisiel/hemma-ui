@@ -148,4 +148,9 @@ a.hm-month-picker__month:hover {
     min-width: 0;
     padding-inline: 0;
   }
+
+  .hm-month-picker .hm-month-picker__trigger {
+    gap: var(--hm-space-1);
+    font-size: var(--hm-font-size-small);
+  }
 }

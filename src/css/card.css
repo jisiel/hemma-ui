@@ -83,6 +83,12 @@
   background: var(--hm-color-surface);
 }
 
+@media (width < 17em) {
+  .hm-empty-state {
+    padding-inline: var(--hm-space-2);
+  }
+}
+
 .hm-empty-state p {
   max-width: 28rem;
   margin: 0;
@@ -99,9 +105,11 @@
   }
 }
 
-/* A photo that never grows wider than its place. */
+/* Keeps its own size, also in a stack, and is never wider than its place. */
 .hm-image {
   display: block;
+  align-self: start;
+  justify-self: start;
   max-width: 100%;
   height: auto;
 }

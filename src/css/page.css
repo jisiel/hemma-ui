@@ -159,10 +159,12 @@
 /* With very large text there is no room beside the disc. */
 @media (width < 17em) {
   .hm-summary {
+    container-type: inline-size;
     grid-template-columns: minmax(0, 1fr);
   }
 
   .hm-summary > .hm-disc {
+    --hm-disc: min(var(--hm-disc-size-small), 100cqi - 2 * var(--hm-summary-padding));
     grid-area: 3 / 1;
     margin-block: 0 var(--hm-summary-padding);
     margin-inline: var(--hm-summary-padding);

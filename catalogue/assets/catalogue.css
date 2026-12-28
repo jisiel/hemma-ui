@@ -524,3 +524,15 @@
     display: none;
   }
 }
+
+/* With very large text a component gets the width that it has in an app. */
+@media (width < 17em) {
+  .cat-mobile-nav > summary {
+    white-space: normal;
+  }
+
+  .cat-example__preview:not(.cat-example__preview--frame) {
+    padding: 0;
+    border: 0;
+  }
+}

@@ -53,6 +53,21 @@
   padding: var(--hm-space-2) 1.125rem;
 }
 
+/* With very large text the name needs the room of the picture. */
+@media (width < 17em) {
+  .hm-top-app-bar {
+    gap: var(--hm-space-2);
+  }
+
+  .hm-top-app-bar .hm-brand {
+    font-size: 1.125rem;
+  }
+
+  .hm-top-app-bar .hm-brand img[alt=""] {
+    display: none;
+  }
+}
+
 .hm-sidebar {
   display: none;
 }
