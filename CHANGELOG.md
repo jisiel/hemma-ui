@@ -70,6 +70,8 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - A tap on a phone shows a calm shade of the text colour instead of the blue of the browser
 - Very large text keeps the names in the tab bar whole and the arrow of a row beside its text. The link back is not printed, and an avatar keeps wide characters inside
 - Only the name of a finished task is crossed out, not the text below it
+- A step list shows all its names from 700 pixels instead of 600, and long names go on to another row instead of breaking
+- A button that prints the page is not on the paper
 - A long text in a table goes on several lines before it pushes the other columns out of sight
 
 ### Flask, Django and the files

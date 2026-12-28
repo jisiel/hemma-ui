@@ -28,5 +28,15 @@ naming: Named after the HTML element. Material calls its web component Select to
   </div>
 </div>
 <!-- /example -->
+<!-- example: Select with an error -->
+<div class="hm-field">
+  <label class="hm-field__label" for="room-wrong">Room</label>
+  <div class="hm-select-wrap">
+    <select class="hm-select" id="room-wrong" name="room" required aria-invalid="true" aria-describedby="room-wrong-error"><option value="">Choose a room</option><option>Kitchen</option><option>Garden</option></select>
+  </div>
+  <p class="hm-field__error" id="room-wrong-error">{{icon error}} Choose a room.</p>
+</div>
+<!-- /example -->
+<p>In a row of a list or a table, where the name is beside the field, leave out the label and name the field with <code>aria-label</code>, as in <code>aria-label="Role of Sam"</code>.</p>
 <p>This is the browser's own select element. Browsers that can style the open list show it in the design of Hemma UI, others show their own.</p>
 <p>To save a choice at once, put <code>data-hm-submit-on-change</code> on its form, see <a class="hm-link" href="/switch.html">Switch</a>.</p>

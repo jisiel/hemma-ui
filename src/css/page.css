@@ -159,6 +159,7 @@
 /* With very large text there is no room beside the disc. */
 @media (width < 17em) {
   .hm-summary {
+    --hm-font-size-summary: 1.375rem;
     container-type: inline-size;
     grid-template-columns: minmax(0, 1fr);
   }

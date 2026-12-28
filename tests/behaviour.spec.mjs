@@ -318,7 +318,7 @@ test("option list is searched", async ({ page }) => {
   await search.fill("gard");
   await expect(page.locator("#room-options li:visible")).toHaveText(["Garden"]);
   await search.fill("xyz");
-  await expect(page.getByRole("status")).toBeVisible();
+  await expect(page.locator("[data-hm-filter-empty]")).toBeVisible();
 });
 
 for (const device of ["light", "dark"]) {

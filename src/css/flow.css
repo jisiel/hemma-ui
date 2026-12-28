@@ -31,8 +31,12 @@
   font-weight: var(--hm-font-weight-semibold);
 }
 
-/* A line to the next step. */
-@media (width >= 37.5em) {
+/* A line to the next step. Steps with long names go on to another row. */
+@media (width >= 43.75em) {
+  .hm-step-list {
+    flex-wrap: wrap;
+  }
+
   .hm-step-list__item:not(:last-child) {
     flex: 1 1 auto;
   }
@@ -68,7 +72,7 @@
   color: inherit;
 }
 
-@media (width < 37.5em) {
+@media (width < 43.75em) {
   .hm-step-list {
     gap: var(--hm-space-2);
   }
@@ -126,6 +130,7 @@
 }
 
 .hm-file-upload__input::file-selector-button {
+  max-width: 100%;
   min-height: var(--hm-control-height);
   margin-right: var(--hm-space-3);
   padding: 0 var(--hm-space-4);

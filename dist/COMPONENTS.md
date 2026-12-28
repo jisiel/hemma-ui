@@ -186,7 +186,7 @@ A page before sign-in has no sidebar and no tab bar. The content then has the wh
 - `hm-inline` places them in a row that wraps. `--between` pushes them to the two ends.
 - `hm-form` puts space between fields and is as wide as the page. `hm-form__row` in it places fields side by side when there is room. `hm-form__row--items` keeps short and long fields, a checkbox and a button on one line, with `hm-field--short` on the narrow fields.
 - `hm-grid` makes equal columns as long as they fit. A column is at least 16rem. `--compact` keeps pairs side by side on phones, and `--board` gives each child a column of its own on wide screens, with lines between.
-- `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page.
+- `hm-no-print` hides an element on paper. The navigation is hidden already, and paper is always light. A button with `data-hm-print` prints the page, and is not on the paper itself.
 - `hm-only-wide` and `hm-only-narrow` show an element from 600 px or below it.
 - The widths in these pages are for ordinary text. With larger text in the browser the layouts for small screens come sooner. Write the media queries of the app in `em` too, 37.5em for 600 px and 64em for 1024 px.
 
@@ -417,7 +417,7 @@ Apple: Tab bar. Google: Navigation bar. The name from Apple, like the sidebar. F
 </nav>
 ```
 
-Three to five links, each with an icon and one short word. They are Home and the apps used most, and the same on every page. The start page lists every app, see [Tool list](#tool-list). On another page of an app, mark the app with `aria-current="true"`. The pages of an app are at the top of the page, see [Segmented control](#segmented-control). Never hide or disable a link.
+Three to five links, each with an icon and one short word, at most about seven letters. A longer word can be cut off on a small phone or with large text. They are Home and the apps used most, and the same on every page. The start page lists every app, see [Tool list](#tool-list). On another page of an app, mark the app with `aria-current="true"`. The pages of an app are at the top of the page, see [Segmented control](#segmented-control). Never hide or disable a link.
 
 ## Theme setting
 
@@ -657,6 +657,28 @@ The panel lines up with the right edge of the button. Add `hm-menu__panel--start
 
 An action that changes something is a form in the item: `<li><form method="post" action="/tasks/2/copy"><button class="hm-menu__item">Duplicate</button></form></li>`.
 
+### In the top app bar
+
+```html
+<header class="hm-top-app-bar">
+  <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+  <details class="hm-menu">
+    <summary class="hm-menu__trigger hm-menu__trigger--outlined"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#menu"/></svg><span class="hm-visually-hidden">More</span></summary>
+    <ul class="hm-menu__panel">
+      <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg> Account</a></li>
+      <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
+      <li class="hm-menu__separator" aria-hidden="true"></li>
+      <li><form method="post" action="/sign-out"><button class="hm-menu__item" type="submit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#logout"/></svg> Sign out</button></form></li>
+    </ul>
+  </details>
+</header>
+<main class="hm-main hm-stack">
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Today</h1></div></header>
+</main>
+```
+
+The pages that have no place in the tab bar, see [App layout](#app-layout).
+
 ### Keyboard
 
 - Enter or Space opens and closes the menu. Arrow down opens it and moves to the first item.
@@ -827,7 +849,7 @@ Apple: none. Google: none. Neither has this component. It is the file input of H
 </div>
 ```
 
-The file field is the browser's own, so choosing a file works without script. The browser does not check the size, nor the type of a dropped file. With `data-hm-error` the script checks both, with `data-hm-max-size` in MB. The server must check type and size in either case.
+The file field is the browser's own, so choosing a file works without script. The browser does not check the size, nor the type of a dropped file. With `data-hm-error` the script checks both, with `data-hm-max-size` in MB. With `multiple` each file is checked. The server must check type and size in either case.
 
 ## Filter bar
 
@@ -1019,6 +1041,20 @@ Apple: Pop-up button. Google: Exposed dropdown menu. Named after the HTML elemen
   </div>
 </div>
 ```
+
+### Select with an error
+
+```html
+<div class="hm-field">
+  <label class="hm-field__label" for="room-wrong">Room</label>
+  <div class="hm-select-wrap">
+    <select class="hm-select" id="room-wrong" name="room" required aria-invalid="true" aria-describedby="room-wrong-error"><option value="">Choose a room</option><option>Kitchen</option><option>Garden</option></select>
+  </div>
+  <p class="hm-field__error" id="room-wrong-error"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg> Choose a room.</p>
+</div>
+```
+
+In a row of a list or a table, where the name is beside the field, leave out the label and name the field with `aria-label`, as in `aria-label="Role of Sam"`.
 
 This is the browser's own select element. Browsers that can style the open list show it in the design of Hemma UI, others show their own.
 
@@ -1557,7 +1593,7 @@ Apple: Chart. Google: none.
 - `data-hm-disc` draws a donut in a [disc](#summary) instead of in the figure.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
 
-The table is the accessible version of the chart and the drawing is hidden from screen readers. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ. Use at most five slices and collect the rest as "Other".
+The table is the accessible version of the chart, for screen readers and for large text. The drawing is hidden from screen readers and its texts keep their size when only the text of the browser is made larger. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ, as with Swedish amounts on a page in English. Use at most five slices and collect the rest as "Other".
 
 ## Key figure
 
@@ -1674,7 +1710,7 @@ Apple: Table. Google: Data table.
 </form>
 ```
 
-Headings that sort are links, and the server returns the sorted page. Set `aria-sort` on the heading in use. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. Let the server answer Delete with a page that lists the rows and asks, with a solid red button.
+Headings that sort are links, and the server returns the sorted page. Set `aria-sort` on the heading in use. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. If a deletion can be undone, delete at once and offer to undo it in a [banner](#banner). Otherwise let the server answer with a page that lists the rows and asks, with a solid red button.
 
 ### Selection on a small screen
 
@@ -1716,7 +1752,7 @@ For a table that is complete on one page, `data-hm-sort="text"` or `"number"` on
 
 A wide table scrolls sideways inside `hm-table-wrap`. If nothing in the table can take focus, add `tabindex="0"`, `role="region"` and `aria-label` to the wrapper, so that it can be scrolled with the keyboard.
 
-On small screens, show the same rows as a list. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar, or a form of its own when there is no filter bar. The usual order has `value=""`, so that the filter button does not count it. The select is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as `sort=due-desc`, in both the select and the headings.
+On small screens, show the same rows as a list. Use `hm-only-wide` on the table and `hm-only-narrow` on the list. The limit is 600 px. The list has no headings to sort by, so add a select called "Sort by" with `hm-only-narrow` on its field to the filter bar, or a form of its own with `hm-only-narrow` when there is no filter bar. The usual order has `value=""`, so that the filter button does not count it. The select is sent on wide screens too, so the order is kept when the filter changes. Use one value for the column and direction, such as `sort=due-desc`, in both the select and the headings.
 
 ## Badge
 
