@@ -1811,6 +1811,47 @@ legend.hm-field__label {
 .hm-progress-list > .hm-progress-row + .hm-progress-row {
   border-top: 1px solid var(--hm-color-border);
 }
+.hm-progress-row--link {
+  position: relative;
+  margin-inline: calc(-1 * var(--hm-space-4));
+  padding-inline: var(--hm-space-4) calc(var(--hm-space-4) + 1.75rem);
+}
+.hm-progress-row--link:hover {
+  background: var(--hm-color-surface-hover);
+}
+.hm-progress-list > .hm-progress-row--link:first-child,
+.hm-progress-list > :first-child > .hm-progress-row--link {
+  border-start-start-radius: calc(var(--hm-radius-card) - 1px);
+  border-start-end-radius: calc(var(--hm-radius-card) - 1px);
+}
+.hm-progress-list > .hm-progress-row--link:last-child,
+.hm-progress-list > :last-child > .hm-progress-row--link {
+  border-end-start-radius: calc(var(--hm-radius-card) - 1px);
+  border-end-end-radius: calc(var(--hm-radius-card) - 1px);
+}
+.hm-progress-row--link a {
+  color: inherit;
+  text-decoration: none;
+}
+.hm-progress-row--link a::after {
+  position: absolute;
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+}
+.hm-progress-row--link a:focus-visible {
+  outline: 0;
+}
+.hm-progress-row--link:has(a:focus-visible) {
+  outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  outline-offset: calc(-1 * var(--hm-focus-width));
+}
+.hm-progress-row--link > .hm-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--hm-space-4);
+  margin-block: auto;
+}
 .hm-progress-row__label {
   color: var(--hm-color-heading);
   font-family: var(--hm-font-family-heading);
@@ -3611,6 +3652,23 @@ a.hm-month-picker__month:hover {
   white-space: normal;
   font-weight: var(--hm-font-weight-regular);
   text-align: right;
+}
+.hm-chart__legend li:has(a) {
+  position: relative;
+  min-height: 2.75rem;
+}
+.hm-chart__legend a::after {
+  position: absolute;
+  inset: 0 calc(-1 * var(--hm-space-2));
+  border-radius: var(--hm-radius-small);
+  content: "";
+}
+.hm-chart__legend a:focus-visible {
+  outline: 0;
+}
+.hm-chart__legend a:focus-visible::after {
+  outline: var(--hm-focus-width) solid var(--hm-color-focus);
+  outline-offset: calc(-1 * var(--hm-focus-width));
 }
 .hm-chart__percent {
   min-width: 2.75rem;

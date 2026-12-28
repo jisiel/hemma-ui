@@ -587,6 +587,18 @@ var Hemma = (() => {
   var hueClass = ({ dataset }) => dataset.hmHue ? `hm-hue-${dataset.hmHue}` : "";
   var seriesClass = (heading, series) => series.length === 1 && !heading.dataset.hmHue ? "hm-chart__mark--page" : hueClass(heading);
   var textOf = (cell) => cell?.textContent.trim() ?? "";
+  function nameOf(cell) {
+    const link = cell.querySelector("a[href]");
+    if (!link) return textOf(cell);
+    const copy = html("a", "hm-link", textOf(cell));
+    copy.href = link.getAttribute("href");
+    return copy;
+  }
+  function hideDrawing(graphic) {
+    const links = graphic.querySelector(".hm-chart__legend a");
+    graphic.toggleAttribute("aria-hidden", false);
+    for (const element of links ? graphic.querySelectorAll("svg") : [graphic]) element.setAttribute("aria-hidden", "true");
+  }
   function valueOf(cell) {
     const value = cell?.dataset.hmValue ?? textOf(cell);
     return value === "" ? NaN : Number(value);
@@ -697,7 +709,7 @@ var Hemma = (() => {
       });
     });
     const legend = series.map(
-      (heading) => html("li", "", html("span", `hm-chart__swatch ${hueClass(heading)}`), textOf(heading))
+      (heading) => html("li", "", html("span", `hm-chart__swatch ${hueClass(heading)}`), nameOf(heading))
     );
     return series.length > 1 ? [html("ul", "hm-chart__legend", ...legend), chart] : [chart];
   }
@@ -707,6 +719,7 @@ var Hemma = (() => {
     const inner = 64;
     const rows = [...table.tBodies[0].rows].map((row) => ({
       row,
+      name: nameOf(row.cells[0]),
       label: textOf(row.cells[0]),
       text: textOf(row.cells[1]),
       value: Math.max(0, valueOf(row.cells[1]) || 0)
@@ -745,11 +758,11 @@ var Hemma = (() => {
       chart.append(svg("text", { x: size / 2, y: size / 2 + 20, "text-anchor": "middle" }, shorten(hmTotalLabel, inner * 1.6)));
     }
     const legend = rows.map(
-      ({ row, label, text: text2, value }) => html(
+      ({ row, name, text: text2, value }) => html(
         "li",
         "",
         html("span", `hm-chart__swatch ${hueClass(row)}`),
-        html("span", "hm-chart__legend-label", label),
+        html("span", "hm-chart__legend-label", name),
         html("span", "hm-number", text2),
         html("span", "hm-chart__percent", total ? percent.format(value / total) : "–")
       )
@@ -761,7 +774,6 @@ var Hemma = (() => {
       const table = figure.querySelector("table");
       if (!table?.tHead || !table.tBodies[0]?.rows.length || !once(figure, "chart")) continue;
       const graphic = html("div", "hm-chart__graphic");
-      graphic.setAttribute("aria-hidden", "true");
       const data = figure.querySelector(".hm-chart__data");
       (data ?? table).before(graphic);
       if (figure.dataset.hmChart === "donut") {
@@ -774,17 +786,24 @@ var Hemma = (() => {
         } else {
           graphic.append(chart, legend);
         }
+        hideDrawing(graphic);
         if (data) data.open = false;
         continue;
       }
       if (data) data.open = false;
+      const draw = (width) => {
+        const focused2 = [...graphic.querySelectorAll("a")].indexOf(document.activeElement);
+        graphic.replaceChildren(...plot(table, figure, width));
+        hideDrawing(graphic);
+        if (focused2 >= 0) graphic.querySelectorAll("a")[focused2].focus({ preventScroll: true });
+      };
       let drawn = Math.round(graphic.getBoundingClientRect().width);
-      if (drawn > 0) graphic.replaceChildren(...plot(table, figure, drawn));
+      if (drawn > 0) draw(drawn);
       new ResizeObserver(([entry]) => {
         const width = Math.round(entry.contentRect.width);
         if (width === 0 || width === drawn) return;
         drawn = width;
-        requestAnimationFrame(() => graphic.replaceChildren(...plot(table, figure, width)));
+        requestAnimationFrame(() => draw(width));
       }).observe(graphic);
     }
   }
