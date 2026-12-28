@@ -36,7 +36,8 @@ export function markdownSection(text, file, heading) {
     if (line.startsWith("```")) {
       const end = lines.indexOf("```", index + 1);
       close();
-      html.push(`<pre tabindex="0" role="region" aria-label="${heading}, code ${++codes}"><code>${escape(lines.slice(index + 1, end).join("\n"))}</code></pre>`);
+      const language = line.slice(3);
+      html.push(`<pre tabindex="0" role="region"${language ? ` data-language="${language}"` : ""} aria-label="${heading}, code ${++codes}"><code>${escape(lines.slice(index + 1, end).join("\n"))}</code></pre>`);
       index = end;
     } else if (item) {
       const kind = mark === "-" ? "ul" : "ol";

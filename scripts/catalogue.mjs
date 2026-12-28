@@ -80,28 +80,39 @@ ${pages
 </section>`)
     .join("\n");
 
+const LANGUAGES = { html: "HTML", css: "CSS", python: "Python", powershell: "PowerShell", sh: "Shell" };
+const copyButton = `<button class="hm-button hm-button--tertiary hm-button--icon hm-js-only cat-copy" type="button" data-copy>{{icon copy}}{{icon check}}<span class="hm-visually-hidden">Copy code</span></button>`;
+
+/* The button never lies on the code. It is on the line that opens the code, in a row with the language, or beside the code when that is short. */
+const addCopyButtons = (html) =>
+  html.replace(/(<\/summary>\n)?<pre ([^>]*)>([\s\S]*?)<\/pre>/g, (pre, summary, attributes, code) => {
+    const language = LANGUAGES[attributes.match(/data-language="(\w+)"/)?.[1]];
+    const block = `<pre ${attributes}>${code}</pre>`;
+    if (summary) return `${summary}<div class="cat-block cat-block--folded">${copyButton}${block}</div>`;
+    if (language && code.includes("\n")) return `<div class="cat-block"><div class="cat-block__bar"><span>${language}</span>${copyButton}</div>${block}</div>`;
+    return `<div class="cat-block cat-block--short">${block}${copyButton}</div>`;
+  });
+
 function renderBody(page, frames) {
   const pattern = /<!-- example: (.+?)(?: \| (frame|narrow|wide))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
-  return expandIcons(
-    page.body.replace(pattern, (_, title, kind, raw) => {
-      const code = expandIcons(raw);
-      const id = `example-${slug(title)}`;
-      let preview = `<div class="cat-example__preview">\n${code}\n</div>`;
-      if (kind) {
-        const name = `${page.name}-${slug(title)}.html`;
-        frames.push([name, `${head(title)}\n</head>\n<body class="hm-body">\n${code}\n</body>\n</html>\n`]);
-        preview = `<div class="cat-example__preview cat-example__preview--frame"${kind === "wide" ? ` tabindex="0" role="region" aria-label="${escape(title)}, preview"` : ""}><iframe class="cat-frame${kind === "frame" ? "" : ` cat-frame--${kind}`}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
+  const body = page.body.replace(pattern, (_, title, kind, raw) => {
+    const code = expandIcons(raw);
+    const id = `example-${slug(title)}`;
+    let preview = `<div class="cat-example__preview">\n${code}\n</div>`;
+    if (kind) {
+      const name = `${page.name}-${slug(title)}.html`;
+      frames.push([name, `${head(title)}\n</head>\n<body class="hm-body">\n${code}\n</body>\n</html>\n`]);
+      preview = `<div class="cat-example__preview cat-example__preview--frame"${kind === "wide" ? ` tabindex="0" role="region" aria-label="${escape(title)}, preview"` : ""}><iframe class="cat-frame${kind === "frame" ? "" : ` cat-frame--${kind}`}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
 <p class="cat-example__open"><a class="hm-link" href="/frames/${name}">Open on its own page</a></p>`;
-      }
-      return `<section class="cat-example" aria-labelledby="${id}">
+    }
+    return `<section class="cat-example" aria-labelledby="${id}">
 <h2 class="hm-card-title" id="${id}">${escape(title)}</h2>
 ${preview}
 <details class="cat-code"><summary>HTML</summary>
-<button class="hm-button hm-button--secondary hm-js-only" type="button" data-copy>Copy</button>
 <pre tabindex="0" aria-label="HTML for ${escape(title)}"><code>${escape(code)}</code></pre></details>
 </section>`;
-    }),
-  );
+  });
+  return expandIcons(addCopyButtons(body));
 }
 
 /* The same table is in the guide that comes with Hemma UI. */
