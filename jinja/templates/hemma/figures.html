@@ -52,14 +52,15 @@
 {%- endmacro %}
 
 {# The text says the same as the bar, for example "3 of 5 done". It goes inside hm-progress-list. #}
-{% macro progress_row(label, value, max, text, detail="", hue="blue") %}
-<li class="hm-progress-row hm-hue-{{ hue }}">
-  <span class="hm-progress-row__label">{{ label }}</span>
+{% macro progress_row(label, value, max, text, detail="", hue="blue", href=None) %}
+<li class="hm-progress-row {{ 'hm-progress-row--link ' if href }}hm-hue-{{ hue }}">
+  <span class="hm-progress-row__label">{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</span>
   {{ progress(value, max) }}
   <span class="hm-progress-row__value">
     <span {% if value > max %}class="hm-number--negative"{% endif %}>{% if value > max %}{{ icon("warning", "hm-icon--small") }}{% endif %}{{ text }}</span>
     {% if detail %}<span class="hm-progress-row__detail">{{ detail }}</span>{% endif %}
   </span>
+  {%- if href %}{{ icon("chevron-right", "hm-icon--small") }}{% endif %}
 </li>
 {% endmacro %}
 

@@ -45,5 +45,22 @@ google: Progress indicator
   </li>
 </ul>
 <!-- /example -->
+<!-- example: Rows that open a page -->
+<ul class="hm-progress-list">
+  <li class="hm-progress-row hm-progress-row--link hm-hue-clay">
+    <span class="hm-progress-row__label"><a href="#">Groceries</a></span>
+    {{progress 310 450}}
+    <span class="hm-progress-row__value"><span>140 left</span><span class="hm-progress-row__detail">310 of 450</span></span>
+    {{icon chevron-right hm-icon--small}}
+  </li>
+  <li class="hm-progress-row hm-progress-row--link hm-hue-clay">
+    <span class="hm-progress-row__label"><a href="#">Eating out</a></span>
+    {{progress 60 120}}
+    <span class="hm-progress-row__value"><span>60 left</span><span class="hm-progress-row__detail">60 of 120</span></span>
+    {{icon chevron-right hm-icon--small}}
+  </li>
+</ul>
+<!-- /example -->
+<p>With <code>hm-progress-row--link</code> the whole row can be pressed. The link is only around the name, so that is what a screen reader says for it. Let all rows of a list lead somewhere, or none, so that the values stay in line.</p>
 <p>A <code>progress</code> element holds the value, so neither script nor inline style is needed. The text beside it is required, since it says the same thing in words. That is why the bar has <code>aria-hidden="true"</code>.</p>
 <p>The hue is the one of the area. Over the limit the bar is full and has <code>hm-progress--over</code>, and the text says by how much, after a warning icon. When <code>max</code> is 0, leave the bar out and show only the text. For something that takes an unknown time, use the busy state of the button.</p>

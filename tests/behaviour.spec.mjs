@@ -364,7 +364,7 @@ test("app overrides win whatever the stylesheet order", async ({ page }) => {
 test("charts are drawn and keep their table", async ({ page }) => {
   await page.goto("/chart.html");
   await expect(page.locator('[data-hm-chart="bar"] .hm-chart__mark')).toHaveCount(12);
-  await expect(page.locator('[data-hm-chart="donut"] .hm-chart__mark')).toHaveCount(5);
+  await expect(page.locator('[aria-labelledby="donut-title"] .hm-chart__mark')).toHaveCount(5);
   await page.locator("summary", { hasText: "Figures as a table" }).first().click();
   await expect(page.getByRole("cell", { name: "640 kWh" })).toBeVisible();
 });
@@ -377,7 +377,7 @@ test("chart leaves out cells without a number", async ({ page }) => {
   });
   await page.goto("/chart.html");
   await expect(page.locator('[data-hm-chart="bar"] .hm-chart__mark')).toHaveCount(11);
-  await expect(page.locator('[data-hm-chart="donut"] .hm-chart__mark')).toHaveCount(4);
+  await expect(page.locator('[aria-labelledby="donut-title"] .hm-chart__mark')).toHaveCount(4);
 });
 
 test("a bar chart shows every label where it is narrow", async ({ page }) => {
@@ -517,7 +517,7 @@ test("a line chart covers its values and breaks at an empty cell", async ({ page
 
 test("a donut fits in a narrow card", async ({ page }) => {
   await page.goto("/chart.html");
-  const donut = page.locator('[data-hm-chart="donut"]');
+  const donut = page.locator('[aria-labelledby="donut-title"][data-hm-chart]');
   for (const width of [240, 300, 420, 520]) {
     await donut.evaluate((figure, size) => { figure.style.width = `${size}px`; }, width);
     expect(await donut.evaluate((figure) => figure.scrollWidth - figure.clientWidth), `${width} px`).toBeLessThanOrEqual(0);
@@ -777,4 +777,52 @@ test("a banner with a text and a button puts the button below on a phone", async
   expect(await below(text, button)).toBe(true);
   expect(await below(text, `<form>${button}</form>`)).toBe(true);
   expect(await below("", button)).toBe(false);
+});
+
+test("names in a legend are links where the table has them", async ({ page }) => {
+  await page.goto("/chart.html");
+  const linked = page.locator('figure[aria-labelledby="links-title"] .hm-chart__graphic');
+  await expect(linked).not.toHaveAttribute("aria-hidden");
+  await expect(linked.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  await expect(linked.getByRole("link")).toHaveText(["Water", "Tidy", "Repair"]);
+  await expect(page.locator('figure[aria-labelledby="donut-title"] .hm-chart__graphic')).toHaveAttribute("aria-hidden", "true");
+
+  // The number at the end of the row leads to the same place as the name.
+  await linked.getByRole("link", { name: "Tidy" }).evaluate((link) => (link.href = "#tidy"));
+  await linked.locator("li", { hasText: "Tidy" }).locator(".hm-chart__percent").click({ force: true });
+  await expect(page).toHaveURL(/#tidy$/);
+});
+
+test("a link in the legend of a bar chart keeps its focus when the chart is drawn again", async ({ page }) => {
+  await page.route("**/chart.html", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/(<th scope="col"[^>]*data-hm-hue="[^"]+"[^>]*>)([^<]+)/, '$1<a href="#series">$2</a>') });
+  });
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto("/chart.html");
+  const link = page.locator('[data-hm-chart="bar"] .hm-chart__legend a').first();
+  await link.focus();
+  const before = await page.locator('[data-hm-chart="bar"] svg').first().getAttribute("viewBox");
+  await page.setViewportSize({ width: 600, height: 800 });
+  await expect(page.locator('[data-hm-chart="bar"] svg').first()).not.toHaveAttribute("viewBox", before);
+  await expect(link).toBeFocused();
+});
+
+test("the whole row of a progress indicator opens its page", async ({ page }) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/progress-indicator.html");
+    const row = page.locator(".hm-progress-row--link").first();
+    const link = row.getByRole("link", { name: "Groceries", exact: true });
+    await link.evaluate((element) => (element.href = "#groceries"));
+    await link.focus();
+    const { x, y, width: wide, height } = await row.boundingBox();
+    const hit = await row.evaluate((element) => {
+      const { left, right, top, bottom } = element.getBoundingClientRect();
+      return [[left + 20, top + 8], [right - 20, bottom - 8]].every(([a, b]) => document.elementFromPoint(a, b)?.closest("a") === element.querySelector("a"));
+    });
+    expect(hit).toBe(true);
+    await page.mouse.click(x + wide - 20, y + height - 8);
+    await expect(page).toHaveURL(/#groceries$/);
+  }
 });

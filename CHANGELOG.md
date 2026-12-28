@@ -7,6 +7,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Segmented control with the pages of an app: five pages have room on a phone 390 px wide. On a smaller one the row scrolls, with the open page in sight
 - Month picker: the macro takes months from several years, with buttons between the years, and can take the address of each month instead of an endpoint
 - Banner: with a text under the title, the button goes below on a phone, also when it is short
+- Progress indicator: `hm-progress-row--link` lets a whole row open a page, and the macro `progress_row` takes `href`
+- Chart: a name that is a link in the table is a link in the legend too
 - Flask and Django: `hemma_asset` follows the content of the file instead of the version, so a browser never keeps an old file. To get it, replace `hemma_ui.py` or `hemma_ui_django.py`
 - Chart: labels at the edges of a narrow bar chart keep a distance from the ones beside them, also in fonts wider than Inter
 

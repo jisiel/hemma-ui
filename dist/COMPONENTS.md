@@ -1583,6 +1583,30 @@ Apple: Chart. Google: none.
 </figure>
 ```
 
+### Names that are links
+
+```html
+<figure class="hm-chart hm-chart--donut" data-hm-chart="donut" data-hm-total="19" data-hm-total-label="Tasks" aria-labelledby="links-title">
+  <figcaption class="hm-card-title" id="links-title">Tasks by kind</figcaption>
+  <details class="hm-chart__data" open>
+    <summary>Figures as a table</summary>
+    <div class="hm-table-wrap">
+      <table class="hm-table" aria-labelledby="links-title">
+        <thead><tr><th scope="col">Kind</th><th scope="col" class="hm-table__number">Tasks</th></tr></thead>
+        <tbody>
+          <tr data-hm-hue="blue"><th scope="row"><a class="hm-link" href="#">Water</a></th><td class="hm-table__number">9</td></tr>
+          <tr data-hm-hue="clay"><th scope="row"><a class="hm-link" href="#">Tidy</a></th><td class="hm-table__number">5</td></tr>
+          <tr data-hm-hue="violet"><th scope="row"><a class="hm-link" href="#">Repair</a></th><td class="hm-table__number">3</td></tr>
+          <tr><th scope="row">Other</th><td class="hm-table__number">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+```
+
+Put a link around a name in the table, and the same name in the legend becomes a link too. In a donut that is the first cell of a row, and in the other charts the heading of a series. Names without a link stay as they are.
+
 ### Attributes
 
 - `data-hm-chart` on the figure is `bar`, `line` or `donut`. Bars compare amounts and start at zero. Lines show how a value changes over time, such as a temperature, and an empty cell breaks the line.
@@ -1593,7 +1617,7 @@ Apple: Chart. Google: none.
 - `data-hm-disc` draws a donut in a [disc](#summary) instead of in the figure.
 - `data-hm-total` and `data-hm-total-label` are written in the middle of a donut.
 
-The table is the accessible version of the chart, and the drawing is hidden from screen readers. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ, as with Swedish amounts on a page in English. Use at most five slices and collect the rest as "Other".
+The table is the accessible version of the chart, and the drawing is hidden from screen readers. A legend with links is not, since the links must be reached. Leave the `details` element open in the HTML. Script closes it when the chart is drawn. Number format follows the `lang` attribute of the page, or `data-hm-locale` on the figure when they differ, as with Swedish amounts on a page in English. Use at most five slices and collect the rest as "Other".
 
 ## Key figure
 
@@ -1963,6 +1987,27 @@ Apple: Progress indicator, or gauge for a limit. Google: Progress indicator.
   </li>
 </ul>
 ```
+
+### Rows that open a page
+
+```html
+<ul class="hm-progress-list">
+  <li class="hm-progress-row hm-progress-row--link hm-hue-clay">
+    <span class="hm-progress-row__label"><a href="#">Groceries</a></span>
+    <progress class="hm-progress" value="310" max="450" aria-hidden="true"></progress>
+    <span class="hm-progress-row__value"><span>140 left</span><span class="hm-progress-row__detail">310 of 450</span></span>
+    <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg>
+  </li>
+  <li class="hm-progress-row hm-progress-row--link hm-hue-clay">
+    <span class="hm-progress-row__label"><a href="#">Eating out</a></span>
+    <progress class="hm-progress" value="60" max="120" aria-hidden="true"></progress>
+    <span class="hm-progress-row__value"><span>60 left</span><span class="hm-progress-row__detail">60 of 120</span></span>
+    <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg>
+  </li>
+</ul>
+```
+
+With `hm-progress-row--link` the whole row can be pressed. The link is only around the name, so that is what a screen reader says for it. Let all rows of a list lead somewhere, or none, so that the values stay in line.
 
 A `progress` element holds the value, so neither script nor inline style is needed. The text beside it is required, since it says the same thing in words. That is why the bar has `aria-hidden="true"`.
 
