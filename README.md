@@ -1,6 +1,6 @@
 # Hemma UI
 
-Components in plain HTML, CSS and JavaScript for web apps that render their pages on the server, such as Flask apps with Jinja templates. There is no framework to adopt and nothing to install in the app. Pages keep working when JavaScript does not run.
+Components in plain HTML, CSS and JavaScript for web apps. They work with any framework on the server, such as Django, Flask, Rails or ASP.NET, and with none at all. There is nothing to install in the app and no JavaScript framework to adopt. Pages keep working when JavaScript does not run.
 
 Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and the same two kinds of page, and each has a colour of its own.
 
@@ -12,8 +12,8 @@ Hemma UI is made for a home app with many tools, such as cleaning, meals and a b
 2. Unpack the file. It holds:
 
 - `hemma-ui/`, the files that every app needs
-- `flask/`, templates and helpers for a Flask app, described in `FLASK.md`
-- `LICENSE`
+- `flask/` and `django/`, templates and helpers for those two frameworks, if you want them
+- `FLASK.md`, `DJANGO.md` and `MACROS.md`, which describe them, and `LICENSE`
 
 3. Copy the folder `hemma-ui` to `static/vendor/` in the app:
 
@@ -28,16 +28,13 @@ my-app/
         ...
 ```
 
-4. In a Flask app, go on with "Start an app" in [FLASK.md](jinja/README.md). Its base template does the next step.
-5. In another app, load the files in the page head and set the body class. "Page" in `GUIDE.md` has a whole page to start from:
+4. Choose how the app writes the HTML:
 
-```html
-<link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css">
-<script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"></script>
-<script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer blocking="render"></script>
+- **Any framework, or none:** copy the HTML from `COMPONENTS.md` into the templates of the app, see "Load the files" below.
+- **Flask:** Jinja macros and a base template, see [Hemma UI in Flask](jinja/flask.md).
+- **Django:** the same macros and base template, see [Hemma UI in Django](jinja/django.md).
 
-<body class="hm-body">
-```
+All three give the same HTML, so the app looks and works the same. The look and the behaviour are only in `hemma-ui/`, and never in the files for a framework.
 
 Commit the copy together with the app. The version in use is in `static/vendor/hemma-ui/manifest.json`, along with a checksum for every file. The app serves all files itself and never needs internet access.
 
@@ -49,6 +46,20 @@ changing a page, and look up the HTML in static/vendor/hemma-ui/COMPONENTS.md.
 ```
 
 Hemma UI works with a content security policy that only allows `'self'`.
+
+### Load the files
+
+Load the files in the page head and set the body class. The addresses depend on where the app serves its static files. The base template for Flask and Django already does this.
+
+```html
+<link rel="stylesheet" href="/static/vendor/hemma-ui/hemma-ui.min.css">
+<script src="/static/vendor/hemma-ui/hemma-ui-theme.min.js"></script>
+<script src="/static/vendor/hemma-ui/hemma-ui.min.js" defer blocking="render"></script>
+
+<body class="hm-body">
+```
+
+"Page" in `GUIDE.md` has a whole page to start from, and "App layout" in `COMPONENTS.md` has the frame with the menus.
 
 ### Adapt the look
 
@@ -82,7 +93,7 @@ It is published at https://hemma-ui.sirenelwing.se.
 | --- | --- |
 | `src/` | Stylesheets, scripts, icons, fonts and images |
 | `catalogue/` | Source of the catalogue |
-| `jinja/` | Macros, base template and helpers for Flask apps |
+| `jinja/` | Macros and base template, with helpers and a guide each for Flask and Django |
 | `tests/` | Browser tests |
 | `dist/` | Built files. Never edited by hand |
 

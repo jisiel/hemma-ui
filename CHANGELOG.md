@@ -48,7 +48,8 @@ A look of its own, with warm paper, soft colours and a horizon with a disc. The 
 - `--hm-color-control` and `--hm-color-selected` follow `--hm-color-brand` until an app sets them
 - Error summaries have an icon, status labels have no tint, and the actions of a page stay beside a title that fits on one line
 - New: what the browser finds wrong in a form is shown as text at the field and no longer in the browser's bubble. `data-hm-error` has the text, see "Text field". A file field can check type and size
-- The zip file of a release has all that an app needs: `hemma-ui/` for `static/vendor/`, `flask/` with the files for a Flask app, and the licence, which is also in `dist/`
+- New: a guide and helpers for Django, with the same Jinja macros and base template as Flask. The documentation no longer assumes a framework
+- The zip file of a release has all that an app needs: `hemma-ui/` for `static/vendor/`, `flask/` and `django/` with the files for those frameworks, and the licence, which is also in `dist/`
 - The guide says how a page should look
 - The catalogue has an overview with a picture of every component, a page on getting started and categories that fold in the menu. The example app is outside the menu
 
