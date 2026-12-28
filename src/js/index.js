@@ -9,6 +9,7 @@ import "./file.js";
 import "./filter-list.js";
 import "./print.js";
 import { initTables } from "./table.js";
+import { initPageNavs } from "./page-nav.js";
 import { initMonthPickers } from "./month-picker.js";
 import { initCharts } from "./chart.js";
 import { initDiscs } from "./disc.js";
@@ -29,6 +30,7 @@ export function init(root = document) {
   initDiscs(root);
   initTheme(root);
   initSidebar(root);
+  initPageNavs(root);
 }
 
 export { setTheme, getTheme };
