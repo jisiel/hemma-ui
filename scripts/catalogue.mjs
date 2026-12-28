@@ -62,7 +62,9 @@ export const byPlace = (a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.grou
 
 const address = (page) => (page.name === "index" ? "/" : `/${page.name}.html`);
 
-/* Every page with a small picture, made of the component itself. */
+const inWords = (names) => names.join(", ").replace(/, ([^,]+)$/, " and $1");
+
+/* Every page with a small picture, made of the component itself, and the parts that have no page of their own. */
 const overview = (pages) =>
   GROUPS.slice(1)
     .map((group) => `<section class="cat-overview" aria-labelledby="${slug(group)}">
@@ -75,7 +77,7 @@ ${pages
     return `<li class="hm-card hm-card--link">
 <div class="cat-overview__preview" aria-hidden="true" inert><div>${previews[page.name]}</div></div>
 <h3 class="hm-card-title"><a class="hm-link" href="${address(page)}">${escape(page.title)}</a></h3>
-<p>${escape(page.summary)}</p>
+<p>${escape(page.summary)}${page.parts ? ` Includes ${escape(inWords(listOf(page.parts)))}.` : ""}</p>
 </li>`;
   })
   .join("\n")}

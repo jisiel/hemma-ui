@@ -26,6 +26,7 @@ The names follow the [Human Interface Guidelines](https://developer.apple.com/de
 | Step list | – | – | Not called a stepper. In the guidelines from Apple a stepper changes a number up and down. |
 | Switch | Switch, a style of toggle | Switch |  |
 | Text field | Text field | Text field |  |
+| Board | – | – | Neither has this component. It is the common name on the web. |
 | Card | Box | Card | Card is the common name on the web. |
 | Description list | – | – | Named after the HTML element. |
 | List | List, with a disclosure control to expand | List |  |

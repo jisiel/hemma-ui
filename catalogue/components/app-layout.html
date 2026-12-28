@@ -2,8 +2,8 @@
 title: App layout
 group: Layout and navigation
 summary: The frame of every page: sidebar, top app bar, content and tab bar.
-also: page layout
-parts: top app bar, app bar, grid, stack
+also: page layout, app bar
+parts: top app bar, sign-in page, grid, stack
 apple: Split view
 google: Scaffold
 naming: Neither name is common on the web.
@@ -94,35 +94,8 @@ naming: Neither name is common on the web.
 <li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>
 <li><code>hm-inline</code> places them in a row that wraps. <code>--between</code> pushes them to the two ends.</li>
 <li><code>hm-form</code> puts space between fields and is as wide as the page. <code>hm-form__row</code> in it places fields side by side when there is room. <code>hm-form__row--items</code> keeps short and long fields, a checkbox and a button on one line, with <code>hm-field--short</code> on the narrow fields.</li>
-<li><code>hm-grid</code> makes equal columns as long as they fit. A column is at least 16rem. <code>--compact</code> keeps pairs side by side on phones, and <code>--board</code> gives each child a column of its own on wide screens, with lines between.</li>
+<li><code>hm-grid</code> makes equal columns as long as they fit. A column is at least 16rem. <code>--compact</code> keeps pairs side by side on phones. For groups side by side, see <a class="hm-link" href="/board.html">Board</a>.</li>
 <li><code>hm-no-print</code> hides an element on paper. The navigation is hidden already, and paper is always light. A button with <code>data-hm-print</code> prints the page. It is not on the paper, nor are the buttons in the page header. Give other buttons <code>hm-no-print</code>.</li>
 <li><code>hm-only-wide</code> and <code>hm-only-narrow</code> show an element from 600 px or below it.</li>
 <li>The widths in these pages are for ordinary text. With larger text in the browser the layouts for small screens come sooner. Write the media queries of the app in <code>em</code> too, 37.5em for 600 px and 64em for 1024 px.</li>
 </ul>
-<!-- example: Board | wide -->
-<main class="hm-main hm-stack">
-  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
-  <div class="hm-grid hm-grid--board">
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-waiting">
-      <h2 class="hm-card-title" id="board-waiting">To do</h2>
-      <article class="hm-card hm-card--link hm-stack hm-stack--small">
-        <h3 class="hm-card-title"><a class="hm-link" href="#">Clean the oven</a></h3>
-        <p class="hm-text hm-text--muted">Kitchen</p>
-        <form method="post" action="/tasks/1/start"><button class="hm-button hm-button--secondary" type="submit">Start<span class="hm-visually-hidden"> Clean the oven</span></button></form>
-      </article>
-    </section>
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-started">
-      <h2 class="hm-card-title" id="board-started">In progress</h2>
-      <p class="hm-text hm-text--muted">Nothing here.</p>
-    </section>
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-checked">
-      <h2 class="hm-card-title" id="board-checked">To check</h2>
-      <p class="hm-text hm-text--muted">Nothing here.</p>
-    </section>
-    <section class="hm-stack hm-stack--small" aria-labelledby="board-done">
-      <h2 class="hm-card-title" id="board-done">Done</h2>
-      <p class="hm-text hm-text--muted">Nothing here.</p>
-    </section>
-  </div>
-</main>
-<!-- /example -->
