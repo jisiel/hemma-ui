@@ -576,6 +576,43 @@ test("a line below zero has a minus sign on the axis and the main colour", async
   expect(line).toBe(brand);
 });
 
+test("the figure in a disc keeps its distance from the line and the edge", async ({ page }) => {
+  await page.goto("/summary.html");
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const gaps = await page.locator(".hm-disc:not(.hm-disc--chart)").evaluate((disc) => {
+      const range = document.createRange();
+      range.selectNodeContents(disc.querySelector(".hm-disc__fact"));
+      const text = range.getBoundingClientRect();
+      const circle = disc.getBoundingClientRect();
+      return { line: (circle.top + circle.height / 2 - text.bottom) / circle.height, side: (text.left - circle.left) / circle.width };
+    });
+    expect(gaps.line, `${width} px`).toBeGreaterThan(0.025);
+    expect(gaps.side, `${width} px`).toBeGreaterThan(0.15);
+  }
+});
+
+test("a share is a ring with its figure inside", async ({ page }) => {
+  await page.goto("/summary.html");
+  const disc = page.locator(".hm-disc--share");
+  await expect(disc.locator(".hm-disc__share")).toHaveAttribute("stroke-dasharray", "75 100");
+  const inside = await disc.evaluate((node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node.querySelector(".hm-disc__label"));
+    return range.getBoundingClientRect().width < node.getBoundingClientRect().width * 0.8;
+  });
+  expect(inside).toBe(true);
+});
+
+test("sign-in has the whole window and stands in the middle", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/frames/app-layout-sign-in.html");
+  const card = await page.locator("form").boundingBox();
+  expect(card.width).toBeGreaterThan(350);
+  expect(Math.abs(card.x + card.width / 2 - 720)).toBeLessThan(2);
+  await expect(page.locator(".hm-brand")).toBeVisible();
+});
+
 test("a donut is drawn in the disc of the page", async ({ page }) => {
   await page.goto("/summary.html");
   await expect(page.locator("#energy-disc svg .hm-chart__mark")).toHaveCount(4);

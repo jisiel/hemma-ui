@@ -234,7 +234,7 @@
   display: flex;
   align-self: stretch;
   width: 100%;
-  max-width: 26rem;
+  max-width: 30rem;
 }
 
 .hm-theme-setting > .hm-segmented-control__item {

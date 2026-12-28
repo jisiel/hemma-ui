@@ -73,6 +73,22 @@ naming: Neither name is common on the web.
 <p>A home often has a start page and several apps. Keep the frame the same in all of them: the same apps in both menus on every page. The other pages of an app are below it in the <a class="hm-link" href="/sidebar.html">sidebar</a>, and at the top of the page when there is no sidebar or it is collapsed.</p>
 <h2>From page to page</h2>
 <p>Where the browser can, the old page stays until the new one is ready and the navigation stands still. Two things in the head help: preload the two fonts, and write <code>blocking="render"</code> on the script. The guide has the whole head.</p>
+<!-- example: Sign-in | frame -->
+<div class="hm-shell">
+  <div>
+    <header class="hm-top-app-bar"><a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a></header>
+    <main class="hm-main hm-main--small hm-stack" id="main" tabindex="-1">
+      <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Sign in</h1></div></header>
+      <form class="hm-card hm-form" method="post">
+        <div class="hm-field"><label class="hm-field__label" for="sign-in-name">Name</label><input class="hm-input" id="sign-in-name" name="name" autocomplete="username" required></div>
+        <div class="hm-field"><label class="hm-field__label" for="sign-in-password">Password</label><input class="hm-input" id="sign-in-password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="hm-button hm-button--primary" type="submit">Sign in</button>
+      </form>
+    </main>
+  </div>
+</div>
+<!-- /example -->
+<p>A page before sign-in has no sidebar and no tab bar. The content then has the whole window, and the top app bar is shown at every width. <code>hm-main--small</code> places one small form in the middle.</p>
 <h2>Layout classes</h2>
 <ul>
 <li><code>hm-stack</code> places children below each other with 16 px between, or 8 and 24 px with <code>--small</code> and <code>--large</code>.</li>

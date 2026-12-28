@@ -37,6 +37,7 @@ PAGE = '{% extends "base.html" %}' + IMPORTS + """
 {% block content %}
 {{ button("Go", "plus", href="/", icon_after="chevron-right") }}
 {{ status_label("Done", "positive", "check") }}{{ dot("blue") }}{{ status_mark("done") }}{{ status_mark() }}{{ status_mark("late") }}{{ status_mark("started") }}{{ status_label("Imported", None) }}
+{{ summary("4 left", "91 %", "used", share=91) }}{{ summary("1 over", "110 %", "used", share=110) }}
 {{ banner("Saved", "All is well.", dismissible=True) }}
 {% call banner("Next", prominent=True) %}{{ button("Show", variant="secondary", href="/") }}{% endcall %}
 {{ key_figures([("Left", 5)]) }}

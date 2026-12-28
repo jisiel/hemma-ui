@@ -159,6 +159,26 @@ A home often has a start page and several apps. Keep the frame the same in all o
 
 Where the browser can, the old page stays until the new one is ready and the navigation stands still. Two things in the head help: preload the two fonts, and write `blocking="render"` on the script. The guide has the whole head.
 
+### Sign-in
+
+```html
+<div class="hm-shell">
+  <div>
+    <header class="hm-top-app-bar"><a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a></header>
+    <main class="hm-main hm-main--small hm-stack" id="main" tabindex="-1">
+      <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Sign in</h1></div></header>
+      <form class="hm-card hm-form" method="post">
+        <div class="hm-field"><label class="hm-field__label" for="sign-in-name">Name</label><input class="hm-input" id="sign-in-name" name="name" autocomplete="username" required></div>
+        <div class="hm-field"><label class="hm-field__label" for="sign-in-password">Password</label><input class="hm-input" id="sign-in-password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="hm-button hm-button--primary" type="submit">Sign in</button>
+      </form>
+    </main>
+  </div>
+</div>
+```
+
+A page before sign-in has no sidebar and no tab bar. The content then has the whole window, and the top app bar is shown at every width. `hm-main--small` places one small form in the middle.
+
 ### Layout classes
 
 - `hm-stack` places children below each other with 16 px between, or 8 and 24 px with `--small` and `--large`.
@@ -1319,6 +1339,20 @@ Apple: none. Google: none. Neither has this component. It is what makes a page o
 </section>
 ```
 
+### Summary with a share
+
+```html
+<section class="hm-summary hm-hue-green" aria-label="Reading">
+  <div class="hm-summary__text">
+    <h2 class="hm-summary__value"><span class="hm-summary__label">Books this year</span> 3 left to read</h2>
+  </div>
+  <p class="hm-disc hm-disc--chart hm-disc--share"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="hm-disc__track" cx="50" cy="50" r="44"/><circle class="hm-disc__share" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="75 100"/></svg><span class="hm-disc__fact">75 %</span> <span class="hm-disc__label">of the goal</span></p>
+  <div class="hm-summary__more">
+    <p>9 of 12 books are read.</p>
+  </div>
+</section>
+```
+
 ### Summary with a donut
 
 ```html
@@ -1364,6 +1398,7 @@ Apple: none. Google: none. Neither has this component. It is what makes a page o
 - Above the line is the answer, in about four words. A sentence goes below the line. Below it is what explains it, or the next step. If the header of the page has the main action, a button here is secondary.
 - It is ordinary text that is read after the heading of the page. The page has to make sense without the picture.
 - It has the hue of the page. Without one it is rose, the colour of the start page.
+- A share of a whole, such as how much of a budget is used, has `hm-disc--chart hm-disc--share` and a ring. The first number in `stroke-dasharray` is the share, at most 100. Add `hm-disc--over` when it is over the whole.
 - With `hm-disc--chart` a donut is drawn around the total. `data-hm-disc` on the figure is the `id` of the disc, and the values stay in a list in the figure. Without script the total stands alone and the figure shows its table.
 
 ## Tool list

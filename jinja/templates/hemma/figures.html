@@ -15,13 +15,16 @@
 
 {# The answer of a page to understand at a glance, straight after page_header. The fact stands in the disc: at most
    five characters, and three words below it. With a call block, what explains the answer or the next step.
-   disc_id is for a donut that is drawn in the disc. #}
-{% macro summary(value, fact, fact_label, label="", text="", disc_id=None, name=None) %}
+   disc_id is for a donut that is drawn in the disc, and share, from 0 to 100, for a ring that shows how much of a
+   whole the fact is. Over 100 the ring is full and red. #}
+{% macro summary(value, fact, fact_label, label="", text="", disc_id=None, name=None, share=None) %}
 <section class="hm-summary" aria-label="{{ name or hemma_text("Summary") }}">
   <div class="hm-summary__text">
     <h2 class="hm-summary__value">{% if label %}<span class="hm-summary__label">{{ label }}</span> {% endif %}{{ value }}</h2>
   </div>
-  <p class="hm-disc {{ 'hm-disc--chart' if disc_id }}" {{ {"id": disc_id}|xmlattr }}><span class="hm-disc__fact">{{ fact }}</span> <span class="hm-disc__label">{{ fact_label }}</span></p>
+  <p class="hm-disc {{ 'hm-disc--chart' if disc_id }} {{ 'hm-disc--chart hm-disc--share' if share is not none }} {{ 'hm-disc--over' if share is not none and share > 100 }}" {{ {"id": disc_id}|xmlattr }}>
+    {%- if share is not none %}<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="hm-disc__track" cx="50" cy="50" r="44"/><circle class="hm-disc__share" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="{{ [[share, 0]|max, 100]|min }} 100"/></svg>{% endif -%}
+    <span class="hm-disc__fact">{{ fact }}</span> <span class="hm-disc__label">{{ fact_label }}</span></p>
   <div class="hm-summary__more">
     {% if text %}<p>{{ text }}</p>{% endif %}
     {% if caller %}{{ caller() }}{% endif %}
