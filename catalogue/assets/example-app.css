@@ -2,9 +2,10 @@
 .app-note {
   color-scheme: dark;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--hm-space-4);
+  gap: 0 var(--hm-space-4);
   padding: var(--hm-space-1) var(--hm-space-4);
   background: var(--hm-color-surface-raised);
   color: var(--hm-color-text);
