@@ -98,6 +98,8 @@ One app with many sections works the same way. Its sections take the place of th
 
 ## How a page looks
 
+A page should feel calm, warm, modern and safe. The components already do, so most of it is to add little of your own. In the parts that the app makes itself, leave out large gradients, glass effects, decorative shadows, floating action buttons and animation without a purpose.
+
 These rules are what makes apps with Hemma UI look and feel the same. Use what is here before making something of your own: the components in COMPONENTS.md, and the icons in `icons.svg` as they are, without drawings or shapes in CSS.
 
 1. **Open with the answer.** An overview says what people came for, large and in a few words: "2 595 kr left", "1 chore is overdue". Four words are enough, and a sentence goes in `hm-summary__more`. Not a description of the page.
