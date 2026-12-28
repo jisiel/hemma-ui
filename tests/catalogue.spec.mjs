@@ -208,7 +208,7 @@ for (const width of [390, 1280]) {
     const show = async () => width < 1024 && page.getByText("Menu and search").click();
     await page.goto("/");
     await show();
-    expect(await opened()).toEqual([]);
+    await expect.poll(opened).toEqual([]);
     await nav.getByText("Forms", { exact: true }).click();
     await nav.getByRole("link", { name: "Switch" }).click();
     await expect(page).toHaveURL(/switch/);
@@ -217,11 +217,11 @@ for (const width of [390, 1280]) {
     await nav.getByRole("link", { name: "Table" }).click();
     await expect(page).toHaveURL(/table/);
     await show();
-    expect(await opened()).toEqual(["Forms", "Data"]);
+    await expect.poll(opened).toEqual(["Forms", "Data"]);
     await nav.getByText("Forms", { exact: true }).click();
     await page.goto("/chart.html");
     await show();
-    expect(await opened()).toEqual(["Data"]);
+    await expect.poll(opened).toEqual(["Data"]);
   });
 }
 
