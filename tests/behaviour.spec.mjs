@@ -439,7 +439,8 @@ test.describe("without JavaScript", () => {
     await page.locator("main summary.hm-month-picker__trigger").click();
     await expect(page.getByLabel("December 2025")).toBeVisible();
     await page.goto("/dialog.html");
-    await expect(page.locator("a[data-hm-dialog-open]")).toHaveAttribute("href", "/tasks/2/delete");
+    await expect(page.locator("a[data-hm-dialog-open]")).toBeVisible();
+    await expect(page.locator(".cat-code code").first()).toContainText('href="/tasks/2/delete" data-hm-dialog-open');
     await expect(page.locator("button[data-hm-dialog-open]")).toBeHidden();
   });
 

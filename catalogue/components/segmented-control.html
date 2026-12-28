@@ -16,17 +16,18 @@ also: tabs
 <!-- /example -->
 <!-- example: Segmented control as navigation -->
 <nav class="hm-segmented-control" aria-label="Length of time">
-  <a class="hm-segmented-control__item" href="#" aria-current="page">Month</a>
-  <a class="hm-segmented-control__item" href="#">Quarter</a>
-  <a class="hm-segmented-control__item" href="#">Year</a>
+  <a class="hm-segmented-control__item" href="/energy" aria-current="page">Month</a>
+  <a class="hm-segmented-control__item" href="/energy?period=quarter">Quarter</a>
+  <a class="hm-segmented-control__item" href="/energy?period=year">Year</a>
 </nav>
 <!-- /example -->
+<p>Each link is the address of a page. The server shows it and puts <code>aria-current="page"</code> on its link.</p>
 <!-- example: Pages of an app | narrow -->
 <main class="hm-main hm-stack">
   <nav class="hm-segmented-control hm-segmented-control--pages" aria-label="Budget">
-    <a class="hm-segmented-control__item" href="#">Overview</a>
-    <a class="hm-segmented-control__item" href="#" aria-current="page">Expenses</a>
-    <a class="hm-segmented-control__item" href="#">Import</a>
+    <a class="hm-segmented-control__item" href="/budget">Overview</a>
+    <a class="hm-segmented-control__item" href="/budget/expenses" aria-current="page">Expenses</a>
+    <a class="hm-segmented-control__item" href="/budget/import">Import</a>
   </nav>
   <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Expenses</h1></div></header>
 </main>

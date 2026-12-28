@@ -34,7 +34,7 @@ google: Text field
 <!-- /example -->
 <p>The server decides what is valid and writes the error into the page. Say how to fix it.</p>
 <!-- example: Checked before it is sent -->
-<form class="hm-form" method="post" action="#">
+<form class="hm-form" method="post" action="/plants">
   <div class="hm-field">
     <label class="hm-field__label" for="plant">Plant</label>
     <input class="hm-input" id="plant" name="plant" autocomplete="off" required data-hm-error="Write the name of the plant">
@@ -78,7 +78,7 @@ google: Text field
 <li>An invalid control has <code>aria-invalid="true"</code>, which also gives it the red border.</li>
 </ul>
 <!-- example: Rows that can be added and removed -->
-<form class="hm-form" method="post" action="#">
+<form class="hm-form" method="post" action="/meals">
   <button class="hm-visually-hidden" type="submit" tabindex="-1" aria-hidden="true">Save</button>
   <fieldset class="hm-field">
     <legend class="hm-field__label">Ingredients</legend>

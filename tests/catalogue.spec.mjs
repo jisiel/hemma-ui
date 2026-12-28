@@ -112,7 +112,7 @@ test("the theme setting is the same everywhere", async ({ page }) => {
 test("the whole card opens the page", async ({ page }) => {
   await page.goto("/card.html");
   await page.locator(".hm-card--link").first().click({ position: { x: 60, y: 60 } });
-  await expect(page).toHaveURL(/meals/);
+  await expect(page.locator(".cat-answer")).toContainText("“Tomato pasta” opens a page");
 });
 
 test("the menu on a phone opens where it was left", async ({ page }) => {
