@@ -27,7 +27,7 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 ## Check a new component
 
 1. Use it with only the keyboard. Focus is always visible and never lost.
-2. Try it at 320 pixels and at 200 % zoom.
+2. Try it at 320 pixels, at 200 % zoom, and with the text size of the browser at twice the normal.
 3. Try it with JavaScript off.
 4. Try both themes and forced colours.
 5. Listen to it with a screen reader.
