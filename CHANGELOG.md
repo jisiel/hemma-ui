@@ -4,6 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## 4.1.1 – Unreleased
 
+- `COMPONENTS.md`: the board has a page of its own, with what the server does
 - Filter bar: a search with only a button has the button beside it on phones and tablets too, instead of below at full width
 - `COMPONENTS.md`: the error summary is shown with the field that it leads to, and `hm-dot--hollow` is described
 

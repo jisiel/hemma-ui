@@ -129,7 +129,7 @@ These rules are what makes apps with Hemma UI look and feel the same. Use what i
 | Choose one of several where some are taken | Radio buttons in an `hm-option-list`, the taken ones `disabled` |
 | Choose several short ones where some are taken, such as seats | Checkboxes as chips in `hm-chips hm-chips--wrap`, the taken ones `disabled` |
 | How far a task or a case has come | Step list |
-| Groups side by side, such as states | `hm-grid hm-grid--board`, see "Board" in COMPONENTS.md |
+| Groups side by side, such as states | `hm-grid hm-grid--board`, see Board |
 | News and other short texts | List, with items that expand |
 | How a value changes over time, or amounts to compare | Chart, with lines or bars |
 | How much of something is done or used | Progress indicator. It is the only way to show progress and limits |

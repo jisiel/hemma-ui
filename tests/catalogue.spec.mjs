@@ -287,9 +287,9 @@ test("the button for copying never lies on the code, and says that it is done", 
 });
 
 test("nothing in an example leads to a page that is missing", async ({ page }) => {
-  await page.goto("/frames/app-layout-board.html");
+  await page.goto("/frames/board-board.html");
   await page.getByRole("button", { name: "Start" }).first().click();
-  await expect(page).toHaveURL(/app-layout-board/);
+  await expect(page).toHaveURL(/board-board/);
   await expect(page.getByRole("button", { name: "Start" }).first()).toBeVisible();
 
   await page.goto("/error-summary.html");

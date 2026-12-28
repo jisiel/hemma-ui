@@ -40,6 +40,7 @@ export const previews = {
   switch: '<span class="hm-choice"><input class="hm-switch" type="checkbox" checked><span>Remind me</span></span>',
   "text-field": `<div class="hm-field"><span class="hm-field__label">Title</span>${input("Water the plants")}</div>`,
   card: `<div class="hm-card"><p class="hm-card-title">Tomato pasta</p><p class="hm-text hm-text--small hm-text--muted">30 minutes</p></div>`,
+  board: `<div class="cat-overview__board">${["To do", "Done"].map((title, index) => `<div><p class="hm-card-title">${title}</p><div class="hm-card">${["Plants", "Oven"][index]}</div></div>`).join("")}</div>`,
   "description-list": '<dl class="hm-description-list"><div><dt>Room</dt><dd>Kitchen</dd></div><div><dt>Person</dt><dd>Kim</dd></div></dl>',
   list: `<ul class="hm-list">${item("Kitchen", "2 of 3 done", "started")}${item("Hall", "All done", "done")}</ul>`,
   summary: `<div class="hm-hue-blue">${disc("5", "chores left")}</div>`,
