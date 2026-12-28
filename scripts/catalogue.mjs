@@ -98,15 +98,19 @@ const addCopyButtons = (html) =>
     return `<div class="cat-block cat-block--short">${block}${copyButton}</div>`;
   });
 
+/* The code shows the addresses of an app. In the example itself they lead nowhere, and examples.js answers. */
+const withoutAddresses = (html) => html.replace(/(<a\b[^>]*? href=")\/[^"]*"/g, '$1#"');
+
 function renderBody(page, frames) {
   const pattern = /<!-- example: (.+?)(?: \| (frame|narrow|wide))? -->\n([\s\S]*?)\n<!-- \/example -->/g;
   const body = page.body.replace(pattern, (_, title, kind, raw) => {
     const code = expandIcons(raw);
+    const live = withoutAddresses(code);
     const id = `example-${slug(title)}`;
-    let preview = `<div class="cat-example__preview">\n${code}\n</div>`;
+    let preview = `<div class="cat-example__preview">\n${live}\n</div>`;
     if (kind) {
       const name = `${page.name}-${slug(title)}.html`;
-      frames.push([name, `${head(title)}\n<script src="/frame.js" defer></script>\n</head>\n<body class="hm-body">\n${code}\n</body>\n</html>\n`]);
+      frames.push([name, `${head(title, "/examples.css")}\n<script src="/examples.js" defer></script>\n</head>\n<body class="hm-body">\n${live}\n</body>\n</html>\n`]);
       preview = `<div class="cat-example__preview cat-example__preview--frame"${kind === "wide" ? ` tabindex="0" role="region" aria-label="${escape(title)}, preview"` : ""}><iframe class="cat-frame${kind === "frame" ? "" : ` cat-frame--${kind}`}" src="/frames/${name}" title="${escape(title)}" loading="lazy"></iframe></div>
 <p class="cat-example__open"><a class="hm-link" href="/frames/${name}">Open on its own page</a></p>`;
     }
@@ -252,9 +256,11 @@ function renderPage(page, pages, version, versionLabel, frames) {
   const tools = `<div class="cat-tools">${themeToggle(pages)}${githubLink}</div>`;
   return `${head(`${page.title} · Hemma UI`)}
 <link rel="stylesheet" href="/catalogue.css">
+<link rel="stylesheet" href="/examples.css">
 <link rel="stylesheet" href="/note.css">
 <link rel="stylesheet" href="/tokens.css">
 <script src="/catalogue.js" defer></script>
+<script src="/examples.js" defer></script>
 <script src="/search-index.js" defer></script>
 <script src="/search.js" defer></script>
 </head>

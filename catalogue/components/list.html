@@ -11,7 +11,7 @@ google: List
 <div>
   <h2 class="hm-list__heading">21 December 2026</h2>
   <ul class="hm-list">
-    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span>{{icon chevron-right}}</span></a></li>
+    <li><a class="hm-list-item" href="/tasks/2"><span class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span>{{icon chevron-right}}</span></a></li>
   </ul>
 </div>
 <!-- /example -->
@@ -27,8 +27,8 @@ google: List
           <div><dt>Note</dt><dd>Let it cool first</dd></div>
         </dl>
         <div class="hm-button-group">
-          <a class="hm-button hm-button--secondary" href="#">{{icon edit}} Edit</a>
-          <a class="hm-button hm-button--danger hm-button--icon" href="#">{{icon trash}}<span class="hm-visually-hidden">Delete Clean the oven</span></a>
+          <a class="hm-button hm-button--secondary" href="/tasks/1/edit">{{icon edit}} Edit</a>
+          <a class="hm-button hm-button--danger hm-button--icon" href="/tasks/1/delete">{{icon trash}}<span class="hm-visually-hidden">Delete Clean the oven</span></a>
         </div>
       </div>
     </details>
@@ -46,10 +46,10 @@ google: List
 <!-- example: History -->
 <div class="hm-stack">
   <ul class="hm-chips" aria-label="Show">
-    <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
-    <li><a class="hm-chip" href="#">Cleaning</a></li>
-    <li><a class="hm-chip" href="#">Shopping</a></li>
-    <li><a class="hm-chip" href="#">Energy</a></li>
+    <li><a class="hm-chip" href="/history" aria-current="true">All</a></li>
+    <li><a class="hm-chip" href="/history?tool=cleaning">Cleaning</a></li>
+    <li><a class="hm-chip" href="/history?tool=shopping">Shopping</a></li>
+    <li><a class="hm-chip" href="/history?tool=energy">Energy</a></li>
   </ul>
   <div>
     <h2 class="hm-list__heading">Today</h2>
@@ -86,4 +86,4 @@ google: List
   </li>
 </ul>
 <!-- /example -->
-<p>The row is a form with one button. The hidden text names the item, so that the buttons can be told apart. For two actions or more, use a <a class="hm-link" href="/menu.html">menu</a>, which leaves room for the text on a phone. A disclosure that belongs to such a row comes after <code>hm-list-item__row</code>, in a <code>&lt;div class="hm-list-item__details"&gt;</code>.</p>
+<p>The row is a form with one button. The server saves and answers with a redirect to the same page, where the row is marked as done. The hidden text names the item, so that the buttons can be told apart. For two actions or more, use a <a class="hm-link" href="/menu.html">menu</a>, which leaves room for the text on a phone. A disclosure that belongs to such a row comes after <code>hm-list-item__row</code>, in a <code>&lt;div class="hm-list-item__details"&gt;</code>.</p>

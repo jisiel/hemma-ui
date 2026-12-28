@@ -15,7 +15,7 @@ naming: Not called an alert. For Apple an alert is a dialog that interrupts.
   </div>
   <div class="hm-banner hm-tone-accent">
     {{icon warning}}
-    <div class="hm-banner__body"><p>2 tasks are overdue. <a class="hm-link" href="#">Review now</a></p></div>
+    <div class="hm-banner__body"><p>2 tasks are overdue. <a class="hm-link" href="/tasks?show=overdue">Review now</a></p></div>
   </div>
   <div class="hm-banner hm-tone-negative" role="alert">
     {{icon error}}
@@ -43,6 +43,6 @@ naming: Not called an alert. For Apple an alert is a dialog that interrupts.
     <h2 class="hm-text hm-banner__title" id="next-step">3 tasks have no one assigned</h2>
     <p class="hm-text--small">Assign them so that everyone knows what to do.</p>
   </div>
-  <a class="hm-button hm-button--primary" href="#">Review tasks {{icon chevron-right hm-icon--small}}</a>
+  <a class="hm-button hm-button--primary" href="/tasks?show=unassigned">Review tasks {{icon chevron-right hm-icon--small}}</a>
 </section>
 <!-- /example -->

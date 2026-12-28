@@ -13,42 +13,42 @@ naming: Neither name is common on the web.
 <div class="hm-shell">
   <aside class="hm-sidebar">
     <div class="hm-sidebar__header">
-      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{icon sidebar}}<span class="hm-visually-hidden">Sidebar</span></button>
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#" aria-current="page">{{icon home}} Home</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon tasks}} Tasks</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon cart}} Shopping</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon calendar}} Calendar</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon energy}} Energy</a></li>
+        <li><a class="hm-nav__link" href="/" aria-current="page">{{icon home}} Home</a></li>
+        <li><a class="hm-nav__link" href="/tasks">{{icon tasks}} Tasks</a></li>
+        <li><a class="hm-nav__link" href="/shopping">{{icon cart}} Shopping</a></li>
+        <li><a class="hm-nav__link" href="/calendar">{{icon calendar}} Calendar</a></li>
+        <li><a class="hm-nav__link" href="/energy">{{icon energy}} Energy</a></li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
-        <li><a class="hm-nav__link" href="#">{{icon settings}} Settings</a></li>
+        <li><a class="hm-nav__link" href="/settings">{{icon settings}} Settings</a></li>
       </ul>
     </nav>
   </aside>
   <div>
     <header class="hm-top-app-bar">
-      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
-      <a class="hm-button hm-button--secondary hm-button--icon" href="#">{{icon user}}<span class="hm-visually-hidden">Account</span></a>
+      <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <a class="hm-button hm-button--secondary hm-button--icon" href="/account">{{icon user}}<span class="hm-visually-hidden">Account</span></a>
     </header>
     <main class="hm-main hm-stack" id="main" tabindex="-1">
       <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Good morning</h1></div></header>
       <section class="hm-summary" aria-label="Summary">
         <div class="hm-summary__text"><h2 class="hm-summary__value"><span class="hm-summary__label">Monday, week 52</span> 2 tasks are overdue</h2></div>
         <p class="hm-disc"><span class="hm-disc__fact">21</span> <span class="hm-disc__label">December</span></p>
-        <div class="hm-summary__more"><a class="hm-button hm-button--primary" href="#">Show the tasks</a></div>
+        <div class="hm-summary__more"><a class="hm-button hm-button--primary" href="/tasks">Show the tasks</a></div>
       </section>
       <ul class="hm-tool-list" aria-label="Tools">
-        <li><a href="#"><span class="hm-tool-mark hm-hue-blue">{{icon tasks}}</span> <span class="hm-tool-list__name">Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
-        <li><a href="#"><span class="hm-tool-mark hm-hue-teal">{{icon cart}}</span> <span class="hm-tool-list__name">Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
-        <li><a href="#"><span class="hm-tool-mark hm-hue-violet">{{icon calendar}}</span> <span class="hm-tool-list__name">Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
+        <li><a href="/tasks"><span class="hm-tool-mark hm-hue-blue">{{icon tasks}}</span> <span class="hm-tool-list__name">Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
+        <li><a href="/shopping"><span class="hm-tool-mark hm-hue-teal">{{icon cart}}</span> <span class="hm-tool-list__name">Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
+        <li><a href="/calendar"><span class="hm-tool-mark hm-hue-violet">{{icon calendar}}</span> <span class="hm-tool-list__name">Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
       </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
           <h2 class="hm-section-title" id="energy">Energy used this month</h2>
-          <a class="hm-link hm-link--action" href="#">View energy {{icon chevron-right hm-icon--small}}</a>
+          <a class="hm-link hm-link--action" href="/energy">View energy {{icon chevron-right hm-icon--small}}</a>
         </div>
         <ul class="hm-progress-list">
           <li class="hm-progress-row hm-hue-green"><span class="hm-progress-row__label">Heating</span>{{progress 640 900}}<span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span></li>
@@ -59,10 +59,10 @@ naming: Neither name is common on the web.
 </div>
 <nav class="hm-tab-bar" aria-label="Main, small screens">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page">{{icon home}}<span>Home</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#">{{icon tasks}}<span>Tasks</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#">{{icon cart}}<span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#">{{icon calendar}}<span>Calendar</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/" aria-current="page">{{icon home}}<span>Home</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/tasks">{{icon tasks}}<span>Tasks</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/shopping">{{icon cart}}<span>Shopping</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/calendar">{{icon calendar}}<span>Calendar</span></a></li>
   </ul>
 </nav>
 <!-- /example -->
@@ -76,10 +76,10 @@ naming: Neither name is common on the web.
 <!-- example: Sign-in | frame -->
 <div class="hm-shell">
   <div>
-    <header class="hm-top-app-bar"><a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a></header>
+    <header class="hm-top-app-bar"><a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a></header>
     <main class="hm-main hm-main--small hm-stack" id="main" tabindex="-1">
       <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Sign in</h1></div></header>
-      <form class="hm-card hm-form" method="post">
+      <form class="hm-card hm-form" method="post" action="/sign-in">
         <div class="hm-field"><label class="hm-field__label" for="sign-in-name">Name</label><input class="hm-input" id="sign-in-name" name="name" autocomplete="username" required></div>
         <div class="hm-field"><label class="hm-field__label" for="sign-in-password">Password</label><input class="hm-input" id="sign-in-password" name="password" type="password" autocomplete="current-password" required></div>
         <button class="hm-button hm-button--primary" type="submit">Sign in</button>

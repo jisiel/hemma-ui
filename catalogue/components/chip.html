@@ -33,17 +33,18 @@ google: Chip
 <!-- example: Chips as links -->
 <nav aria-label="Quick filters">
   <ul class="hm-chips">
-    <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
-    <li><a class="hm-chip" href="#">Overdue <span class="hm-badge">2</span></a></li>
-    <li><a class="hm-chip" href="#">Mine</a></li>
+    <li><a class="hm-chip" href="/tasks" aria-current="true">All</a></li>
+    <li><a class="hm-chip" href="/tasks?show=overdue">Overdue <span class="hm-badge">2</span></a></li>
+    <li><a class="hm-chip" href="/tasks?show=mine">Mine</a></li>
   </ul>
 </nav>
 <!-- /example -->
+<p>Each link is the address of the page with that filter. The server lists what matches and puts <code>aria-current="true"</code> on the chip in use.</p>
 <!-- example: Active filters -->
 <ul class="hm-chips" aria-label="Active filters">
-  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Room: Kitchen {{icon close hm-icon--small}}</a></li>
-  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Status: To do {{icon close hm-icon--small}}</a></li>
-  <li><a class="hm-button hm-button--tertiary" href="#">Clear filters</a></li>
+  <li><a class="hm-chip hm-chip--removable" href="/tasks?status=todo"><span class="hm-visually-hidden">Remove filter</span> Room: Kitchen {{icon close hm-icon--small}}</a></li>
+  <li><a class="hm-chip hm-chip--removable" href="/tasks?room=kitchen"><span class="hm-visually-hidden">Remove filter</span> Status: To do {{icon close hm-icon--small}}</a></li>
+  <li><a class="hm-button hm-button--tertiary" href="/tasks">Clear filters</a></li>
 </ul>
 <!-- /example -->
 <p>Each chip links to the same page without that filter.</p>

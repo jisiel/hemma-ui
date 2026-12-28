@@ -14,8 +14,8 @@ google: Data table
       <thead>
         <tr>
           <td class="hm-table__select"><input class="hm-checkbox hm-js-only" type="checkbox" aria-label="Select all" data-hm-select-all></td>
-          <th scope="col" aria-sort="descending"><a class="hm-table__sort" href="#">Due</a></th>
-          <th scope="col"><a class="hm-table__sort" href="#">Task</a></th>
+          <th scope="col" aria-sort="descending"><a class="hm-table__sort" href="/tasks?sort=due">Due</a></th>
+          <th scope="col"><a class="hm-table__sort" href="/tasks?sort=task">Task</a></th>
           <th scope="col">Status</th>
           <th scope="col">Room</th>
           <th scope="col" class="hm-table__number">Time</th>
@@ -34,8 +34,8 @@ google: Data table
             <details class="hm-menu">
               <summary class="hm-menu__trigger">{{icon more}}<span class="hm-visually-hidden">Actions for Change the filter, 25 December</span></summary>
               <ul class="hm-menu__panel">
-                <li><a class="hm-menu__item" href="#">{{icon edit}} Edit</a></li>
-                <li><a class="hm-menu__item hm-menu__item--danger" href="#">{{icon trash}} Delete</a></li>
+                <li><a class="hm-menu__item" href="/tasks/1/edit">{{icon edit}} Edit</a></li>
+                <li><a class="hm-menu__item hm-menu__item--danger" href="/tasks/1/delete">{{icon trash}} Delete</a></li>
               </ul>
             </details>
           </td>
@@ -51,8 +51,8 @@ google: Data table
             <details class="hm-menu">
               <summary class="hm-menu__trigger">{{icon more}}<span class="hm-visually-hidden">Actions for Water the plants, 21 December</span></summary>
               <ul class="hm-menu__panel">
-                <li><a class="hm-menu__item" href="#">{{icon edit}} Edit</a></li>
-                <li><a class="hm-menu__item hm-menu__item--danger" href="#">{{icon trash}} Delete</a></li>
+                <li><a class="hm-menu__item" href="/tasks/2/edit">{{icon edit}} Edit</a></li>
+                <li><a class="hm-menu__item hm-menu__item--danger" href="/tasks/2/delete">{{icon trash}} Delete</a></li>
               </ul>
             </details>
           </td>
@@ -72,19 +72,19 @@ google: Data table
       <span>1–2 of 27</span>
       <span class="hm-pagination__buttons">
         <span aria-disabled="true">{{icon chevron-left}}<span class="hm-visually-hidden">No previous page</span></span>
-        <a href="#" rel="next">{{icon chevron-right}}<span class="hm-visually-hidden">Next page</span></a>
+        <a href="/tasks?page=2" rel="next">{{icon chevron-right}}<span class="hm-visually-hidden">Next page</span></a>
       </span>
     </nav>
   </div>
 </form>
 <!-- /example -->
-<p>Headings that sort are links, and the server returns the sorted page. Set <code>aria-sort</code> on the heading in use. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. If a deletion can be undone, delete at once and offer to undo it in a <a class="hm-link" href="/banner.html">banner</a>. Otherwise let the server answer with a page that lists the rows and asks, with a solid red button.</p>
+<p>Headings that sort are links, and the server returns the sorted page. Set <code>aria-sort</code> on the heading in use. The link in it then leads to the opposite order. The steps between pages are links too, and one that leads nowhere is a <code>span</code> with <code>aria-disabled="true"</code>. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. If a deletion can be undone, delete at once and offer to undo it in a <a class="hm-link" href="/banner.html">banner</a>. Otherwise let the server answer with a page that lists the rows and asks, with a solid red button.</p>
 <!-- example: Selection on a small screen -->
 <form class="hm-stack hm-stack--small" method="post" action="/tasks/bulk" data-hm-selection>
   <label class="hm-choice hm-js-only"><input class="hm-checkbox" type="checkbox" data-hm-select-all>Select all on this page</label>
   <ul class="hm-list">
-    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="1" aria-label="Select Clean the oven" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Clean the oven</a><span class="hm-list-item__meta">Kitchen</span></span><span class="hm-number">45 min</span></div></li>
-    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="2" aria-label="Select Water the plants" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Water the plants</a><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="1" aria-label="Select Clean the oven" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="/tasks/1">Clean the oven</a><span class="hm-list-item__meta">Kitchen</span></span><span class="hm-number">45 min</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="2" aria-label="Select Water the plants" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="/tasks/2">Water the plants</a><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span></div></li>
   </ul>
   <div class="hm-toolbar">
     <span class="hm-toolbar__count hm-js-only" role="status" data-hm-selection-count="{count} selected"></span>

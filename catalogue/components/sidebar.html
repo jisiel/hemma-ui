@@ -9,22 +9,22 @@ google: Navigation drawer
 <div class="hm-shell">
   <aside class="hm-sidebar">
     <div class="hm-sidebar__header">
-      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true">{{icon sidebar}}<span class="hm-visually-hidden">Sidebar</span></button>
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#">{{icon home}} Home</a></li>
-        <li><a class="hm-nav__link" href="#">{{icon food}} Meals</a></li>
+        <li><a class="hm-nav__link" href="/">{{icon home}} Home</a></li>
+        <li><a class="hm-nav__link" href="/meals">{{icon food}} Meals</a></li>
         <li>
-          <a class="hm-nav__link" href="#" aria-current="page">{{icon pie}} Budget</a>
+          <a class="hm-nav__link" href="/budget" aria-current="page">{{icon pie}} Budget</a>
           <ul class="hm-nav__sub">
-            <li><a class="hm-nav__link" href="#">Expenses</a></li>
-            <li><a class="hm-nav__link" href="#">Import</a></li>
+            <li><a class="hm-nav__link" href="/budget/expenses">Expenses</a></li>
+            <li><a class="hm-nav__link" href="/budget/import">Import</a></li>
           </ul>
         </li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
-        <li><a class="hm-nav__link" href="#">{{icon settings}} Settings</a></li>
+        <li><a class="hm-nav__link" href="/settings">{{icon settings}} Settings</a></li>
       </ul>
     </nav>
   </aside>

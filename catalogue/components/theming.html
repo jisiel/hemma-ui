@@ -16,7 +16,7 @@ parts: variables, spacing
 <main class="hm-main hm-stack">
   <header class="hm-page-header">
     <div class="hm-page-header__text"><h1 class="hm-title">Today</h1><p>Three things to do</p></div>
-    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Add</a></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="/today/new">{{icon plus}} Add</a></div>
   </header>
   <fieldset class="hm-chips">
     <legend class="hm-visually-hidden">Part of the day</legend>
@@ -41,9 +41,9 @@ parts: variables, spacing
 <main class="hm-main hm-stack">
   <header class="hm-page-header">
     <div class="hm-page-header__text"><h1 class="hm-title">Bookings</h1><p>Shared rooms</p></div>
-    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#">{{icon plus}} Book</a></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="/bookings/new">{{icon plus}} Book</a></div>
   </header>
-  <nav class="hm-segmented-control" aria-label="Show"><a class="hm-segmented-control__item" href="#" aria-current="page">Coming</a><a class="hm-segmented-control__item" href="#">Earlier</a></nav>
+  <nav class="hm-segmented-control" aria-label="Show"><a class="hm-segmented-control__item" href="/bookings" aria-current="page">Coming</a><a class="hm-segmented-control__item" href="/bookings?show=earlier">Earlier</a></nav>
   <ul class="hm-list">
     <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Laundry room</span><span class="hm-list-item__meta">Monday 08.00–11.00</span></span><span class="hm-status-label hm-tone-positive">Booked</span></div></li>
     <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Cargo bike</span><span class="hm-list-item__meta">Saturday 10.00–14.00</span></span><span class="hm-status-label hm-tone-accent">Waiting</span></div></li>

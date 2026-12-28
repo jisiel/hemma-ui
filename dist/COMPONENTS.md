@@ -61,9 +61,9 @@ The classes set the look only. Choose the heading element from the structure of 
 
 ```html
 <div class="hm-stack hm-stack--small">
-  <p class="hm-text">Body text, 16 px, with <a class="hm-link" href="#">a link</a> in it.</p>
+  <p class="hm-text">Body text, 16 px, with <a class="hm-link" href="/help">a link</a> in it.</p>
   <p class="hm-text hm-text--small hm-text--muted">Secondary text, 14 px.</p>
-  <p class="hm-text"><a class="hm-link hm-link--action" href="#">View tasks <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></p>
+  <p class="hm-text"><a class="hm-link hm-link--action" href="/tasks">View tasks <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a></p>
 </div>
 ```
 
@@ -93,42 +93,42 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
 <div class="hm-shell">
   <aside class="hm-sidebar">
     <div class="hm-sidebar__header">
-      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sidebar"/></svg><span class="hm-visually-hidden">Sidebar</span></button>
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Home</a></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg> Tasks</a></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg> Shopping</a></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> Calendar</a></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#energy"/></svg> Energy</a></li>
+        <li><a class="hm-nav__link" href="/" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Home</a></li>
+        <li><a class="hm-nav__link" href="/tasks"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg> Tasks</a></li>
+        <li><a class="hm-nav__link" href="/shopping"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg> Shopping</a></li>
+        <li><a class="hm-nav__link" href="/calendar"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> Calendar</a></li>
+        <li><a class="hm-nav__link" href="/energy"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#energy"/></svg> Energy</a></li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
+        <li><a class="hm-nav__link" href="/settings"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
       </ul>
     </nav>
   </aside>
   <div>
     <header class="hm-top-app-bar">
-      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
-      <a class="hm-button hm-button--secondary hm-button--icon" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg><span class="hm-visually-hidden">Account</span></a>
+      <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <a class="hm-button hm-button--secondary hm-button--icon" href="/account"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg><span class="hm-visually-hidden">Account</span></a>
     </header>
     <main class="hm-main hm-stack" id="main" tabindex="-1">
       <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Good morning</h1></div></header>
       <section class="hm-summary" aria-label="Summary">
         <div class="hm-summary__text"><h2 class="hm-summary__value"><span class="hm-summary__label">Monday, week 52</span> 2 tasks are overdue</h2></div>
         <p class="hm-disc"><span class="hm-disc__fact">21</span> <span class="hm-disc__label">December</span></p>
-        <div class="hm-summary__more"><a class="hm-button hm-button--primary" href="#">Show the tasks</a></div>
+        <div class="hm-summary__more"><a class="hm-button hm-button--primary" href="/tasks">Show the tasks</a></div>
       </section>
       <ul class="hm-tool-list" aria-label="Tools">
-        <li><a href="#"><span class="hm-tool-mark hm-hue-blue"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg></span> <span class="hm-tool-list__name">Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
-        <li><a href="#"><span class="hm-tool-mark hm-hue-teal"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg></span> <span class="hm-tool-list__name">Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
-        <li><a href="#"><span class="hm-tool-mark hm-hue-violet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg></span> <span class="hm-tool-list__name">Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
+        <li><a href="/tasks"><span class="hm-tool-mark hm-hue-blue"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg></span> <span class="hm-tool-list__name">Tasks</span> <span class="hm-tool-list__fact">4 left</span> <span class="hm-tool-list__detail">2 are overdue</span></a></li>
+        <li><a href="/shopping"><span class="hm-tool-mark hm-hue-teal"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg></span> <span class="hm-tool-list__name">Shopping</span> <span class="hm-tool-list__fact">All bought</span> <span class="hm-tool-list__detail">Yesterday</span></a></li>
+        <li><a href="/calendar"><span class="hm-tool-mark hm-hue-violet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg></span> <span class="hm-tool-list__name">Calendar</span> <span class="hm-tool-list__fact">Dentist 14:30</span> <span class="hm-tool-list__detail">Maja</span></a></li>
       </ul>
       <section class="hm-stack" aria-labelledby="energy">
         <div class="hm-section-header">
           <h2 class="hm-section-title" id="energy">Energy used this month</h2>
-          <a class="hm-link hm-link--action" href="#">View energy <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a>
+          <a class="hm-link hm-link--action" href="/energy">View energy <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a>
         </div>
         <ul class="hm-progress-list">
           <li class="hm-progress-row hm-hue-green"><span class="hm-progress-row__label">Heating</span><progress class="hm-progress" value="640" max="900" aria-hidden="true"></progress><span class="hm-progress-row__value"><span>260 kWh left</span><span class="hm-progress-row__detail">640 of 900 kWh</span></span></li>
@@ -139,10 +139,10 @@ Apple: Split view. Google: Scaffold. Neither name is common on the web.
 </div>
 <nav class="hm-tab-bar" aria-label="Main, small screens">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg><span>Tasks</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg><span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg><span>Calendar</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/tasks"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg><span>Tasks</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/shopping"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg><span>Shopping</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/calendar"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg><span>Calendar</span></a></li>
   </ul>
 </nav>
 ```
@@ -166,10 +166,10 @@ Where the browser can, the old page stays until the new one is ready and the nav
 ```html
 <div class="hm-shell">
   <div>
-    <header class="hm-top-app-bar"><a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a></header>
+    <header class="hm-top-app-bar"><a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a></header>
     <main class="hm-main hm-main--small hm-stack" id="main" tabindex="-1">
       <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Sign in</h1></div></header>
-      <form class="hm-card hm-form" method="post">
+      <form class="hm-card hm-form" method="post" action="/sign-in">
         <div class="hm-field"><label class="hm-field__label" for="sign-in-name">Name</label><input class="hm-input" id="sign-in-name" name="name" autocomplete="username" required></div>
         <div class="hm-field"><label class="hm-field__label" for="sign-in-password">Password</label><input class="hm-input" id="sign-in-password" name="password" type="password" autocomplete="current-password" required></div>
         <button class="hm-button hm-button--primary" type="submit">Sign in</button>
@@ -201,7 +201,7 @@ Apple: none. Google: none. Neither has a picker for whole months. Not called a d
 
 ```html
 <nav class="hm-month-picker" aria-label="Month">
-  <a class="hm-month-picker__step" href="#" rel="prev"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous month</span></a>
+  <a class="hm-month-picker__step" href="/budget/2026-11" rel="prev"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous month</span></a>
   <details class="hm-menu">
     <summary class="hm-month-picker__trigger"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#calendar"/></svg> December 2026 <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-down"/></svg></summary>
     <div class="hm-menu__panel hm-menu__panel--start hm-month-picker__panel">
@@ -212,18 +212,18 @@ Apple: none. Google: none. Neither has a picker for whole months. Not called a d
           <button class="hm-js-only" type="button" data-hm-year-step="1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next year</span></button>
         </div>
         <ul class="hm-month-picker__months">
-          <li><a class="hm-month-picker__month" href="#" aria-label="January 2026">Jan</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="February 2026">Feb</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="March 2026">Mar</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="April 2026">Apr</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="May 2026">May</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="June 2026">Jun</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="July 2026">Jul</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="August 2026">Aug</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="September 2026">Sep</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="October 2026">Oct</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="November 2026">Nov</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="December 2026" aria-current="date">Dec</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-01" aria-label="January 2026">Jan</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-02" aria-label="February 2026">Feb</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-03" aria-label="March 2026">Mar</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-04" aria-label="April 2026">Apr</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-05" aria-label="May 2026">May</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-06" aria-label="June 2026">Jun</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-07" aria-label="July 2026">Jul</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-08" aria-label="August 2026">Aug</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-09" aria-label="September 2026">Sep</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-10" aria-label="October 2026">Oct</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-11" aria-label="November 2026">Nov</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2026-12" aria-label="December 2026" aria-current="date">Dec</a></li>
         </ul>
       </div>
       <div class="hm-month-picker__year">
@@ -233,8 +233,8 @@ Apple: none. Google: none. Neither has a picker for whole months. Not called a d
           <button class="hm-js-only" type="button" data-hm-year-step="1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next year</span></button>
         </div>
         <ul class="hm-month-picker__months">
-          <li><a class="hm-month-picker__month" href="#" aria-label="November 2025">Nov</a></li>
-          <li><a class="hm-month-picker__month" href="#" aria-label="December 2025">Dec</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2025-11" aria-label="November 2025">Nov</a></li>
+          <li><a class="hm-month-picker__month" href="/budget/2025-12" aria-label="December 2025">Dec</a></li>
         </ul>
       </div>
     </div>
@@ -243,7 +243,7 @@ Apple: none. Google: none. Neither has a picker for whole months. Not called a d
 </nav>
 ```
 
-With script one year is shown at a time. Without it every year is listed, so put the newest first. The current month has `aria-current="date"`. A month without data is a `span` with `aria-disabled="true"`.
+Every month is a link to its own page. The server writes the name of the month, the two steps and which month is current. With script one year is shown at a time. Without it every year is listed, so put the newest first. The current month has `aria-current="date"`. A month without data is a `span` with `aria-disabled="true"`.
 
 In the grid the arrow keys move by month and by row, and Home and End go to the first and last month.
 
@@ -251,9 +251,9 @@ In the grid the arrow keys move by month and by row, and Home and End go to the 
 
 ```html
 <nav class="hm-month-picker" aria-label="Week">
-  <a class="hm-month-picker__step" href="#" rel="prev"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous week</span></a>
+  <a class="hm-month-picker__step" href="/plan/2026-w52" rel="prev"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">Previous week</span></a>
   <span class="hm-month-picker__trigger">Week 53, 28 Dec – 3 Jan</span>
-  <a class="hm-month-picker__step" href="#" rel="next"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next week</span></a>
+  <a class="hm-month-picker__step" href="/plan/2027-w01" rel="next"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next week</span></a>
 </nav>
 ```
 
@@ -275,7 +275,7 @@ There are two kinds of page. Can you say in one number, or in one or two words, 
 <main class="hm-main hm-stack hm-hue-clay">
   <header class="hm-page-header">
     <div class="hm-page-header__text"><h1 class="hm-title">Energy</h1></div>
-    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add reading</a></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--primary" href="/readings/new"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> Add reading</a></div>
   </header>
   <section class="hm-summary" aria-label="Summary">
     <div class="hm-summary__text">
@@ -299,11 +299,11 @@ There are two kinds of page. Can you say in one number, or in one or two words, 
 <main class="hm-main hm-stack hm-hue-clay">
   <header class="hm-page-header">
     <div class="hm-page-header__text">
-      <a class="hm-page-header__back" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg>Energy</a>
+      <a class="hm-page-header__back" href="/energy"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg>Energy</a>
       <h1 class="hm-title">6 readings to check</h1>
       <p>24 of 30 were read automatically.</p>
     </div>
-    <div class="hm-page-header__actions"><a class="hm-button hm-button--secondary" href="#">Change file</a></div>
+    <div class="hm-page-header__actions"><a class="hm-button hm-button--secondary" href="/import/file">Change file</a></div>
   </header>
   <ul class="hm-list">
     <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Heating</span><span class="hm-list-item__meta">3 December</span></span><span class="hm-number">22 kWh</span></div></li>
@@ -328,22 +328,22 @@ Apple: Sidebar. Google: Navigation drawer.
 <div class="hm-shell">
   <aside class="hm-sidebar">
     <div class="hm-sidebar__header">
-      <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+      <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
       <button class="hm-sidebar__toggle hm-js-only" type="button" data-hm-sidebar-toggle aria-expanded="true"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#sidebar"/></svg><span class="hm-visually-hidden">Sidebar</span></button>
     </div>
     <nav aria-label="Main">
       <ul class="hm-nav">
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Home</a></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg> Meals</a></li>
+        <li><a class="hm-nav__link" href="/"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg> Home</a></li>
+        <li><a class="hm-nav__link" href="/meals"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg> Meals</a></li>
         <li>
-          <a class="hm-nav__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg> Budget</a>
+          <a class="hm-nav__link" href="/budget" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg> Budget</a>
           <ul class="hm-nav__sub">
-            <li><a class="hm-nav__link" href="#">Expenses</a></li>
-            <li><a class="hm-nav__link" href="#">Import</a></li>
+            <li><a class="hm-nav__link" href="/budget/expenses">Expenses</a></li>
+            <li><a class="hm-nav__link" href="/budget/import">Import</a></li>
           </ul>
         </li>
         <li class="hm-nav__separator" aria-hidden="true"></li>
-        <li><a class="hm-nav__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
+        <li><a class="hm-nav__link" href="/settings"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
       </ul>
     </nav>
   </aside>
@@ -380,10 +380,10 @@ Apple: Tab bar. Google: Navigation bar. The name from Apple, like the sidebar. F
 </main>
 <nav class="hm-tab-bar" aria-label="Main">
   <ul>
-    <li><a class="hm-tab-bar__link" href="#" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg><span>Tasks</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg><span>Shopping</span></a></li>
-    <li><a class="hm-tab-bar__link" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg><span>Budget</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/" aria-current="page"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#home"/></svg><span>Home</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/tasks"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg><span>Tasks</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/shopping"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#cart"/></svg><span>Shopping</span></a></li>
+    <li><a class="hm-tab-bar__link" href="/budget"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#pie"/></svg><span>Budget</span></a></li>
   </ul>
 </nav>
 ```
@@ -509,8 +509,8 @@ The button turns busy and the form cannot be sent again. Reload this page to res
 
 ```html
 <div class="hm-inline">
-  <a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> New task</a>
-  <a class="hm-button hm-button--secondary" href="#">Show details <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#arrow-right"/></svg></a>
+  <a class="hm-button hm-button--primary" href="/tasks/new"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> New task</a>
+  <a class="hm-button hm-button--secondary" href="/tasks/1">Show details <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#arrow-right"/></svg></a>
 </div>
 ```
 
@@ -584,20 +584,22 @@ When a choice is missing, put the chips in an `hm-field` with an `hm-field__erro
 ```html
 <nav aria-label="Quick filters">
   <ul class="hm-chips">
-    <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
-    <li><a class="hm-chip" href="#">Overdue <span class="hm-badge">2</span></a></li>
-    <li><a class="hm-chip" href="#">Mine</a></li>
+    <li><a class="hm-chip" href="/tasks" aria-current="true">All</a></li>
+    <li><a class="hm-chip" href="/tasks?show=overdue">Overdue <span class="hm-badge">2</span></a></li>
+    <li><a class="hm-chip" href="/tasks?show=mine">Mine</a></li>
   </ul>
 </nav>
 ```
+
+Each link is the address of the page with that filter. The server lists what matches and puts `aria-current="true"` on the chip in use.
 
 ### Active filters
 
 ```html
 <ul class="hm-chips" aria-label="Active filters">
-  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Room: Kitchen <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#close"/></svg></a></li>
-  <li><a class="hm-chip hm-chip--removable" href="#"><span class="hm-visually-hidden">Remove filter</span> Status: To do <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#close"/></svg></a></li>
-  <li><a class="hm-button hm-button--tertiary" href="#">Clear filters</a></li>
+  <li><a class="hm-chip hm-chip--removable" href="/tasks?status=todo"><span class="hm-visually-hidden">Remove filter</span> Room: Kitchen <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#close"/></svg></a></li>
+  <li><a class="hm-chip hm-chip--removable" href="/tasks?room=kitchen"><span class="hm-visually-hidden">Remove filter</span> Status: To do <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#close"/></svg></a></li>
+  <li><a class="hm-button hm-button--tertiary" href="/tasks">Clear filters</a></li>
 </ul>
 ```
 
@@ -615,11 +617,11 @@ Apple: Menu, opened with a pull-down button. Google: Menu.
 <details class="hm-menu">
   <summary class="hm-menu__trigger hm-menu__trigger--outlined"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#more"/></svg><span class="hm-visually-hidden">Actions for Water the plants</span></summary>
   <ul class="hm-menu__panel hm-menu__panel--start">
-    <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#eye"/></svg> Show details</a></li>
-    <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a></li>
+    <li><a class="hm-menu__item" href="/tasks/1"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#eye"/></svg> Show details</a></li>
+    <li><a class="hm-menu__item" href="/tasks/1/edit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a></li>
     <li><button class="hm-menu__item" type="button"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#copy"/></svg> Duplicate</button></li>
     <li class="hm-menu__separator" aria-hidden="true"></li>
-    <li><a class="hm-menu__item hm-menu__item--danger" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg> Delete</a></li>
+    <li><a class="hm-menu__item hm-menu__item--danger" href="/tasks/1/delete"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg> Delete</a></li>
   </ul>
 </details>
 ```
@@ -632,12 +634,12 @@ An action that changes something is a form in the item: `<li><form method="post"
 
 ```html
 <header class="hm-top-app-bar">
-  <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+  <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
   <details class="hm-menu">
     <summary class="hm-menu__trigger hm-menu__trigger--outlined"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#menu"/></svg><span class="hm-visually-hidden">More</span></summary>
     <ul class="hm-menu__panel">
-      <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg> Account</a></li>
-      <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
+      <li><a class="hm-menu__item" href="/account"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#user"/></svg> Account</a></li>
+      <li><a class="hm-menu__item" href="/settings"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#settings"/></svg> Settings</a></li>
       <li class="hm-menu__separator" aria-hidden="true"></li>
       <li><form method="post" action="/sign-out"><button class="hm-menu__item" type="submit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#logout"/></svg> Sign out</button></form></li>
     </ul>
@@ -677,20 +679,22 @@ Apple: Segmented control. Google: Segmented button.
 
 ```html
 <nav class="hm-segmented-control" aria-label="Length of time">
-  <a class="hm-segmented-control__item" href="#" aria-current="page">Month</a>
-  <a class="hm-segmented-control__item" href="#">Quarter</a>
-  <a class="hm-segmented-control__item" href="#">Year</a>
+  <a class="hm-segmented-control__item" href="/energy" aria-current="page">Month</a>
+  <a class="hm-segmented-control__item" href="/energy?period=quarter">Quarter</a>
+  <a class="hm-segmented-control__item" href="/energy?period=year">Year</a>
 </nav>
 ```
+
+Each link is the address of a page. The server shows it and puts `aria-current="page"` on its link.
 
 ### Pages of an app
 
 ```html
 <main class="hm-main hm-stack">
   <nav class="hm-segmented-control hm-segmented-control--pages" aria-label="Budget">
-    <a class="hm-segmented-control__item" href="#">Overview</a>
-    <a class="hm-segmented-control__item" href="#" aria-current="page">Expenses</a>
-    <a class="hm-segmented-control__item" href="#">Import</a>
+    <a class="hm-segmented-control__item" href="/budget">Overview</a>
+    <a class="hm-segmented-control__item" href="/budget/expenses" aria-current="page">Expenses</a>
+    <a class="hm-segmented-control__item" href="/budget/import">Import</a>
   </nav>
   <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Expenses</h1></div></header>
 </main>
@@ -800,7 +804,7 @@ Apple: none. Google: none. Neither has this component. It is the file input of H
 ### File upload
 
 ```html
-<form class="hm-form" method="post" action="#" enctype="multipart/form-data">
+<form class="hm-form" method="post" action="/import" enctype="multipart/form-data">
   <div class="hm-field">
     <div class="hm-file-upload">
       <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#upload"/></svg>
@@ -840,51 +844,21 @@ The page shows the filter in its address, so a filtered list can be bookmarked a
 ### Filter bar
 
 ```html
-<form class="hm-filter-bar" method="get" action="/tasks" data-hm-filter-bar>
-  <div class="hm-input-group"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#search"/></svg><input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
-  <div class="hm-filter-bar__fields">
-    <div class="hm-field">
-      <label class="hm-field__label" for="filter-status">Status</label>
-      <div class="hm-select-wrap"><select class="hm-select" id="filter-status" name="status"><option value="">All</option><option>To do</option><option>Done</option></select></div>
-    </div>
-    <div class="hm-field">
-      <label class="hm-field__label" for="filter-room">Room</label>
-      <div class="hm-select-wrap"><select class="hm-select" id="filter-room" name="room"><option value="">All</option><option>Kitchen</option><option>Garden</option></select></div>
-    </div>
-    <button class="hm-button hm-button--secondary" type="submit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#filter"/></svg> Show</button>
-  </div>
-  <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#filter"/></svg> Filter (0)</button>
-  <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
-    <div class="hm-dialog__content">
-      <div class="hm-dialog__header">
-        <h2 class="hm-card-title" id="filter-sheet-title">Filter</h2>
-        <button class="hm-dialog__close" type="button" data-hm-dialog-close><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#close"/></svg><span class="hm-visually-hidden">Close</span></button>
-      </div>
-      <div data-hm-filter-slot></div>
-    </div>
-  </dialog>
-</form>
-```
-
-The search field can be left out. A search without other fields is a [search field](#search-field) in a form of its own.
-
-The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted, and neither is "Sort by" with the usual order, so give that option `value=""`. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in `aria-label`.
-
-### On a small screen
-
-```html
-<main class="hm-main hm-stack">
-  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
-  <form class="hm-filter-bar" method="get" data-hm-filter-bar>
+<div class="hm-stack">
+  <form class="hm-filter-bar" method="get" action="/tasks" data-hm-filter-bar>
     <div class="hm-input-group"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#search"/></svg><input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
     <div class="hm-filter-bar__fields">
       <div class="hm-field">
         <label class="hm-field__label" for="filter-status">Status</label>
         <div class="hm-select-wrap"><select class="hm-select" id="filter-status" name="status"><option value="">All</option><option>To do</option><option>Done</option></select></div>
       </div>
-      <button class="hm-button hm-button--primary" type="submit">Show tasks</button>
+      <div class="hm-field">
+        <label class="hm-field__label" for="filter-room">Room</label>
+        <div class="hm-select-wrap"><select class="hm-select" id="filter-room" name="room"><option value="">All</option><option>Kitchen</option><option>Garden</option></select></div>
+      </div>
+      <button class="hm-button hm-button--secondary" type="submit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#filter"/></svg> Show</button>
     </div>
-    <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#filter"/></svg> Filter (1)</button>
+    <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#filter"/></svg> Filter (0)</button>
     <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
       <div class="hm-dialog__content">
         <div class="hm-dialog__header">
@@ -895,6 +869,50 @@ The server writes the number in "Filter (0)". It is how many of the fields in th
       </div>
     </dialog>
   </form>
+  <ul class="hm-list" aria-label="Tasks">
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Rake the leaves</span><span class="hm-list-item__meta">Garden, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Wipe the shelves</span><span class="hm-list-item__meta">Kitchen, done</span></span></div></li>
+  </ul>
+</div>
+```
+
+The form asks for the same page with the choices in its address. The server lists what matches, keeps the choices in the fields and says so when nothing does.
+
+The search field can be left out. A search without other fields is a [search field](#search-field) in a form of its own.
+
+The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted, and neither is "Sort by" with the usual order, so give that option `value=""`. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in `aria-label`.
+
+### On a small screen
+
+```html
+<main class="hm-main hm-stack">
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
+  <form class="hm-filter-bar" method="get" action="/tasks" data-hm-filter-bar>
+    <div class="hm-input-group"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#search"/></svg><input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
+    <div class="hm-filter-bar__fields">
+      <div class="hm-field">
+        <label class="hm-field__label" for="filter-status">Status</label>
+        <div class="hm-select-wrap"><select class="hm-select" id="filter-status" name="status"><option value="">All</option><option>To do</option><option>Done</option></select></div>
+      </div>
+      <button class="hm-button hm-button--primary" type="submit">Show tasks</button>
+    </div>
+    <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#filter"/></svg> Filter (0)</button>
+    <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+      <div class="hm-dialog__content">
+        <div class="hm-dialog__header">
+          <h2 class="hm-card-title" id="filter-sheet-title">Filter</h2>
+          <button class="hm-dialog__close" type="button" data-hm-dialog-close><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#close"/></svg><span class="hm-visually-hidden">Close</span></button>
+        </div>
+        <div data-hm-filter-slot></div>
+      </div>
+    </dialog>
+  </form>
+  <ul class="hm-list" aria-label="Tasks">
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Rake the leaves</span><span class="hm-list-item__meta">Garden, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Wipe the shelves</span><span class="hm-list-item__meta">Kitchen, done</span></span></div></li>
+  </ul>
 </main>
 ```
 
@@ -1048,7 +1066,7 @@ Apple: none. Google: none. Not called a stepper. In the guidelines from Apple a 
 
 ```html
 <ol class="hm-step-list" aria-label="Import">
-  <li class="hm-step-list__item hm-step-list__item--done"><a href="#">Choose file<span class="hm-visually-hidden">, done</span></a></li>
+  <li class="hm-step-list__item hm-step-list__item--done"><a href="/import/file">Choose file<span class="hm-visually-hidden">, done</span></a></li>
   <li class="hm-step-list__item" aria-current="step"><span>Match columns</span></li>
   <li class="hm-step-list__item"><span>Preview</span></li>
   <li class="hm-step-list__item"><span>Import</span></li>
@@ -1129,7 +1147,7 @@ The server decides what is valid and writes the error into the page. Say how to 
 ### Checked before it is sent
 
 ```html
-<form class="hm-form" method="post" action="#">
+<form class="hm-form" method="post" action="/plants">
   <div class="hm-field">
     <label class="hm-field__label" for="plant">Plant</label>
     <input class="hm-input" id="plant" name="plant" autocomplete="off" required data-hm-error="Write the name of the plant">
@@ -1183,7 +1201,7 @@ For a rule that HTML does not have, call `setCustomValidity` on the control with
 ### Rows that can be added and removed
 
 ```html
-<form class="hm-form" method="post" action="#">
+<form class="hm-form" method="post" action="/meals">
   <button class="hm-visually-hidden" type="submit" tabindex="-1" aria-hidden="true">Save</button>
   <fieldset class="hm-field">
     <legend class="hm-field__label">Ingredients</legend>
@@ -1263,12 +1281,12 @@ Use a card only for a unit, such as a dish with a photo or a task on a board. Ro
 <ul class="hm-grid">
   <li class="hm-card hm-card--link hm-stack hm-stack--small">
     <img class="hm-image hm-image--cover" src="/meal-pasta.svg" alt="">
-    <h2 class="hm-card-title"><a class="hm-link" href="/app/meals.html">Tomato pasta</a></h2>
+    <h2 class="hm-card-title"><a class="hm-link" href="/meals/1">Tomato pasta</a></h2>
     <p class="hm-text hm-text--muted">25 min</p>
   </li>
   <li class="hm-card hm-card--link hm-stack hm-stack--small">
     <img class="hm-image hm-image--cover" src="/meal-soup.svg" alt="">
-    <h2 class="hm-card-title"><a class="hm-link" href="/app/meals.html">Pea soup</a></h2>
+    <h2 class="hm-card-title"><a class="hm-link" href="/meals/2">Pea soup</a></h2>
     <p class="hm-text hm-text--muted">40 min</p>
   </li>
 </ul>
@@ -1313,7 +1331,7 @@ The text takes the free space in the row. A dot, a checkbox, a number or a statu
 <div>
   <h2 class="hm-list__heading">21 December 2026</h2>
   <ul class="hm-list">
-    <li><a class="hm-list-item" href="#"><span class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></span></a></li>
+    <li><a class="hm-list-item" href="/tasks/2"><span class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Water the plants</span><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></span></a></li>
   </ul>
 </div>
 ```
@@ -1332,8 +1350,8 @@ The text takes the free space in the row. A dot, a checkbox, a number or a statu
           <div><dt>Note</dt><dd>Let it cool first</dd></div>
         </dl>
         <div class="hm-button-group">
-          <a class="hm-button hm-button--secondary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a>
-          <a class="hm-button hm-button--danger hm-button--icon" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg><span class="hm-visually-hidden">Delete Clean the oven</span></a>
+          <a class="hm-button hm-button--secondary" href="/tasks/1/edit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a>
+          <a class="hm-button hm-button--danger hm-button--icon" href="/tasks/1/delete"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg><span class="hm-visually-hidden">Delete Clean the oven</span></a>
         </div>
       </div>
     </details>
@@ -1358,10 +1376,10 @@ A row that is done stays where it is, so that the order never changes under some
 ```html
 <div class="hm-stack">
   <ul class="hm-chips" aria-label="Show">
-    <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
-    <li><a class="hm-chip" href="#">Cleaning</a></li>
-    <li><a class="hm-chip" href="#">Shopping</a></li>
-    <li><a class="hm-chip" href="#">Energy</a></li>
+    <li><a class="hm-chip" href="/history" aria-current="true">All</a></li>
+    <li><a class="hm-chip" href="/history?tool=cleaning">Cleaning</a></li>
+    <li><a class="hm-chip" href="/history?tool=shopping">Shopping</a></li>
+    <li><a class="hm-chip" href="/history?tool=energy">Energy</a></li>
   </ul>
   <div>
     <h2 class="hm-list__heading">Today</h2>
@@ -1403,7 +1421,7 @@ The history of a tool is a list for each day, with chips that filter it. The chi
 </ul>
 ```
 
-The row is a form with one button. The hidden text names the item, so that the buttons can be told apart. For two actions or more, use a [menu](#menu), which leaves room for the text on a phone. A disclosure that belongs to such a row comes after `hm-list-item__row`, in a `<div class="hm-list-item__details">`.
+The row is a form with one button. The server saves and answers with a redirect to the same page, where the row is marked as done. The hidden text names the item, so that the buttons can be told apart. For two actions or more, use a [menu](#menu), which leaves room for the text on a phone. A disclosure that belongs to such a row comes after `hm-list-item__row`, in a `<div class="hm-list-item__details">`.
 
 ## Summary
 
@@ -1421,7 +1439,7 @@ Apple: none. Google: none. Neither has this component. It is what makes a page o
   <p class="hm-disc"><span class="hm-disc__fact">45</span> <span class="hm-disc__label">minutes left</span></p>
   <div class="hm-summary__more">
     <p>Then five words to practise.</p>
-    <a class="hm-button hm-button--primary" href="#">Start reading</a>
+    <a class="hm-button hm-button--primary" href="/readings/new">Start reading</a>
   </div>
 </section>
 ```
@@ -1498,25 +1516,25 @@ Apple: none. Google: none. Neither has this component. The nearest is a widget o
 
 ```html
 <ul class="hm-tool-list" aria-label="Tools">
-  <li><a href="#">
+  <li><a href="/cleaning">
     <span class="hm-tool-mark hm-hue-blue"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#tasks"/></svg></span>
     <span class="hm-tool-list__name">Cleaning</span>
     <span class="hm-tool-list__fact">2 left</span>
     <span class="hm-tool-list__detail">1 is overdue</span>
   </a></li>
-  <li><a href="#">
+  <li><a href="/meals">
     <span class="hm-tool-mark hm-hue-green"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#food"/></svg></span>
     <span class="hm-tool-list__name">Meals</span>
     <span class="hm-tool-list__fact">Tomato pasta</span>
     <span class="hm-tool-list__detail">Robin cooks at 18:00</span>
   </a></li>
-  <li><a href="#">
+  <li><a href="/homework">
     <span class="hm-tool-mark hm-hue-teal"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#education"/></svg></span>
     <span class="hm-tool-list__name">Homework</span>
     <span class="hm-tool-list__fact">3 today</span>
     <span class="hm-tool-list__detail">Maja, about 45 minutes</span>
   </a></li>
-  <li><a href="#">
+  <li><a href="/energy">
     <span class="hm-tool-mark hm-hue-clay"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#energy"/></svg></span>
     <span class="hm-tool-list__name">Energy</span>
     <span class="hm-tool-list__fact">260 kWh left</span>
@@ -1619,9 +1637,9 @@ Apple: Chart. Google: none.
       <table class="hm-table" aria-labelledby="links-title">
         <thead><tr><th scope="col">Kind</th><th scope="col" class="hm-table__number">Tasks</th></tr></thead>
         <tbody>
-          <tr data-hm-hue="blue"><th scope="row"><a class="hm-link" href="#">Water</a></th><td class="hm-table__number">9</td></tr>
-          <tr data-hm-hue="clay"><th scope="row"><a class="hm-link" href="#">Tidy</a></th><td class="hm-table__number">5</td></tr>
-          <tr data-hm-hue="violet"><th scope="row"><a class="hm-link" href="#">Repair</a></th><td class="hm-table__number">3</td></tr>
+          <tr data-hm-hue="blue"><th scope="row"><a class="hm-link" href="/tasks?category=water">Water</a></th><td class="hm-table__number">9</td></tr>
+          <tr data-hm-hue="clay"><th scope="row"><a class="hm-link" href="/tasks?category=tidy">Tidy</a></th><td class="hm-table__number">5</td></tr>
+          <tr data-hm-hue="violet"><th scope="row"><a class="hm-link" href="/tasks?category=repair">Repair</a></th><td class="hm-table__number">3</td></tr>
           <tr><th scope="row">Other</th><td class="hm-table__number">2</td></tr>
         </tbody>
       </table>
@@ -1694,8 +1712,8 @@ Apple: Table. Google: Data table.
       <thead>
         <tr>
           <td class="hm-table__select"><input class="hm-checkbox hm-js-only" type="checkbox" aria-label="Select all" data-hm-select-all></td>
-          <th scope="col" aria-sort="descending"><a class="hm-table__sort" href="#">Due</a></th>
-          <th scope="col"><a class="hm-table__sort" href="#">Task</a></th>
+          <th scope="col" aria-sort="descending"><a class="hm-table__sort" href="/tasks?sort=due">Due</a></th>
+          <th scope="col"><a class="hm-table__sort" href="/tasks?sort=task">Task</a></th>
           <th scope="col">Status</th>
           <th scope="col">Room</th>
           <th scope="col" class="hm-table__number">Time</th>
@@ -1714,8 +1732,8 @@ Apple: Table. Google: Data table.
             <details class="hm-menu">
               <summary class="hm-menu__trigger"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#more"/></svg><span class="hm-visually-hidden">Actions for Change the filter, 25 December</span></summary>
               <ul class="hm-menu__panel">
-                <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a></li>
-                <li><a class="hm-menu__item hm-menu__item--danger" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg> Delete</a></li>
+                <li><a class="hm-menu__item" href="/tasks/1/edit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a></li>
+                <li><a class="hm-menu__item hm-menu__item--danger" href="/tasks/1/delete"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg> Delete</a></li>
               </ul>
             </details>
           </td>
@@ -1731,8 +1749,8 @@ Apple: Table. Google: Data table.
             <details class="hm-menu">
               <summary class="hm-menu__trigger"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#more"/></svg><span class="hm-visually-hidden">Actions for Water the plants, 21 December</span></summary>
               <ul class="hm-menu__panel">
-                <li><a class="hm-menu__item" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a></li>
-                <li><a class="hm-menu__item hm-menu__item--danger" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg> Delete</a></li>
+                <li><a class="hm-menu__item" href="/tasks/2/edit"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#edit"/></svg> Edit</a></li>
+                <li><a class="hm-menu__item hm-menu__item--danger" href="/tasks/2/delete"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#trash"/></svg> Delete</a></li>
               </ul>
             </details>
           </td>
@@ -1752,14 +1770,14 @@ Apple: Table. Google: Data table.
       <span>1–2 of 27</span>
       <span class="hm-pagination__buttons">
         <span aria-disabled="true"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-left"/></svg><span class="hm-visually-hidden">No previous page</span></span>
-        <a href="#" rel="next"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next page</span></a>
+        <a href="/tasks?page=2" rel="next"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg><span class="hm-visually-hidden">Next page</span></a>
       </span>
     </nav>
   </div>
 </form>
 ```
 
-Headings that sort are links, and the server returns the sorted page. Set `aria-sort` on the heading in use. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. If a deletion can be undone, delete at once and offer to undo it in a [banner](#banner). Otherwise let the server answer with a page that lists the rows and asks, with a solid red button.
+Headings that sort are links, and the server returns the sorted page. Set `aria-sort` on the heading in use. The link in it then leads to the opposite order. The steps between pages are links too, and one that leads nowhere is a `span` with `aria-disabled="true"`. The actions for selected rows are hidden while nothing is selected, and stay in sight while something is. If a deletion can be undone, delete at once and offer to undo it in a [banner](#banner). Otherwise let the server answer with a page that lists the rows and asks, with a solid red button.
 
 ### Selection on a small screen
 
@@ -1767,8 +1785,8 @@ Headings that sort are links, and the server returns the sorted page. Set `aria-
 <form class="hm-stack hm-stack--small" method="post" action="/tasks/bulk" data-hm-selection>
   <label class="hm-choice hm-js-only"><input class="hm-checkbox" type="checkbox" data-hm-select-all>Select all on this page</label>
   <ul class="hm-list">
-    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="1" aria-label="Select Clean the oven" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Clean the oven</a><span class="hm-list-item__meta">Kitchen</span></span><span class="hm-number">45 min</span></div></li>
-    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="2" aria-label="Select Water the plants" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="#">Water the plants</a><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="1" aria-label="Select Clean the oven" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="/tasks/1">Clean the oven</a><span class="hm-list-item__meta">Kitchen</span></span><span class="hm-number">45 min</span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><input class="hm-checkbox" type="checkbox" name="task" value="2" aria-label="Select Water the plants" data-hm-select-row><span class="hm-list-item__text"><a class="hm-link hm-list-item__title" href="/tasks/2">Water the plants</a><span class="hm-list-item__meta">Garden</span></span><span class="hm-number">20 min</span></div></li>
   </ul>
   <div class="hm-toolbar">
     <span class="hm-toolbar__count hm-js-only" role="status" data-hm-selection-count="{count} selected"></span>
@@ -1813,9 +1831,9 @@ Apple: Badge. Google: Badge.
 
 ```html
 <ul class="hm-chips" aria-label="Quick filters">
-  <li><a class="hm-chip" href="#" aria-current="true">All</a></li>
-  <li><a class="hm-chip" href="#">Overdue <span class="hm-badge">2</span></a></li>
-  <li><a class="hm-chip" href="#">News <span class="hm-badge"></span><span class="hm-visually-hidden">, something new</span></a></li>
+  <li><a class="hm-chip" href="/tasks" aria-current="true">All</a></li>
+  <li><a class="hm-chip" href="/tasks?show=overdue">Overdue <span class="hm-badge">2</span></a></li>
+  <li><a class="hm-chip" href="/tasks?show=news">News <span class="hm-badge"></span><span class="hm-visually-hidden">, something new</span></a></li>
 </ul>
 ```
 
@@ -1838,7 +1856,7 @@ Apple: none. Google: Banner. Not called an alert. For Apple an alert is a dialog
   </div>
   <div class="hm-banner hm-tone-accent">
     <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#warning"/></svg>
-    <div class="hm-banner__body"><p>2 tasks are overdue. <a class="hm-link" href="#">Review now</a></p></div>
+    <div class="hm-banner__body"><p>2 tasks are overdue. <a class="hm-link" href="/tasks?show=overdue">Review now</a></p></div>
   </div>
   <div class="hm-banner hm-tone-negative" role="alert">
     <svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#error"/></svg>
@@ -1874,7 +1892,7 @@ After something that can be undone, say what happened and offer to undo it, inst
     <h2 class="hm-text hm-banner__title" id="next-step">3 tasks have no one assigned</h2>
     <p class="hm-text--small">Assign them so that everyone knows what to do.</p>
   </div>
-  <a class="hm-button hm-button--primary" href="#">Review tasks <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a>
+  <a class="hm-button hm-button--primary" href="/tasks?show=unassigned">Review tasks <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg></a>
 </section>
 ```
 
@@ -1929,7 +1947,7 @@ One dialog on the page serves every row. The link that opens it carries the text
 </dialog>
 ```
 
-`hm-dialog--sheet` places the dialog at the bottom edge below 600 px.
+The form is sent like any other. The server saves, answers with a redirect to the page and says what happened in a [banner](#banner). `hm-dialog--sheet` places the dialog at the bottom edge below 600 px.
 
 ### Attributes
 
@@ -1957,7 +1975,7 @@ Apple: none. Google: none. Neither lists it as a component.
 <div class="hm-empty-state">
   <h2 class="hm-section-title">No tasks yet</h2>
   <p>Add the first one, or import a list from a file.</p>
-  <a class="hm-button hm-button--primary" href="#"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> New task</a>
+  <a class="hm-button hm-button--primary" href="/tasks/new"><svg class="hm-icon" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#plus"/></svg> New task</a>
 </div>
 ```
 
@@ -2018,13 +2036,13 @@ Apple: Progress indicator, or gauge for a limit. Google: Progress indicator.
 ```html
 <ul class="hm-progress-list">
   <li class="hm-progress-row hm-progress-row--link hm-hue-clay">
-    <span class="hm-progress-row__label"><a href="#">Groceries</a></span>
+    <span class="hm-progress-row__label"><a href="/budget/groceries">Groceries</a></span>
     <progress class="hm-progress" value="310" max="450" aria-hidden="true"></progress>
     <span class="hm-progress-row__value"><span>140 left</span><span class="hm-progress-row__detail">310 of 450</span></span>
     <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg>
   </li>
   <li class="hm-progress-row hm-progress-row--link hm-hue-clay">
-    <span class="hm-progress-row__label"><a href="#">Eating out</a></span>
+    <span class="hm-progress-row__label"><a href="/budget/eating-out">Eating out</a></span>
     <progress class="hm-progress" value="60" max="120" aria-hidden="true"></progress>
     <span class="hm-progress-row__value"><span>60 left</span><span class="hm-progress-row__detail">60 of 120</span></span>
     <svg class="hm-icon hm-icon--small" aria-hidden="true"><use href="/static/vendor/hemma-ui/icons.svg#chevron-right"/></svg>

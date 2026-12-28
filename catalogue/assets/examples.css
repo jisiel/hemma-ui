@@ -1,0 +1,16 @@
+/* The answer in an example, where an app would show another page. Not part of Hemma UI. */
+.cat-answer {
+  position: fixed;
+  z-index: 50;
+  inset-inline: var(--hm-space-4);
+  bottom: calc(var(--hm-space-4) + env(safe-area-inset-bottom));
+  width: fit-content;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+@media (width < 64em) {
+  body:not(:has(.cat-main)):has(.hm-tab-bar) .cat-answer {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}

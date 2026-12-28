@@ -10,11 +10,11 @@ google: Menu
 <details class="hm-menu">
   <summary class="hm-menu__trigger hm-menu__trigger--outlined">{{icon more}}<span class="hm-visually-hidden">Actions for Water the plants</span></summary>
   <ul class="hm-menu__panel hm-menu__panel--start">
-    <li><a class="hm-menu__item" href="#">{{icon eye}} Show details</a></li>
-    <li><a class="hm-menu__item" href="#">{{icon edit}} Edit</a></li>
+    <li><a class="hm-menu__item" href="/tasks/1">{{icon eye}} Show details</a></li>
+    <li><a class="hm-menu__item" href="/tasks/1/edit">{{icon edit}} Edit</a></li>
     <li><button class="hm-menu__item" type="button">{{icon copy}} Duplicate</button></li>
     <li class="hm-menu__separator" aria-hidden="true"></li>
-    <li><a class="hm-menu__item hm-menu__item--danger" href="#">{{icon trash}} Delete</a></li>
+    <li><a class="hm-menu__item hm-menu__item--danger" href="/tasks/1/delete">{{icon trash}} Delete</a></li>
   </ul>
 </details>
 <!-- /example -->
@@ -22,12 +22,12 @@ google: Menu
 <p>An action that changes something is a form in the item: <code>&lt;li&gt;&lt;form method="post" action="/tasks/2/copy"&gt;&lt;button class="hm-menu__item"&gt;Duplicate&lt;/button&gt;&lt;/form&gt;&lt;/li&gt;</code>.</p>
 <!-- example: In the top app bar | narrow -->
 <header class="hm-top-app-bar">
-  <a class="hm-brand" href="#"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
+  <a class="hm-brand" href="/"><img src="/static/vendor/hemma-ui/images/logo-mark.svg" alt="" width="32" height="32">Hemma</a>
   <details class="hm-menu">
     <summary class="hm-menu__trigger hm-menu__trigger--outlined">{{icon menu}}<span class="hm-visually-hidden">More</span></summary>
     <ul class="hm-menu__panel">
-      <li><a class="hm-menu__item" href="#">{{icon user}} Account</a></li>
-      <li><a class="hm-menu__item" href="#">{{icon settings}} Settings</a></li>
+      <li><a class="hm-menu__item" href="/account">{{icon user}} Account</a></li>
+      <li><a class="hm-menu__item" href="/settings">{{icon settings}} Settings</a></li>
       <li class="hm-menu__separator" aria-hidden="true"></li>
       <li><form method="post" action="/sign-out"><button class="hm-menu__item" type="submit">{{icon logout}} Sign out</button></form></li>
     </ul>

@@ -8,46 +8,21 @@ naming: Neither has this component. It is made of a search field, selects and a 
 -->
 <p>The page shows the filter in its address, so a filtered list can be bookmarked and survives going back. Resize the window below 600 px, or open the small example, to see the sheet.</p>
 <!-- example: Filter bar -->
-<form class="hm-filter-bar" method="get" action="/tasks" data-hm-filter-bar>
-  <div class="hm-input-group">{{icon search}}<input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
-  <div class="hm-filter-bar__fields">
-    <div class="hm-field">
-      <label class="hm-field__label" for="filter-status">Status</label>
-      <div class="hm-select-wrap"><select class="hm-select" id="filter-status" name="status"><option value="">All</option><option>To do</option><option>Done</option></select></div>
-    </div>
-    <div class="hm-field">
-      <label class="hm-field__label" for="filter-room">Room</label>
-      <div class="hm-select-wrap"><select class="hm-select" id="filter-room" name="room"><option value="">All</option><option>Kitchen</option><option>Garden</option></select></div>
-    </div>
-    <button class="hm-button hm-button--secondary" type="submit">{{icon filter}} Show</button>
-  </div>
-  <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet">{{icon filter}} Filter (0)</button>
-  <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
-    <div class="hm-dialog__content">
-      <div class="hm-dialog__header">
-        <h2 class="hm-card-title" id="filter-sheet-title">Filter</h2>
-        <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{icon close}}<span class="hm-visually-hidden">Close</span></button>
-      </div>
-      <div data-hm-filter-slot></div>
-    </div>
-  </dialog>
-</form>
-<!-- /example -->
-<p>The search field can be left out. A search without other fields is a <a class="hm-link" href="/search-field.html">search field</a> in a form of its own.</p>
-<p>The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted, and neither is "Sort by" with the usual order, so give that option <code>value=""</code>. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in <code>aria-label</code>.</p>
-<!-- example: On a small screen | narrow -->
-<main class="hm-main hm-stack">
-  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
-  <form class="hm-filter-bar" method="get" data-hm-filter-bar>
+<div class="hm-stack">
+  <form class="hm-filter-bar" method="get" action="/tasks" data-hm-filter-bar>
     <div class="hm-input-group">{{icon search}}<input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
     <div class="hm-filter-bar__fields">
       <div class="hm-field">
         <label class="hm-field__label" for="filter-status">Status</label>
         <div class="hm-select-wrap"><select class="hm-select" id="filter-status" name="status"><option value="">All</option><option>To do</option><option>Done</option></select></div>
       </div>
-      <button class="hm-button hm-button--primary" type="submit">Show tasks</button>
+      <div class="hm-field">
+        <label class="hm-field__label" for="filter-room">Room</label>
+        <div class="hm-select-wrap"><select class="hm-select" id="filter-room" name="room"><option value="">All</option><option>Kitchen</option><option>Garden</option></select></div>
+      </div>
+      <button class="hm-button hm-button--secondary" type="submit">{{icon filter}} Show</button>
     </div>
-    <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet">{{icon filter}} Filter (1)</button>
+    <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet">{{icon filter}} Filter (0)</button>
     <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
       <div class="hm-dialog__content">
         <div class="hm-dialog__header">
@@ -58,6 +33,44 @@ naming: Neither has this component. It is made of a search field, selects and a 
       </div>
     </dialog>
   </form>
+  <ul class="hm-list" aria-label="Tasks">
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Rake the leaves</span><span class="hm-list-item__meta">Garden, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Wipe the shelves</span><span class="hm-list-item__meta">Kitchen, done</span></span></div></li>
+  </ul>
+</div>
+<!-- /example -->
+<p>The form asks for the same page with the choices in its address. The server lists what matches, keeps the choices in the fields and says so when nothing does.</p>
+<p>The search field can be left out. A search without other fields is a <a class="hm-link" href="/search-field.html">search field</a> in a form of its own.</p>
+<p>The server writes the number in "Filter (0)". It is how many of the fields in the sheet that have a value. The search is not counted, and neither is "Sort by" with the usual order, so give that option <code>value=""</code>. The search field is narrow on a phone, so its placeholder is one or two short words. The full name is in <code>aria-label</code>.</p>
+<!-- example: On a small screen | narrow -->
+<main class="hm-main hm-stack">
+  <header class="hm-page-header"><div class="hm-page-header__text"><h1 class="hm-title">Tasks</h1></div></header>
+  <form class="hm-filter-bar" method="get" action="/tasks" data-hm-filter-bar>
+    <div class="hm-input-group">{{icon search}}<input class="hm-input" type="search" name="q" aria-label="Search tasks" placeholder="Search tasks"></div>
+    <div class="hm-filter-bar__fields">
+      <div class="hm-field">
+        <label class="hm-field__label" for="filter-status">Status</label>
+        <div class="hm-select-wrap"><select class="hm-select" id="filter-status" name="status"><option value="">All</option><option>To do</option><option>Done</option></select></div>
+      </div>
+      <button class="hm-button hm-button--primary" type="submit">Show tasks</button>
+    </div>
+    <button class="hm-button hm-button--secondary hm-filter-bar__open" type="button" data-hm-dialog-open="filter-sheet">{{icon filter}} Filter (0)</button>
+    <dialog class="hm-dialog hm-dialog--sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+      <div class="hm-dialog__content">
+        <div class="hm-dialog__header">
+          <h2 class="hm-card-title" id="filter-sheet-title">Filter</h2>
+          <button class="hm-dialog__close" type="button" data-hm-dialog-close>{{icon close}}<span class="hm-visually-hidden">Close</span></button>
+        </div>
+        <div data-hm-filter-slot></div>
+      </div>
+    </dialog>
+  </form>
+  <ul class="hm-list" aria-label="Tasks">
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Clean the oven</span><span class="hm-list-item__meta">Kitchen, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Rake the leaves</span><span class="hm-list-item__meta">Garden, to do</span></span></div></li>
+    <li class="hm-list-item"><div class="hm-list-item__row"><span class="hm-list-item__text"><span class="hm-list-item__title">Wipe the shelves</span><span class="hm-list-item__meta">Kitchen, done</span></span></div></li>
+  </ul>
 </main>
 <!-- /example -->
 <p>The fields are moved, not copied, so there is one set of controls. Without script they stay visible below the search field.</p>
