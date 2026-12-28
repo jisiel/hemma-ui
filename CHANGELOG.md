@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 4.1.1 – Unreleased
+
+- `COMPONENTS.md`: the error summary is shown with the field that it leads to, and `hm-dot--hollow` is described
+
 ## 4.1.0 – 2026-12-28
 
 - Segmented control with the pages of an app: five pages have room on a phone 390 px wide. On a smaller one the row scrolls, with the open page in sight
