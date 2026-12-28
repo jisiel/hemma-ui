@@ -1033,6 +1033,7 @@ legend.hm-field__label {
 .hm-input-group:has([data-hm-filter-list]) ~ * > .hm-option-list {
   max-height: 24rem;
   overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 .hm-option-list {
   margin: 0;
