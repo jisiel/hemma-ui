@@ -366,7 +366,7 @@ test("theme choice is kept on the next page", async ({ page }) => {
   await expect(page.locator(".hm-sidebar .hm-theme-toggle")).toHaveAccessibleName("Change to the light theme");
   await page.goto("/button.html");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(31, 27, 26)");
+  await expect(page.locator(".cat-example__preview").first()).toHaveCSS("background-color", "rgb(31, 27, 26)");
 });
 
 test("app overrides win whatever the stylesheet order", async ({ page }) => {
