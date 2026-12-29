@@ -19,6 +19,8 @@ jobs:
     # Skipped until GitHub Pages is turned on for the repository.
     if: github.event.repository.has_pages
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.release.outputs.waits != 'true' }}
     steps:
       # The site is the latest release, with later corrections of its texts.
       - uses: actions/checkout@v7
@@ -30,6 +32,18 @@ jobs:
         with:
           ref: main
           path: main
+      # GitHub Pages keeps the first site that it gets for a commit. The commit of a release is therefore not published
+      # from main, but when stable is set to it.
+      - name: Look for a release that is on its way
+        id: release
+        if: github.ref_name == 'main'
+        working-directory: main
+        run: |
+          version="$(jq -r .version dist/manifest.json)"
+          if grep -q "^## $version – 20" CHANGELOG.md && [ -z "$(git ls-remote --tags origin "v$version")" ]; then
+            echo "waits=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$version has a date but no tag yet. The site is published when stable is set."
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -51,6 +65,7 @@ jobs:
   publish:
     name: Publish on GitHub Pages
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
