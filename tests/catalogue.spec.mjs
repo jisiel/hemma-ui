@@ -379,6 +379,31 @@ for (const width of [390, 768]) {
   });
 }
 
+for (const colorScheme of ["light", "dark"]) {
+  test(`the examples have the colours of an app, and the catalogue has its own, in the ${colorScheme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    const colours = (selector) => page.locator(selector).first().evaluate((element) => {
+      const { backgroundColor, color } = getComputedStyle(element);
+      const probe = element.appendChild(document.createElement("i"));
+      const tokens = ["surface", "surface-raised", "sidebar", "border", "control-border", "text-muted", "heading", "selected", "on-selected"].map((name) => {
+        probe.style.color = `var(--hm-color-${name})`;
+        return getComputedStyle(probe).color;
+      });
+      probe.remove();
+      return { backgroundColor, color, tokens };
+    });
+    await page.goto("/app/");
+    const app = await colours("body");
+    await page.goto("/banner.html");
+    expect(await colours(".cat-example__preview")).toEqual(app);
+    const own = await colours("body");
+    expect(own.backgroundColor).not.toBe(app.backgroundColor);
+    expect(own.tokens).not.toEqual(app.tokens);
+    await page.goto("/");
+    expect(await colours(".cat-overview__preview")).toEqual(app);
+  });
+}
+
 test("the whole sidebar is in sight in its example", async ({ page }) => {
   await page.goto("/sidebar.html");
   const hidden = await page.frameLocator("iframe").first().locator(".hm-sidebar").evaluate((sidebar) => sidebar.scrollHeight - sidebar.clientHeight);
