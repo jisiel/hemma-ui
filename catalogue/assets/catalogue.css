@@ -1,4 +1,57 @@
 /* Styles for the catalogue itself. Not part of Hemma UI. */
+
+/* The catalogue is white and grey, so that it is not taken for an app. The examples keep the colours of Hemma UI,
+   which are put aside here and taken back where a component is shown. */
+:root {
+  --cat-app-bg: var(--hm-color-bg);
+  --cat-app-surface: var(--hm-color-surface);
+  --cat-app-surface-raised: var(--hm-color-surface-raised);
+  --cat-app-surface-hover: var(--hm-color-surface-hover);
+  --cat-app-sidebar: var(--hm-color-sidebar);
+  --cat-app-border: var(--hm-color-border);
+  --cat-app-control-border: var(--hm-color-control-border);
+  --cat-app-text: var(--hm-color-text);
+  --cat-app-text-muted: var(--hm-color-text-muted);
+  --cat-app-heading: var(--hm-color-heading);
+  --cat-app-selected: var(--hm-color-selected);
+  --cat-app-on-selected: var(--hm-color-on-selected);
+}
+
+body:has(.cat-main) {
+  --hm-color-bg: light-dark(#ffffff, #151515);
+  --hm-color-surface: light-dark(#f7f7f7, #202020);
+  --hm-color-surface-raised: light-dark(#ebebeb, #2c2c2c);
+  --hm-color-surface-hover: light-dark(#f2f2f2, #262626);
+  --hm-color-sidebar: light-dark(#f5f5f5, #1c1c1c);
+  --hm-color-border: light-dark(#e2e2e2, #363636);
+  --hm-color-control-border: light-dark(#858585, #8f8f8f);
+  --hm-color-text: light-dark(#242424, #ededed);
+  --hm-color-text-muted: light-dark(#5c5c5c, #b4b4b4);
+  --hm-color-heading: var(--hm-color-text);
+  --hm-color-selected: light-dark(#e4e4e4, #383838);
+  --hm-color-on-selected: var(--hm-color-text);
+}
+
+:is(.cat-example__preview, .cat-overview__preview, .cat-swatch) {
+  --hm-color-bg: var(--cat-app-bg);
+  --hm-color-surface: var(--cat-app-surface);
+  --hm-color-surface-raised: var(--cat-app-surface-raised);
+  --hm-color-surface-hover: var(--cat-app-surface-hover);
+  --hm-color-sidebar: var(--cat-app-sidebar);
+  --hm-color-border: var(--cat-app-border);
+  --hm-color-control-border: var(--cat-app-control-border);
+  --hm-color-text: var(--cat-app-text);
+  --hm-color-text-muted: var(--cat-app-text-muted);
+  --hm-color-heading: var(--cat-app-heading);
+  --hm-color-selected: var(--cat-app-selected);
+  --hm-color-on-selected: var(--cat-app-on-selected);
+}
+
+:is(.cat-example__preview, .cat-overview__preview) {
+  background: var(--hm-color-bg);
+  color: var(--hm-color-text);
+}
+
 .cat-main {
   display: grid;
   --hm-content-width: 64rem;
@@ -147,6 +200,7 @@
 
 .cat-overview > ul > li {
   --hm-card-padding: var(--hm-space-4);
+  background: var(--hm-color-bg);
 }
 
 .cat-overview > ul > li > :is(h3, p) {
@@ -168,7 +222,6 @@
   overflow: hidden;
   border-bottom: 1px solid var(--hm-color-border);
   border-radius: calc(var(--hm-radius-card) - 1px) calc(var(--hm-radius-card) - 1px) 0 0;
-  background: var(--hm-color-bg);
 }
 
 .cat-overview__preview > div {
@@ -630,5 +683,6 @@
   .cat-example__preview:not(.cat-example__preview--frame) {
     padding: 0;
     border: 0;
+    background: none;
   }
 }
