@@ -109,13 +109,14 @@
     flex-basis: min(13rem, 100% - 3.5rem);
   }
 
-  /* A title alone asks for the width of its words, so the button is beside it whenever both fit on one line. */
-  .hm-banner:has(> :is(.hm-button, form)) > .hm-banner__body:not(:has(> :nth-child(2))) {
+  /* A title alone asks for the width of its words, so the button is beside it whenever both fit on one line.
+     With a button that closes the banner there are two to keep together, so that one is left as it is. */
+  .hm-banner:has(> :is(.hm-button, form)):not(:has(> .hm-banner__dismiss)) > .hm-banner__body:has(> .hm-banner__title:only-child) {
     flex-basis: auto;
     max-width: calc(100% - 2rem);
   }
 
-  .hm-banner--prominent:has(> :is(.hm-button, form)) > .hm-banner__body:not(:has(> :nth-child(2))) {
+  .hm-banner--prominent:has(> :is(.hm-button, form)):not(:has(> .hm-banner__dismiss)) > .hm-banner__body:has(> .hm-banner__title:only-child) {
     max-width: calc(100% - 2.75rem);
   }
 }
