@@ -1754,6 +1754,13 @@ legend.hm-field__label {
   .hm-banner:has(> :is(.hm-button, form)) > .hm-banner__body:has(> :nth-child(2)) {
     flex-basis: min(13rem, 100% - 3.5rem);
   }
+  .hm-banner:has(> :is(.hm-button, form)):not(:has(> .hm-banner__dismiss)) > .hm-banner__body:has(> .hm-banner__title:only-child) {
+    flex-basis: auto;
+    max-width: calc(100% - 2rem);
+  }
+  .hm-banner--prominent:has(> :is(.hm-button, form)):not(:has(> .hm-banner__dismiss)) > .hm-banner__body:has(> .hm-banner__title:only-child) {
+    max-width: calc(100% - 2.75rem);
+  }
 }
 @media (width < 17em) {
   .hm-banner {

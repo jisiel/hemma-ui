@@ -809,6 +809,47 @@ test("a banner with a text and a button puts the button below on a phone", async
   expect(await below("", button)).toBe(false);
 });
 
+test("a banner with only a title has its button beside it on a phone when both fit on one line", async ({ page }) => {
+  await page.goto("/banner.html");
+  const look = (title, text = "") =>
+    page.evaluate(
+      ([title, text]) => {
+        document.querySelector("main").innerHTML = `<div class="hm-banner"><svg class="hm-icon" aria-hidden="true"></svg><div class="hm-banner__body"><p class="hm-banner__title">${title}</p>${text}</div><a class="hm-button hm-button--primary" href="#">Categorise</a></div>`;
+        const [banner, icon, body, button] = [".hm-banner", ".hm-icon", ".hm-banner__body", ".hm-button"].map((one) => document.querySelector(`main ${one}`).getBoundingClientRect());
+        return {
+          below: button.top >= body.bottom,
+          // The icon is beside the words, and nothing leaves the banner.
+          whole: icon.right <= body.left && icon.top < body.bottom && button.right <= banner.right && body.right <= banner.right,
+        };
+      },
+      [title, text],
+    );
+  const long = "Twelve rows from the latest file have no category yet";
+  for (const size of ["", "150%", "200%"]) {
+    for (const width of [320, 390, 430]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), size);
+      const where = `${width} px, text ${size || "100%"}`;
+      const short = await look("6 to sort");
+      if (!size) expect(short.below, where).toBe(false);
+      expect(short.whole, where).toBe(true);
+      expect(await look(long), where).toEqual({ below: true, whole: true });
+      expect(await look("6 to sort", `<p>${long}.</p>`), where).toEqual({ below: true, whole: true });
+    }
+  }
+});
+
+test("a banner on a small phone keeps its button and the one that closes it on the same line", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/banner.html");
+  const [button, dismiss] = await page.evaluate(() => {
+    document.querySelector("main").innerHTML = `<div class="hm-banner"><svg class="hm-icon" aria-hidden="true"></svg><div class="hm-banner__body"><p class="hm-banner__title">6 to sort</p></div><a class="hm-button hm-button--primary" href="#">Categorise</a><button class="hm-banner__dismiss" type="button"><svg class="hm-icon" aria-hidden="true"></svg></button></div>`;
+    return [".hm-button", ".hm-banner__dismiss"].map((one) => document.querySelector(`main ${one}`).getBoundingClientRect().toJSON());
+  });
+  expect(dismiss.top).toBeLessThan(button.bottom);
+  expect(dismiss.left).toBeGreaterThanOrEqual(button.right);
+});
+
 test("names in a legend are links where the table has them", async ({ page }) => {
   await page.goto("/chart.html");
   const linked = page.locator('figure[aria-labelledby="links-title"] .hm-chart__graphic');
