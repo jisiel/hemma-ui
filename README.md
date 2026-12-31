@@ -106,7 +106,7 @@ npx playwright test --project=chromium
 
 [AGENTS.md](AGENTS.md) has the rules for a change, for people as well as coding agents. Faults and wishes are welcome as [issues](https://github.com/jisiel/hemma-ui/issues).
 
-GitHub runs the tests for every pull request, and in Chromium, Firefox and WebKit before a release, see [docs/releasing.md](docs/releasing.md#tests). They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, difficult content in every component, that every control in the examples does something, text of twice the size, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server. No one has listened to the components with a screen reader yet, see [what has been checked](docs/accessibility.md#what-has-been-checked).
+GitHub runs the tests for every pull request, and in Chromium, Firefox and WebKit before a release, see [docs/releasing.md](docs/releasing.md#tests). They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, difficult content in every component, that every control in the examples does something, text of twice the size, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server. [docs/accessibility.md](docs/accessibility.md#what-has-been-checked) says what has been checked for accessibility and what is left.
 
 Names say what a component is, not which tool it was made for. A new component gets a stylesheet in `src/css/`, a page in `catalogue/components/` and, if it has behaviour, a script in `src/js/` and a test. Script reads its settings and texts from the HTML.
 

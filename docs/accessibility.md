@@ -6,10 +6,10 @@ The goal is WCAG 2.2 level AA. The catalogue describes what each component needs
 
 The tests on GitHub check every page of the catalogue against the axe rules in both themes, and try keyboard use, widths from 320 pixels, text of twice the size and pages without JavaScript.
 
-Two things are left, so the goal is not confirmed yet:
+Still to do:
 
-- No one has listened to the components with a screen reader, see [issue 49](https://github.com/jisiel/hemma-ui/issues/49).
-- Only a few pages have been tried on a real phone, see [issue 50](https://github.com/jisiel/hemma-ui/issues/50).
+- Listen to every component with a screen reader, [issue 49](https://github.com/jisiel/hemma-ui/issues/49)
+- Try the components on real phones and tablets, [issue 50](https://github.com/jisiel/hemma-ui/issues/50)
 
 ## Hemma UI takes care of
 
