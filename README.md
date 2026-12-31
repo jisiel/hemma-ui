@@ -124,7 +124,7 @@ Current versions of Chrome, Edge, Firefox and Safari. The CSS features in use ne
 
 ## How it was made
 
-Claude, an AI model from Anthropic, wrote the code and the documentation under my direction. What Hemma UI is for, and the choices above, are mine.
+Claude, an AI model from Anthropic, wrote the code and the documentation under my direction. The choices in "Why I build it" are mine.
 
 ## Licence
 
