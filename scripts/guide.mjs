@@ -60,7 +60,9 @@ export async function writeGuides(root, version) {
     `# Names\n\nThe names follow the [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/components) from Apple and [Material Design](https://m3.material.io/components) from Google. A class has the name of its component. This table is written by \`npm run build\` from the pages in \`catalogue/components/\`.\n\n| Hemma UI | Apple | Google | Why |\n| --- | --- | --- | --- |\n${table.join("\n")}\n`,
   );
 
+  // In dist/ the two guides are beside each other.
   const guide = (await read("src/GUIDE.md"))
+    .replaceAll("](../dist/", "](")
     .replaceAll("{{version}}", version)
     .replace("{{theme-large}}", `:root {\n  ${(await read("catalogue/assets/theme-example.css")).split(/\n\n(?=  --hm-font-size-body)/)[1].trim()}`)
     .replace("{{theme-compact}}", (await read("catalogue/assets/theme-compact.css")).trim())
