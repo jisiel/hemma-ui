@@ -4,6 +4,8 @@ Components in plain HTML, CSS and JavaScript for web apps. They work with any fr
 
 Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and the same two kinds of page, and each has a colour of its own.
 
+**[Try every component in the catalogue](https://hemma-ui.sirenelwing.se)**, or open the [example app](https://hemma-ui.sirenelwing.se/app/).
+
 ![Start page of the example app in the light theme](docs/overview-light.png)
 
 ## Use it in an app
@@ -118,7 +120,13 @@ Current versions of Chrome, Edge, Firefox and Safari. The CSS features in use ne
 
 ## How it was made
 
-Claude, an AI model from Anthropic, wrote the code and the documentation under my direction.
+Claude, an AI model from Anthropic, wrote the code and the documentation under my direction. I decided what Hemma UI is, and what it is not:
+
+- **One way to use each component.** The look changes only through documented CSS variables, so that apps with the same version look and work the same.
+- **No framework, and nothing from other servers.** An app keeps its own templates and serves every file itself.
+- **Changes come from real apps.** The library changes only when a real app needs it.
+
+The first versions were made in a few days in December 2026. A change that apps have to follow always gets a new major version, also when it comes the day after the last one, and that is why the numbers rose so fast.
 
 ## Licence
 
