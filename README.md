@@ -2,7 +2,7 @@
 
 Components in plain HTML, CSS and JavaScript for web apps. They work with any framework on the server, such as Django, Flask, Rails or ASP.NET, and with none at all. There is nothing to install in the app and no JavaScript framework to adopt. Pages keep working when JavaScript does not run.
 
-Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and the same two kinds of page, and each has a colour of its own.
+Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and the same two kinds of page, and each has a colour of its own. I build it for my own apps, which run on a Raspberry Pi or a server.
 
 **[Try every component in the catalogue](https://hemma-ui.sirenelwing.se)**, or open the [example app](https://hemma-ui.sirenelwing.se/app/).
 
