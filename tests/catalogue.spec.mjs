@@ -185,7 +185,7 @@ for (const width of [320, 1280]) {
     const link = page.getByRole("link", { name: "Hemma UI on GitHub" });
     await expect(link).toHaveCount(1);
     await expect(link).toBeInViewport({ ratio: 1 });
-    await expect(link).toHaveAttribute("href", "https://github.com/sirenelwing/hemma-ui");
+    await expect(link).toHaveAttribute("href", "https://github.com/jisiel/hemma-ui");
   });
 }
 

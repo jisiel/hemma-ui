@@ -31,7 +31,7 @@ git push --atomic origin v1.2.0 HEAD:stable
 
 `stable` publishes the new version as the main site, see "Publish the catalogue". GitHub refuses the push if the tests have not passed for that commit, or if step 4 was left out. Then neither the tag nor `stable` is changed. Do not force it.
 
-7. The tag starts `.github/workflows/release.yml`, which makes a release on GitHub with the text from the changelog and a zip file. The text begins with which file to download, since GitHub always adds "Source code" too. `scripts/package.mjs` decides what is in it: `dist/` as `hemma-ui/`, the files and guides for Flask and Django, and the licence. Check that it is there.
+7. The tag starts `.github/workflows/release.yml`, which makes a release on GitHub with the text from the changelog and a zip file. The text begins with which file to download, since GitHub always adds "Source code" too. `scripts/package.mjs` decides what is in it: `dist/` as `hemma-ui/`, the files and guides for Flask and Django, and the licence. Check that it is there, and that the main site shows the new version.
 
 `dist/` is committed so that a tag holds everything an app needs. The build gives the same files every time from the same sources. A published version is never changed.
 
@@ -50,7 +50,7 @@ GitHub Pages publishes two versions of the catalogue:
 | https://hemma-ui.sirenelwing.se | The latest release | `stable` |
 | https://hemma-ui.sirenelwing.se/preview/ | What is being made for the next release, with a bar that says so | `main` |
 
-A push to either branch publishes both, with `.github/workflows/catalogue.yml`. A merge into `main` therefore only changes the preview. The catalogue uses the committed `dist/`, so changes in `src/` show after the next build is committed. Search engines are asked to leave out the preview. Older versions are not published, since every zip file has the guide and the components of its version.
+A push to either branch publishes both, with `.github/workflows/catalogue.yml`. A merge into `main` therefore only changes the preview. The exception is a version that has its date in the changelog but no tag yet: GitHub Pages keeps the first site it gets for a commit, so that one is published when `stable` is set. The catalogue uses the committed `dist/`, so changes in `src/` show after the next build is committed. Search engines are asked to leave out the preview. Older versions are not published, since every zip file has the guide and the components of its version.
 
 `npm run catalogue -- --preview` shows both on this computer, with the preview at http://localhost:4173/preview/. Both are then made from the files you have.
 
@@ -83,7 +83,7 @@ The rules are in the settings of the repository and hold for its owner too. If t
 ## Update an app
 
 1. Read the changelog from the version in the app's `manifest.json` to the new one.
-2. Download the zip file of the new version from [Releases](https://github.com/sirenelwing/hemma-ui/releases) and unpack it.
+2. Download the zip file of the new version from [Releases](https://github.com/jisiel/hemma-ui/releases) and unpack it.
 3. Delete the folder `static/vendor/hemma-ui/` in the app and put the new `hemma-ui` folder in its place.
 4. In an app that uses the macros, also replace `templates/hemma/` and `hemma_ui.py` or `hemma_ui_django.py` with the new ones in `flask/` or `django/`. If you have changed them, move your changes over. Keep `base.html`, `error.html`, `hemma_texts.html` and `app.css`, which are the app's own. The changelog says if they need a change.
 5. Look through the app in both themes and on a small screen, then commit the new copy.
