@@ -17,7 +17,7 @@
   "homepage": "https://hemma-ui.sirenelwing.se",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sirenelwing/hemma-ui.git"
+    "url": "git+https://github.com/jisiel/hemma-ui.git"
   },
   "license": "MIT",
   "type": "module",

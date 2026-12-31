@@ -19,7 +19,7 @@ Hemma UI is a library of components in plain HTML, CSS and JavaScript for apps t
 You need Git and Node.js 20.12 or later. Python is only for the macros, and the [GitHub CLI](https://cli.github.com/), signed in, for pull requests and releases.
 
 ```
-git clone https://github.com/sirenelwing/hemma-ui.git
+git clone https://github.com/jisiel/hemma-ui.git
 cd hemma-ui
 npm ci
 npx playwright install chromium
