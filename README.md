@@ -2,9 +2,15 @@
 
 Components in plain HTML, CSS and JavaScript for web apps. They work with any framework on the server, such as Django, Flask, Rails or ASP.NET, and with none at all. There is nothing to install in the app and no JavaScript framework to adopt. Pages keep working when JavaScript does not run.
 
-Hemma UI is made for a home app with many tools, such as cleaning, meals and a budget. The tools share the same components and the same two kinds of page, and each has a colour of its own.
+**[Try every component in the catalogue](https://hemma-ui.sirenelwing.se)**, or open the [example app](https://hemma-ui.sirenelwing.se/app/).
 
 ![Start page of the example app in the light theme](docs/overview-light.png)
+
+## Why I build it
+
+I build small apps for the home. Each one does its own thing, but they should look and work as one, so they share this library. An app has a colour of its own and keeps what only it needs. The rest is the same everywhere: each component is used in one way, and the look changes only through documented CSS variables. The library grows when a real app needs something, not before.
+
+The apps are rendered on a server, such as a Raspberry Pi on the home network, and have to work without internet access. That is why Hemma UI is plain HTML, CSS and JavaScript, needs no framework, and has every file that the browser needs. The apps should also be easy for anyone to use, on a phone as well as a computer. So I choose familiar patterns before clever ones, a calm and warm look, and red only for errors, deletion and what is over a limit.
 
 ## Use it in an app
 
@@ -118,7 +124,7 @@ Current versions of Chrome, Edge, Firefox and Safari. The CSS features in use ne
 
 ## How it was made
 
-Claude, an AI model from Anthropic, wrote the code and the documentation under my direction.
+Claude, an AI model from Anthropic, wrote the code and the documentation under my direction. The choices in "Why I build it" are mine.
 
 ## Licence
 
