@@ -126,8 +126,6 @@ Claude, an AI model from Anthropic, wrote the code and the documentation under m
 - **No framework, and nothing from other servers.** An app keeps its own templates and serves every file itself.
 - **Changes come from real apps.** The library changes only when a real app needs it.
 
-The first versions were made in a few days in December 2026. A change that apps have to follow always gets a new major version, also when it comes the day after the last one, and that is why the numbers rose so fast.
-
 ## Licence
 
 [MIT](LICENSE). The files below keep their own licences.
