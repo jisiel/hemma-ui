@@ -2,7 +2,7 @@
  * Turns a section of our own Markdown files into HTML, so that the catalogue and the files say the same.
  * It knows only what those files use: paragraphs, lists, code, links and bold text.
  */
-const REPOSITORY = "https://github.com/sirenelwing/hemma-ui/blob/main/";
+const REPOSITORY = "https://github.com/jisiel/hemma-ui/blob/main/";
 
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 

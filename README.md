@@ -8,7 +8,7 @@ Hemma UI is made for a home app with many tools, such as cleaning, meals and a b
 
 ## Use it in an app
 
-1. Go to [Releases](https://github.com/sirenelwing/hemma-ui/releases) and download `hemma-ui-<version>.zip` under Assets. Do not take "Source code", which GitHub adds to every release. It is for developing Hemma UI.
+1. Go to [Releases](https://github.com/jisiel/hemma-ui/releases) and download `hemma-ui-<version>.zip` under Assets. Do not take "Source code", which GitHub adds to every release. It is for developing Hemma UI.
 2. Unpack the file. It holds:
 
 - `hemma-ui/`, the files that every app needs
@@ -104,7 +104,7 @@ npm run build
 npx playwright test --project=chromium
 ```
 
-[AGENTS.md](AGENTS.md) has the rules for a change, for people as well as coding agents. Faults and wishes are welcome as [issues](https://github.com/sirenelwing/hemma-ui/issues).
+[AGENTS.md](AGENTS.md) has the rules for a change, for people as well as coding agents. Faults and wishes are welcome as [issues](https://github.com/jisiel/hemma-ui/issues).
 
 GitHub runs the tests for every pull request, and in Chromium, Firefox and WebKit before a release, see [docs/releasing.md](docs/releasing.md#tests). They cover behaviour with mouse and keyboard, widths from 320 to 1440 pixels with the default theme and one with large controls, difficult content in every component, that every control in the examples does something, text of twice the size, accessibility rules in both themes, pages without JavaScript, and that nothing is requested from another server.
 
