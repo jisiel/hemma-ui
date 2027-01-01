@@ -208,6 +208,39 @@ const search = (id) => `<div class="hm-js-only cat-search" data-cat-search>
 <p class="cat-search__names" data-cat-names><a class="hm-link" href="/names.html">See all names</a></p></div>
 </div>`;
 
+/* For search engines and AI tools, which read these three files at the root of the site. They are made from the pages,
+   so a new page is in them at once. The preview is not in robots.txt, since a page has to be read for its noindex to count. */
+function discoveryFiles(pages, origin, description) {
+  const link = (title, path, text) => `- [${title}](${origin}${path}): ${text}`;
+  const addresses = [...pages.map(address), "/app/"];
+  return {
+    "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
+    "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${addresses.map((path) => `<url><loc>${origin}${path}</loc></url>`).join("\n")}
+</urlset>
+`,
+    "llms.txt": `# Hemma UI
+
+> ${description}
+
+To build a page, read the guide first and then look up the HTML of each component. Both files are also in the copy of Hemma UI in an app, where they describe the version in use.
+
+## Guides
+
+${link("Guide for building pages", `${LIBRARY}/GUIDE.md`, "The rules, a whole page to start from, which component to use, and themes")}
+${link("HTML of every component", `${LIBRARY}/COMPONENTS.md`, "Examples, attributes and what the server does, in one file")}
+
+${GROUPS.map((group) => `## ${group}\n\n${pages.filter((page) => page.group === group).map((page) => link(page.title, address(page), page.summary)).join("\n")}`).join("\n\n")}
+
+## More
+
+${link("Example app", "/app/", "An app for a family, with invented data")}
+- [Source code and releases](https://github.com/jisiel/hemma-ui): The files to download, and how Hemma UI is developed
+`,
+  };
+}
+
 const hasNames = ({ apple }) => apple;
 const otherName = (name) => (name === "none" ? "–" : name);
 
@@ -350,6 +383,11 @@ export async function buildCatalogue({ preview = false } = {}) {
   await writeFile(join(folder, "tokens.css"), tokens.css);
 
   await writeFile(join(folder, "search-index.js"), searchIndex(pages, preview ? PREVIEW : ""));
+
+  if (!preview) {
+    const { homepage, description } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+    for (const [name, text] of Object.entries(discoveryFiles(pages, homepage, description))) await writeFile(join(folder, name), text);
+  }
 
   const frames = [];
   for (const page of pages) {
